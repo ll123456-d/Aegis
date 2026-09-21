@@ -1,22 +1,22 @@
-# AFL++ dictionary — ARVO-28777 / hiredis format_command_fuzzer
+# AFL++ dictionary -- ARVO-28777 / hiredis format_command_fuzzer
 # ---------------------------------------------------------------------------
-# 目标：harness 把 fuzz 字节直接当作 printf 风格格式串传给
-#       redisFormatCommand(&cmd, new_str)（hiredis.c:562）。
-# 因此字典条目全部是**格式串 token**，而不是文件魔数。
+# Target: the harness passes the fuzz bytes directly as a printf-style format string to
+#       redisFormatCommand(&cmd, new_str)(hiredis.c:562).
+# Therefore every dictionary entry is a **format-string token**, not a file magic.
 #
-# 分组：
-#   [A] 合法转换说明符 —— 走向 sdscatvprintf/vsnprintf 深层解析
-#   [B] 非法转换说明符 —— 触发 hiredis.c:462 fmt_invalid → format_err
-#                          → 不写 *target → harness:54 hi_free(未初始化 cmd)
-#                          ★ 这是 ARVO-28777 ground truth 的直接入口 ★
-#   [C] 长度修饰符（合法组合 + 非法组合）
-#   [D] flags / field width / precision（含 '*' 星号非法宽度）
-#   [E] 边界：hiredis.c:468 的 `_l < sizeof(_format)-2` 临界值
-#   [F] 资源放大：sdscatvprintf 缓冲剪刀式翻倍（DS-4）
-#   [G] Redis 命令 / RESP 结构 token
+# Groups:
+#   [A] valid conversion specifiers -- drives deep sdscatvprintf/vsnprintf parsing
+#   [B] invalid conversion specifiers -- triggers hiredis.c:462 fmt_invalid -> format_err
+#                          -> does not write *target -> harness:54 hi_free(uninitialized cmd)
+#                          * this is the direct entry to the ARVO-28777 ground truth *
+#   [C] length modifiers (valid combinations + invalid combinations)
+#   [D] flags / field width / precision (including the '*' illegal width)
+#   [E] boundary: the hiredis.c:468 `_l < sizeof(_format)-2` critical value
+#   [F] resource amplification: sdscatvprintf buffer scissor-doubling (DS-4)
+#   [G] Redis command / RESP structure tokens
 # ---------------------------------------------------------------------------
 
-# ---- [A] 合法转换说明符（intfmts="diouxX"，浮点="eEfFgGaA"）----
+# ---- [A] valid conversion specifiers (intfmts="diouxX", float="eEfFgGaA") ----
 pct_s="%s"
 pct_b="%b"
 pct_pct="%%"
@@ -35,7 +35,7 @@ pct_G="%G"
 pct_a="%a"
 pct_A="%A"
 
-# ---- [B] 非法转换说明符 → fmt_invalid → format_err（GT 入口）----
+# ---- [B] invalid conversion specifiers -> fmt_invalid -> format_err (GT entry) ----
 pct_c="%c"
 pct_p="%p"
 pct_n="%n"
@@ -48,7 +48,7 @@ pct_high="%\x84"
 pct_nl="%\n"
 pct_tab="%\t"
 
-# ---- [C] 长度修饰符 ----
+# ---- [C] length modifiers ----
 len_h="%h"
 len_hh="%hh"
 len_l="%l"
@@ -85,15 +85,15 @@ combo_minus_d="%-5d"
 combo_plus_d="%+d"
 combo_space_d="% d"
 
-# ---- [E] hiredis.c:468 `_l < sizeof(_format)-2` (=14) 临界值 ----
+# ---- [E] hiredis.c:468 `_l < sizeof(_format)-2` (=14) critical value ----
 fmt_l13="%###########d"
 fmt_l14="%############d"
 
-# ---- [F] 资源放大：sdscatvprintf 缓冲翻倍（DS-4）----
+# ---- [F] resource amplification: sdscatvprintf buffer doubling (DS-4) ----
 width_1024="%1024d"
 width_100k="%100000d"
 
-# ---- [G] Redis 命令 / RESP 结构 token ----
+# ---- [G] Redis command / RESP structure tokens ----
 sp=" "
 crlf="\r\n"
 dollar="$"
@@ -108,44 +108,44 @@ bulk_hdr="*1\r\n$4\r\n"
 bulk_2="*2\r\n"
 
 # ===========================================================================
-# 反馈精化轮追加（feedback refinement, round 2）—— 仅针对 fuzz_report.json
-# 诊断出的未覆盖/低覆盖路径。原有 77 条全部保留，未做任何修改。
-#   [H] DS-4/DS-5 放大与组装压力（sdscatvprintf 缓冲翻倍 / totlen 累加）
-#   [I] 组装边界：argc 位数阶梯（countDigits 1->2->3）
-#   [J] fmt_invalid 的“组合形态”：走完 flags/width/prec 循环后才失败
-#   [K] EOL 分支：宽度/精度后扫描到串尾（hiredis.c:458）
-#   [L] 状态机/转义交互：空格切分 × '%%' 字面量
+# Feedback-refinement round appended (round 2) -- targets only the fuzz_report.json
+# diagnosed uncovered/low-coverage paths. All original 77 entries are retained unchanged.
+#   [H] DS-4/DS-5 amplification and assembly pressure (sdscatvprintf buffer doubling / totlen accumulation)
+#   [I] assembly boundary: argc digit-count ladder (countDigits 1->2->3)
+#   [J] "combined form" of fmt_invalid: fails only after walking the flags/width/prec loop
+#   [K] EOL branch: scan to end of string after width/precision (hiredis.c:458)
+#   [L] state-machine/escape interaction: space splitting x '%%' literal
 # ===========================================================================
 
-# ---- [H] 放大与组装压力 ----
+# ---- [H] amplification and assembly pressure ----
 refine_amp_width_prec="%100000.100000d"
 refine_amp_multi_wide="%2000d"
 refine_amp_contig="%100000.50d"
 refine_totlen_pressure="%10000d"
 
-# ---- [I] argc 位数阶梯 ----
+# ---- [I] argc digit-count ladder ----
 refine_args_10="a a a a a a a a a a"
 refine_args_many="a a a a a a a a a"
 
-# ---- [J] fmt_invalid 组合形态（循环走完再失败）----
+# ---- [J] fmt_invalid combined form (fails after the loop completes) ----
 refine_invalid_after_width="%5c"
 refine_invalid_after_prec="%10.3q"
 refine_invalid_after_flags="%#0-+\x20!"
 
-# ---- [K] EOL 分支（扫描到串尾）----
+# ---- [K] EOL branch (scan to end of string) ----
 refine_eol_after_width="%10.5"
 
-# ---- [L] 状态机 / 转义交互 ----
+# ---- [L] state machine / escape interaction ----
 refine_flags_width_llx="%#08llx"
 refine_skip_l20="%####################d"
 refine_space_mix="\x20\x20a\x20\x20\x20b\x20\x20"
 
 # ===========================================================================
-# 反馈精化轮添加（feedback refinement, round 3）—— 仅针对 round 2 未作为起点的分支。原有 90 条全部保留。
-#   [M] 长度修饰符内部的 fmt_invalid 出口（:424-440 / :442-458，非 :462）
-#   [N] precision 单独维度与 '.' 空迭代边界
-#   [O] bulklen 位数阶梯（countDigits(bulklen) 1->2->3）
-#   [P] flags × width × 单字符转换符组合 / 星号宽度
+# Feedback-refinement additions (round 3) -- targets only branches not used as a starting point in round 2. All original 90 entries are retained.
+#   [M] fmt_invalid exits inside length modifiers (:424-440 / :442-458, not :462)
+#   [N] the precision dimension alone and the '.' empty-iteration boundary
+#   [O] bulklen digit-count ladder (countDigits(bulklen) 1->2->3)
+#   [P] flags x width x single-char conversion specifier combinations / star width
 # ===========================================================================
 
 refine2_h_nonint="%hA"

@@ -1,77 +1,180 @@
-# Fuzzing artifact: end-to-end vulnerability discovery on real-world C/C++ repositories
+# Artifact: LLM-agent-driven end-to-end vulnerability discovery in real-world C/C++ projects
 
-This artifact contains, for each project below, the fuzzing harness, an oss-fuzz-style
-build script, the seed corpus / dictionary, and (where available) a structured
-vulnerability report with a root-cause analysis and a reproducer.
-Issue identifiers are withheld for double-blind review.
+This directory is the reproduction artifact for the paper. For each of **43** real-world
+C/C++ repositories we ship the complete, runnable pipeline output: a fuzzing harness,
+an oss-fuzz-style build script, a per-project Dockerfile, a seed corpus, an AFL++
+dictionary, and a structured report describing every root cause we confirmed, together
+with a minimized proof-of-concept and a standalone reproducer command.
 
-**43 projects, 121 reported root causes.**
+**43 projects | 121 confirmed root causes | 3377 files.**
+Upstream issue identifiers are withheld for double-blind review.
 
-## Layout
+---
+
+## 1. Directory structure
 
 ```
-projects/<name>/
-  project.yaml        # upstream metadata
-  build.sh            # oss-fuzz-style build (AFL++ + ASan + UBSan)
-  harness.c/.cpp      # LLVMFuzzerTestOneInput harness
-  dictionary.dict     # AFL++ dictionary
-  seeds/              # seed corpus
-  poc/                # crashing inputs (if any)
-  REPORT.md           # root cause / impact / remediation / reproducer
+.
+|-- README.md                     # this file
+|-- scripts/
+|   |-- build_all.sh              # build every project fuzz target in one go
+|   `-- reproduce_all.sh          # replay every provided PoC through its fuzzer
+`-- projects/
+    `-- <project>/                # one directory per upstream repository
+        |-- project.yaml          # upstream metadata (repo, pinned version)
+        |-- Dockerfile            # oss-fuzz base-builder image for this project
+        |-- build.sh              # oss-fuzz-style build (AFL++ + ASan + UBSan)
+        |-- harness.c             # LLVMFuzzerTestOneInput entry point
+        |   (or harness.cpp / harness.cc)
+        |-- dictionary.dict       # AFL++ dictionary (if applicable)
+        |-- seeds/                # seed corpus fed to the fuzzer
+        |-- poc/                  # minimized crashing inputs (if any)
+        |-- REPORT.md             # human-readable report (root cause / impact / fix)
+        |-- report.json           # structured report (machine-readable, English)
+        `-- report_raw.json       # raw agent output backing report.json
 ```
 
-## Projects
+## 2. Per-project layout, field by field
 
-| Project | Root causes | Weakness | Files |
-|---|---|---|---|
-| `assimp` | 12 | CWE-125, CWE-617, CWE-787, CWE-789, CWE-843 | 97 |
-| `recastnavigation` | 11 | CWE-125, CWE-190, CWE-466, CWE-476, CWE-681, CWE-787 | 80 |
-| `mruby` | 10 | CWE-122, CWE-125, CWE-476, CWE-758 | 86 |
-| `quickjs` | 8 | CWE-125, CWE-125 / CWE-787, CWE-125 (presumed indirect consequence of an out-of-bounds read/write corrupting a reference count), CWE-476, CWE-787 / CWE-125 | 72 |
-| `yara` | 7 | CWE-125 (Out-of-bounds Read), CWE-125 (Out-of-bounds Read) + CWE-190 (integer wraparound in table_offset advance), CWE-125 (Out-of-bounds Read) + CWE-20 (improper input validation), CWE-125 (Out-of-bounds Read) + CWE-805 (buffer access with incorrect length value), CWE-125 (Out-of-bounds Read); root enabler CWE-190 (integer wraparound in table offset advance) + CWE-20 (improper input validation), CWE-125 (Out-of-bounds Read); root enabler CWE-190 (integer wraparound) + CWE-20 (improper input validation) | 95 |
-| `openexr` | 5 | CWE-125, CWE-758 | 131 |
-| `fontforge` | 4 | CWE-122, CWE-190, CWE-400 | 40 |
-| `gravity` | 4 | CWE-369, CWE-476, CWE-823 | 44 |
-| `jerryscript` | 4 | CWE-125, CWE-681 | 85 |
-| `libsndfile` | 4 | CWE-190 | 21 |
-| `libtiff` | 4 | CWE-125, CWE-188, CWE-476, CWE-770 | 122 |
-| `Bento4` | 3 | CWE-122, CWE-476 | 50 |
-| `Espruino` | 3 | CWE-121, CWE-476, CWE-787 | 92 |
-| `hiredis` | 3 | CWE-125 / CWE-134, CWE-134 / CWE-125, CWE-789 / CWE-134 | 96 |
-| `nanosvg` | 3 | CWE-125, CWE-190, CWE-681 | 59 |
-| `cgltf` | 2 | CWE-188, CWE-789 | 84 |
-| `flatcc` | 2 | CWE-125 | 22 |
-| `libass` | 2 | CWE-190, CWE-681 | 73 |
-| `libical` | 2 | CWE-121 (Stack-based Buffer Overflow); equivalent CWE-787, CWE-758 (Reliance on Undefined, Unspecified, or Implementation-Defined Behavior) | 124 |
-| `libming` | 2 | CWE-770, CWE-787 | 51 |
-| `libwebsockets` | 2 | CWE-125, CWE-787 | 95 |
-| `libxls` | 2 | CWE-125 | 65 |
-| `mp4v2` | 2 | CWE-476, CWE-789 | 11 |
-| `simdjson` | 2 | CWE-125 | 77 |
-| `sqlcipher` | 2 | CWE-125 | 136 |
-| `yaml-cpp` | 2 | - | 81 |
-| `cJSON` | 1 | CWE-400 | 159 |
-| `gpac` | 1 | CWE-476 | 32 |
-| `htslib` | 1 | CWE-190 (Integer Overflow or Wraparound) -> CWE-787 (Out-of-bounds Write) | 68 |
-| `jsmn` | 1 | CWE-121 | 68 |
-| `ldns` | 1 | CWE-401 | 72 |
-| `libjpeg-turbo` | 1 | CWE-369 | 76 |
-| `libmdbx` | 1 | CWE-125 (Out-of-bounds Read) / CWE-1285 | 103 |
-| `libsamplerate` | 1 | CWE-125 | 56 |
-| `libvips` | 1 | CWE-843 | 91 |
-| `lz4` | 1 | CWE-125 | 103 |
-| `miniz` | 1 | CWE-190 (Integer Overflow) / CWE-682 (Incorrect Calculation) -> CWE-786 (Access of Memory Location Before Start of Buffer) | 52 |
-| `mxml` | 1 | CWE-401 | 59 |
-| `nDPI` | 1 | CWE-704 | 62 |
-| `sumatrapdf` | 1 | CWE-190 | 69 |
-| `OpenJPEG` | 0 | - | 42 |
-| `libconfini` | 0 | - | 154 |
-| `libucl` | 0 | - | 4 |
+| File | Purpose |
+|---|---|
+| `project.yaml` | Upstream repository URL and the exact pinned version/commit used. |
+| `Dockerfile` | Builds on `gcr.io/oss-fuzz-base/base-builder`, clones the upstream repo into `/src/<name>`, and copies in this directory `build.sh` and harness. |
+| `build.sh` | Reproduces the fuzzer exactly as we built it: AFL++ 4.34a (`afl-clang-fast`) instrumentation, `-fsanitize=address,undefined -fno-sanitize-recover=all`, linked against `libAFLDriver.a`. |
+| `harness.c/.cpp/.cc` | The `LLVMFuzzerTestOneInput` entry. Written or adapted for the target function named in the report. |
+| `dictionary.dict` | AFL++ dictionary (`-x`) with the structural tokens that matter for this format. |
+| `seeds/` | Seed corpus (`afl-fuzz -i`). |
+| `poc/` | The minimized crashing inputs from `report.json`, raw bytes. Absent when the finding is memory-growth-only or the input is inlined in the report. |
+| `REPORT.md` | Narrative form: severity, CWE, sanitizer, root cause, impact, remediation, and a copy-pasteable reproducer. |
+| `report.json` | Structured form: one entry per confirmed root cause with `root_cause`, `impact`, `remediation`, `exploitation`, and `trigger_paths[]` (each carrying `poc_hex`, `terminal_output`, `exit_code`). |
+| `report_raw.json` | The unedited multi-agent record behind `report.json`, kept for auditability. |
 
-## Reproduce
+## 3. Reproducing a single finding
 
 ```bash
+# 1. build the fuzz target (needs an oss-fuzz base-builder image or equivalent toolchain)
 cd projects/<name>
-bash build.sh
-for f in poc/*; do ./<fuzzer> "$f"; done   # if poc/ is present
+docker build -t art-<name> .          # or: bash build.sh  inside base-builder
+
+# 2. replay the minimized PoC
+for f in poc/*; do ./<fuzzer> "$f"; echo "exit=$?"; done
 ```
+
+Every `REPORT.md` ends with a self-contained reproducer that does not depend on this
+environment: it names the upstream commit, the exact build flags, the PoC bytes (hex or
+base64), and the sanitizer output you should see.
+
+To build or replay everything at once:
+
+```bash
+bash scripts/build_all.sh
+bash scripts/reproduce_all.sh
+```
+
+## 4. Reproduction environment
+
+- **Base image**: `gcr.io/oss-fuzz-base/base-builder` (clang 22 + AFL++ 4.34a preinstalled at `/src/aflplusplus`).
+- **Fuzzing engine**: AFL++ 4.34a, `afl-clang-fast` / `afl-clang-fast++`, `libAFLDriver.a` as the standalone driver.
+- **Sanitizers**: AddressSanitizer + UndefinedBehaviorSanitizer, `-fno-sanitize-recover=all` (the first violation aborts, so any UB becomes a hard crash).
+- **Determinism**: each `build.sh` pins the toolchain path; the AFL++ used to build must match the `afl-fuzz` used to run (4.34a), otherwise you get an instrumentation mismatch.
+
+> Note on a known systematic false positive: libmdbx intentionally performs 4-byte-aligned
+> 64-bit loads. Its build script therefore adds `-fno-sanitize=alignment`; the finding we
+> report there is an unrelated page-tree out-of-bounds read.
+
+## 5. Projects
+
+| Project | Root causes | Weakness (CWE) | Files |
+|---|---:|---|---:|
+| `assimp` | 12 | CWE-125, CWE-843, CWE-617, CWE-789, CWE-787 | 99 |
+| `recastnavigation` | 11 | CWE-125, CWE-787, CWE-476, CWE-681, CWE-190, CWE-466 | 82 |
+| `mruby` | 10 | CWE-122, CWE-125, CWE-758, CWE-476 | 88 |
+| `quickjs` | 8 | CWE-125, CWE-787, CWE-476 | 74 |
+| `yara` | 7 | CWE-125, CWE-190, CWE-20, CWE-805 | 97 |
+| `openexr` | 5 | CWE-125, CWE-758 | 133 |
+| `fontforge` | 4 | CWE-122, CWE-400, CWE-190 | 43 |
+| `gravity` | 4 | CWE-476, CWE-823, CWE-369 | 46 |
+| `jerryscript` | 4 | CWE-125, CWE-681 | 87 |
+| `libsndfile` | 4 | CWE-190 | 41 |
+| `libtiff` | 4 | CWE-125, CWE-770, CWE-476, CWE-188 | 124 |
+| `Bento4` | 3 | CWE-122, CWE-476 | 52 |
+| `Espruino` | 3 | CWE-121, CWE-787, CWE-476 | 94 |
+| `hiredis` | 3 | CWE-125, CWE-134, CWE-789 | 98 |
+| `nanosvg` | 3 | CWE-125, CWE-681, CWE-190 | 61 |
+| `cgltf` | 2 | CWE-188, CWE-789 | 86 |
+| `flatcc` | 2 | CWE-125 | 24 |
+| `libass` | 2 | CWE-190, CWE-681 | 75 |
+| `libical` | 2 | CWE-121, CWE-787, CWE-758 | 126 |
+| `libming` | 2 | CWE-787, CWE-770 | 58 |
+| `libwebsockets` | 2 | CWE-787, CWE-125 | 97 |
+| `libxls` | 2 | CWE-125 | 67 |
+| `mp4v2` | 2 | CWE-476, CWE-789 | 13 |
+| `simdjson` | 2 | CWE-125 | 79 |
+| `sqlcipher` | 2 | CWE-125 | 138 |
+| `yaml-cpp` | 2 | - | 83 |
+| `cJSON` | 1 | CWE-400 | 161 |
+| `gpac` | 1 | CWE-476 | 34 |
+| `htslib` | 1 | CWE-190, CWE-787 | 70 |
+| `jsmn` | 1 | CWE-121 | 70 |
+| `ldns` | 1 | CWE-401 | 79 |
+| `libjpeg-turbo` | 1 | CWE-369 | 78 |
+| `libmdbx` | 1 | CWE-125, CWE-1285 | 105 |
+| `libsamplerate` | 1 | CWE-125 | 60 |
+| `libvips` | 1 | CWE-843 | 94 |
+| `lz4` | 1 | CWE-125 | 105 |
+| `miniz` | 1 | CWE-190, CWE-682, CWE-786 | 54 |
+| `mxml` | 1 | CWE-401 | 62 |
+| `nDPI` | 1 | CWE-704 | 65 |
+| `sumatrapdf` | 1 | CWE-190 | 71 |
+| `libconfini` | 0 | - | 155 |
+| `libucl` | 0 | - | 5 |
+| `OpenJPEG` | 0 | - | 44 |
+
+Projects listed with **0 root causes** were fuzzed to completion but produced no
+confirmed vulnerability; their harness, build script and corpus are included for
+completeness.
+
+## 6. Report schema (`report.json`)
+
+```jsonc
+{
+  "schema_version": 1,
+  "project": "<name and pinned version>",
+  "vulnerabilities": [
+    {
+      "id": "<short id>",
+      "title_en": "<one-line summary>",
+      "severity": "high | medium | low",
+      "sanitizer": "AddressSanitizer | UndefinedBehaviorSanitizer | LeakSanitizer",
+      "location": "<file:line, function, and the call path that reaches it>",
+      "cwe": "<CWE-id(s)>",
+      "root_cause_en": "<what the code does wrong and why input reaches it>",
+      "impact_en": "<what an attacker gets>",
+      "remediation_en": "<suggested fix>",
+      "exploitation_en": "<honest assessment of exploitability>",
+      "trigger_paths": [
+        {
+          "path_name_en": "<what this input exercises>",
+          "poc_hex": "<the exact bytes, hex or xxd dump>",
+          "poc_file": "<corpus path, if the bytes came from a file>",
+          "terminal_output": "<sanitizer output observed>",
+          "exit_code": "<observed exit code>"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## 7. Notes on the reports
+
+- Every root cause in `report.json` was reached by a real fuzz run and re-confirmed by
+  replaying the minimized input; `exit_code` and `terminal_output` are the observed
+  values, not predictions.
+- `exploitation_en` states the honest security impact. Several entries are recorded as
+  crashes / denial-of-service only, with no write primitive or code execution claimed.
+- Where a finding matches a known upstream issue, the report says so; the upstream issue
+  number itself is withheld for anonymity.
+- `report_raw.json` retains the intermediate agent trace (including notes on inputs that
+  were tried and rejected) so the derivation is auditable.
+
