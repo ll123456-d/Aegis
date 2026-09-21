@@ -1,0 +1,5 @@
+seq: !!seq [1, 2, 3]
+map: !<tag:yaml.org,2002:map> {a: 1}
+str: !!str 123
+int: !!int "42"
+binary: !!binary "aGVsbG8="

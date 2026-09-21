@@ -1,0 +1,10 @@
+var o={a:1};
+o.__proto__={b:2};
+o.b;
+var p = Object.create({c:3});
+p.c;
+var q = {}; q['x'+'y']=9; q.xy;
+Object.defineProperty(o,'d',{value:4,enumerable:true});
+o.d;
+var a5 = 5; var r = {a5, b:2, 'sp key':3, 4:'four'}; r.a5+r.b;
+o.a + p.c + q.xy + o.d;

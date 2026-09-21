@@ -1,0 +1,7 @@
+var s1 = "h\u00e9llo \u2192 world";
+var s2 = 'é中文 ☃';
+var s3 = "\uD83D\uDE00 mixed";
+var s4 = "\u0041\u00e9\u4e2d mixed";
+try { var s5 = "alone \uD800 high"; } catch(e) { s5="caught"; }
+try { var s6 = "alone \uDC00 low"; } catch(e) { s6="caught"; }
+s1.length + s2.length + s3.length + s4.length + s5.length + s6.length;

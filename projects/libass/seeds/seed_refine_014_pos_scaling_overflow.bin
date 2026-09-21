@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 854
+PlayResY: 480
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default, Arial, 20, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 1, 2, 10, 10, 10, 1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\pos(2000000000,1000000000)}big legal pos
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\pos(1000000,1000000)}{\fscx(1000000)}{\fscy(1000000)}huge scale
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\fscx(2147483646)}{\fscy(2147483646)}max scale
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\pos(-2000000000,-1000000000)}neg big pos
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\move(0,0,2000000000,2000000000,0,3000)}big move
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\fs(2147483647)}max fontsize

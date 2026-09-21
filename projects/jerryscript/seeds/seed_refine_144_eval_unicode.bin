@@ -1,0 +1,1 @@
+EVALvar s = "\u4e2d\u6587" + "caf\u00e9" + "\u{1F600}"; var n = s.length + "\u00e9".length; n;

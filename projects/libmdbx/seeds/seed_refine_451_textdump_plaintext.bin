@@ -1,0 +1,12 @@
+VERSION=3
+db_pagesize=4096
+format=0
+geometry=m0.13
+canary=0
+GLOBAL
+key-0001
+value-0001
+key-0002
+value-0002
+key-0003
+value-0003

@@ -1,0 +1,14 @@
+# <system> GFM
+
+| col1 | col2 |
+|---|---|
+| a | b |
+
+```js
+var x = 1;
+```
+
+- [x] done
+- [ ] todo
+
+~~strikethrough~~ and <https://example.com> auto-link.

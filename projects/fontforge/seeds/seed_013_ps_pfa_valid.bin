@@ -1,0 +1,8 @@
+%!PS-AdobeFont-1.0: TestFont 1.0 1
+/FontName /TestFont def
+/FontType 1 def
+/FontBBox [0 0 1000 1000] def
+/PaintType 0 def
+currentfile eexec
+0123456789abcdef0123456789abcdef
+cleartomark

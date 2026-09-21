@@ -1,0 +1,5 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+ATTACH:http://example.com/f.ics
+ATTACH:ftp://host/pub/x.bin
+END:VCALENDAR

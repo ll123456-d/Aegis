@@ -1,0 +1,103 @@
+{
+ "schema_version": 2,
+ "task_id": "f450bb9805b74974",
+ "project": "FontForge 2025.10.09",
+ "summary_en": "Fuzzing of FontForge's master parse entry _ReadSplineFont (fontforge/splinefont.c:933, which dispatches by magic number to TTF/WOFF/CFF/SFD and other parsers) confirmed 4 distinct real vulnerabilities: two heap-buffer-overflow writes in the CFF parser (readcfffontnames/readcffset, confirmed by AddressSanitizer), an unbounded SFD LayerCount causing an ~49 GB allocation (ASAN out-of-memory, resource-exhaustion DoS), and multiple undefined behaviors in the CFF/TTF/WOFF parsing paths (UBSAN SIGILL, DoS). All PoCs are the real triggering inputs recovered from the crash corpus and are embedded inline in this report.",
+ "vulnerabilities": [
+  {
+   "id": "vuln-1",
+   "title_en": "Heap-buffer-overflow write in FontForge readcfffontnames (CFF String INDEX parsing)",
+   "severity": "high",
+   "type": "heap-buffer-overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "fontforge/parsettf.c:2748 in readcfffontnames (called from readcffglyphs parsettf.c:3956, _CFFParse parsettf.c:6388)",
+   "cwe": "CWE-122",
+   "root_cause_en": "readcfffontnames() parses the CFF String INDEX: it allocates a buffer with names[i] = malloc(offsets[i+1]-offsets[i]+1) based on the INDEX-declared offset delta and then unconditionally writes bytes returned by getc(ttf) into it. When a malformed CFF makes the String INDEX count/offsets inconsistent with the following data, the number of bytes actually written exceeds the allocated buffer, producing a 1-byte heap-buffer-overflow write (ASAN: 1-byte region allocated, 1 byte written past the end). The function is reached while _CFFParse reads the string index of a CFF font, so the input is fully attacker-controlled.",
+   "impact_en": "A single maliciously crafted CFF / OpenType-CFF font file is enough to trigger the heap out-of-bounds write. Under ASAN/UBSAN builds the process aborts immediately (DoS); in release builds the write can corrupt an adjacent heap object or allocator metadata, causing crashes or data corruption, and has potential for code execution with careful heap grooming (off-by-one byte/NUL overwrite). Every entry point that parses font files (font-conversion services, design tools, Python fontforge.open()) is affected.",
+   "remediation_en": "Validate that the delta offsets[i+1]-offsets[i] matches the remaining file size before writing; bail out with NULL/error when the INDEX-declared length is abnormal (zero delta, larger than the remaining data, or wrapping) instead of continuing to write; also check getc() for EOF and abort parsing. Prefer allocating after a fixed-length read, and cap 'count'.",
+   "exploitation_en": "The attacker controls all input bytes. Trigger chain: craft a font starting with the CFF magic byte 0x01 → _ReadSplineFont dispatches to the CFF branch (splinefont.c:1122) → _CFFParse → readcffglyphs (parsettf.c:3956) → readcfffontnames parses the String INDEX.\n\nThe triggering input (25 bytes, the crash corpus file fo_014_id) in hex is:\n  0100040100010101055465737400010125210e000e00000000\nAfter the CFF header it contains a String INDEX whose declared offsets satisfy offsets[0]==offsets[1] (zero-length name), but the following bytes are interpreted as further INDEX data, so the number of bytes written exceeds the 1-byte allocation.\n\nExploitation primitive: a 1-byte out-of-bounds write whose value is the low 8 bits of getc() (0xFF at EOF). This is a classic off-by-one heap overwrite. Escalation: with heap grooming, make the OOB byte hit the low size byte of an adjacent heap chunk to create a chunk overlap and turn it into an arbitrary write. Because CFF parsing allocates many small objects of varying sizes, the heap layout is fairly controllable.\n\nMinimal PoC generator (Python):\n  import struct\n  poc = bytes.fromhex('0100040100010101055465737400010125210e000e00000000')\n  open('poc_cff_fontnames.bin','wb').write(poc)\n\nHonest assessment: this is a 1-byte heap out-of-bounds write; under sanitizers it reliably crashes (clear DoS). Remote code execution in a release build requires significant heap-grooming skill; in practice it is more likely to appear as a crash or heap corruption, i.e. high severity but typically treated as DoS/corruption.",
+   "trigger_paths": [
+    {
+     "path_name_en": "AFL++ mutated crash: CFF String INDEX OOB write",
+     "poc_hex": "0100040100010101055465737400010125210e000e00000000",
+     "poc_file": "replay_in/fo_014_id (orig: id:000014,sig:06,...)",
+     "terminal_output": "Running LLVMFuzzerInitialize ...\ncontinue...\n=================================================================\n==478==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bbf28be0531 at pc 0x5580fcf63ee0 bp 0x7ffe6ead4fb0 sp 0x7ffe6ead4fa8\nWRITE of size 1 at 0x7bbf28be0531 thread T0\n    #0 0x5580fcf63edf in readcfffontnames /src/fontforge-src/fontforge/parsettf.c:2748:15\n    #1 0x5580fcf58bf9 in readcffglyphs /src/fontforge-src/fontforge/parsettf.c:3956:15\n    #2 0x5580fcf57d39 in _CFFParse /src/fontforge-src/fontforge/parsettf.c:6388:11\n    #3 0x5580fc59a795 in _ReadSplineFont /src/fontforge-src/fontforge/splinefont.c:1122:11\n    #4 0x5580fc451a10 in LLVMFuzzerTestOneInput /work/harness.c:53:22\n    #5 0x5580fd2fcbe9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n\n0x7bbf28be0531 is located 0 bytes after 1-byte region [0x7bbf28be0530,0x7bbf28be0531)\nallocated by thread T0 here:\n    #0 0x5580fc40dbf4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x5580fcf63213 in readcfffontnames /src/fontforge-src/fontforge/parsettf.c:2746:17\nSUMMARY: AddressSanitizer: heap-buffer-overflow /src/fontforge-src/fontforge/parsettf.c:2748:15 in readcfffontnames\n==478==ABORTING",
+     "exit_code": 134
+    }
+   ]
+  },
+  {
+   "id": "vuln-2",
+   "title_en": "Heap-buffer-overflow write in FontForge readcffset (CFF charset parsing)",
+   "severity": "high",
+   "type": "heap-buffer-overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "fontforge/parsettf.c:3531 in readcffset (called from readcffglyphs parsettf.c:3966, _CFFParse parsettf.c:6388)",
+   "cwe": "CWE-122",
+   "root_cause_en": "When parsing a CFF charset, readcffset() uses dict->charset = malloc(len*sizeof(uint16_t)) followed immediately by dict->charset[0] = 0 when the charset is not one of the predefined formats (charsetoff not in 0/1/2). When a malformed CFF makes the glyph count len evaluate to 0, malloc(0) actually returns a 1-byte region and the subsequent 2-byte uint16_t write overruns it by 1 byte (ASAN: 1-byte region allocated, WRITE of size 2). len is derived from CFF charset/glyph-count fields, so it is fully input-controlled.",
+   "impact_en": "Same class as vuln-1: a malicious CFF/OpenType-CFF font triggers a 2-byte heap out-of-bounds write (1 byte past the allocation; the written value is fixed 0x0000). Deterministic crash under sanitizers (DoS); in release builds it can corrupt adjacent heap chunk metadata (notably zeroing the low size byte of the next chunk), making it a heap-corruption primitive with potential code-execution escalation. Affects all FontForge font-parsing use cases.",
+   "remediation_en": "Validate len >= 1 (or cap it to a sane maximum, e.g. 65535) before malloc; if len==0 skip the charset[0] write or return an error; add an overflow check for len*sizeof(uint16_t).",
+   "exploitation_en": "The attacker controls all input bytes. Trigger chain: CFF magic (0x01) → _CFFParse → readcffglyphs (parsettf.c:3966) → readcffset parses the charset (charsetoff not in {0,1,2} takes the malloc branch).\n\nThe triggering input (23 bytes, crash corpus fo_029_id) in hex:\n  0100040b000101010554657374000101010add0f000000\nAfter the CFF header (hdrSize=0x0b) a Name INDEX follows; the subsequent String/Top DICT data is misaligned so readcffset computes len=0, malloc(0) returns a 1-byte region and charset[0]=0 writes 2 bytes past it.\n\nExploitation primitive: a fixed 0x0000 2-byte write with 1 byte out of bounds. If it lands on the low size byte of an adjacent heap chunk, the chunk size can be changed (e.g. 0x...31 → 0x...00), causing later chunk overlap/free corruption. With the many small allocations during CFF parsing, the heap layout is controllable.\n\nPoC generation:\n  open('poc_cff_set.bin','wb').write(bytes.fromhex('0100040b000101010554657374000101010add0f000000'))\n\nHonest assessment: like vuln-1, it is a heap OOB write; stable DoS under sanitizers; RCE in a release build needs fine heap grooming and in practice shows up as crash/heap corruption.",
+   "trigger_paths": [
+    {
+     "path_name_en": "AFL++ mutated crash: CFF charset OOB write",
+     "poc_hex": "0100040b000101010554657374000101010add0f000000",
+     "poc_file": "replay_in/fo_029_id (orig: id:000029,sig:06,...)",
+     "terminal_output": "Running LLVMFuzzerInitialize ...\ncontinue...\nNo argument to operator\nNo argument to operator\nNo argument to operator\nNo argument to operator\nBad subroutine INDEX in cff font.\n=================================================================\n==524==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b95e34e04f0 at pc 0x561e906ea7e2 bp 0x7fff42f04790 sp 0x7fff42f04788\nWRITE of size 2 at 0x7b95e34e04f0 thread T0\n    #0 0x561e906ea7e1 in readcffset /src/fontforge-src/fontforge/parsettf.c:3531:19\n    #1 0x561e906b21de in readcffglyphs /src/fontforge-src/fontforge/parsettf.c:3966:2\n    #2 0x561e906b0d39 in _CFFParse /src/fontforge-src/fontforge/parsettf.c:6388:11\n    #3 0x561e8fcf3795 in _ReadSplineFont /src/fontforge-src/fontforge/splinefont.c:1122:11\n    #4 0x561e8fbaaa10 in LLVMFuzzerTestOneInput /work/harness.c:53:22\n    #5 0x561e90a55be9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n\n0x7b95e34e04f1 is located 0 bytes after 1-byte region [0x7b95e34e04f0,0x7b95e34e04f1)\nallocated by thread T0 here:\n    #0 0x561e8fb66bf4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x561e906e7efa in readcffset /src/fontforge-src/fontforge/parsettf.c:3530:18\nSUMMARY: AddressSanitizer: heap-buffer-overflow /src/fontforge-src/fontforge/parsettf.c:3531:19 in readcffset\n==524==ABORTING",
+     "exit_code": 134
+    }
+   ]
+  },
+  {
+   "id": "vuln-3",
+   "title_en": "Unbounded SFD LayerCount causes ~49 GB allocation in FontForge SFD parser (resource-exhaustion DoS)",
+   "severity": "medium",
+   "type": "resource-exhaustion",
+   "sanitizer": "AddressSanitizer (out-of-memory)",
+   "location": "fontforge/sfd.cpp:7961 in SFD_GetFontMetaData (called from SFD_GetFont sfd.cpp:8476, SFD_Read sfd.cpp:9059)",
+   "cwe": "CWE-400",
+   "root_cause_en": "When SFD_GetFontMetaData() parses the 'LayerCount:' keyword of an SFD text, it assigns the integer directly to sf->layer_cnt and executes sf->layers = realloc(sf->layers, sf->layer_cnt*sizeof(LayerInfo)). Setting LayerCount to 2147483647 (INT_MAX) makes INT_MAX*sizeof(LayerInfo) overflow to ~49 GB (0xbffffffe8 bytes); the realloc then tries to allocate a huge amount of memory and ASAN aborts the process with out-of-memory. SFD is a plain-text format, so this is fully attacker-controlled.",
+   "impact_en": "A malicious SFD font can exhaust memory and terminate the parsing process (DoS). A single tiny 82-byte file can take down memory-constrained services (font-conversion APIs, batch tools). This is a classic CWE-400 resource-exhaustion issue driven by an unbounded allocation based on unvalidated input.",
+   "remediation_en": "Cap layer_cnt to a sane maximum (e.g. 256/1024) and reject larger values; check layer_cnt*sizeof(LayerInfo) with __builtin_mul_overflow; check realloc for NULL.",
+   "exploitation_en": "The attacker controls all of the SFD text. Trigger chain: SFD text starting with 'SplineFontDB: 3.0' (the 'Spli' magic branch in splinefont.c:1136) → _SFDRead → SFD_Read → SFD_GetFont → SFD_GetFontMetaData parses 'LayerCount: 2147483647' → realloc(~49 GB) → ASAN OOM.\n\nFull triggering input (82-byte text):\n  SplineFontDB: 3.0\n  FontName: Test\n  LayerCount: 2147483647\n  Layer: 0 0 \"F\" 1\n  EndChars\n\nExploitation: pure DoS. Any service that lets users upload/load SFD fonts can trigger an ~50 GB allocation attempt with a single request. In a release build without ASAN, realloc may partially succeed under overcommit or return NULL, after which the subsequent memset(sf->layers+2, ...) crashes on a NULL/invalid pointer — a crash either way.\n\nPoC generation:\n  open('poc_sfd_layer.bin','w').write('SplineFontDB: 3.0\\nFontName: Test\\nLayerCount: 2147483647\\nLayer: 0 0 \\\"F\\\" 1\\nEndChars\\n')\n\nHonest assessment: no memory corruption and no code-execution potential; this is a deterministic resource-exhaustion DoS.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Seed-preset crash: SFD LayerCount=INT_MAX huge allocation",
+     "poc_hex": "53706c696e65466f6e7444423a20332e300a466f6e744e616d653a20546573740a4c61796572436f756e743a20323134373438333634370a4c617965723a203020302022462220310a456e6443686172730a",
+     "poc_file": "seeds/seed_017_sfd_layercount_huge.bin (orig: verify/crashes_clean/crash_13.bin)",
+     "terminal_output": "Running LLVMFuzzerInitialize ...\ncontinue...\n=================================================================\n==580851==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0xbffffffe8 bytes\n    #0 0x557c1095afdc in realloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:81:3\n    #1 0x557c109eb785 in SFD_GetFontMetaData /src/fontforge-src/fontforge/sfd.cpp:7961:32\n    #2 0x557c10a3b688 in SFD_GetFont(_IO_FILE*, splinefont*, char*, int, char*, float) /src/fontforge-src/fontforge/sfd.cpp:8476:21\n    #3 0x557c10a0b8e6 in SFD_Read(char*, _IO_FILE*, int) /src/fontforge-src/fontforge/sfd.cpp:9059:7\n    #4 0x557c10ae7c9e in _ReadSplineFont /src/fontforge-src/fontforge/splinefont.c:1137:11\n    #5 0x557c1099ea10 in LLVMFuzzerTestOneInput /work/harness.c:53:22\n\n==580851==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory /src/fontforge-src/fontforge/sfd.cpp:7961:32 in SFD_GetFontMetaData\n==580851==ABORTING",
+     "exit_code": 1
+    }
+   ]
+  },
+  {
+   "id": "vuln-4",
+   "title_en": "Undefined behavior (signed left-shift overflow) in FontForge TTF/CFF/WOFF parsing paths leads to SIGILL crash",
+   "severity": "low",
+   "type": "undefined-behavior",
+   "sanitizer": "UndefinedBehaviorSanitizer (trap via -fno-sanitize-recover=all)",
+   "location": "fontforge/mem.c:90 in getlong (also parsettf.c readdate/readcffglyphs paths)",
+   "cwe": "CWE-190",
+   "root_cause_en": "In getlong() (mem.c:90), return (ch1<<24)|(ch2<<16)|(ch3<<8)|ch4; uses int-typed ch1/ch2/ch3; when the read byte is >= 0x80 the signed left shift overflows (e.g. 0xff<<24 shifts a 1 into the sign bit), which is undefined behavior. UBSAN (-fsanitize=shift) with -fno-sanitize-recover=all calls __builtin_trap() and dies with SIGILL. The same class of arithmetic UB occurs in the CFF parsing path (readcffglyphs/readcffthing) and the readdate timestamp conversion, and was hit extensively by AFL (39 crashes; 30 have getlong at the top of the stack).",
+   "impact_en": "Malformed TTF/WOFF/CFF fonts can deterministically crash the parsing process with SIGILL (illegal instruction, exit 132), giving a denial of service. Note: the crash is caused by the UBSAN trap; in release builds without sanitizers the left shift merely produces a wrong value (no actual illegal instruction is executed), usually leading to a parse failure returning NULL, so the real-world impact is lower than the memory-corruption class.",
+   "remediation_en": "Change getlong's byte assembly to unsigned arithmetic: uint32_t val = ((uint32_t)ch1<<24)|((uint32_t)ch2<<16)|((uint32_t)ch3<<8)|(uint32_t)ch4; apply the same fix across the library for similar signed shifts; in readdate, date[i]>>16 on negative values is implementation-defined — use unsigned arithmetic or a bias instead.",
+   "exploitation_en": "The attacker controls the input bytes. Example trigger chain (getlong): TTF magic 0x00010000 (sfnt) → readttf reads the table directory/head table → getlong assembles 4 bytes and hits a byte >= 0x80 → signed left-shift UB → SIGILL.\n\nRepresentative triggering input (17 bytes, crash corpus id:000000 / fo_000_id) in hex:\n  00010000fffedf0000000000ffe8df0000\n\nOther variants:\n  - WOFF header (fo_004_id, 95 bytes, 'wOFF' magic) → _SFReadWOFF → getlong (offset 0xca64f8)\n  - CFF font (fo_018_id, 39 bytes) → readcffglyphs (offset 0xdf9c73/0xdf9e9d)\n\nExploit steps: submitting such a font to a parsing service triggers the SIGILL crash. Since the crash depends on the sanitizer trap, production services built without UBSAN are not directly crashed (though the UB itself can cause wrong font metrics/logic confusion). In CI/debug/audit environments this is a DoS and a code-quality defect.\n\nHonest assessment: this is a UBSAN undefined-behavior issue (ub_issue) with no memory-corruption evidence; practical impact is DoS under sanitizer/debug builds.",
+   "trigger_paths": [
+    {
+     "path_name_en": "AFL-mutated crash: getlong shift overflow in TTF header parsing",
+     "poc_hex": "00010000fffedf0000000000ffe8df0000",
+     "poc_file": "replay_in/afl_00_id (orig: id:000000,sig:04,...)",
+     "terminal_output": "Running LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction (SIGILL / UBSAN trap, exit code 132)\n(gdb) Program received signal SIGILL, Illegal instruction.\n#0  0x0000557d2005f4f8 in getlong ()\n#1  0x0000557d2017ebf5 in readttf ()\n#2  0x0000557d201789fa in _SFReadTTF ()\n#3  0x0000557d1f7e887e in _ReadSplineFont ()\n#4  0x0000557d1f6a2a11 in LLVMFuzzerTestOneInput ()\n#5  0x0000557d2054dbea in ExecuteFilesOnyByOne ()",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "AFL-mutated crash: undefined behavior in readcffglyphs (CFF glyph parsing)",
+     "poc_hex": "01000400000101010554000000000000000000000000000065737400010101020e00000000",
+     "poc_file": "replay_in/fo_018_id",
+     "terminal_output": "Running LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction (SIGILL / UBSAN trap, exit code 132)\n(gdb) Program received signal SIGILL, Illegal instruction.\n#0  0x000055aec2ffcc73 in readcffglyphs ()\n#1  0x000055aec2ff2d3a in _CFFParse ()\n#2  0x000055aec2635796 in _ReadSplineFont ()\n#3  0x000055aec24eca11 in LLVMFuzzerTestOneInput ()",
+     "exit_code": 132
+    }
+   ]
+  }
+ ]
+}

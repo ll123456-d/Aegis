@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <path d="M 10 10 L 90 10 L 50 90 Z" fill="#ff0000"/>
+  <rect x="20" y="20" width="30" height="30" fill="#00ff00"/>
+  <linearGradient id="g1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <text x="10" y="50" font-size="12">SVG</text>
+</svg>

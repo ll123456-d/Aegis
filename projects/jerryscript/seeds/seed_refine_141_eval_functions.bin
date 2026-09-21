@@ -1,0 +1,1 @@
+EVALfunction f(n) { return n ? n * f(n - 1) : 1; } var r = f(6); function g(a, b) { return a + b; } r + g(10, 20);

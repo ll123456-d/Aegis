@@ -1,0 +1,11 @@
+function pi(s,r){ try { return parseInt(s,r); } catch(e) { return -1; } }
+pi("ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",16);
+pi("-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",16);
+pi("111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",2);
+pi("zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",36);
+pi("0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",16);
+pi("   77777777777777777777777777777777777777777777777777777777777777777777777777777777",10);
+pi("0xffffffffffffffffffffffffffffffffffffffff",16);
+pi("3.99",10);
+pi("",10);
+pi("0b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",2);

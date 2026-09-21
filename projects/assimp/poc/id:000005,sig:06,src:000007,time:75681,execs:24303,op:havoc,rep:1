@@ -1,0 +1,8 @@
+ply
+format ascii 1.0
+comment <system> PLY
+element vertex 111111111111loat x
+property float y
+property float z
+end_header
+0.0 0.0 0.0

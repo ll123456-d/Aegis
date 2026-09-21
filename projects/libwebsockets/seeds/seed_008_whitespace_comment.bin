@@ -1,0 +1,6 @@
+ 	
+ { 	 "a" : 1 ,
+# leading comment
+	"b": # inline comment
+ 2 ,
+"c" : [ 1 , 2 ] } 

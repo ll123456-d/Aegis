@@ -1,0 +1,7 @@
+var a = 1;
+var s = `unfinished ${(1+2};
+var t = `line1
+line2 ${ 1+1
+`;
+var u = `$`;
+var v = `trailing backslash \`;

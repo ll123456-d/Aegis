@@ -1,0 +1,13 @@
+ÿÿÿkey
+PRAGMA cipher_default_page_size=1024;
+PRAGMA cipher_default_kdf_iter=64000;
+PRAGMA cipher_default_use_hmac=OFF;
+PRAGMA cipher_default_plaintext_header_size=16;
+PRAGMA cipher_default_compatibility=3;
+PRAGMA cipher_hmac_pgno=le;
+PRAGMA cipher_hmac_salt_mask=0R
+PRAGMA cipher_lecacy=0;
+PRAGMA cipher_provider_versionÿ€PRAGMA cipher_fips_status;
+PRAGMA cipher_version;
+CREATE TABLE t(a);
+INSERT INTO t VALUES(1);

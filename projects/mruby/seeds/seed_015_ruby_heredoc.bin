@@ -1,0 +1,8 @@
+x = <<~EOS
+  hello #{1 + 2} world
+  line2
+EOS
+y = <<-EOS2
+  indented
+  EOS2
+puts x, y

@@ -1,0 +1,9 @@
+x = [1, 2]
+case x
+in [a, b]
+  p a + b
+in {k: v}
+  p v
+else
+  p 0
+end

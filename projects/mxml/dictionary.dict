@@ -1,0 +1,57 @@
+#
+# AFL++ dictionary for Mini-XML (mxml) v4.0.5
+# ------------------------------------------------------------------
+# Source: mxml-file.c / mxml-options.c / mxml-index.c parsing logic + static_analysis.json
+# Cover: XML structure tokens, UTF-8/UTF-16 BOM and multibyte sequences, HTML entities, attribute structures
+#
+
+# --- XML structural tokens (mxml_load_data dispatch branches, mxml-file.c:973-1408) ---
+tag_open="<"
+tag_close="</"
+tag_selfclose="/>"
+tag_open_excl="<!"
+tag_open_q="<?"
+tag_close_q="?>"
+tag_comment_open="<!--"
+tag_comment_close="-->"
+tag_cdata_open="<![CDATA["
+tag_cdata_close="]]>"
+tag_decl_doctype="<!DOCTYPE"
+tag_xml_decl="<?xml"
+
+# --- encoding detection (mxml_getc, mxml-file.c:640-785) ---
+bom_utf8="\xef\xbb\xbf"
+bom_utf16be="\xfe\xff"
+bom_utf16le="\xff\xfe"
+utf8_2byte="\xc3\xa9"
+utf8_3byte="\xe4\xb8\xad"
+utf8_4byte="\xf0\x9f\x98\x80"
+utf16be_hi_surrogate="\xd8\x3d"
+utf16be_lo_surrogate="\xde\x00"
+
+# --- entities (mxml_get_entity / _mxml_entity_value, mxml-file.c:556-615 / mxml-options.c:470-523) ---
+entity_amp="&amp;"
+entity_lt="&lt;"
+entity_gt="&gt;"
+entity_quot="&quot;"
+entity_apos="&apos;"
+entity_num_dec="&#65;"
+entity_num_hex="&#x41;"
+entity_overflow_int="&#x7FFFFFFF;"
+entity_overflow_neg="&#xFFFFFFFF;"
+entity_longnum="&#99999999999999999999;"
+
+# --- attribute structures (mxml_parse_element, mxml-file.c:1456-1718) ---
+attr_version=" version=\"1\""
+attr_encoding=" encoding=\"1\""
+attr_id=" id=\"1\""
+attr_type=" type=\"1\""
+attr_standalone=" standalone=\"1\""
+quote_dbl="\""
+quote_sgl="'"
+eq="="
+
+# --- encoding name strings ---
+enc_utf8="UTF-8"
+enc_utf16be="UTF-16BE"
+enc_utf16le="UTF-16LE"

@@ -1,0 +1,243 @@
+# AFL++ dictionary for NanoSVG (nsvgParse / nsvgRasterize)
+# Extracted from Phase-1 analysis of src/nanosvg.h + src/nanosvgrast.h.
+# These tokens are the "magic bytes" that route the hand-rolled XML scanner
+# (nsvg__parseXML -> nsvg__startElement) into each format handler.
+
+# --- XML structural tokens (nsvg__parseXML scanner) ---
+svg_open="<svg"
+svg_open_ws="<svg "
+svg_close="</svg>"
+svg_selfclose="<svg/>"
+tag_open="<"
+tag_close=">"
+tag_selfclose="/>"
+decl_quest="<?"
+decl_bang="<!"
+comment_open="<!--"
+comment_close="-->"
+
+# --- Element dispatch names (nsvg__startElement) ---
+el_g="<g"
+el_g_close="</g>"
+el_path="<path"
+el_rect="<rect"
+el_circle="<circle"
+el_ellipse="<ellipse"
+el_line="<line"
+el_polyline="<polyline"
+el_polygon="<polygon"
+el_defs="<defs"
+el_defs_close="</defs>"
+el_lineargradient="<linearGradient"
+el_radialgradient="<radialGradient"
+el_stop="<stop"
+el_style="<style"
+el_style_close="</style>"
+
+# --- Attribute names (nsvg__parseAttr / element parsers) ---
+attr_d="d="
+attr_fill="fill="
+attr_stroke="stroke="
+attr_stroke_width="stroke-width="
+attr_stroke_dasharray="stroke-dasharray="
+attr_stroke_dashoffset="stroke-dashoffset="
+attr_stroke_linecap="stroke-linecap="
+attr_stroke_linejoin="stroke-linejoin="
+attr_stroke_miterlimit="stroke-miterlimit="
+attr_stroke_opacity="stroke-opacity="
+attr_fill_opacity="fill-opacity="
+attr_fill_rule="fill-rule="
+attr_opacity="opacity="
+attr_transform="transform="
+attr_style="style="
+attr_class="class="
+attr_id="id="
+attr_width="width="
+attr_height="height="
+attr_viewbox="viewBox="
+attr_preserve_aspect="preserveAspectRatio="
+attr_x="x="
+attr_y="y="
+attr_x1="x1="
+attr_y1="y1="
+attr_x2="x2="
+attr_y2="y2="
+attr_cx="cx="
+attr_cy="cy="
+attr_r="r="
+attr_rx="rx="
+attr_ry="ry="
+attr_points="points="
+attr_offset="offset="
+attr_stop_color="stop-color="
+attr_stop_opacity="stop-opacity="
+attr_gradient_units="gradientUnits="
+attr_gradient_transform="gradientTransform="
+attr_spread_method="spreadMethod="
+attr_xlink_href="xlink:href="
+attr_paint_order="paint-order="
+attr_font_size="font-size="
+
+# --- Paint / style values ---
+fill_none="none"
+fill_url="url("
+fill_url_hash="url(#"
+color_red="red"
+color_green="green"
+color_blue="blue"
+color_black="black"
+color_white="white"
+color_gray="gray"
+color_grey="grey"
+color_hex6="#abcdef"
+color_hex3="#abc"
+color_rgb="rgb("
+color_rgbpct="rgb(%,%,%)"
+stop_off_0="0"
+stop_off_100="1"
+
+# --- Path command letters (nsvg__parsePath) ---
+cmd_M="M"
+cmd_m="m"
+cmd_L="L"
+cmd_l="l"
+cmd_H="H"
+cmd_h="h"
+cmd_V="V"
+cmd_v="v"
+cmd_C="C"
+cmd_c="c"
+cmd_S="S"
+cmd_s="s"
+cmd_Q="Q"
+cmd_q="q"
+cmd_T="T"
+cmd_t="t"
+cmd_A="A"
+cmd_a="a"
+cmd_Z="Z"
+cmd_z="z"
+
+# --- Transform function names (nsvg__parseTransform) ---
+xf_matrix="matrix("
+xf_translate="translate("
+xf_scale="scale("
+xf_rotate="rotate("
+xf_skewX="skewX("
+xf_skewY="skewY("
+
+# --- fill-rule / linejoin / linecap / paint-order keywords ---
+fr_evenodd="evenodd"
+fr_nonzero="nonzero"
+lj_miter="miter"
+lj_round="round"
+lj_bevel="bevel"
+lc_butt="butt"
+lc_square="square"
+po_normal="normal"
+po_fill_stroke_markers="fill stroke markers"
+po_fill_markers_stroke="fill markers stroke"
+po_markers_fill_stroke="markers fill stroke"
+po_markers_stroke_fill="markers stroke fill"
+po_stroke_fill_markers="stroke fill markers"
+po_stroke_markers_fill="stroke markers fill"
+
+# --- gradient keywords (nsvg__parseGradient / createGradient / initPaint) ---
+gu_object="objectBoundingBox"
+gu_user="userSpaceOnUse"
+spread_pad="pad"
+spread_reflect="reflect"
+spread_repeat="repeat"
+
+# --- units (nsvg__parseUnits) ---
+unit_px="px"
+unit_pt="pt"
+unit_pc="pc"
+unit_mm="mm"
+unit_cm="cm"
+unit_in="in"
+unit_em="em"
+unit_ex="ex"
+unit_pct="%"
+
+# --- numeric stress values (nsvg__atof / rasterizer fixed-point) ---
+num_1e9="1e9"
+num_neg1e9="-1e9"
+num_1e300="1e300"
+num_1e400="1e400"
+num_1e999="-1e999"
+num_nan="nan"
+num_0p0="0.0"
+num_half="0.5"
+num_pi="3.14159265"
+
+# --- viewBox / preserveAspectRatio ---
+vb_0_0_0_0="0 0 0 0"
+vb_100="100 100"
+par_none="none"
+par_xmid="xMid"
+par_ymid="yMid"
+par_meet="meet"
+par_slice="slice"
+
+# --- style block selectors (nsvg__content) ---
+style_selector=".class { "
+style_decl="fill: red; stroke: blue; "
+style_semicolon=";"
+
+# --- Phase-2 additions (Seed Planning agent, re-verified against src) ---
+# additional attribute names reaching nsvg__parseAttr
+attr_display="display="
+attr_display_none="display:none"
+attr_class_multi="class=\"a b\""
+
+# color extreme / malformed values (nsvg__parseColorRGB clipping + percent branch)
+color_rgb300="rgb(300,300,300)"
+color_rgb0="rgb(0%,0%,0%)"
+color_rgb100="rgb(100%,100%,100%)"
+color_rgb999="rgb(999%,0%,0%)"
+color_hex8="#ffffffff"
+color_hex1="#0"
+color_rgb_bad="rgb(10%, 20%)"
+color_rgb_nocomma="rgb(1 2 3)"
+color_rgb_neg="rgb(+5,-5,5)"
+
+# numeric stress for nsvg__atof / nsvg__parseNumber (item[64] bound)
+num_dot5=".5"
+num_1dot="1."
+num_1e999="1e999"
+num_neg0e999="-0.000e999"
+num_0tiny="0.0000001e-300"
+
+# arc flag pair tokens (nsvg__getNextPathItemWhenArcFlag accepts only 0/1)
+arc_f00="0 0"
+arc_f01="0 1"
+arc_f10="1 0"
+arc_f11="1 1"
+arc_bad="2 1"
+
+# stroke-dasharray values (nsvg__flattenShapeStroke dash branch / points2 path)
+dash_80="8,0"
+dash_08="0,8"
+dash_123="1,2,3"
+dash_000="0,0,0"
+
+# gradient stop extremes (nsvg__initPaint offset clamp / ia-ib span)
+off_neg1="-1"
+off_nan="nan"
+off_2="2"
+off_1e9="1e9"
+stop_pair="stop-color=\"#f00\" stop-opacity=\"0.5\""
+
+# viewBox / preserveAspectRatio tokens (nsvg__parseSVG + scaleToViewbox)
+vb_meet_full="0 0 200 100"
+vb_degenerate="0 0 0 0"
+par_meet="xMidYMid meet"
+par_slice_full="xMinYMax slice"
+
+# transform fragments (nsvg__parseTransform)
+xf_rotate45="rotate(45)"
+xf_malformed="translate(10)"
+
+# style block multi-selector (nsvg__content staging array, MAX_CLASSES=32)
+style_multi_sel=".a, .b, .c"

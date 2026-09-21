@@ -1,0 +1,19 @@
+HIERARCHY
+ROOT head
+{
+	OFFSET 0 0 0
+	CHANNELS 3 Xposition Yposition Zposition
+	JOINT neck
+	{
+		OFFSET 0 1 0
+		CHANNELS 3 Zrotation Xposition Yposition
+		End Site
+		{
+			OFFSET 0 2 0
+		}
+	}
+}
+MOTION
+Frames: 1
+Frame Time: 0.033333
+0 0 0 0 0 0

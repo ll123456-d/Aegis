@@ -1,0 +1,1 @@
+var a=[];a.push(parseInt('9'.repeat(3000),10));a.push(parseInt('f'.repeat(2000),16));a.push(parseInt('z'.repeat(1500),36));a.push(parseInt('-'+'7'.repeat(2500),10));a.push(parseInt('1'+'0'.repeat(4000),10));a.push(parseInt('x'.repeat(5000),36));a;

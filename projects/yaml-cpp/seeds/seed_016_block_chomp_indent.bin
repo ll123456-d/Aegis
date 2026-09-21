@@ -1,0 +1,12 @@
+a: |+
+  keep
+  all
+
+
+b: |-
+  strip
+
+
+c: >2
+    ind2
+d: |0

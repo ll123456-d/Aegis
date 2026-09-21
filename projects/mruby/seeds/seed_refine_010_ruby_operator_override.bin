@@ -1,0 +1,11 @@
+class C
+def +(o); 1; end
+def [](k); 2; end
+def []=(k, v); 3; end
+def <<(x); 4; end
+end
+c = C.new
+c[1]
+c[2] = 5
+c << 6
+c + 7

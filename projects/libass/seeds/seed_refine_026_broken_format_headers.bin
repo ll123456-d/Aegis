@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 854
+PlayResY: 480
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S1, Arial, 20, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 1, 2, 10, 10, 10, 1
+
+[V4+ Styles]
+Format: Name, Fontname, BOGUS, Fontsize, Fontsize, Bold
+Style: S2, Courier, 30, junk, 40, 1
+
+[V4+ Styles]
+Format: name, fontname, FONTSIZE, primarycolour, bold, outline
+Style: S3, Times, 40, &H00FFFFFF, 1, 3
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize
+Style: S4
+Style: S5, Arial
+Style: S6, Arial, 25
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text, Extra
+Dialogue: 0,0:00:01.00,0:00:03.00,S1,,0,0,0,,text with, comma in middle
+Dialogue: 0,0:00:01.00,0:00:03.00,S2,,0,0,0,,
+Dialogue: 0,0:00:01.00,0:00:03.00,S3,,0,0,0,,extra field, here,
+
+[Events]
+Format: Layer, Start, End, Style
+Dialogue: 0,0:00:01.00,0:00:03.00,S4
+Dialogue: 0,0:00:01.00,0:00:03.00,S5,trailing,,text

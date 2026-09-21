@@ -1,0 +1,109 @@
+# AFL++ dictionary — flatcc runtime fuzz (task e0416e6212b44082)
+# Target: flatcc_verify_table_as_root / _with_size (verifier.c) + flatcc_json_parser_table_as_root (json_parser.c)
+#
+# Source: Phase 1 deep code analysis
+#   - FlatBuffer struct tokens: read_uoffset/read_voffset/vtable/table in verifier.c
+#     layout and alignment constraints (uoffset_t=u32 LE, voffset_t=u16 LE, soffset_t=i32 LE)
+#   - JSON syntax tokens: json_parser.c generic_json state machine (object/array/string/number/constant)
+
+# ---- FlatBuffer root table uoffset (u32 LE) ----
+root_uoff_4="\x04\x00\x00\x00"
+root_uoff_8="\x08\x00\x00\x00"
+root_uoff_12="\x0c\x00\x00\x00"
+root_uoff_16="\x10\x00\x00\x00"
+
+# ---- vtable header (voffset_t u16 LE) ----
+vtable_vsize_4="\x04\x00"
+vtable_vsize_8="\x08\x00"
+vtable_vsize_10="\x0a\x00"
+vtable_vsize_12="\x0c\x00"
+vtable_vsize_max="\xff\xff"
+vtable_tsize_0="\x00\x00"
+vtable_tsize_4="\x04\x00"
+vtable_tsize_8="\x08\x00"
+vtable_tsize_16="\x10\x00"
+
+# ---- vtable field offset (vte, voffset_t u16 LE) ----
+vte_4="\x04\x00"
+vte_8="\x08\x00"
+vte_12="\x0c\x00"
+
+# ---- table vtable soffset (soffset_t i32 LE, negative direction) ----
+soffset_4="\x04\x00\x00\x00"
+soffset_8="\x08\x00\x00\x00"
+soffset_12="\x0c\x00\x00\x00"
+
+# ---- string header len (uoffset_t u32 LE) ----
+string_len_0="\x00\x00\x00\x00"
+string_len_1="\x01\x00\x00\x00"
+string_len_4="\x04\x00\x00\x00"
+string_len_max="\xff\xff\xff\xff"
+
+# ---- vector header count (uoffset_t u32 LE) ----
+vector_count_0="\x00\x00\x00\x00"
+vector_count_1="\x01\x00\x00\x00"
+vector_count_2="\x02\x00\x00\x00"
+vector_count_max="\xff\xff\xff\xff"
+
+# ---- size-prefixed variant size_field ----
+size_field_8="\x08\x00\x00\x00"
+size_field_100="\x64\x00\x00\x00"
+
+# ---- JSON structure token ----
+json_lbrace="{"
+json_rbrace="}"
+json_lbracket="["
+json_rbracket="]"
+json_quote="\""
+json_comma=","
+json_colon=":"
+json_true="true"
+json_false="false"
+json_null="null"
+
+# ---- JSON whitespace ----
+json_space=" "
+json_tab="\x09"
+json_newline="\x0a"
+json_crlf="\x0d\x0a"
+
+# ---- JSON string escape ----
+json_esc_quote="\\\""
+json_esc_backslash="\\\\"
+json_esc_slash="\\/"
+json_esc_b="\\b"
+json_esc_f="\\f"
+json_esc_n="\\n"
+json_esc_r="\\r"
+json_esc_t="\\t"
+json_esc_u="\\u"
+json_esc_x="\\x"
+
+# ---- JSON number state machine token ----
+json_minus="-"
+json_dot="."
+json_e_lower="e"
+json_E_upper="E"
+json_zero="0"
+json_one="1"
+json_neg_zero="-0"
+json_one_dot="1."
+json_minus_zero_dot="-0."
+json_one_e="1e"
+json_one_e_plus="1e+"
+
+# ---- feedback refinement 2 (2026-08-10) additions ----
+# Source: seed_refine_011-019 JSON EOF boundary / 022-027 verifier new branches
+# JSON deep nesting + EOF prefix (object value container head/string head/negative zero/exponent sign/surrogate pair truncation)
+json_nested_obj3="{\"a\":{\"b\":{\"c\":"
+json_nested_arr3="[1,[2,[3,"
+json_obj_arr_open="{\"a\":["
+json_obj_obj_open="{\"a\":{"
+json_obj_str_open="{\"a\":\""
+json_obj_neg_zero_dot="{\"a\":-0."
+json_obj_exp_minus="{\"a\":1e-"
+json_surrogate_hi="\\uD83D"
+# FlatBuffer new-branch tokens: odd vte (field unaligned), out-of-bounds element offset, soffset=8
+fb_vte_odd="\x05\x00"
+fb_elem_oob="\xf0\xff\xff\xff"
+fb_soffset_8="\x08\x00\x00\x00"

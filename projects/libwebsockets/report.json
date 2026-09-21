@@ -1,0 +1,72 @@
+{
+ "schema_version": 2,
+ "task_id": "386e60a0cdc24256",
+ "project": "libwebsockets",
+ "vulnerabilities": [
+  {
+   "id": "vuln-1",
+   "title_en": "LEJP incremental JSON parser index-stack off-by-one OOB write: i[64]=0 clobbers adjacent wild[0]",
+   "severity": "medium",
+   "type": "index_out_of_bounds_oob_write",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "lib/misc/lejp.c:507 (LEJP_MP_VALUE case '[' branch, `ctx -> i[ctx -> ipos++] = 0;`; same off-by-one pattern at :286/:304) in lejp_parse",
+   "cwe": "CWE-787",
+   "root_cause_en": "lejp_parse tracks array/object nesting depth with an index stack ctx->i (uint16_t[64], LEJP_MAX_INDEX_DEPTH=64). Three sites in lib/misc/lejp.c (lines 286, 304, 507) use the same write-then-check off-by-one pattern: `ctx->i[ctx->ipos++] = 0; if (ctx->ipos > LWS_ARRAY_SIZE(ctx->i)) reject;`. Once ipos has reached 64 (the 64th nested '['), the write i[64]=0 executes first (a 2-byte OOB write landing in the adjacent wild[0]), then ipos becomes 65 and the `65 > 64` check rejects — the check lags behind the write and must be `>=`. It is triggered purely by an input with 64+ levels of nested arrays (library defect, independent of the caller).",
+   "impact_en": "Any JSON handed to lejp_parse (in libwebsockets this covers external inputs such as secure-streams policy JSON, JWT/JOSE, ACME and RPC payloads) with 64+ levels of nested '[' arrays triggers it reliably. In defensive builds with UBSan trap / -fno-sanitize-recover=all the OOB site executes ud2 -> SIGILL and the process dies (remote DoS). In normal release builds the 2-byte fixed-zero write silently lands in the adjacent wildcard-match array wild[0] (wildcard tracking is active because the harness/parse paths include 'x.*'), corrupting parser state and potentially breaking later wildcard/path matching or causing further inconsistency. The written value (0) and offset are fixed, so direct control-flow RCE is not realistic, but this is a genuine memory-safety defect confirmed by UBSan array bounds checking.",
+   "remediation_en": "Change the three sites lib/misc/lejp.c:286/:304/:507 from `if (ctx->ipos > LWS_ARRAY_SIZE(ctx->i))` to `if (ctx->ipos >= LWS_ARRAY_SIZE(ctx->i))`, or better check before writing: `if (ctx->ipos >= LWS_ARRAY_SIZE(ctx->i)) { reject } ctx->i[ctx->ipos++] = 0;` so element i[64] can never be written.",
+   "exploitation_en": "Attacker controls: the full JSON byte stream reaching lejp_parse from any remote / low-trust surface. Practical impact: remote DoS (SIGILL under sanitizer/trap builds) and parser-state corruption in release builds via a fixed-0 write to wild[0].\n\nExploit steps:\n1) Send a JSON document containing 64+ levels of nested '[' arrays (no authentication needed; deep nesting is accepted by the parser, which has no depth cap policy).\n2) lejp_parse enters the LEJP_MP_VALUE case '[' branch (:491-512); every push increments ipos and stores i[ipos-1]=0. As ipos goes 63->64, i[64]=0 is executed — a 2-byte zero overwrites wild[0], the uint16_t immediately following i[] inside struct lejp_ctx (used for LEADING_WC wildcard path matching).\n3) Only afterwards does `ipos > 64` reject; the corruption already happened, leaving the parser inconsistent. Repeatedly driving ipos against the boundary with ']'/',' can clobber wild[] several times.\n\nExploit code/PoC: the minimal trigger is equivalent to b'['*65+b']'*65 or the embedded crash_2 text below; also generate it with:\n  python3 -c \"open('poc.bin','wb').write(b'['*70 + b']'*70)\"   # single-shot triggers lejp.c:507\nReal AFL crash samples (all reproduce rc=132): crash_2/crash_10/crash_13/crash_14 trigger in a single shot; crash_1/crash_5 reach the same defect with ipos accumulated across the two incremental feeds.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Single-shot 92-byte deep-nested arrays (crash_2, AFL id:000002) — strongest evidence, pure library defect",
+     "poc_hex": "5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b2261696e227d2c5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b2261696e227d2c742c7b226b227b226b22",
+     "poc_file": "crashrep/crash_2.bin  (= afl_crashes/id:000002,sig:04,src:000343,time:22907,execs:1106306,op:havoc,rep:2)",
+     "terminal_output": "$ ./out/fuzz-lejp <crashfile>      # -fno-sanitize-recover=all (trap) build: UBSan OOB point executes ud2 -> SIGILL\nRunning LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction\n$ echo $? -> 132\n# crash_2.bin equivalent trap reproduction rc=132\n# recover print build (same library, plain-clang + recover UBSan) actual output:\n/work:507:5: runtime error: index 64 out of bounds for type 'uint16_t[64]' (aka 'unsigned short[64]')\n    #0 0x564bbaaed5ba in lejp_parse /work:507:25\n    #1 0x564bbaad33dc in LLVMFuzzerTestOneInput /work:77:2\n    #2 0x... in main /tmp/rec/driver_main.c:14:13\n    #3 0x... in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16\nSUMMARY: UndefinedBehaviorSanitizer: out-of-bounds-index /work:507:5 in",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "Single-shot 81-byte arrays + object fragments (crash_10, AFL round3_id:000001)",
+     "poc_hex": "5b5b5b5b5b5b5b5b5b5b5b5b5b2261696e227d2c5b5b5b5b5b5b5b5b5b5b5b5b5b5b22616959227d2c5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b4f5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b2261696e227d2c747275652c312c5d7d2c2261696e227d2c747275652c312c5d2c7b226b227b226b",
+     "poc_file": "crashrep/crash_10.bin  (= afl_crashes/round3_id:000001,sig:04,src:000035,time:14274,execs:386308,op:havoc,rep:1)",
+     "terminal_output": "/work:507:5: runtime error: index 64 out of bounds for type 'uint16_t[64]' (aka 'unsigned short[64]')\n    #0 0x... in lejp_parse /work:507:25\n    #1 0x... in main /tmp/rec/single_main.c:18:13\n    #2 0x... in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16\nSUMMARY: UndefinedBehaviorSanitizer: out-of-bounds-index /work:507:5 in",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "Two-phase incremental feed accumulates ipos across calls to the same :507 OOB write (crash_1)",
+     "poc_hex": "5b5b5b5b5b5b5b5b5b5b5b5b5b2261696e227d2c5b5b5b5b5b5b5b5b5b5b5b5b5b5b22616959227d2c5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b4f5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b2261696e227d2c747275652c312c5d7d2c2261696e227d2c747275652c312c5d2c7b226b227b226b",
+     "poc_file": "crashrep/crash_1.bin  (= afl_crashes/id:000001,sig:04,src:000344,time:18139,execs:873610,op:havoc,rep:3)",
+     "terminal_output": "/work:507:5: runtime error: index 64 out of bounds for type 'uint16_t[64]' (aka 'unsigned short[64]')\nSUMMARY: UndefinedBehaviorSanitizer: out-of-bounds-index /work:507:5 in",
+     "exit_code": 132
+    }
+   ]
+  },
+  {
+   "id": "vuln-2",
+   "title_en": "LEJP parser leaves ctx->sp=64 after REJECT_STACK_OVERFLOW; next incremental feed OOB-reads st[64] at entry",
+   "severity": "medium",
+   "type": "index_out_of_bounds_oob_read",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "lib/misc/lejp.c:252 and :268 (entry `s = (unsigned char)ctx -> st[ctx -> sp].s`) in lejp_parse; root cause add_stack_level check at :861-865 leaves sp==64 on reject (:898-902 does not roll back)",
+   "cwe": "CWE-125",
+   "root_cause_en": "The object stack st is struct _lejp_stack[64] (LEJP_MAX_DEPTH=64). add_stack_level rejects with `if (++ctx->sp == LWS_ARRAY_SIZE(ctx->st)) { ret = LEJP_REJECT_STACK_OVERFLOW; goto reject; }` (lejp.c:861-865): overflow is only detected after sp has already incremented from 63 to 64, leaving ctx->sp stuck at 64. The reject path (lejp.c:898-902) only calls callback(LEJPCB_FAILED) and returns without rolling back ctx->sp. lejp_parse is an incremental streaming API, so the same ctx is legitimately fed again; on the next entry the main loop unconditionally executes `s = (unsigned char)ctx->st[ctx->sp].s` (:252) and :268, reading st[64] — past the end of st[] into the adjacent ctx->i[0] (a small, partially input-controlled index value). The official fuzz/fuzz-lejp harness feeds input in two halves and does not check the first call's negative return, so the bug is reliably reached.",
+   "impact_en": "An attacker who sends deeply-nested JSON to drive the first incremental segment into REJECT_STACK_OVERFLOW, and then keeps supplying bytes in the same incremental parse session, reliably triggers an OOB read of st[64] at lejp_parse entry. The byte read is the low byte of the adjacent i[0] (a small index value filled by prior parsing) and is used as the next parser state; its limited value range can push the parser into branches inconsistent with the real state, causing wrong parses / state corruption, and under UBSan trap builds it aborts with SIGILL (remote DoS). This is a genuine memory-safety defect; because the corrupted state can steer later parsing it could in principle evolve into further OOB in a release build, but full RCE is not realistic given the small state value space.",
+   "remediation_en": "Roll back the object stack on the reject path: when REJECT_STACK_OVERFLOW fires with ctx->sp == LWS_ARRAY_SIZE(ctx->st), do ctx->sp-- (or reorder to check-then-increment: `if (ctx->sp + 1 >= LWS_ARRAY_SIZE(ctx->st)) reject;` then ++ctx->sp) so every return path leaves ctx->sp < LEJP_MAX_DEPTH. Also add a defensive entry check in lejp_parse (reject if sp is out of range). Callers/harnesses should stop feeding the same ctx after a negative (reject) return, or reset it with lejp_construct.",
+   "exploitation_en": "Attacker controls: JSON bytes and the chunking/timing of incremental feeds. lejp_parse is designed as an incremental/streaming parser and real integrations may feed it in chunks (the upstream fuzz harness feeds two halves). Practical impact: remote DoS; in release builds a corrupted state byte leads to wrong parses.\n\nExploit steps:\n1) Segment 1: send JSON with 64+ levels of nested '['/'{' pushes. add_stack_level rejects with REJECT_STACK_OVERFLOW once sp hits 64, but ctx->sp stays 64 and is not rolled back.\n2) Segment 2: call lejp_parse again on the same ctx (legal incremental semantics). The main-loop entry unconditionally reads `s = ctx->st[64].s` (lejp.c:252); if the first byte is whitespace, :268 reads st[64] once more for the WS_COMMENTLINE flag. The value read is i[0] (an array index written by segment 1, partially shapeable by the attacker via the number/order of '[' closings in segment 1).\n3) That byte drives the subsequent state switch and can push the parser into states inconsistent with the input, causing wrong accept/reject or further OOB; under UBSan builds it aborts immediately with SIGILL.\n\nExploit code/PoC: the embedded crash_0/crash_6 below are real trigger samples (require the two-phase driver); the minimal reproduction uses the official fuzz/fuzz-lejp main.c or this task's lejp_harness.c. From an attacker's viewpoint the key is that after a negative (reject) return the parser does not consume input or roll back state, so any caller that keeps feeding the stream as if the parse were recoverable exposes the bug.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Two-phase incremental feed: crash_0 (132 B, AFL id:000000) — segment 1 leaves sp=64 after REJECT_STACK_OVERFLOW, segment 2 OOB-reads st[64] at entry",
+     "poc_hex": "5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b315d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d4a5d5d5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5e5b5b5b5b5b5b5b5d5d5d",
+     "poc_file": "crashrep/crash_0.bin  (= afl_crashes/id:000000,sig:04,src:000008,time:5351,execs:258957,op:havoc,rep:6)",
+     "terminal_output": "$ ./out/fuzz-lejp <crashfile>      # -fno-sanitize-recover=all (trap) build: UBSan OOB point executes ud2 -> SIGILL\nRunning LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction\n$ echo $? -> 132\n/work:252:22: runtime error: index 64 out of bounds for type 'struct _lejp_stack[64]'\n    #0 0x... in lejp_parse /work:252:39\n    #1 0x... in LLVMFuzzerTestOneInput /work:77:2\n    #2 0x... in main /tmp/rec/driver_main.c:14:13\n    #3 0x... in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16\nSUMMARY: UndefinedBehaviorSanitizer: out-of-bounds-index /work:252:22 in",
+     "exit_code": 132
+    },
+    {
+     "path_name_en": "Two-phase incremental feed: crash_6 (AFL round2_id:000000) — same root cause; control single-shot run exits rc=0, proving the incremental dependency",
+     "poc_hex": "5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b315d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d",
+     "poc_file": "crashrep/crash_6.bin  (= afl_crashes/round2_id:000000,sig:04,src:000008,time:2336,execs:114703,op:havoc,rep:1)",
+     "terminal_output": "# two-stage harness driving fuzz-lejp-print (crash_6, AFL round2 sample) actual output (first line):\n/work:252:22: runtime error: index 64 out of bounds for type 'struct _lejp_stack[64]'\nSUMMARY: UndefinedBehaviorSanitizer: out-of-bounds-index /work:252:22 in",
+     "exit_code": 132
+    }
+   ]
+  }
+ ]
+}

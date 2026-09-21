@@ -1,0 +1,7 @@
+var a = .5; var b = 1.; var c = 1e3; var d = 1E+3; var e = 0x10; var f = 0X10;
+var g = 0b101; var h = 0o17; var i = 010; var j = 1_000_000;
+var k = 0.1; var l = 0.0000001; var m = 1e-7; var n = 5.;
+var o = 0xDeadBeef; var p = 0b11110000;
+a+b+c+d+e+f+g+h+i+j+k+l+m+n+o+p;
+var big = 123456789012345678901234567890;
+big > 0;

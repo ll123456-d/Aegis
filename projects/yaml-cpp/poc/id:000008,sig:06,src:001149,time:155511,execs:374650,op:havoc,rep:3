@@ -1,0 +1,17 @@
+base: &ееa: 1
+...
+%YAML 1.1
+---
+a: 1
+..lf: &еееееeep
+  all
+
+&b: |-
+    all
+
+&b: |-
+ 
+  kеедееее..
+|+
+  keep
+strиfref}

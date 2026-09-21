@@ -1,0 +1,78 @@
+# AFL++ dictionary for htslib hts_open_fuzzer (task <system>e2e_arvo_24097)
+# Cover all magic number decision branches of hts_detect_format (hts.c:311) + VCF/BCF/SAM structure tokens
+# Source: hts.c:311-450 (hts_detect_format), bgzf.c:73/819 (BGZF block/check_header),
+#       vcf.c:780-860 (bcf_hdr_parse), vcf.c:2206-2410 (vcf_parse_format)
+
+# ---- VCF text structure (variant_data -> bcf_hdr_read -> vcf_parse_format) ----
+vcf_fileformat_42="##fileformat=VCFv4.2\x0a"
+vcf_fileformat_43="##fileformat=VCFv4.3\x0a"
+vcf_fileformat_41="##fileformat=VCFv4.1\x0a"
+vcf_chrom_line="#CHROM\x09POS\x09ID\x09REF\x09ALT\x09QUAL\x09FILTER\x09INFO\x09FORMAT"
+vcf_tab_format="\x09FORMAT\x09"
+vcf_contig="##contig=<ID="
+vcf_format_hdr="##FORMAT=<ID="
+vcf_info_hdr="##INFO=<ID="
+vcf_filter_hdr="##FILTER=<ID="
+vcf_alt_hdr="##ALT=<ID="
+vcf_sample_hdr="##SAMPLE=<ID="
+vcf_pedigree_hdr="##PEDIGREE=<ID="
+vcf_desc="Description="
+vcf_number_dot="Number=."
+vcf_number_g="Number=G"
+vcf_type_string="Type=String"
+vcf_type_integer="Type=Integer"
+vcf_type_float="Type=Float"
+vcf_dummy_fmt="Description=\x22Dummy\x22>"
+vcf_gt="GT"
+vcf_gt_het="0/1"
+vcf_gt_hom="1/1"
+vcf_gt_phased="0|1"
+vcf_gt_multi="1|2"
+vcf_gt_multi_slash="0/1/2"
+vcf_dp="DP"
+vcf_ad="AD"
+vcf_gq="GQ"
+vcf_pl="PL"
+vcf_gl="GL"
+vcf_colon=":"
+vcf_missing="."
+vcf_tab="\x09"
+vcf_newline="\x0a"
+vcf_info_dp="DP=10"
+vcf_pos_1="1\x09100\x09.\x09A\x09T\x09.\x09.\x09.\x09GT\x090/1\x0a"
+vcf_maxint="2147483647"
+
+# ---- BCF binary (variant_data -> bcf_hdr_read binary branch) ----
+bcf_magic_22="BCF\x02\x02"
+bcf_magic_2="BCF\x02"
+bcf_magic_4="BCF\x04"
+bcf_hlen_max="\xff\xff\xff\xff"
+
+# ---- BGZF / gzip / bzip2 (hts_detect_format compression detection) ----
+bgzf_gzip_hdr="\x1f\x8b\x08\x04\x00\x00\x00\x00\x00\xff\x06\x00BC\x02\x00"
+bgzf_bc_extraname="BC\x02\x00"
+bgzf_eof="\x1f\x8b\x08\x04\x00\x00\x00\x00\x00\xff\x06\x00BC\x02\x00\x1b\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+gzip_magic="\x1f\x8b\x08\x00"
+bzip2_hdr="BZh9\x31\x41\x59\x26\x53\x59"
+bzip2_empty="BZh9\x17\x72\x45\x38\x50\x90"
+
+# ---- SAM / BAM / CRAM (sequence_data -> view_sam) ----
+bam_magic="BAM\x01"
+cram_magic="CRAM\x03\x00"
+sam_hd="@HD\x09VN:1.6\x0a"
+sam_sq="@SQ\x09SN:1\x09LN:249250621\x0a"
+sam_rg="@RG\x09ID:rg1\x0a"
+sam_pg="@PG\x09ID:pg1\x0a"
+sam_co="@CO\x09"
+sam_rec="r001\x0999\x091\x09100\x0960\x098M\x09=\x09300\x09250\x09ACGT\x09*\x0a"
+
+# ---- Index format (hts_detect_format index_file branch) ----
+bai_magic="BAI\x01"
+csi_magic="CSI\x01"
+tbi_magic="TBI\x01"
+
+# ---- other probe branches ----
+fasta_sep=">chr1\x0aACGT"
+fastq_sep="@read1\x0aACGT\x0a+"
+htsget_json="{\x22htsget\x22:"
+crypt4gh_magic="crypt4gh"

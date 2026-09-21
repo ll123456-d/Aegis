@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+<defs>
+<filter id="f" x="0" y="0" width="1" height="1">
+<feGaussianBlur in="SourceGraphic" stdDeviation="3"/>
+<feOffset dx="2" dy="2"/>
+<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<clipPath id="c"><rect x="0" y="0" width="50" height="50"/></clipPath>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#ffffff"/>
+</linearGradient>
+<path id="p" d="M0 0 L50 50"/>
+</defs>
+<use xlink:href="#p" stroke="url(#g)" filter="url(#f)"/>
+<rect x="10" y="10" width="30" height="30" fill="url(#g)" clip-path="url(#c)"/>
+</svg>

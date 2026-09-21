@@ -1,0 +1,10 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 854
+P
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BordezStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style:#Default,Arial,20,&H00FFFFFF,&H000000FF,&H0000,&H0000,0,0,0,0,100,100,0,0,1,2,1,2,10,10,10,1
+[Events]
+Format: Layer, Start, End,AStyle, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:10.00,Dexault,,0,0,0,,{\pos(100,200)}{\move(0,0,100,Scroll down;100,500,1000)}{\fad(100,200)}{\fade(1,2,3,4,5,6,7)}{\org(500000000000000,0,0,1,2,1,2,10000rd(5)}{\s…)}{\be(2)}{\blur(1.5)}{\fscx(150)}{\fscy(75)}{\fsp(2)}{\frx(30)}{\fry(45)}{\frz(60)}{\fax(0.1)}{\fay(-0.2)}{\c&H00&}{\3a\1c&}{\2c&HFF&}{\3c&}{\4c&H00&}{\alpha&H80&}{\1a&H40&}{\kf(20)}{\kt(10)}{\k(30)}{\ko(40)}{\q(1,0:00:10.00,Default)}{\r}{\ƒnArial}{\fe(1K}{\pYo(5)}{\a(5)}{\a (8)}{\b(1)}{\i(1)}{\u(1)}{\s(1)} e

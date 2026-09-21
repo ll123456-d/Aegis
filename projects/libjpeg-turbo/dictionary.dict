@@ -1,0 +1,121 @@
+# ============================================================================
+# AFL++ Dictionary for libjpeg-turbo tj3LoadImage12 / tj3LoadImage16
+# (TurboJPEG packed-pixel image loaders)
+#
+# Target parsing path: turbojpeg-mp.c dispatches by first-byte magic to
+#   0x89 -> rdpng.c (vendored libspng PNG decoder)
+#   'P'  -> rdppm.c (PBMPLUS PPM/PGM)
+#   'B'  -> rdbmp.c (data_precision!=8 immediately rejected under 12/16-bit builds)
+#
+# Every token comes from the Phase 1 source analysis (rdpng.c / rdppm.c / rdbmp.c / spng.h).
+# ============================================================================
+
+# ---- PNG file signature ----
+png_sig="\x89PNG\r\n\x1a\n"
+png_sig_head="\x89PNG"
+
+# ---- PNG chunk type (4-byte ASCII, libspng parses by this) ----
+chunk_ihdr="IHDR"
+chunk_plte="PLTE"
+chunk_idat="IDAT"
+chunk_iend="IEND"
+chunk_iccp="iCCP"
+chunk_text="tEXt"
+chunk_time="tIME"
+chunk_bkgd="bKGD"
+chunk_gama="gAMA"
+chunk_chrm="cHRM"
+chunk_srgb="sRGB"
+chunk_sbit="sBIT"
+chunk_phys="pHYs"
+chunk_ztxt="zTXt"
+chunk_itxt="iTXt"
+chunk_trns="tRNS"
+chunk_splt="sPLT"
+chunk_hist="hIST"
+chunk_exif="eXIf"
+
+# ---- PNG IHDR field values (bit_depth / color_type / interlace single byte) ----
+ihdr_depth8="\x08"
+ihdr_depth16="\x10"
+ihdr_depth1="\x01"
+ihdr_depth2="\x02"
+ihdr_depth4="\x04"
+ihdr_colortype_gray="\x00"
+ihdr_colortype_rgb="\x02"
+ihdr_colortype_indexed="\x03"
+ihdr_colortype_ga="\x04"
+ihdr_colortype_rgba="\x06"
+ihdr_interlace_adam7="\x01"
+
+# ---- PNG scanline filter byte (first byte of each row) ----
+png_filter_none="\x00"
+png_filter_sub="\x01"
+png_filter_up="\x02"
+png_filter_avg="\x03"
+png_filter_paeth="\x04"
+
+# ---- common zlib / deflate bytes (IDAT stream) ----
+zlib_header="\x78\x9c"
+zlib_header_fast="\x78\x01"
+zlib_header_max="\x78\xda"
+
+# ---- PBMPLUS magic (P1-P6, rdppm.c:715 only accepts 2/3/5/6) ----
+pbm_p1="P1"
+pgm_p2="P2"
+ppm_p3="P3"
+pbm_p4="P4"
+pgm_p5="P5"
+ppm_p6="P6"
+
+# ---- maxval decimal literal (parsed by read_pbm_integer, upper limit 65535) ----
+maxval_0="0"
+maxval_1="1"
+maxval_255="255"
+maxval_256="256"
+maxval_4095="4095"
+maxval_65535="65535"
+
+# ---- PPM/PGM structure token ----
+ppm_comment="#"
+ascii_newline="\n"
+ascii_space=" "
+ascii_tab="\t"
+
+# ---- 16-bit big-endian sample boundary (get_word_*_row reads 2 bytes big-endian) ----
+sample16_0000="\x00\x00"
+sample16_00ff="\x00\xff"
+sample16_8000="\x80\x00"
+sample16_ff00="\xff\x00"
+sample16_ffff="\xff\xff"
+
+# ---- 8-bit sample boundary (get_rgb_row / get_scaled_*_row) ----
+sample8_00="\x00"
+sample8_80="\x80"
+sample8_ff="\xff"
+
+# ---- BMP magic (rdbmp.c only supports 8-bit; 12/16-bit loaders rejected at jinit) ----
+bmp_magic="BM"
+
+# ---- File type first byte (turbojpeg-mp.c getc() dispatch magic) ----
+magic_png_first="\x89"
+magic_ppm_first="P"
+magic_bmp_first="B"
+
+# ---- feedback refinement append (2026-08-15: supplement 65535 boundary after coverage platformization) ----
+maxval_65534="65534"
+maxval_65536="65536"
+sample16_fffe="\xff\xfe"
+iccp_compmethod="\x00\x00"
+
+# ---- feedback refinement round3 append (2026-08-15: BMP header/bit depth/compression + PPM size boundaries) ----
+# BMP BITMAPINFOHEADER / BITMAPCOREHEADER key fields (rdbmp.c header parsing, future 8-bit extension)
+bmp_infoheader_size40="\x28\x00\x00\x00"
+bmp_os2_core_size="\x0c\x00\x00\x00"
+bmp_bitcount8="\x08\x00"
+bmp_bitcount24="\x18\x00"
+bmp_bi_rgb_compression="\x00\x00\x00\x00"
+bmp_bi_rle8="\x01\x00\x00\x00"
+# PPM/PGM decimal literals with width/height near the 65500 limit (parsed by read_pbm_integer, w/h limit 65500)
+dim_65500="65500"
+dim_65501="65501"

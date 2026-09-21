@@ -1,0 +1,99 @@
+# ============================================================================
+# <system> AFL++ dictionary — libxls 1.6.3 (git 9adebc9)
+# Goal: libxls_fuzzer (harness: xls_open_buffer -> xls_summaryInfo ->
+#       xls_getCSS -> xls_parseWorkSheet)
+# Source: Phase 1 deep code analysis (src/ole.c, src/xls.c, src/xlstool.c,
+#       include/libxls/ole.h, include/libxls/xlsstruct.h)
+# ============================================================================
+
+# ---- OLE2 compound document header magic / constants (ole.h OLE2Header / ole.c) ----
+magic_ole="\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+byteorder="\xff\xfe"
+verminor="\x3e\x00"
+verdll="\x03\x00"
+lsectorB="\x09\x00"
+lssectorB="\x06\x00"
+endofchain="\xfe\xff\xff\xff"
+freesect="\xff\xff\xff\xff"
+fatsect="\xfd\xff\xff\xff"
+maxregsect="\xfc\xff\xff\xff"
+
+# ---- OLE2 stream name (ole2_fopen exact match, UTF-8 name) ----
+workbook_stream="Workbook"
+book_stream="Book"
+summary_stream="\x05SummaryInformation"
+docsummary_stream="\x05DocumentSummaryInformation"
+root_entry="Root Entry"
+
+# ---- PSS directory entry types (ole.h PS_* constants) ----
+ps_user_storage="\x01"
+ps_user_stream="\x02"
+ps_user_root="\x05"
+ps_black_flag="\x01"
+
+# ---- BIFF record ID (xlsstruct.h XLS_RECORD_* constants, little-endian WORD) ----
+bof="\x09\x08"
+eof="\x0a\x00"
+definedname="\x18\x00"
+note="\x1c\x00"
+rec_1904="\x22\x00"
+filepass="\x2f\x00"
+continue="\x3c\x00"
+window1="\x3d\x00"
+codepage="\x42\x00"
+font="\x31\x00"
+obj="\x5d\x00"
+defcolwidth="\x55\x00"
+colinfo="\x7d\x00"
+boundsheet="\x85\x00"
+palette="\x92\x00"
+mulrk="\xbd\x00"
+mulblank="\xbe\x00"
+rstring="\xd6\x00"
+dbcell="\xd7\x00"
+xf="\xe0\x00"
+msodrawinggroup="\xeb\x00"
+msodrawing="\xec\x00"
+sst="\xfc\x00"
+labelsst="\xfd\x00"
+extsst="\xff\x00"
+txo="\xb6\x01"
+hyperref="\xb8\x01"
+blank="\x01\x02"
+number="\x03\x02"
+label="\x04\x02"
+boolerr="\x05\x02"
+string="\x07\x02"
+row="\x08\x02"
+index="\x0b\x02"
+array="\x21\x02"
+defaultrowheight="\x25\x02"
+window2="\x3e\x02"
+rk="\x7e\x02"
+style="\x93\x02"
+formula="\x06\x00"
+formula_alt="\x06\x04"
+format="\x1e\x04"
+mergedcells="\xe5\x00"
+
+# ---- BIFF version (xls.c BOF record ver field) ----
+biff8_ver="\x00\x06"
+biff5_ver="\x00\x05"
+workbook_globals_type="\x05\x00"
+worksheet_type="\x10\x00"
+chart_type="\x20\x00"
+
+# ---- SST string flags (xls.c xls_appendSST) ----
+sst_flag_unicode="\x01"
+sst_flag_rt="\x08"
+sst_flag_phonetic="\x04"
+sst_flag_all="\x0d"
+
+# ---- Common codepages (xls.c CODEPAGE record) ----
+codepage_1200="\xb0\x04"
+codepage_1252="\xe4\x04"
+
+# ---- Summary attribute set (xls.c xls_dumpSummary / xls_summaryInfo) ----
+summary_sig="\xfe\xff"
+prop_id_string="\x1e\x00\x00\x00"
+prop_type_32="\x1e\x00\x00\x00"

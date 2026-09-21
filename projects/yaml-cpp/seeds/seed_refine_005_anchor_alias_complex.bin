@@ -1,0 +1,4 @@
+first: *undefined_alias
+dup1: &same value1
+dup2: &same value2
+ref: *same

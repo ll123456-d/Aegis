@@ -1,0 +1,12 @@
+var a=13,b=3; var o={x:1};
+a+b; a-b; a*b; a/b; a%b; -a; +b;
+a<<b; a>>b; a>>>b; a&b; a|b; a^b; ~a;
+a&&b; a||b; a??b; !a;
+a<b; a<=b; a>b; a>=b; a==b; a!=b; a===b; a!==b;
+b=a++; b=++a; b=a--; b=--a;
+a+=1; a-=2; a*=3; a/=2; a%=2; a<<=1; a>>=1; a>>>=1; a&=1; a|=1; a^=2;
+typeof a; typeof o; void 0; 'x' in o; o instanceof Object; new Object();
+var q=(1,2,3); var r = a>10 ? 'big' : 'small';
+var obj={get g(){return 5;},set s(v){this._s=v;}}; obj.g; obj.s=9;
+var ch = a && b || c;
+q+r+obj.g+obj._s;

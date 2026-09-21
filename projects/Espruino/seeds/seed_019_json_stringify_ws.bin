@@ -1,0 +1,8 @@
+var o = {a:1, b:[1,2,{c:'x'}], d:true};
+JSON.stringify(o);
+JSON.stringify(o,null,0);
+JSON.stringify(o,null,10);
+JSON.stringify(o,null,1000);
+JSON.stringify(o,null,'\t\t\t\t\t');
+JSON.stringify(o,null,'\u0041\u0042\u0043');
+JSON.stringify(o,null,-5);

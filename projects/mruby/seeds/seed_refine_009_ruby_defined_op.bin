@@ -1,0 +1,5 @@
+p defined?(foo)
+p defined? @iv
+p defined? x.y
+p defined?(1)
+p defined? $g

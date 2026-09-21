@@ -1,0 +1,1 @@
+var r1 = 1..<10; var r2 = 1...10; var m = "abc" ~= "^a"; var i = 1 === 1; var n = 1 !== 2;

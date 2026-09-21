@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "task_id": "f42b76d27d28451b",
+ "project": "cgltf (single-header glTF/GLB loader)",
+ "vulnerabilities": [
+  {
+   "id": "vuln-1",
+   "title_en": "Misaligned type-punned dereference of accessor/bufferView data in cgltf (UBSAN misaligned-load reachable via official cgltf_validate / unpack APIs)",
+   "severity": "low",
+   "type": "misaligned-address / undefined-behavior (alignment)",
+   "sanitizer": "UndefinedBehaviorSanitizer (alignment; SIGILL under -fsanitize=undefined trap)",
+   "location": "cgltf.h:1553-1585 cgltf_calc_index_bound (callers cgltf.h:1632 sparse, cgltf.h:1719 primitive); cgltf.h:2224-2277 cgltf_component_read_integer / cgltf_component_read_float",
+   "cwe": "CWE-188",
+   "root_cause_en": "When reading per-accessor component data, cgltf casts the pointer (buffer data base + accessor.byteOffset + bufferView.byteOffset) directly to uint16_t*/uint32_t*/float* and dereferences it (cgltf_calc_index_bound at cgltf.h:1571/1577, cgltf_component_read_integer at cgltf.h:2224-2226, cgltf_component_read_float at cgltf.h:2276). The code never checks whether that address is aligned for the access type, and cgltf_validate performs no alignment check either. The glTF spec requires byteOffset to be a multiple of the component size, but an attacker can craft a non-aligned byteOffset (e.g. 1), so the library performs a type-punned load from a misaligned address -- undefined behavior.",
+   "impact_en": "On UBSan/ASan builds (OSS-Fuzz/libFuzzer default configuration and this project's harness) a single crafted file deterministically aborts the official flow parse->load_buffers->validate (denial of service). On x86-64 misaligned loads are usually tolerated by the hardware, but the behavior is still undefined; on strict-alignment architectures such as ARM it can raise SIGBUS or return wrong data. No out-of-bounds memory access or code-execution evidence was found, so this is rated as a low-severity DoS / robustness defect.",
+   "remediation_en": "1) Read every component through a memcpy byte-copy (e.g. uint16_t v; memcpy(&v, p, sizeof v);) to remove misaligned type punning; 2) add alignment validation to cgltf_validate per the glTF spec: accessor->offset, bufferView->offset and byteStride must be multiples of component_size, otherwise return cgltf_result_invalid_gltf; 3) make cgltf_calc_index_bound read via per-byte memcpy.",
+   "exploitation_en": "Attack scenario: cgltf is commonly used to parse user-uploaded or network-fetched glTF/GLB 3D assets (web uploads, game mods, asset pipelines). The attacker only needs a tiny malformed file. Exploit steps: (1) build a GLB whose JSON chunk declares buffers[0].byteLength=8, bufferViews[0].byteOffset=1, accessors[0]{bufferView:0,componentType:5123(u16),count:1,type:SCALAR}, meshes[0].primitives[0].indices=0; (2) an app following the official sample parse->load_buffers->validate makes cgltf_validate call cgltf_calc_index_bound for the indices accessor (cgltf.h:1719), which treats the buffer pointer at byte offset 1 as unsigned short* and dereferences it -> UBSan reports a misaligned load and aborts on UBSan/ASan builds (SIGBUS on strict-alignment CPUs). A second equivalent trigger surface: even an app that only calls parse->unpack (cgltf_accessor_unpack_floats/_indices, both exported official APIs) hits the same misaligned dereference in cgltf_component_read_integer (cgltf.h:2226) for a u32/float accessor with a non-aligned byteOffset (see seed_refine_017: bufferViews[1].byteOffset=1, componentType=5125). POCs are embedded in trigger_paths and both were reproduced. Real impact is single-file DoS/robustness; no RCE or info-leak evidence -- to be honest: on x86 non-sanitizer builds it usually does not crash and gives the attacker no code execution.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Official validate flow: misaligned uint16 read in cgltf_calc_index_bound (minimal 300-byte GLB)",
+     "poc_hex": "676c5446020000002c010000080100004a534f4e7b226173736574223a7b2276657273696f6e223a22322e30227d2c2262756666657273223a5b7b22627974654c656e677468223a387d5d2c226275666665725669657773223a5b7b22627566666572223a302c22627974654f6666736574223a312c22627974654c656e677468223a347d5d2c226163636573736f7273223a5b7b2262756666657256696577223a302c22636f6d706f6e656e7454797065223a353132332c22636f756e74223a312c2274797065223a225343414c4152227d5d2c226d6573686573223a5b7b227072696d697469766573223a5b7b2261747472696275746573223a7b22504f534954494f4e223a307d2c22696e6469636573223a307d5d7d5d7d200800000042494e00abcd000000000000",
+     "poc_file": "verify/poc_misaligned.glb (also afl_crashes_r3/id_r3_000000_sig04.bin family)",
+     "terminal_output": "cgltf.h:1571:19: runtime error: load of misaligned address 0x612000000165 for type 'unsigned short', which requires 2 byte alignment\n0x612000000165: note: pointer points here\n 49 4e 00 ab cd 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  b9\n             ^ \n    #0 ... in cgltf_calc_index_bound cgltf.h:1571:19\n    #1 ... in cgltf_validate cgltf.h:1719:30\n    #2 ... in main probe2.c:38 (parse->load_buffers->validate official flow)\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior cgltf.h:1571:19 in\nAborted (exit=134). Full AFL harness: SIGILL exit=132 (UBSan trap).",
+     "exit_code": 134
+    },
+    {
+     "path_name_en": "unpack path: misaligned uint32 read in cgltf_accessor_unpack_floats per-element loop (seed_refine_017, 720 bytes)",
+     "poc_file": "afl_crashes_r3/seed_refine_017_sigill_cgltf.h2277.bin (rebuild via base64 in reproducer_command)",
+     "terminal_output": "cgltf.h:2226:11: runtime error: load of misaligned address 0x602000000071 for type 'const uint32_t' (aka 'const unsigned int'), which requires 4 byte alignment\n0x602000000071: note: pointer points here\n 00 00 00  aa 07 00 00 00 08 00 00  00 09 00 00 00 00 00 00  03 11 00 00 05 00 00 00  11 00 00 00 00\n              ^ \n    #0 ... in cgltf_component_read_integer cgltf.h:2226:11\n    #1 ... in cgltf_component_read_float cgltf.h:2276:22\n    #2 ... in cgltf_element_read_float cgltf.h:2330:12\n    #3 ... in cgltf_accessor_unpack_floats cgltf.h:2451:10\n    #4 ... in main (parse->load_buffers->validate->unpack)\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior cgltf.h:2226:11 in\nAborted (exit=134). Full AFL harness: SIGILL @ cgltf.h:2277 exit=132; fuzz_report.json round3 manual_crash_confirmed 20/20 stable.",
+     "exit_code": 134
+    }
+   ]
+  },
+  {
+   "id": "vuln-2",
+   "title_en": "cgltf_load_buffers data:base64 URI allocates output buffer using attacker-controlled buffer.byteLength (allocation-size-too-big / DoS)",
+   "severity": "low",
+   "type": "allocation-size-too-big (uncontrolled memory allocation)",
+   "sanitizer": "AddressSanitizer (allocation-size-too-big)",
+   "location": "cgltf.h:1330 (cgltf_load_buffer_base64 allocation), reached from cgltf_load_buffers cgltf.h:1521 (data:...;base64 URI)",
+   "cwe": "CWE-789",
+   "root_cause_en": "When cgltf_load_buffers meets a data:application/octet-stream;base64, URI (cgltf.h:1521), it passes the JSON-declared buffer.byteLength -- fully attacker-controlled -- straight to cgltf_load_buffer_base64 as the expected decoded size; that function's first action is to allocate an output buffer of exactly that size via memory_alloc (cgltf.h:1330). The library neither cross-checks byteLength against the actual base64 payload length (approx len*3/4) nor imposes any cap on the allocation. By setting byteLength to 2^64-1 (internally parsed/clamped to a ~0x7fffffffffffffff-byte request), a 125-byte glTF triggers a heap allocation request on the order of 2^63 bytes.",
+   "impact_en": "On default AddressSanitizer builds (this project's harness, OSS-Fuzz/libFuzzer default config) allocation-size-too-big aborts immediately, so a single unauthenticated tiny file can terminate the parsing process (DoS). Under a normal glibc allocator such an oversized malloc usually returns NULL and cgltf_load_buffer_base64 fails gracefully with cgltf_result_out_of_memory (=8; verified: with allocator_may_return_null=1 the run prints load_buffers=8 and exits 0), so real-world DoS impact is limited; however on overcommit-enabled allocators or memory-constrained embedded/server environments it may still reserve huge amounts of memory or trigger OOM. Rated low severity (resource-exhaustion/DoS vector); no OOB read/write or code execution.",
+   "remediation_en": "1) In the data:base64 branch of cgltf_load_buffers, first estimate the maximum decoded size from the base64 payload length (len*3/4) and require it to be >= buffer.byteLength, or decode first and then verify the real length, instead of allocating on the declared value; 2) impose a sane upper bound on buffer.byteLength (e.g. 512 MiB) and reject over-limit buffers during parse/validate; 3) if allocation-by-size is kept, use overflow/cap-safe allocation and return out_of_memory consistently on failure.",
+   "exploitation_en": "Attack scenario: cgltf_load_buffers is the official recommended API for loading binary buffer data (the official sample calls it right after cgltf_parse), so any client/server that ingests untrusted glTF/GLB in memory is on the attack surface. Exploit steps: (1) craft a 125-byte plain-text glTF: buffers[0]{byteLength:18446744073709551615, uri:\"data:application/octet-stream;base64,AAAA\"}; (2) the target app calls cgltf_load_buffers after a successful cgltf_parse, which hits the data-URI base64 branch -> cgltf_load_buffer_base64 calls malloc for ~2^63-1 bytes; (3) a default ASAN build aborts immediately (unauthenticated single-file remote DoS); without sanitizers the outcome depends on the allocator (glibc returns NULL -> graceful out_of_memory; overcommit allocators -> huge reservation). Full POC content is embedded in trigger_paths. Honest note: on a normal glibc + non-ASAN environment this cannot corrupt memory; realistic exploitability is limited to DoS on sanitizer/constrained environments, not code execution.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Oversized allocation via data:base64 URI in cgltf_load_buffers (125-byte plain-text glTF)",
+     "poc_hex": "7b226173736574223a7b2276657273696f6e223a22322e30227d2c2262756666657273223a5b7b22627974654c656e677468223a31383434363734343037333730393535313631352c22757269223a22646174613a6170706c69636174696f6e2f6f637465742d73747265616d3b6261736536342c41414141227d5d7d",
+     "poc_file": "verify/poc_b64_alloc.gltf",
+     "terminal_output": "=================================================================\n==3844415==ERROR: AddressSanitizer: requested allocation size 0x7fffffffffffffff (0x8000000000001000 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x... in cgltf_load_buffer_base64 /src/cgltf/cgltf.h:1330:40\n    #2 0x... in cgltf_load_buffers /src/cgltf/cgltf.h:1521:24\n    #3 0x... in LLVMFuzzerTestOneInput /work/harness.c:188:2\nSUMMARY: AddressSanitizer: allocation-size-too-big /src/cgltf/cgltf.h:1330:40 in cgltf_load_buffer_base64\n==3844415==ABORTING\n(exit=134). Graceful path: ASAN_OPTIONS=allocator_may_return_null=1 -> parse=0 load_buffers=8(out_of_memory) validate=0 exit=0.",
+     "exit_code": 134
+    }
+   ]
+  }
+ ]
+}

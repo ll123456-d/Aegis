@@ -1,0 +1,373 @@
+{
+ "schema_version": 2,
+ "task_id": "7fe6c944586a4825",
+ "project": "RecastNavigation 1.6.0 (Detour module)",
+ "target_function": "dtNavMesh::addTile",
+ "harness": "harness.cpp (LLVMFuzzerTestOneInput, AFL++ libAFLDriver)",
+ "fuzz_command": "/src/aflplusplus/afl-fuzz -i seeds_r3 -o fuzz_out_r3 -V 75 -m none -x dictionary.dict -- build/out/fuzzer_dtNavMesh_addTile @@",
+ "sanitizer_build": "AFL++ 4.34a (afl-clang-fast++) + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all)",
+ "evidence_summary_en": "Three AFL++ rounds, 600s total and 378,075 executions, produced 72 independently-reproduced crashing inputs (61 ASAN-confirmed memory errors + 11 pure-UBSAN undefined behaviors). Every crash top-frame is inside Detour library code (target_crash); none are harness_crash or environment_crash. All 72 replay deterministically with the local ASAN/UBSAN binaries. Merged by root cause into 8 memory-safety vulnerabilities (confirmed_vul) + 3 undefined-behavior vulnerabilities (ub_issue).",
+ "vulnerabilities": [
+  {
+   "id": "vuln-1",
+   "title_en": "dtNavMesh::addTile heap out-of-bounds read on short input (no dataSize check when reading dtMeshHeader::magic)",
+   "severity": "high",
+   "type": "heap-buffer-overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "Detour/Source/DetourNavMesh.cpp:919 in dtNavMesh::addTile",
+   "cwe": "CWE-125",
+   "root_cause_en": "addTile casts the caller-supplied tile buffer straight to dtMeshHeader* and reads header->magic as the very first operation, without any dataSize validation. When the input is shorter than sizeof(dtMeshHeader) (96 bytes), this 4-byte magic read overruns the heap buffer. This POC is a single 0x44 byte; ASAN reports READ of size 4, 3 bytes out of bounds.",
+   "impact_en": "Any input shorter than 96 bytes reliably triggers a heap OOB read. Effects: 1) process abort under ASAN/UBSAN builds (DoS); 2) a 4-byte OOB read that may leak heap-adjacent data (minor info disclosure); 3) if the OOB-read magic/version happen to be valid, parsing continues and hands control to the deeper OOB read/write bugs (e.g. vuln-2).",
+   "remediation_en": "Validate dataSize >= sizeof(dtMeshHeader) at the top of addTile, and parse each data section with a bounds-checked reader that compares offsets against dataSize instead of advancing a raw pointer.",
+   "exploitation_en": "Attacker controls: the entire tile data block passed to dtNavMesh::addTile (in the real world: navmesh data shipped by a game server or stored in save files). Steps: 1) craft any input <96 bytes (this POC is a single 0x44 byte); 2) call mesh.addTile(buf, size, 0, 0, &result); 3) addTile casts the buffer and reads magic, triggering the OOB read. Practical impact is mostly DoS: any short input aborts the navigation system. The info leak is limited to 3 bytes of heap-adjacent data. More importantly it proves addTile performs zero length validation — it is the entry point to the deeper OOB read/write chain (vuln-2/vuln-3 etc.).",
+   "trigger_paths": [
+    {
+     "path_name_en": "1-byte input triggers OOB magic read",
+     "poc_hex": "44",
+     "poc_file": "afl_crashes_r3/id:000000,sig:06,src:000008,time:3,execs:2035,op:havoc,rep:3",
+     "terminal_output": "=================================================================\n==3111852==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x602000000050 at pc 0x5559302c7c86 bp 0x7ffff3c8d4b0 sp 0x7ffff3c8d4a8\nREAD of size 4 at 0x602000000050 thread T0\n    #0 0x5559302c7c85 in dtNavMesh::addTile(unsigned char*, int, int, unsigned int, unsigned int*) /work:919:14\n    #1 0x5559302b1b4d in main /work:25:28\n    #2 0x7f19609d2d8f in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16\n\n0x602000000051 is located 0 bytes to the right of 1-byte region [0x602000000050,0x602000000051)\nallocated by thread T0 here:\n    #0 0x55593027421e in malloc (/work: AddressSanitizer: heap-buffer-overflow /work:919:14 in dtNavMesh::addTile(unsigned char*, int, int, unsigned int, unsigned int*)",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 1,
+   "crash_files": [
+    "id:000000"
+   ]
+  },
+  {
+   "id": "vuln-2",
+   "title_en": "dtNavMesh::addTile out-of-bounds write into links[]: uncontrolled header.maxLinkCount yields a 4-byte heap write",
+   "severity": "critical",
+   "type": "heap-buffer-overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "Detour/Source/DetourNavMesh.cpp:1010 in dtNavMesh::addTile",
+   "cwe": "CWE-787",
+   "root_cause_en": "addTile advances section pointers with the bounds-free dtGetThenAdvanceBufferPointer using attacker-controlled header fields (vertCount/polyCount/maxLinkCount), pushing them past the buffer; then at line 1010 it executes tile->links[header->maxLinkCount-1].next = DT_NULL_LINK. When maxLinkCount is huge, or earlier count fields push the links pointer itself out of bounds, this is a heap OOB write (WRITE of size 4); when maxLinkCount==0 it is the negative index links[-1]. For this 260-byte POC, ASAN reports the write landing 2408 bytes past the 260-byte allocation.",
+   "impact_en": "The most severe class found: attacker-controlled header fields drive a 4-byte heap OOB write (written value fixed at DT_NULL_LINK=0xffffffff, but the position is controlled via maxLinkCount and preceding count fields). It can corrupt adjacent heap objects/metadata, causing crashes (DoS), with potential to evolve toward memory-corruption-assisted code execution (position controllable, value fixed — needs additional primitives).",
+   "remediation_en": "During parsing validate maxLinkCount >= 0 and that the links section lies fully within [data, data+dataSize) (compare section offset+size against remaining bytes); skip freelist construction when maxLinkCount==0; sanity-check all header count fields; or adopt the dataSize bounds-checking approach used in upstream OSS-Fuzz fixes.",
+   "exploitation_en": "Attacker controls: header.maxLinkCount (offset 32) plus preceding count fields (vertCount/polyCount) that determine how far the links pointer advances. Steps: 1) craft a tile with valid magic (0x56414e44)/version (7); 2) set a huge maxLinkCount (e.g. 0x40000000) so links[maxLinkCount-1] lands far past the buffer, or set earlier counts so the links pointer itself exits the buffer then write links[0]; 3) addTile writes 4 bytes of DT_NULL_LINK at line 1010. Practical impact: stable abort under ASAN; on a non-ASAN build it writes 0xffffffff past the allocation, corrupting adjacent heap objects and causing state corruption/crash. Since the written value is fixed, direct RCE requires careful heap grooming (targeting a function pointer or size field) and is hard; classified as high-severity heap corruption / DoS.",
+   "trigger_paths": [
+    {
+     "path_name_en": "vertCount=211 pushes links pointer OOB, then links[0] write (heap-buffer-overflow WRITE)",
+     "poc_hex": "56414e44070000000000000000000000000000000000000001000000d300000001000000010000000000000001000000020000000100000001000000000000409a99193f6666663f0000000000000000000000000000f0410000f0410000f0410000a0400000000000000400000000000000803f000000000000000000000000000000000000803f00000000000001000200ffffffffffff0000000000000000000000000100030000000000000000000000000000000000000000000001000000000200000000000000ffffffffffff000000000000000000000000000000ff00ffffffcdcccc3d00000000cdcccc3dcdcc4c3e00000000cdcc4c3e0000803f00000000",
+     "poc_file": "afl_crashes_r3/id:000002,sig:06,src:000052,time:371,execs:2271,op:quick,pos:28",
+     "terminal_output": "=================================================================\n==3111875==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x612000000c2c at pc 0x5601e204df70 bp 0x7ffce6d91630 sp 0x7ffce6d91628\nWRITE of size 4 at 0x612000000c2c thread T0\n    #0 0x5601e204df6f in dtNavMesh::addTile(unsigned char*, int, int, unsigned int, unsigned int*) /work:1010:43\n    #1 0x5601e2036b4d in main /work:25:28\n\n0x612000000c2c is located 2408 bytes to the right of 260-byte region [0x6120000001c0,0x6120000002c4)\nallocated by thread T0 here:\n    #0 0x5601e1ff921e in malloc (/work    #1 0x5601e2036a9f in main /work:22:44\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work:1010:43 in dtNavMesh::addTile(unsigned char*, int, int, unsigned int, unsigned int*)",
+     "exit_code": 1
+    },
+    {
+     "path_name_en": "vertCount=917 variant (SEGV after pointer overflow)",
+     "poc_hex": "56414e440700000000000000000000000000000000000000010000950300000001000000010000000000000001000000020000000100000001000000000000409a99193f6666663f0000000000000000000000000000f0410000f0410000f0410000a0400000000000000400000000000000803f000000000000000000000000000000000000803f00000000000001000200ffffffffffff0000000000000000000000000100030000000000000000000000000000000000000000000001000000000200000000000000ffffffffffff000000000000000000000000000000ff00ffffffcdcccc3d00000000cdcccc3dcdcc4c3e00000000cdcc4c3e0000803f00000000",
+     "poc_file": "afl_crashes_r3/id:000001,sig:04,src:000052,time:368,execs:2270,op:quick,pos:27",
+     "terminal_output": "==3111057==ERROR: AddressSanitizer: SEGV on unknown address 0x611fa000026c (pc 0x558824b05f77 bp 0x7ffda4fe1690 sp 0x7ffda4fe0fa0 T0)\n    #0 0x558824b05f77 in dtNavMesh::addTile(unsigned char*, int, int, unsigned int, unsigned int*) /work:1010:43\nSUMMARY: AddressSanitizer: SEGV /work:1010:43 in dtNavMesh::addTile(unsigned char*, int, int, unsigned int, unsigned int*)",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 7,
+   "crash_files": [
+    "id:000001",
+    "id:000002",
+    "id:000003",
+    "id:000004",
+    "id:000031",
+    "id:000033",
+    "id:000046"
+   ]
+  },
+  {
+   "id": "vuln-3",
+   "title_en": "dtNavMesh::baseOffMeshLinks out-of-bounds read: unchecked offMeshCon.poly indexes &tile->polys[con->poly]",
+   "severity": "high",
+   "type": "heap-buffer-overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "Detour/Source/DetourNavMesh.cpp:575 in dtNavMesh::baseOffMeshLinks",
+   "cwe": "CWE-125",
+   "root_cause_en": "baseOffMeshLinks iterates over header.offMeshConCount off-mesh connections and executes dtPoly* poly = &tile->polys[con->poly], where con->poly is an attacker-controlled field of dtOffMeshConnection, never validated against polyCount. When con->poly is large the poly pointer leaves the polys array, and subsequent calls (findNearestPolyInTile, etc.) read float/int from out-of-bounds heap objects. This is the largest crash class (25 inputs).",
+   "impact_en": "Attacker controls offMeshConCount and each offMeshCon's poly index, directly driving a heap OOB read (dtPoly is ~44 bytes). Impact: 1) process crash (DoS); 2) the OOB-read dtPoly contents (vertCount/neis/firstLink) may flow back into pathfinding and link logic, causing data-driven misbehavior; 3) potential heap-layout-dependent disclosure of adjacent heap objects.",
+   "remediation_en": "In baseOffMeshLinks (and every consumer of offMeshCon) validate con->poly < tile->header->polyCount; during parsing constrain both the offMeshCons and polys sections within [data, data+dataSize) and sanity-check offMeshConCount against polyCount.",
+   "exploitation_en": "Attacker controls: header.offMeshConCount (offset 52) and each dtOffMeshConnection.poly index field. Steps: 1) craft a valid-magic/version tile with a small polyCount and offMeshConCount=1; 2) set offMeshCon.poly to a huge value (in this POC the polys array is heap-allocated and the index pushes &tile->polys[con->poly] beyond the allocation); 3) baseOffMeshLinks passes that OOB pointer to findNearestPolyInTile, which reads out of bounds. Practical impact: stable DoS plus a minor info leak from the OOB-read heap content (indirectly reflected by subsequent geometry math); because aligned dtPoly objects are read, adjacent heap chunk metadata/pointers may leak, useful as a heap-grooming primitive.",
+   "trigger_paths": [
+    {
+     "path_name_en": "OOB offMeshCon.poly drives polys OOB read (typical of 25 samples)",
+     "poc_hex": "56414e440700000000000000000000000000000000000000010000000300000001000000590000000000000001000000020000000100000001000000000000409a99193f6666663f0000000000000000000000000000f0410000f0410000f0410000a0400000000000000400000000000000803f000000000000000000000000000000000000803f00000000000001000200ffffffffffff0000000000000000000000000100030000000000000000000000000000000000000000000001000000000200000000000000ffffffffffff000000000000000000000000000000ff00ffffffcdcccc3d00000000cdcccc3dcdcc4c3e00000000cdcc4c3e0000803f00000000",
+     "poc_file": "afl_crashes_r3/id:000005,sig:06,src:000052,time:392,execs:2279,op:quick,pos:36",
+     "terminal_output": "==3111071==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6120000006e0 at pc 0x563744cc8347 bp 0x7ffd17fc4770 sp 0x7ffd17fc4768\n    #0 0x563744cc8346 in dtNavMesh::baseOffMeshLinks(dtMeshTile*) /work:575:36\n    #1 0x563744cc2271 in dtNavMesh::addTile(unsigned char*, int, int, unsigned int, unsigned int*) /work:1023:2\n    #2 0x563744caab4d in main /work:25:28\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work:575:36 in dtNavMesh::baseOffMeshLinks(dtMeshTile*)",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 25,
+   "crash_files": [
+    "id:000005",
+    "id:000006",
+    "id:000007",
+    "id:000008",
+    "id:000009",
+    "id:000020",
+    "id:000021",
+    "id:000026",
+    "id:000028",
+    "id:000029",
+    "id:000034",
+    "id:000036",
+    "id:000037",
+    "id:000038",
+    "id:000041",
+    "id:000044",
+    "id:000045",
+    "id:000047",
+    "id:000052",
+    "id:000053",
+    "id:000058",
+    "id:000059",
+    "id:000061",
+    "id:000063",
+    "id:000066"
+   ]
+  },
+  {
+   "id": "vuln-4",
+   "title_en": "Out-of-bounds pointers from addTile parsing flow into DetourCommon vector/quantization math (dtVsub/dtVcopy/dtOverlapQuantBounds/dtDistancePtSegSqr2D)",
+   "severity": "high",
+   "type": "heap-buffer-overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "Detour/Include/DetourCommon.h:141/192/358, Detour/Source/DetourCommon.cpp:172",
+   "cwe": "CWE-125",
+   "root_cause_en": "The verts/detailVerts/polys pointers produced by addTile are already out of bounds because the preceding count fields (vertCount/polyCount) are attacker-controlled; the call chain baseOffMeshLinks→findNearestPolyInTile→closestPointOnPoly→getPolyHeight→dtClosestHeightPointTriangle then passes those OOB pointers into dtVsub(141)/dtVcopy(192)/dtOverlapQuantBounds(358)/dtDistancePtSegSqr2D(172), which read float/unsigned short data beyond the buffer.",
+   "impact_en": "Out-of-bounds float/quantized reads. Impact: 1) process crash (DoS); 2) OOB-read float values enter nearest-poly/nearest-point math and may be reflected in coordinates returned to the caller, giving a limited info leak; 3) extreme offsets can SEGV.",
+   "remediation_en": "The root cause is still the missing bounds validation in addTile's parsing: guarantee verts/detailVerts/polys pointers and their lengths (count*stride) stay within [data, data+dataSize). Also cap and sanity-check vertCount/detailVertCount and related fields.",
+   "exploitation_en": "Attacker controls: header.vertCount/detailVertCount/polyCount etc. Steps: 1) craft a valid tile whose verts/detailVerts pointers are pushed out of the buffer by preceding counts; 2) the off-mesh path triggers the findNearestPolyInTile chain; 3) dtVsub/dtDistancePtSegSqr2D perform arithmetic on OOB floats. Practical impact: DoS plus a small heap info leak (OOB float values participate in geometry math whose results may be returned via API outputs).",
+   "trigger_paths": [
+    {
+     "path_name_en": "OOB verts reach dtVsub (closestPointOnPoly chain)",
+     "poc_hex": "56414e440700000000000000000000000000000000000000010000000300000001000000010000000000000001000000020000000100000001000000000000409a99193f6666663f0000000000000000000000000000f0410000f0410000f0410000a0400000000000000400000000000000803f000000000000000000000000000000000000803f00000000000001000200ffffffffffff00000000000000000000000001000300000000000000000000000000000000000000000000c0000000000200000000000000ffffffffffff000000000000000000000000000000ff00ffffffcdcccc3d00000000cdcccc3dcdcc4c3e00000000cdcc4c3e0000803f00000000",
+     "poc_file": "afl_crashes_r3/id:000014,sig:06,src:000052,time:488,execs:2432,op:quick,pos:189",
+     "terminal_output": "==3111084==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x612000000e50 at pc 0x55648891ef84 bp 0x7ffff41616b0 sp 0x7ffff41616a8\n    #0 0x55648891ef83 in dtVsub(float*, float const*, float const*) /work:141:12\n    #1 0x55648891c034 in dtClosestHeightPointTriangle(float const*, float const*, float const*, float const*, float&) /work:209:2\n    #2 0x556488936b9b in dtNavMesh::getPolyHeight(dtMeshTile const*, dtPoly const*, float const*, float*) const /work:717:7\n    #3 0x556488937d06 in dtNavMesh::closestPointOnPoly(unsigned int, float const*, float*, bool*) const /work:741:6\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work:141:12 in dtVsub(float*, float const*, float const*)",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 10,
+   "crash_files": [
+    "id:000014",
+    "id:000015",
+    "id:000016",
+    "id:000040",
+    "id:000043",
+    "id:000048",
+    "id:000049",
+    "id:000055",
+    "id:000056",
+    "id:000064"
+   ]
+  },
+  {
+   "id": "vuln-5",
+   "title_en": "dtNavMesh::connectExtOffMeshLinks OOB read / SEGV: unchecked targetCon->poly",
+   "severity": "high",
+   "type": "segv-read",
+   "sanitizer": "AddressSanitizer",
+   "location": "Detour/Source/DetourNavMesh.cpp:474 in dtNavMesh::connectExtOffMeshLinks",
+   "cwe": "CWE-125",
+   "root_cause_en": "connectExtOffMeshLinks executes dtPoly* targetPoly = &target->polys[targetCon->poly] when handling off-mesh neighbour links, where targetCon->poly is an attacker-controlled field never validated. A large poly value pushes the pointer past the polys array into unmapped memory; ASAN reports SEGV READ.",
+   "impact_en": "OOB read triggers SEGV (process crash / DoS) with a low bar: a valid tile plus a malicious offMeshCon.poly.",
+   "remediation_en": "Validate targetCon->poly < target->header->polyCount in connectExtOffMeshLinks (and connectIntLinks/baseOffMeshLinks); constrain the offMeshCons and polys sections within [data, data+dataSize) during parsing.",
+   "exploitation_en": "Attacker controls: offMeshConCount and offMeshCon.poly. Steps: 1) craft a valid tile (valid magic/version) with offMeshConCount>=1; 2) set offMeshCon.poly to a huge value so targetPoly points to an unmapped page; 3) connectExtOffMeshLinks is called inside addTile and SEGVs while reading targetPoly->firstLink. Practical impact: pure DoS (crash), no direct evidence of information disclosure.",
+   "trigger_paths": [
+    {
+     "path_name_en": "huge offMeshCon.poly triggers SEGV READ in connectExtOffMeshLinks",
+     "poc_hex": "56414e44070000000000007fff000001000000007fff0000010000000000000000000000000000000000000000000000000000000400000000000000000000000000000100000000000000000000010000000300008004000000000000000000000000000000000000000001000000000000409a99193f6666663f0000000000000000000000000000f0410000f040e500f041414141414141414141414141414141414141414141414141414141000000010002000000000000030092929292929292929292929292929292929292929292929292929292929292000000003f0000000000000100028000ffffffffff0000000000001027000000000000000100000300000000000000000000000000110000ffffffec000000000000000b0000000000000000000000000000000000000000",
+     "poc_file": "afl_crashes_r3/id:000060,sig:06,src:000208,time:6387,execs:7287,op:havoc,rep:4",
+     "terminal_output": "==3111111==ERROR: AddressSanitizer: SEGV on unknown address 0x612000100264 (pc 0x562311da9544 bp 0x7ffc6dc96a30 sp 0x7ffc6dc96660 T0)\n    #0 0x562311da9544 in dtNavMesh::connectExtOffMeshLinks(dtMeshTile*, dtMeshTile*, int) /work:474:29\n    #1 0x562311da5290 in dtNavMesh::addTile(unsigned char*, int, int, unsigned int, unsigned int*) /work:1024:2\n    #2 0x562311d8db4d in main /work:25:28\n\nSUMMARY: AddressSanitizer: SEGV /work:474:29 in dtNavMesh::connectExtOffMeshLinks(dtMeshTile*, dtMeshTile*, int)",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 3,
+   "crash_files": [
+    "id:000060",
+    "id:000065",
+    "id:000070"
+   ]
+  },
+  {
+   "id": "vuln-6",
+   "title_en": "dtVlerp null-pointer dereference: invalid header yields a null detail-vertex pointer that is then dereferenced",
+   "severity": "high",
+   "type": "null-pointer-dereference",
+   "sanitizer": "AddressSanitizer",
+   "location": "Detour/Include/DetourCommon.h:119 in dtVlerp",
+   "cwe": "CWE-476",
+   "root_cause_en": "Header fields (detailVertCount/detailTriCount etc.) drive addTile to leave detailVerts/detailTris null or OOB; the chain baseOffMeshLinks→findNearestPolyInTile→closestPointOnPoly→closestPointOnDetailEdges then passes a null pointer into dtVlerp, which dereferences v1[0] at address 0x0 (UBSAN: load of null pointer; ASAN: SEGV at the zero page) in DetourCommon.h:119.",
+   "impact_en": "Null-pointer dereference causes SEGV (process crash / DoS). Attacker can trigger it reliably with crafted header fields.",
+   "remediation_en": "Add null checks for detailVerts/detailTris pointers in addTile parsing and in the getPolyHeight/closestPointOnDetailEdges paths; only enter detail-mesh math when detailVertCount>0.",
+   "exploitation_en": "Attacker controls: header fields detailMeshCount/detailVertCount etc. Steps: 1) craft a valid magic/version tile; 2) set a header combination that leaves detailVerts null; 3) the off-mesh path triggers closestPointOnDetailEdges→dtVlerp, reading v1[0] through a null pointer. Practical impact: pure DoS (crash on address 0), no controllable write, no RCE path.",
+   "trigger_paths": [
+    {
+     "path_name_en": "null detailVerts reach dtVlerp (SEGV at 0x0)",
+     "poc_hex": "56414e440700000000000000000000000000000000000000010000000300000001000000010000000000000001000000020000000100000001000000000000409a99193f6666663f0000000000000000000000000000f0410000f0410000f0410000a0400000000000000400000000000000803f00000000000000000000000000000000000080cc00000000000001000200ffffffffffff0000000000000000000000000100030000000000000000000000000000000000000000000001000000000200000000000000ffffffffffff000000000000000000000000000000ff00ffffffcdcccc3d00000000cdcccc3dcdcc4c3e00000000cdcc4c3e0000803f00000000",
+     "poc_file": "afl_crashes_r3/id:000012,sig:04,src:000052,time:452,execs:2378,op:quick,pos:135",
+     "terminal_output": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==3112179==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x564cbb5c968d bp 0x7fffce0708d0 sp 0x7fffce0707f0 T0)\n==3112179==The signal is caused by a READ memory access.\n==3112179==Hint: address points to the zero page.\n    #0 0x564cbb5c968d in dtVlerp(float*, float const*, float const*, float) /work:119:12\n    #1 0x564cbb5bea34 in (anonymous namespace)::closestPointOnDetailEdges(dtMeshTile const*, dtPoly const*, float const*, float*, bool) /work:679:2\n    #2 0x564cbb5bf125 in dtNavMesh::closestPointOnPoly(unsigned int, float const*, float*, bool*) const /work:763:2\n    #3 0x564cbb5bb71d in dtNavMesh::findNearestPolyInTile(dtMeshTile const*, float const*, float const*, float*) const /work:788:3\n\nSUMMARY: AddressSanitizer: SEGV /work:119:12 in dtVlerp(float*, float const*, float const*, float)\n(UBSAN variant: runtime error: load of null pointer of type 'const float')",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 9,
+   "crash_files": [
+    "id:000012",
+    "id:000022",
+    "id:000025",
+    "id:000027",
+    "id:000030",
+    "id:000032",
+    "id:000035",
+    "id:000051",
+    "id:000057"
+   ]
+  },
+  {
+   "id": "vuln-7",
+   "title_en": "dtNavMesh::connectIntLinks out-of-bounds read: poly vertex index / neis array out of bounds",
+   "severity": "high",
+   "type": "heap-buffer-overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "Detour/Source/DetourNavMesh.cpp:547 in dtNavMesh::connectIntLinks",
+   "cwe": "CWE-125",
+   "root_cause_en": "connectIntLinks walks poly->vertCount edges per poly and reads poly->neis[j]; the poly vertCount and the verts/neis array lengths are both derived from attacker-controlled header fields (vertCount/polyCount) without cross-validation, so neis[j] or verts[i] reads go out of bounds (UBSAN: index out of bounds; ASAN: heap-buffer-overflow READ at 547:8).",
+   "impact_en": "Heap OOB read that may read heap content adjacent to verts/neis. Impact: process crash (DoS) and potential heap information disclosure (the leaked adjacency/coordinate data can influence subsequent link construction).",
+   "remediation_en": "In connectIntLinks, validate poly->vertCount against tile->header->vertCount and ensure poly->neis/verts indices are within the real array length; constrain verts/polys section lengths within [data, data+dataSize) during parsing.",
+   "exploitation_en": "Attacker controls: polyCount and each poly's vertCount. Steps: 1) craft a valid tile whose poly vertCount exceeds the real verts array; 2) connectIntLinks (called from addTile at line 1020) iterates edges and reads poly->neis[j] out of bounds. Practical impact: DoS plus limited info leak (OOB adjacency data may be linked to other polys).",
+   "trigger_paths": [
+    {
+     "path_name_en": "poly vertCount OOB causes neis/verts OOB read",
+     "poc_hex": "56414e440700000000000000000000000000000000000000010000000300000001000000010000000000000001000000020000000100000001000000000000409a99193f6666663f0000000000000000000000000000f0410000f0410000f0410000a0400000000000000400000000000000803f000000000000000000000000000000000000803f00000000000001000200ffffffffffff00000000000000000000000001007d0000000000000000000000000000000000000000000001000000000200000000000000ffffffffffff000000000000000000000000000000ff00ffffffcdcccc3d00000000cdcccc3dcdcc4c3e00000000cdcc4c3e0000803f00000000",
+     "poc_file": "afl_crashes_r3/id:000013,sig:04,src:000052,time:473,execs:2409,op:quick,pos:166",
+     "terminal_output": "==3111124==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x612000000350 at pc 0x55bc646adbdc bp 0x7ffe16016020 sp 0x7ffe16016018\n    #0 0x55bc646adbdb in dtNavMesh::connectIntLinks(dtMeshTile*) /work:547:8\n    #1 0x55bc646a825e in dtNavMesh::addTile(unsigned char*, int, int, unsigned int, unsigned int*) /work:1020:2\n    #2 0x55bc64690b4d in main /work:25:28\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work:547:8 in dtNavMesh::connectIntLinks(dtMeshTile*)",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 1,
+   "crash_files": [
+    "id:000013"
+   ]
+  },
+  {
+   "id": "vuln-8",
+   "title_en": "dtPoly::getType() null member access: invalid header leaves poly pointer null",
+   "severity": "high",
+   "type": "null-pointer-dereference",
+   "sanitizer": "AddressSanitizer",
+   "location": "Detour/Include/DetourNavMesh.h:187 in dtPoly::getType",
+   "cwe": "CWE-476",
+   "root_cause_en": "The polys pointer produced by addTile is null or OOB due to crafted header fields; getPolyHeight then calls poly->getType() (DetourNavMesh.h:187, reads the areaAndtype member) on a null dtPoly*, dereferencing 0x0+offset (UBSAN: member call on null pointer; ASAN: SEGV near 0x29f).",
+   "impact_en": "Null member access causes SEGV (process crash / DoS). Reliably triggered by crafted header fields.",
+   "remediation_en": "Add null checks for the poly pointer before getPolyHeight/closestPointOnPoly; during parsing ensure the polys pointer is non-null and polyCount matches the actual allocation.",
+   "exploitation_en": "Attacker controls: header polyCount/offMeshConCount etc. Steps: 1) craft a valid tile; 2) make the polys pointer null/OOB; 3) getPolyHeight calls getType() on the null poly and crashes. Practical impact: pure DoS, no RCE potential.",
+   "trigger_paths": [
+    {
+     "path_name_en": "null polys pointer crashes in getPolyHeight → getType()",
+     "poc_hex": "56414e440700000000000000000000000000000000000000010000000300000001000000010000000000000001000000020000000100000001000000000000409a99193f6666663f0000000000000000000000000000f0410000f0410000f0410000a0400000000000000400000000000000803f000000000000000000000000000000000000803f00000000000001000200ffffffffffff0000000000000000000000000100030000000000000000000000000000000000000000000001000000000200000000000000ffffffffffff540000000000000000000000000000ff00ffffffcdcccc3d00000000cdcccc3dcdcc4c3e00000000cdcc4c3e0000803f00000000",
+     "poc_file": "afl_crashes_r3/id:000017,sig:04,src:000052,time:500,execs:2451,op:quick,pos:208",
+     "terminal_output": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==3112182==ERROR: AddressSanitizer: SEGV on unknown address 0x00000000029f (pc 0x55c49b2fe61d bp 0x7ffc00a12f90 sp 0x7ffc00a12f70 T0)\n==3112182==The signal is caused by a READ memory access.\n==3112182==Hint: address points to the zero page.\n    #0 0x55c49b2fe61d in dtPoly::getType() const /work:187:48\n    #1 0x55c49b2f229d in dtNavMesh::getPolyHeight(dtMeshTile const*, dtPoly const*, float const*, float*) const /work:687:12\n    #2 0x55c49b2f3d06 in dtNavMesh::closestPointOnPoly(unsigned int, float const*, float*, bool*) const /work:741:6\n\nSUMMARY: AddressSanitizer: SEGV /work:187:48 in dtPoly::getType() const\n(UBSAN variant: runtime error: member call on null pointer of type 'dtPoly')",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 5,
+   "crash_files": [
+    "id:000017",
+    "id:000018",
+    "id:000019",
+    "id:000039",
+    "id:000042"
+   ]
+  },
+  {
+   "id": "vuln-9",
+   "title_en": "float→unsigned short quantization cast overflow (float-cast-overflow): attacker-controlled geometry makes qfac*minx out of range",
+   "severity": "medium",
+   "type": "float-cast-overflow",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "Detour/Source/DetourNavMesh.cpp:835-840",
+   "cwe": "CWE-681",
+   "root_cause_en": "queryPolygons performs (unsigned short)(qfac * minx) while computing quantized bounds. qfac and minx derive from attacker-controlled header fields (bvQuantFactor/bmin/bmax); when the product exceeds the representable range of unsigned short (e.g. -1.16057e+28), the float→unsigned short conversion is undefined behavior (UBSAN float-cast-overflow).",
+   "impact_en": "Undefined behavior is itself the flaw: it aborts deterministically under UBSAN/-fno-sanitize-recover builds (SIGILL here); on normal production builds the conversion result is indeterminate, producing wrong quantized bounds that can lead to later OOB indexing or wrong geometry decisions — a data-integrity risk.",
+   "remediation_en": "Clamp the float value to [0, 65535] before converting (or use a saturating conversion that checks the range), or rewrite the quantization to clamp before integer math, eliminating float-cast-overflow.",
+   "exploitation_en": "Attacker controls: header float fields bmin/bmax/bvQuantFactor (offsets 72/84/96). Steps: 1) craft a valid tile with bmin or bvQuantFactor set to a huge/small float so qfac*minx ≈ -1.16e28; 2) trigger the queryPolygons path. Practical impact: UB makes quantized bounds indeterminate, corrupting BV-tree traversal indices and leading to later OOB access or wrong pathfinding; stable DoS where UBSAN traps are enabled.",
+   "trigger_paths": [
+    {
+     "path_name_en": "abnormal bmin float overflows (unsigned short)(qfac*minx)",
+     "poc_hex": "56414e440700000000000000000000000000000000000000010000000300000001000000010000000000000001000000020000000100000001000000000000409a99193f6666663f0000000000000000000000000000f0ec0000f0410000f0410000a0400000000000000400000000000000803f000000000000000000000000000000000000803f00000000000001000200ffffffffffff0000000000000000000000000100030000000000000000000000000000000000000000000001000000000200000000000000ffffffffffff000000000000000000000000000000ff00ffffffcdcccc3d00000000cdcccc3dcdcc4c3e00000000cdcc4c3e0000803f00000000",
+     "poc_file": "afl_crashes_r3/id:000010,sig:04,src:000052,time:447,execs:2330,op:quick,pos:87",
+     "terminal_output": "/work:838:29: runtime error: -1.16057e+28 is outside the range of representable values of type 'unsigned short'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work:838:29 in",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 7,
+   "crash_files": [
+    "id:000010",
+    "id:000011",
+    "id:000024",
+    "id:000050",
+    "id:000054",
+    "id:000067",
+    "id:000068"
+   ]
+  },
+  {
+   "id": "vuln-10",
+   "title_en": "Signed integer overflow (links index & neighbour-tile coords): maxLinkCount-1 underflows when maxLinkCount=0x80000000",
+   "severity": "medium",
+   "type": "signed-integer-overflow",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "Detour/Source/DetourNavMesh.cpp:1010/1090/1092",
+   "cwe": "CWE-190",
+   "root_cause_en": "addTile computes header->maxLinkCount-1 with int (lines 1010/1011); when maxLinkCount=0x80000000 (INT_MIN) this performs -2147483648-1, a signed overflow. A second site is the neighbour-tile coordinate switch(side) (lines 1090/1092, nx--/ny--) which underflows when the coordinate is INT_MIN. Both are driven by attacker-controlled header fields (maxLinkCount, x/y/layer coordinates).",
+   "impact_en": "Signed overflow is undefined behavior: stable abort where UBSAN traps; on production builds it corrupts index/size math (the 1010 overflow is exactly the precondition of the links[maxLinkCount-1] OOB write), a data-integrity / memory-corruption risk.",
+   "remediation_en": "Use unsigned arithmetic for maxLinkCount-1 and validate the maxLinkCount range during parsing; sanity-check header coordinate fields (x/y/layer) to avoid the INT_MIN neighbourhood.",
+   "exploitation_en": "Attacker controls: header.maxLinkCount (offset 32) or x/y/layer coordinates (offsets 8/12/16). Steps: 1) set maxLinkCount=0x80000000 to trigger the maxLinkCount-1 signed overflow at 1010/1011 (same source as the vuln-2 OOB write); or set coordinates so nx--/ny-- underflow (1090/1092). Practical impact: DoS under UBSAN builds; on normal builds the overflowed index is used for array access, directly enabling OOB read/write (see vuln-2).",
+   "trigger_paths": [
+    {
+     "path_name_en": "coordinate decrement underflow (case 3 nx--)",
+     "poc_hex": "56414e440700000000000080000000000000020000000000010000000300000001000000010000000000000001000000020000000100000001000000000000409a99193f6663663f0000000000000000000000000000f0410000f0410000f0410000a040000000000000000000feff000000803f000000000000000000000000000000000000803f00000000000001000200ffffffffffff7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7dffff7d7d7d7d00000000000000000001000000010200000000000000ffffffffffff00000000000000000000000000000000ffffffffcdcccc3d00000000cdcccc3dcdcdcdcc4c3e00000000cecc4c3e0000803f0000",
+     "poc_file": "afl_crashes_r3/id:000069,sig:04,src:000069,time:20347,execs:16903,op:havoc,rep:3",
+     "terminal_output": "/work:1090:13: runtime error: signed integer overflow: -2147483648 - 1 cannot be represented in type 'int'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work:1090:13 in",
+     "exit_code": 1
+    },
+    {
+     "path_name_en": "maxLinkCount-1 underflow (case 5 ny-- variant)",
+     "poc_hex": "56414e440700000000000000000000803f00000000000000010000000300000004000000010000000000000001000000000000000100000001000000000000409a99193f666666400000ff0000000000000000000000803f00000000000000000000a0400000000000000000000000000000f0410000f0410000f04100000000000000000000803f00000000000001000200ffffffffffff000000000000000000000000000002fff6000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007000000010000000000000000040100000000000000010000000000000001000000010000fdff",
+     "poc_file": "afl_crashes_r3/id:000062,sig:04,src:000227,time:7366,execs:7984,op:havoc,rep:2",
+     "terminal_output": "/work:1092:19: runtime error: signed integer overflow: -2147483648 - 1 cannot be represented in type 'int'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work:1092:19 in",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 3,
+   "crash_files": [
+    "id:000062",
+    "id:000069",
+    "id:000071"
+   ]
+  },
+  {
+   "id": "vuln-11",
+   "title_en": "dtGetThenAdvanceBufferPointer pointer-arithmetic overflow: unchecked buffer += distanceToAdvance with no dataSize guard",
+   "severity": "medium",
+   "type": "pointer-overflow",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "Detour/Include/DetourCommon.h:519",
+   "cwe": "CWE-466",
+   "root_cause_en": "addTile advances section pointers via dtGetThenAdvanceBufferPointer: buffer += distanceToAdvance, where distanceToAdvance is computed from attacker-controlled header count fields and never compared against dataSize. When the accumulation exceeds the addressable range the pointer arithmetic overflows (UBSAN: addition of unsigned offset overflowed), producing dangling/OOB pointers that precondition the later OOB read/write.",
+   "impact_en": "Undefined behavior is itself the flaw: stable abort under UBSAN builds; on production builds it produces OOB/dangling pointers, the direct precondition of the RC-A2/RC-A3 OOB accesses — the root of the memory-corruption chain.",
+   "remediation_en": "At every dtGetThenAdvanceBufferPointer call site validate distanceToAdvance <= remaining bytes; or introduce a bounds-aware reader carrying a remaining-size state into addTile that rejects advances past the end of data.",
+   "exploitation_en": "Attacker controls: header count fields (the products that form vertsSize/polysSize/linksSize). Steps: 1) craft a valid tile with a huge section size (e.g. bvtreeSize=0x10000); 2) addTile advances buffer and the pointer wraps past the buffer. Practical impact: DoS under UBSAN builds; on production builds the pointer immediately points outside the buffer and every later write (links freelist) and read (baseOffMeshLinks) is out of bounds — the foundation of vuln-2/vuln-3.",
+   "trigger_paths": [
+    {
+     "path_name_en": "huge bvtreeSize wraps the buffer pointer",
+     "poc_hex": "56414e4407000000000000000000000000000000000000df000000000300000001000000010000000000000001000000020000000100e7ff00000000000000409a99193f6666663fe5fb000000000000000000000000f0410000f041000000f0410000a0400000000000000400000000000000803f000000000000000000000000000000000000803f00000000000001000200ffffffffffff0000000000000000000000000000000000000000ffff0000000000001f000000000000007f010003000000000000000000000000000000810000000000000100000003000000000200000000ff006f00000000010000000000000000ff07ffffffcdcccc3d00000000cdcccc3dcdcc4c3e00000000cdcc4c3e0000803f00000000",
+     "poc_file": "afl_crashes_r3/id:000023,sig:04,src:000052,time:526,execs:2507,op:havoc,rep:16",
+     "terminal_output": "/work:519:9: runtime error: addition of unsigned offset to 0x612000000284 overflowed to 0x611ffc7c02a8\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work:519:9 in",
+     "exit_code": 1
+    }
+   ],
+   "crash_count": 1,
+   "crash_files": [
+    "id:000023"
+   ]
+  }
+ ]
+}

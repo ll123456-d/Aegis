@@ -1,0 +1,18 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 854
+PlayResY: 480
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Parent, Arial, 30, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, -1, 0, 0, 0, 100, 100, 0, 0, 3, 3, 0, 2, 10, 10, 10, 1
+Style: Child, Arial, 20, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, 0, -1, 0, 0, 100, 100, 0, 0, 3, 2, 5, 7, 10, 10, 10, 1
+Style: Empty, Arial, 20, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 0, 0, 2, 10, 10, 10, 1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:03.00,NoSuchStyle,,0,0,0,,unknown style ref
+Dialogue: 0,0:00:01.00,0:00:03.00,Parent,,0,0,0,,parent opaque box
+Dialogue: 0,0:00:01.00,0:00:03.00,Child,,0,0,0,,child opaque
+Dialogue: 0,0:00:01.00,0:00:03.00,Empty,,0,0,0,,{\bord(0)}\rNoSuchStyle reset unknown
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\rParent}reset to parent
+Dialogue: 0,0:00:01.00,0:00:03.00,,,0,0,0,,no style field

@@ -1,0 +1,152 @@
+# libvips vips_image_new_from_buffer — AFL++ dictionary
+# Source: Phase 1 source analysis (libvips/foreign/*.c is_a_buffer detection + structural constants)
+
+# ===== QOI (qoiload_buffer, prio 200) =====
+magic_qoi="qoif"
+qoi_op_rgb="\xfe"
+qoi_op_rgba="\xff"
+qoi_op_index="\x00"
+qoi_op_diff="\x40"
+qoi_op_luma="\x80"
+qoi_op_run="\xc0"
+qoi_padding="\x00\x00\x00\x00\x00\x00\x00\x01"
+
+# ===== PNG (pngload_buffer, prio 200) =====
+magic_png="\x89PNG\r\n\x1a\n"
+png_chunk_ihdr="IHDR"
+png_chunk_plte="PLTE"
+png_chunk_trns="tRNS"
+png_chunk_idat="IDAT"
+png_chunk_iend="IEND"
+png_chunk_phys="pHYs"
+png_chunk_text="tEXt"
+png_colortype_gray="\x00"
+png_colortype_rgb="\x02"
+png_colortype_palette="\x03"
+png_colortype_graya="\x04"
+png_colortype_rgba="\x06"
+png_filter_sub="\x01"
+png_filter_up="\x02"
+png_filter_avg="\x03"
+png_filter_paeth="\x04"
+png_interlace_adam7="\x01"
+
+# ===== WebP (webpload_buffer, prio 200) =====
+magic_riff="RIFF"
+magic_webp="WEBP"
+webp_chunk_vp8="VP8 "
+webp_chunk_vp8l="VP8L"
+webp_chunk_vp8x="VP8X"
+webp_chunk_alpha="ALPH"
+webp_chunk_anim="ANIM"
+webp_chunk_anmf="ANMF"
+webp_chunk_exif="EXIF"
+webp_chunk_xmp="XMP "
+
+# ===== PPM/PFM (ppmload_buffer, prio 200) =====
+magic_ppm_p1="P1"
+magic_ppm_p2="P2"
+magic_ppm_p3="P3"
+magic_ppm_p4="P4"
+magic_ppm_p5="P5"
+magic_ppm_p6="P6"
+magic_pfm_f="PF"
+magic_pfm_f1="Pf"
+
+# ===== JPEG (jpegload_buffer, prio 150) =====
+magic_jpeg_soi="\xff\xd8"
+jpeg_eoi="\xff\xd9"
+jpeg_app0="\xff\xe0"
+jpeg_app1_exif="\xff\xe1"
+jpeg_sof0="\xff\xc0"
+jpeg_sof1="\xff\xc1"
+jpeg_sof2="\xff\xc2"
+jpeg_dht="\xff\xc4"
+jpeg_dqt="\xff\xdb"
+jpeg_sos="\xff\xda"
+jpeg_dri="\xff\xdd"
+jpeg_app0_jfif="JFIF\x00"
+jpeg_dc_lum_table="\x00\x00\x01\x05\x01\x01\x01\x01\x01\x01\x00\x00\x00\x00\x00\x00"
+jpeg_ac_lum_table="\x10\x00\x02\x01\x03\x03\x02\x04\x03\x05\x05\x04\x04\x00\x00\x01"
+
+# ===== TIFF (tiffload_buffer, prio 50) =====
+magic_tiff_le="II\x2a\x00"
+magic_tiff_be="MM\x00\x2a"
+tiff_tag_imagewidth="\x01\x00"     # 256
+tiff_tag_imagelength="\x01\x01"    # 257
+tiff_tag_bitspersample="\x02\x01"  # 258
+tiff_tag_compression="\x03\x01"    # 259
+tiff_tag_photometric="\x06\x01"    # 262
+tiff_tag_stripoffsets="\x11\x01"   # 273
+tiff_tag_samplesperpixel="\x15\x01"  # 277
+tiff_tag_rowsperstrip="\x16\x01"   # 278
+tiff_tag_stripbytecounts="\x17\x01"  # 279
+tiff_type_short="\x03\x00"
+tiff_type_long="\x04\x00"
+tiff_type_rational="\x05\x00"
+tiff_compression_none="\x01\x00\x00\x00"
+tiff_compression_deflate="\x08\x00\x00\x00"
+tiff_compression_lzw="\x05\x00\x00\x00"
+tiff_photometric_blackiszero="\x01\x00\x00\x00"
+
+# ===== GIF (gifload_buffer, prio 50) =====
+magic_gif87a="GIF87a"
+magic_gif89a="GIF89a"
+gif_image_sep="\x2c"
+gif_trailer="\x3b"
+gif_ext_graphic_control="\x21\xf9"
+gif_ext_comment="\x21\xfe"
+gif_ext_app="\x21\xff"
+gif_block_term="\x00"
+gif_interlace_flag="\x40"
+
+# ===== SVG / SVGZ (svgload_buffer, prio -5) =====
+svg_open="<svg"
+svg_open_caps="<SVG"
+svg_xml_decl="<?xml"
+svg_doctype="<!DOCTYPE"
+svg_rect="<rect"
+svg_viewbox="viewBox="
+svg_width="width="
+svg_height="height="
+svg_namespace="http://www.w3.org/2000/svg"
+magic_gzip="\x1f\x8b"
+
+# ===== Radiance (radload_buffer, prio -50) =====
+magic_radiance="#?RADIANCE"
+rad_format="FORMAT="
+rad_fmt_rle_rgbe="32-bit_rle_rgbe"
+rad_fmt_rgbe="32-bit_rgbe"
+rad_fmt_xyze="32-bit_xyze"
+rad_res_yx="+Y"
+rad_res_xy="+X"
+rad_res_neg_y="-Y"
+rad_res_neg_x="-X"
+
+# ===== HEIF/AVIF (heifload_buffer, not enabled, reserved) =====
+heif_ftyp="ftyp"
+heif_brand_heic="heic"
+heif_brand_heix="heix"
+heif_brand_avif="avif"
+heif_brand_mif1="mif1"
+heif_brand_msf1="msf1"
+
+# ===== JXL (jxlload_buffer, not enabled, reserved) =====
+magic_jxl_codestream="\xff\x0a"
+jxl_container_sig="JXL \r\n\x87\n"
+
+# ===== JP2K (jp2kload_buffer, not enabled, reserved) =====
+magic_jp2k_soc="\xff\x4f\xff\x51"
+jp2k_sig_box="\x00\x00\x00\x0cjP  \r\n\x87\n"
+jp2k_ftyp="ftypjp2 "
+
+# ===== PDF (pdfium/poppler, not enabled, reserved) =====
+magic_pdf="%PDF-"
+pdf_eof="%%EOF"
+
+# ===== Other potential loaders =====
+magic_bmp="BM"
+magic_ico="\x00\x00\x01\x00"
+magic_fits="SIMPLE  ="
+magic_nifti="\x00\x00\x00\x00nifti"
+magic_analyze="\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"

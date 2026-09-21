@@ -1,0 +1,6 @@
+var s='';
+for(var i=0;i<3000;i++) s+='abcdef';
+s.length;
+var t = s+s+s;
+t.substring(0,10);
+t.indexOf('cdef');

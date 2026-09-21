@@ -1,0 +1,2 @@
+var o = JSON.parse('{"a":[1,2,{"b":{"c":[true,false,null,{"d":"\u0041\uD800\uDC00"}]}}],"e":1e-3}');
+o.a[2].b.c[3].d;

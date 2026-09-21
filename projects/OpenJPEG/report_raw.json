@@ -1,0 +1,186 @@
+{
+ "schema_version": 2,
+ "task_id": "e8020c838fda4ad2",
+ "project": "OpenJPEG 2.5.2",
+ "vulnerabilities": [],
+ "summary_en": "This task fuzzed OpenJPEG 2.5.2 (unpatched, targeting CVE-2024-56827 PPM/PPT heap-buffer-overflow) through the opj_read_header harness (harness.c, also covering opj_set_decode_area/opj_decode/opj_end_decompress) with libFuzzer + ASan + UBSan (80883 coverage counters). After 53 checkpoints / 3135s / 281,025 executions, coverage plateaued at 12,876 edges / 419 corpus units; crashes_found=0 and crash_files=[]. The 13 files in crashes/ are libFuzzer resource artifacts, not memory-safety crashes: 7 oom-* plus 6 slow-unit-* (4 replay as OOM, 2 as an 11-second timeout). All 13 artifacts were replayed in the base-builder container with the locally built ASan+UBSan fuzzer (/task/build/opj_read_header_fuzzer -runs=1 -timeout=10 <file>); this report agent independently reproduced two of them on this host (one OOM, one timeout) with identical output. No AddressSanitizer/UBSan memory-safety report (heap-buffer-overflow, use-after-free, SEGV, runtime error) was produced for any input. Root cause of the OOM artifacts: valid-but-pathological J2K codestreams whose SIZ marker declares huge image dimensions, causing OpenJPEG to allocate multi-GB tile buffers in opj_tcd_init_tile (tcd.c:1171/1203/1244, via opj_tgt_create tgt.c:89 and opj_tcd_code_block_dec_allocate tcd.c:1361). Root cause of the timeouts: tile-packet decoding not finishing within the 10s window (opj_t2_read_packet_header t2.c:1133 / opj_t2_decode_packets t2.c:522). Therefore verified_vulnerabilities=0: the target CVE-2024-56827 PPM/PPT heap-buffer-overflow path was NOT triggered in this run, and no sanitizer-confirmed memory-safety vulnerability exists in the evidence.",
+ "investigation": {
+  "target": {
+   "library": "OpenJPEG",
+   "version": "2.5.2",
+   "target_function": "opj_read_header",
+   "target_cve": "CVE-2024-56827 (PPM/PPT heap-buffer-overflow)",
+   "harness_file": "harness.c",
+   "backend": "libfuzzer",
+   "build": "oss-fuzz-build.sh (clang-22, -fsanitize=fuzzer,address,undefined, 80883 counters)"
+  },
+  "fuzz_stats": {
+   "duration_seconds": 3135,
+   "checkpoints": 53,
+   "total_execs": 281025,
+   "final_cov_edges": 12876,
+   "final_corpus_count": 419,
+   "crashes_found": 0,
+   "crash_files": [],
+   "plateau_detected": true
+  },
+  "root_causes": [
+   {
+    "kind": "out-of-memory",
+    "count": 11,
+    "location": "src/lib/openjp2/tcd.c:1171/1203/1244 opj_tcd_init_tile (opj_tgt_create tgt.c:89, opj_tcd_code_block_dec_allocate tcd.c:1361) <- opj_j2k_read_tile_header j2k.c:9825 <- opj_j2k_decode_tiles j2k.c:11727 <- opj_j2k_decode <- harness.c:200",
+    "verdict_en": "Benign (environment limit): OpenJPEG performs a real allocation proportional to the SIZ-declared huge image dimensions, exceeding the libFuzzer rss_limit_mb=2048MB soft limit and being flagged as OOM; no out-of-bounds access, no sanitizer memory-safety evidence."
+   },
+   {
+    "kind": "timeout",
+    "count": 2,
+    "location": "src/lib/openjp2/t2.c:1133 opj_t2_read_packet_header / t2.c:522 opj_t2_decode_packets <- opj_tcd_t2_decode tcd.c:2024 <- opj_tcd_decode_tile tcd.c:1713 <- opj_j2k_decode_tile j2k.c:9890 <- harness.c:200",
+    "verdict_en": "Benign (environment limit): tile-packet decoding does not finish within the 10s timeout window; no out-of-bounds access, no sanitizer memory-safety evidence."
+   }
+  ],
+  "artifacts": [
+   {
+    "crash_file": "crashes/oom-030bae6f950daaaa593e5df3b2e588f3be032a7d",
+    "poc_hex": "ff4fff51002900000000100000323200000000000000001b00001000005f100000000000000000000001070101ff52000c00000001000003030001ff5c0005000000ff90000a0000000000000001ff93ffd9",
+    "poc_bytes": 82,
+    "sha1": "oom-030bae6f950daaaa593e5df3b2e588f3be032a7d",
+    "classification": "OOM",
+    "rss_mb": 2846,
+    "location": "opj_tcd_init_tile (tcd.c:1171/1203/1244, opj_tgt_create tgt.c:89, opj_tcd_code_block_dec_allocate tcd.c:1361)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2846MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/oom-07abcbfcd7e58d258d5b43e54cd212bf9ccef664",
+    "poc_hex": "ff4fff5100290000fff90081000000810000000000000000400000810000008100000000000000000001070101ff52000c00000001000003030001ff5c000400ffff90000a0000000000000000ff93ffffffffffff0700000000000f6968647204002d8100000081ffffffffffffffffffffffffffffffffffffffffffffffffffefffffffffffffffffff01000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111116969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969696969691111111111111111111111111111111111111103030001ff5c00040000ff90000a0000000000000e93ffff0290000a00010000000e0002ff93ff90000a0000000060000eff5c00fd00000000008000040000ff90000a0000000000ff01022c93ff90000a0001000000000102d9ff93ffd9",
+    "poc_bytes": 374,
+    "sha1": "oom-07abcbfcd7e58d258d5b43e54cd212bf9ccef664",
+    "classification": "OOM",
+    "rss_mb": 2966,
+    "location": "opj_tcd_init_tile (tcd.c:1171/1203/1244)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2966MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/oom-b55dff745b742fd847a7974c02e1aaa3c3780385",
+    "poc_hex": "ff4fff510029000026040081000000810000000000000000400000810000008100000000000000000001070101ff52000c00000001000003030001ff5c00040000ff90000a0000000000000000ff93ffffffffffffffff0000000000000b5affffffffff0affffffffff0900000000000000ffffffffffffffffffffffffffffffffffffffffff9cffffffffffffffffffffffffffffffffffffffffffffffffff03030001ff5c00fd000000000000000400009000ff0a0000000000ffd9",
+    "poc_bytes": 190,
+    "sha1": "oom-b55dff745b742fd847a7974c02e1aaa3c3780385",
+    "classification": "OOM",
+    "rss_mb": 2833,
+    "location": "opj_tcd_init_tile (tcd.c:1171/1203/1244)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2833MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/oom-b6333af533e1adb622a749c02528cb09fba5cfb9",
+    "poc_hex": "ff4fff510029000000040000010001040000000000000000004100000c00004100000000000000000001070a01ff52000c00000001002003010001ff5c0005000000ff90000a00000000001e0001ff9300000000000000000000000000000000ff90000a00010000001e0001ff9300000020000000000000000000000004ffff90000a000000000000000190000a000f000000400001ff930000000000000000004000000000ffd9",
+    "poc_bytes": 168,
+    "sha1": "oom-b6333af533e1adb622a749c02528cb09fba5cfb9",
+    "classification": "OOM",
+    "rss_mb": 2749,
+    "location": "opj_tcd_init_tile (tcd.c:1171/1203/1244)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2749MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/oom-ba5fafed87ca772e3881873ee04a17fc0ee42c88",
+    "poc_hex": "ff4fff51002900000000007970000000000000000000000c6a5020000166748100000000000000000001070101ff52000c00000301000003010000ff5c0005000000ff90000a0000000000000000ff9362706363ffd9",
+    "poc_bytes": 86,
+    "sha1": "oom-ba5fafed87ca772e3881873ee04a17fc0ee42c88",
+    "classification": "OOM",
+    "rss_mb": 2698,
+    "location": "opj_tcd_init_tile (tcd.c:1171/1203/1244)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2698MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/oom-d2092f3f6baba9e3f3328856f5ee66a481796ab0",
+    "poc_hex": "ff4fff510029000000001000ff4fff510000000000000000000010006100100000000000000000000001070111ff52000c00000001000003030001ff5c0005000000ff90000a0000000000000001ff93ffd9",
+    "poc_bytes": 82,
+    "sha1": "oom-d2092f3f6baba9e3f3328856f5ee66a481796ab0",
+    "classification": "OOM",
+    "rss_mb": 2921,
+    "location": "opj_tcd_init_tile (tcd.c:1171/1203/1244)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2921MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/oom-f71a7cafcba21d23d6ba577f2873f92f259bb069",
+    "poc_hex": "ff4fff5100290000000000813c0081000000000000000000ffff7c8ff9218eb100000000000000000001070125ff52000c00000001000303000001ff5c0005000000ff90000a0000000000000001ff93fffffffc00000000000000000000000000000000000001000400000000000000d7d9",
+    "poc_bytes": 114,
+    "sha1": "oom-f71a7cafcba21d23d6ba577f2873f92f259bb069",
+    "classification": "OOM",
+    "rss_mb": 2228,
+    "location": "opj_tcd_init_tile (tcd.c:1171/1203/1244); at cp47 the fuzz record used 8701MB > limit 8192MB",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2228MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/slow-unit-4d133f3e4773b981079527f545c8b2097b36cb94",
+    "poc_hex": "ff4fff510029000000000081810000000000000000000000000000810079008100000000000000000001070101ff52000c0000ffff000003030001ff5c0005000000ff90000a0000000000000001ff930000000000ff0000fffffe740000000000000000008100790081000000000000000000010081000081000000000000000003030001ff5c0005000000ff90000a00000090ffd9",
+    "poc_bytes": 150,
+    "sha1": "4d133f3e4773b981079527f545c8b2097b36cb94",
+    "classification": "TIMEOUT",
+    "rss_mb": null,
+    "location": "opj_t2_read_packet_header (t2.c:1133) <- opj_t2_skip_packet <- opj_t2_decode_packets (t2.c:522)",
+    "result_en": "libFuzzer reported timeout after 11 seconds (10s timeout window); execution stalled in tile-packet decoding (opj_t2_read_packet_header / opj_t2_decode_packets). No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/slow-unit-5234ce81b4b70bd445b1bcdbaf2cd19e2c3fcc30",
+    "poc_hex": "ff4fff5100290000003b0081000000810000000a000000001c0000810000008100000000000000000001070101ff52000c00000003000101000300ff5c0005000000ff90000a0000000000000000ff93ff4fff51002900000000ff4fff5100290000810000003081ff5f00000000000000000000009191919191919191919191919191919191919191919191919191919191919100019191919191919180fd000000000081000000860000008100000000000000000001070101ff52000c00000003000101000300ff5c0005000000ff90000a0000000000000000000000000081fffffffffffffff7ffffffffffffffffffffff000000810000000000010100ff520c0000000100000303000e030003030001ff0000005cffd90005000000ff55ff5e000000000000ff90000a00ff93ff0000000000d9000001ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0083838383838383838383838383838383878383838383830383838383838383838383838383830000eaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaea0000000000ffffffffffffffffffffffffffffffffffffffffffffffff93ffd9",
+    "poc_bytes": 491,
+    "sha1": "5234ce81b4b70bd445b1bcdbaf2cd19e2c3fcc30",
+    "classification": "OOM",
+    "rss_mb": 2717,
+    "location": "opj_tcd_init_tile (SIZ dimension inflation)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2717MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/slow-unit-5ecfacb221ec0f2cab5acde999974484702318a1",
+    "poc_hex": "ff4fff5100290000003b0081000000810000000a000000001c0000810000008100000000000000000001070101ff52000c00000003000101000300ff5c0005000000ff90000a0000000000000000ff93ff4fff51002900000000ff4fff5100290000810000003081ff5f00000000000000000000009191919191919191919191919191919191919191919191919191919191919191919191919191919180fd000000000081000000860000008100000000000000000001070101ff52000c00000003000101000300ff5c0005000000ff90000a0000000000000000000000000081fffffffffffffff7ffffffffffffffffffffff000000810000000000010100ff520c0000000100000303000e030003030001ff0000005cffd90005000000ff55ff5e000000000000ff90000a00ff93ff0000000000d9000001ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0083838383838383838383838383838383838383838383830383838383838383838383838383830000eaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaea0000000000ffffffffffffffffffffffffffffffffffffffffffffffff93ffd9",
+    "poc_bytes": 491,
+    "sha1": "5ecfacb221ec0f2cab5acde999974484702318a1",
+    "classification": "OOM",
+    "rss_mb": 2902,
+    "location": "opj_tcd_init_tile (SIZ dimension inflation)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2902MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/slow-unit-627c85dfc4cf86df300476be6ca3f268016a787d",
+    "poc_hex": "ff4fff51002f00000000008100eb008100000000000000000000006a5020208100000000000000000003070101070101070101ff52000c0000007a010303030001ff5c0005000000ff90000a0000000000000001ff93000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122962425262728292a2b2c2d2e2f3031323334351e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838405868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d56e6f707172737475767778797a010000647b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c63738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d0f101112131415161718191a1b1c1d1e1f212022232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b0000000c6a5020200d0a870a00000014667479706a913220000000006a7032200000000c7ab6827a7a646174610000002d5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c16a70326800000016690000100000007a6a703263ff4fff5100290000000063ff4fff510029000000000081000000810000c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebeced810000008100000000000000eeeff00000000000000000000000000000000000000000000000000000000000ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000f1f20000000000000000000000810000008100000000000000000001070101ff52000c00000001000031a60081000000000000000000810000008100000000000000000001070101ff000000000e0300ff00000000000e0000000e0103ff",
+    "poc_bytes": 958,
+    "sha1": "627c85dfc4cf86df300476be6ca3f268016a787d",
+    "classification": "OOM",
+    "rss_mb": 2563,
+    "location": "opj_tcd_init_tile (SIZ dimension inflation)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2563MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/slow-unit-671b2e4aa6b5703c1fc55d82e6aa5d3dca2e9552",
+    "poc_hex": "ff4fff51002900000000008100a981000000000000000000000000810079008100000000000000000001070101ff52000c0000ffff000003030001ff5c0005000000ff90000a0000000000000001ff930000000081000081000000000000000000008100790081000000000000000000010081000081000000000000000003030001ff5c0005000000ff90000a00000090ffd9",
+    "poc_bytes": 147,
+    "sha1": "671b2e4aa6b5703c1fc55d82e6aa5d3dca2e9552",
+    "classification": "TIMEOUT",
+    "rss_mb": null,
+    "location": "opj_t2_decode_packets (t2.c:485) <- opj_tcd_t2_decode (tcd.c:2024)",
+    "result_en": "libFuzzer reported timeout after 11 seconds (10s timeout window); execution stalled in tile-packet decoding (opj_t2_read_packet_header / opj_t2_decode_packets). No ASAN/UBSAN memory-safety report."
+   },
+   {
+    "crash_file": "crashes/slow-unit-9c5d0577b2b90970aacbfd954f69303240ec373c",
+    "poc_hex": "ff4fff5100290000003b0081000000810000000a000000001c0000810000008100000000000000000001070101ff52000c00000003000101000300ff5c0005000000ff90000a0000000000000000ff93ff4fff51002900000000ff4fff5100290000810000003081ff5f00000000000000000000009191919191919191919191919191919191919191919191919191919191919100019191919191919180fd000000000081000000860000008100000000000000000001070101ff52000c00000003000101000300ff5c0005000000ff90000a0000000000000000000000000081fffffffffffffff7ffffffffffffffffffffff000000810000000000010100ff520c0000000100000303000e030003030001ff0000005cffd90005000000ff55ff5e000000000000ff90000a00ff93ff0000000000d9000001ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0083838383838383838383838383838383838383838383830383838383838383838383838383830000eaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaea0000000000ffffffffffffffffffffffffffffffffffffffffffffffff93ffd9",
+    "poc_bytes": 491,
+    "sha1": "9c5d0577b2b90970aacbfd954f69303240ec373c",
+    "classification": "OOM",
+    "rss_mb": 2891,
+    "location": "opj_tcd_init_tile (SIZ dimension inflation)",
+    "result_en": "libFuzzer reported out-of-memory (RSS ~2891MB, over the 2048MB limit); the allocation stack is opj_tcd_init_tile performing a real allocation for the huge SIZ-declared image dimensions. No ASAN/UBSAN memory-safety report."
+   }
+  ],
+  "replay_evidence": {
+   "command": "cd <task_dir> && timeout 90 docker run --rm -v <task_dir>:/task gcr.io/oss-fuzz-base/base-builder:latest env ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:symbolize=1 /task/build/opj_read_header_fuzzer -runs=1 -timeout=10 /task/crashes/<file>",
+   "oom_replay_output": "INFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 2980124165\nINFO: Loaded 1 modules   (80883 inline 8-bit counters): 80883 [0x555555fa7e70, 0x555555fbba63),\nINFO: Loaded 1 PC tables (80883 PCs): 80883 [0x555555fbba68,0x5555560f7998),\n./build/opj_read_header_fuzzer: Running 1 inputs 1 time(s) each.\nRunning: crashes/oom-030bae6f950daaaa593e5df3b2e588f3be032a7d\n==390983== ERROR: libFuzzer: out-of-memory (used: 2984Mb; limit: 2048Mb)\n   To change the out-of-memory limit use -rss_limit_mb=<N>\n\nLive Heap Allocations: 2379079180 bytes in 6115114 chunks; quarantined: 9280 bytes in 9 chunks; 32967 other chunks; total chunks: 6148090; showing top 95% (at most 8 unique contexts)\n1467555840 byte(s) (61%) in 6114816 allocation(s)\n    #0 0x555555a4a979 in calloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:74:3\n    #1 0x555555be214e in opj_tcd_code_block_dec_allocate /src/openjpeg/src/lib/openjp2/tcd.c:1361:48\n    #2 0x555555be214e in opj_tcd_init_tile /src/openjpeg/src/lib/openjp2/tcd.c:1244:35\n    #3 0x555555ae3457 in opj_j2k_read_tile_header /src/openjpeg/src/lib/openjp2/j2k.c:9825:11\n    #4 0x555555b467f2 in opj_j2k_decode_tiles /src/openjpeg/src/lib/openjp2/j2k.c:11727:19\n    #5 0x555555ad75e5 in opj_j2k_exec /src/openjpeg/src/lib/openjp2/j2k.c:9034:33\n    #6 0x555555b009e6 in opj_j2k_decode /src/openjpeg/src/lib/openjp2/j2k.c:12047:11\n    #7 0x555555a8ed1d in LLVMFuzzerTestOneInput /src/task/harness.c:200:9\n492830720 byte(s) (20%) in 47 allocation(s)\n    #0 0x555555a4a7b4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x555555be04b3 in opj_tcd_init_tile /src/openjpeg/src/lib/openjp2/tcd.c:1171:60\n    #2 0x555555ae3457 in opj_j2k_read_tile_header /src/openjpeg/src/lib/openjp2/j2k.c:9825:11\n    #3 0x555555b467f2 in opj_j2k_decode_tiles /src/openjpeg/src/lib/openjp2/j2k.c:11727:19\n197137176 byte(s) (8%) in 47 allocation(s)\n    #0 0x555555a4a979 in calloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:74:3\n    #1 0x555555c18a0f in opj_tgt_create /src/openjpeg/src/lib/openjp2/tgt.c:89:37\n    #2 0x555555be0667 in opj_tcd_init_tile /src/openjpeg/src/lib/openjp2/tcd.c:1203:56\n    #3 0x555555ae3457 in opj_j2k_read_tile_header /src/openjpeg/src/lib/openjp2/j2k.c:9825:11\n    #4 0x555555b467f2 in opj_j2k_decode_tiles /src/openjpeg/src/lib/openjp2/j2k.c:11727:19\nSUMMARY: libFuzzer: out-of-memory",
+   "timeout_replay_output": "INFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 2991618216\nINFO: Loaded 1 modules   (80883 inline 8-bit counters): 80883 [0x555555fa7e70, 0x555555fbba63),\nINFO: Loaded 1 PC tables (80883 PCs): 80883 [0x555555fbba68,0x5555560f7998),\n./build/opj_read_header_fuzzer: Running 1 inputs 1 time(s) each.\nRunning: crashes/slow-unit-4d133f3e4773b981079527f545c8b2097b36cb94\nALARM: working on the last Unit for 11 seconds\n       and the timeout value is 10 (use -timeout=N to change)\n==391231== ERROR: libFuzzer: timeout after 11 seconds\n    #0 0x555555a55e81 in __sanitizer_print_stack_trace /src/llvm-project/compiler-rt/lib/asan/asan_stack.cpp:87:3\n    #7 0x555555ddc8a9 in opj_t2_read_packet_header /src/openjpeg/src/lib/openjp2/t2.c:1133:13\n    #8 0x555555dd3bd0 in opj_t2_skip_packet /src/openjpeg/src/lib/openjp2/t2.c:1024:11\n    #9 0x555555dd3bd0 in opj_t2_decode_packets /src/openjpeg/src/lib/openjp2/t2.c:522:23\n    #10 0x555555c00d14 in opj_tcd_t2_decode /src/openjpeg/src/lib/openjp2/tcd.c:2024:11\n    #11 0x555555c00d14 in opj_tcd_decode_tile /src/openjpeg/src/lib/openjp2/tcd.c:1713:11\n    #12 0x555555ae8d6b in opj_j2k_decode_tile /src/openjpeg/src/lib/openjp2/j2k.c:9890:11\n    #13 0x555555b46843 in opj_j2k_decode_tiles /src/openjpeg/src/lib/openjp2/j2k.c:11744:15\n    #14 0x555555ad75e5 in opj_j2k_exec /src/openjpeg/src/lib/openjp2/j2k.c:9034:33\n    #15 0x555555b009e6 in opj_j2k_decode /src/openjpeg/src/lib/openjp2/j2k.c:12047:11\n    #16 0x555555a8ed1d in LLVMFuzzerTestOneInput /src/task/harness.c:200:9\nSUMMARY: libFuzzer: timeout",
+   "exit_codes": "OOM artifact: libFuzzer judges out-of-memory (exit 71); timeout artifact: libFuzzer judges timeout (exit 70)"
+  },
+  "reproducer": {
+   "build_en": "Requires the OpenJPEG 2.5.2 source and clang. Minimal build (ASan+UBSan+libFuzzer): first build the static libopenjp2.a via CMake (BUILD_CODEC=OFF to skip third-party codecs), then compile the harness: clang -fsanitize=fuzzer,address,undefined -std=c99 -I<src>/src/lib/openjp2 -I<build>/src/lib/openjp2 harness.c <build>/bin/libopenjp2.a -o opj_read_header_fuzzer -lm -lpthread -lz. Alternatively use OSS-Fuzz's build_google_oss_fuzzers.sh (needs SRC/OUT/LIB_FUZZING_ENGINE env).",
+   "run_en": "Reconstruct any artifact's poc_hex from this report into a file with xxd -r -p, then: ./opj_read_header_fuzzer -runs=1 -timeout=10 poc.bin. OOM artifacts print 'ERROR: libFuzzer: out-of-memory'; timeout artifacts print 'ERROR: libFuzzer: timeout after 11 seconds'; neither produces an ASAN/UBSAN memory-safety report.",
+   "example_command": "printf 'ff4fff51002900000000100000323200000000000000001b00001000005f100000000000000000000001070101ff52000c00000001000003030001ff5c0005000000ff90000a0000000000000001ff93ffd9' | xxd -r -p > poc_oom.bin && ./opj_read_header_fuzzer -runs=1 -timeout=10 poc_oom.bin"
+  },
+  "conclusion_en": "No confirmed vulnerability. The conclusion rests entirely on sanitizer facts: the whole fuzzing run (281,025 executions) had crashes_found=0; all 13 artifacts replay as OOM/timeout with no ASAN/UBSAN memory-safety report; the target CVE-2024-56827 PPM/PPT heap-buffer-overflow path was not triggered. Both OOM and timeout are normal resource behavior of OpenJPEG on huge-dimension / complex-tile inputs and count as environment limits (libFuzzer rss_limit_mb / timeout window), not memory-safety vulnerabilities."
+ }
+}

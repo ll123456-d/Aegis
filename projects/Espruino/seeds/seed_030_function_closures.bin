@@ -1,0 +1,10 @@
+function outer(x){ var y=1; return function(z){ return x+y+z; }; }
+var f = outer(10); f(5);
+var add=(x,y)=>x+y; var sq=x=>x*x; add(2,3)+sq(4);
+(function(){ var iife=1; })();
+function fact(n){ return n<=1?1:n*fact(n-1); } fact(8);
+function args(){ return arguments.length + arguments[0]; } args(5,6,7);
+var obj={base:2, m:function(x){return this.base+x;}}; obj.m(8);
+function def(a,b){ b = (b===undefined)?3:b; return a+b; } def(1);
+function rec(n){ return n?rec(n-1)+1:0; } rec(50);
+var cb = function(f){ return f(3); }; cb(function(z){return z*2;});

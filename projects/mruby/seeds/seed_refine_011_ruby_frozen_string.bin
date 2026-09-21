@@ -1,0 +1,7 @@
+# frozen_string_literal: true
+s = "abc"
+s << "d"
+t = s.upcase
+p t
+t2 = "x" * 100
+p t2

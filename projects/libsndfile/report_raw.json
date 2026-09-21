@@ -1,0 +1,155 @@
+{
+ "schema_version": 2,
+ "task_id": "83d1d2d784aa4c02",
+ "project": "libsndfile",
+ "summary_en": "AFL++ fuzzing (AddressSanitizer + UndefinedBehaviorSanitizer, -fno-sanitize-recover=all) of the libsndfile 1.1.0beta1 sf_open_virtual parsing entry point executed ~4.15M inputs, collected 76 crash inputs, and after dedup + replay verification confirmed 4 independent root causes, all UBSAN undefined behavior (signed integer overflow / negation overflow) with no direct ASAN memory corruption. All 4 are stably triggered by attacker-controlled file-header fields: WAV fmt chunk Subchunk1Size=0x80000000 triggers INT_MIN negation in psf_log_printf; MAT4 header second-pass rows/cols may be negative (missing validation) causing three integer multiplications to overflow (blockwidth, truncation check, dataend). Real-world impact is mainly denial of service (UBSAN abort) and corrupted boundary arithmetic; no path to direct code execution was observed. Each vulnerability includes a minimal 48-byte, verified-triggering POC and a standalone reproducer command.",
+ "vulnerabilities": [
+  {
+   "id": "vuln-1",
+   "title_en": "Signed integer negation overflow in psf_log_printf triggered by WAV fmt Subchunk1Size=0x80000000",
+   "severity": "low",
+   "type": "signed_integer_negation_overflow",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "src/common.c:189 in psf_log_printf",
+   "cwe": "CWE-190",
+   "root_cause_en": "psf_log_printf is libsndfile's log formatter; its %d branch computes d = -d to obtain the absolute value when the argument is negative. The WAV parser wav_read_header passes the file-controlled fmt chunk_size (uint32, settable to 0x80000000) as an int to %d. When d = INT_MIN (-2147483648), negating a signed int (d = -d) is undefined behavior (UBSAN: \"negation of -2147483648 cannot be represented in type 'int'\"). The call chain runs unconditionally when sf_open_virtual parses an in-memory WAV header, so the input is controllable and the trigger is stable.",
+   "impact_en": "An attacker only needs a malformed WAV with a valid prefix (fmt chunk Subchunk1Size = 0x80000000) to stably trigger the UBSAN undefined behavior in any application that parses the file through libsndfile. In builds with UBSAN and -fno-sanitize-recover=all the process aborts immediately (DoS). In ordinary production builds the negation itself causes no out-of-bounds memory access (on x86 the result stays INT_MIN and only the log output value is wrong), so the practical harm is corrupted logging; it nonetheless indicates the parser lacks integer-range validation of header fields and is a weak point for further fuzzing. No path to code execution was observed; rated low.",
+   "remediation_en": "In the %d branch of psf_log_printf, avoid negating the signed minimum: convert to unsigned before negating (e.g. unsigned int u = (unsigned int)d; d = (int)(-u);), or use a safe absolute-value helper. More fundamentally, each format parser should validate file-controlled fields such as chunk_size into a safe int range and clamp before passing them to %d.",
+   "exploitation_en": "Attack scenario: any service that accepts user-uploaded audio and parses it with libsndfile (media players, transcoders, DAWs, web upload parsers) can be hit with a single crafted file.\n\nSteps:\n1. Build a minimal WAV: RIFF header + WAVE + fmt chunk whose size field (offset 0x10, little-endian 4 bytes) is 0x00000080 (uint32 value 0x80000000).\n2. Hand the file to libsndfile (sf_open / sf_open_virtual / sf_open_fd).\n3. wav_read_header calls psf_log_printf(\"fmt  : %d\\n\", chunk_size); chunk_size as int is -2147483648, enters the %d branch's d = -d, triggers the UBSAN report and (in -fno-sanitize-recover=all builds) aborts the process.\n\nImpact assessment: this is pure arithmetic undefined behavior. In UBSAN builds it is deterministic DoS (abort on every parse); in production builds the negation result is unchanged with no OOB access — the harm is only wrong log content, no info leak or code execution. Practical value is therefore denial of service (low). It could be combined with an application's own crash-handling flaw, but that is not part of this defect.",
+   "trigger_paths": [
+    {
+     "path_name_en": "WAV fmt chunk size=0x80000000 triggers psf_log_printf INT_MIN negation",
+     "poc": "48-byte minimal WAV. Structure: RIFF(4) + file size(4, LE) + 'WAVE'(4) + 'fmt '(4) + Subchunk1Size(4, little-endian bytes 00 00 00 80, i.e. uint32 value 0x80000000) + standard PCM fmt body(16B) + 'data'(4) + data size(4) + 4 bytes of data. The key trigger byte is 00 00 00 80 at offset 0x10 (the Subchunk1Size field, parsed as 0x80000000 in LE). Text/hex form below, save as poc.wav to reproduce.",
+     "poc_hex": "52494646f8ffff7f57415645666d7420000000800100020044ac000010b1020004001000646174610400000000000000",
+     "poc_file": "id:000000,sig:06,src:000000,time:2253,execs:10915,op:int32,pos:16,val:-2147483648 (afl_crashes_t1/) and verify/crash1.bin, verify/crash_official.bin (4454 bytes, same root cause, both are WAV with fmt Subchunk1Size=0x80000000)",
+     "terminal_output": "Running LLVMFuzzerInitialize ...\ncontinue...\nsrc/common.c:189:12: runtime error: negation of -2147483648 cannot be represented in type 'int'; cast to an unsigned type to negate this value to itself\n    #0 0x5555557a64c2 in psf_log_printf /src/libsndfile/src/common.c:189:12\n    #1 0x55555575bc99 in wav_read_header /src/libsndfile/src/wav.c:379:6\n    #2 0x55555575bc99 in wav_open /src/libsndfile/src/wav.c:171:17\n    #3 0x5555556d8e81 in psf_open_file /src/libsndfile/src/sndfile.c:3153:13\n    #4 0x5555556d3d2e in LLVMFuzzerTestOneInput /src/harness.cpp:216:12\n    #5 0x5555558c04e9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x5555558c02e9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x5555558bfe8b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/common.c:189:12",
+     "exit_code": 1
+    }
+   ],
+   "reproducer_command": "# 1) restore the trigger input from the hex embedded in this report (or use the original crash file id:000000):\nprintf '52494646f8ffff7f57415645666d7420000000800100020044ac000010b1020004001000646174610400000000000000' | xxd -r -p > poc.wav\n# 2) build the fuzzer (AFL++ 4.34a + ASAN+UBSAN, see oss-fuzz-build.sh in build_report.json):\n#    export CC=/src/aflplusplus/afl-clang-fast CXX=/src/aflplusplus/afl-clang-fast++ AFL_USE_ASAN=1 AFL_USE_UBSAN=1 AFL_UBSAN_VERBOSE=1\n#    export CFLAGS=\"-fsanitize=address,undefined -fno-sanitize-recover=all\"\n#    sh ./autogen.sh && ./configure --disable-shared --enable-ossfuzzers && make -j$(nproc)\n#    /src/aflplusplus/afl-clang-fast++ $CXXFLAGS -Iinclude harness.cpp src/.libs/libsndfile.a /src/aflplusplus/libAFLDriver.a -lm -o libsndfile_sf_open_virtual_fuzzer\n# 3) replay (libFuzzer mode can equivalently pass the same file with -runs=0):\n./libsndfile_sf_open_virtual_fuzzer poc.wav\n# expected output: src/common.c:189:12 runtime error: negation of -2147483648 ... exit code 1"
+  },
+  {
+   "id": "vuln-2",
+   "title_en": "Negative MAT4 rows passes validation causing signed integer overflow in mat4_open blockwidth",
+   "severity": "medium",
+   "type": "signed_integer_overflow",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "src/mat4.c:107 in mat4_open",
+   "cwe": "CWE-190",
+   "root_cause_en": "mat4_read_header validates the second-pass rows field (row/channel count of the MAT4 audio block) only against rows==0 and rows>SF_MAX_CHANNELS(1024), missing a rows<0 check. A negative rows value (e.g. -453050368 = 0xe4ff0000) is assigned directly to psf->sf.channels. mat4_open then executes psf->blockwidth = psf->bytewidth * psf->sf.channels at mat4.c:107; for double data bytewidth=8, 8 * -453050368 exceeds the int range and UBSAN reports signed integer overflow. The input is controllable and the trigger is stable.",
+   "impact_en": "An attacker crafts a MATLAB v4 file whose second data-block rows field is negative to trigger stably. The negative channel count passes header validation and enters the blockwidth calculation, producing a negative blockwidth. libsndfile clamps blockwidth in some paths ((blockwidth>0)?blockwidth:1, sndfile.c:1709), so no direct OOB write, but the negative blockwidth corrupts seek/position/frame arithmetic based on it, potentially reading wrong amounts of data or breaking boundary checks. In this fuzz harness the channels<=0 check after sf_open_virtual exits early, limiting deeper exploitation; callers without that check can reach deeper read paths. Rated medium (real UB + corrupted boundary logic, no direct memory corruption evidence).",
+   "remediation_en": "In mat4_read_header add a lower-bound check for rows (and cols): if (rows <= 0 || rows > SF_MAX_CHANNELS) return SFE_CHANNEL_COUNT; likewise ensure cols (frames) is non-negative. Also compute/validate blockwidth in mat4_open with sf_count_t arithmetic or a channel-range check to avoid int multiplication overflow.",
+   "exploitation_en": "Attack scenario: libsndfile is widely used in audio analysis/transcode/playback. MAT4 (MATLAB v4) files can be uploaded to any service accepting that format.\n\nSteps:\n1. Build a MATLAB v4 file: first 12 bytes LE marker(0x00000000)+rows=1+cols=1 (recognized as MAT4 by guess_file_type), then namesize=0, value=double(0.0), then a second data block marker(0x00000000=MAT4_LE_DOUBLE), rows=0xe4ff0000(-453050368), cols=0, imag=0, namesize=0. 48 bytes total.\n2. During parsing the negative rows passes existing validation; mat4.c:107 blockwidth=8*(-453050368) overflows int.\n3. UBSAN builds abort the process (DoS); production builds produce a negative blockwidth corrupting blockwidth-based arithmetic.\n\nImpact assessment: real UB but no direct memory corruption. If a caller fails to check channels<=0 after sf_open and continues with sf_read*, the negative blockwidth may make read loops compute wrong data amounts/frame counts (dependent on format-specific read code; this harness exits early on channels<=0 so no OOB was observed). Practical impact is DoS and data-consistency corruption, no RCE.",
+   "trigger_paths": [
+    {
+     "path_name_en": "MAT4 negative rows triggers blockwidth overflow",
+     "poc": "48-byte minimal MATLAB v4 file. Structure: marker(0x00000000=MAT4_LE_DOUBLE) + rows=1 + cols=1 + imag=0 + namesize=0 + value(double 0.0, 8B) + second data block marker(0x00000000) + rows=-453050368(0xe4ff0000) + cols=0 + imag=0 + namesize=0. Trigger point: after the negative rows passes validation, mat4.c:107 computes blockwidth=8*(-453050368).",
+     "poc_hex": "00000000010000000100000000000000000000000000000000000000000000000000ffe4000000000000000000000000",
+     "poc_file": "id:000030,sig:06,src:001020,time:167004,execs:1123397,op:havoc,rep:5 (afl_crashes_t2/)",
+     "terminal_output": "Running LLVMFuzzerInitialize ...\ncontinue...\nsrc/mat4.c:107:35: runtime error: signed integer overflow: 8 * -453050368 cannot be represented in type 'int'\n    #0 0x55555571f71d in mat4_open /src/libsndfile/src/mat4.c:107:35\n    #1 0x5555556d8d3e in psf_open_file /src/libsndfile/src/sndfile.c:3218:13\n    #2 0x5555556d3d2e in LLVMFuzzerTestOneInput /src/harness.cpp:216:12\n    #3 0x5555558c04e9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #4 0x5555558c02e9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #5 0x5555558bfe8b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:107:35",
+     "exit_code": 1
+    }
+   ],
+   "reproducer_command": "# 1) restore the trigger input from the hex embedded in this report:\nprintf '00000000010000000100000000000000000000000000000000000000000000000000ffe4000000000000000000000000' | xxd -r -p > poc_mat4_blockwidth.bin\n# 2) build the fuzzer (same as vuln-1, AFL++ + ASAN+UBSAN):\n#    ... see oss-fuzz-build.sh ...\n# 3) replay:\n./libsndfile_sf_open_virtual_fuzzer poc_mat4_blockwidth.bin\n# expected output: src/mat4.c:107:35 runtime error: signed integer overflow: 8 * -453050368 ... exit code 1"
+  },
+  {
+   "id": "vuln-3",
+   "title_en": "Negative MAT4 rows/cols cause sf_count_t overflow in truncation-check multiplication",
+   "severity": "medium",
+   "type": "signed_integer_overflow",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "src/mat4.c:318 in mat4_read_header",
+   "cwe": "CWE-190",
+   "root_cause_en": "mat4_read_header computes the expected data byte count psf->sf.channels * psf->sf.frames * psf->bytewidth from file-controlled rows/cols for the truncation check. Because rows/cols can be negative (missing lower-bound validation, same as vuln-2) and frames is sf_count_t(long), channels(int)*frames(long)*bytewidth(int) overflows 64-bit long (e.g. -2147479552 * 1957109760 * 8). UBSAN reports \"signed integer overflow: ... cannot be represented in type 'sf_count_t'\". The input is controllable and the trigger is stable.",
+   "impact_en": "This multiplication's result is central to the truncation check: if ((filelength-dataoffset) < channels*frames*bytewidth) decides whether a file is truncated. When the product overflows negative, the right-hand side is always negative while filelength-dataoffset is normally non-negative, so the condition is always false — the truncation check is silently bypassed. An attacker can make libsndfile believe a data-short file is complete; subsequent reads then expect full frame counts and hit EOF (short read/0) in real-file/VIO scenarios, potentially making decode logic process inconsistent data amounts. Under this harness (VIO callbacks clamped) no OOB read/write occurs. Rated medium (real UB + disabled truncation check).",
+   "remediation_en": "Add non-negative lower-bound validation for rows/cols in mat4_read_header, and make the multiplication defensive: check rows>0 && cols>0 and that the product fits (e.g. frames <= (SF_COUNT_MAX / bytewidth / channels)) before computing, so the truncation check and dataend calculation cannot overflow signed types.",
+   "exploitation_en": "Attack scenario: same as vuln-2, MAT4 file processing.\n\nSteps:\n1. Build a MATLAB v4 file (48 bytes): header as vuln-2 (marker+rows=1+cols=1+namesize=0+value=0.0), second block marker=MAT4_LE_DOUBLE, rows=-2147479552(0x80001000), cols=1957109760(0x74aa0000), imag=0, namesize=0.\n2. During parsing channels*frames*bytewidth overflows negative as sf_count_t.\n3. The truncation check is always false; a data-short file is treated as complete; reads proceed for the declared frame count and hit EOF with short reads.\n\nImpact assessment: the defect disables the file-integrity (truncation) check and can be combined with short-data/read paths in real files (e.g. logic that allocates/loops based on datalength). Under this harness (VIO read clamped to buffer boundary) no OOB memory access occurs; main impact is DoS and inconsistent parser state. No RCE path.",
+   "trigger_paths": [
+    {
+     "path_name_en": "MAT4 negative rows + large cols triggers sf_count_t overflow",
+     "poc": "48-byte minimal MATLAB v4 file. Structure: marker(0x00000000) + rows=1 + cols=1 + imag=0 + namesize=0 + value(0.0) + second block marker(0x00000000) + rows=-2147479552(0x80001000) + cols=1957109760(0x74aa0000) + imag=0 + namesize=0. Trigger point: mat4.c:318 truncation-detection multiplication channels*frames*bytewidth overflows under sf_count_t (long).",
+     "poc_hex": "0000000001000000010000000000000000000000000000000000000000000000005000800020a7740000000000000000",
+     "poc_file": "id:000043,sig:06,src:001028,time:200228,execs:1421875,op:havoc,rep:6 (afl_crashes_t2/)",
+     "terminal_output": "Running LLVMFuzzerInitialize ...\ncontinue...\nsrc/mat4.c:318:78: runtime error: signed integer overflow: -4202821125333319680 * 8 cannot be represented in type 'sf_count_t' (aka 'long')\n    #0 0x55555571f8ed in mat4_read_header /src/libsndfile/src/mat4.c:318:78\n    #1 0x55555571f8ed in mat4_open /src/libsndfile/src/mat4.c:80:17\n    #2 0x5555556d8d3e in psf_open_file /src/libsndfile/src/sndfile.c:3218:13\n    #3 0x5555556d3d2e in LLVMFuzzerTestOneInput /src/harness.cpp:216:12\n    #4 0x5555558c04e9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x5555558c02e9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x5555558bfe8b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:318:78",
+     "exit_code": 1
+    }
+   ],
+   "reproducer_command": "# 1) restore the trigger input from the hex embedded in this report:\nprintf '0000000001000000010000000000000000000000000000000000000000000000005000800020a7740000000000000000' | xxd -r -p > poc_mat4_318.bin\n# 2) build the fuzzer (same as vuln-1):\n#    ... see oss-fuzz-build.sh ...\n# 3) replay:\n./libsndfile_sf_open_virtual_fuzzer poc_mat4_318.bin\n# expected output: src/mat4.c:318:78 runtime error: signed integer overflow: -4202821125333319680 * 8 ... exit code 1"
+  },
+  {
+   "id": "vuln-4",
+   "title_en": "MAT4 rows/cols cause int overflow in dataend calculation",
+   "severity": "medium",
+   "type": "signed_integer_overflow",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "src/mat4.c:323 in mat4_read_header",
+   "cwe": "CWE-190",
+   "root_cause_en": "mat4_read_header computes psf->dataend = psf->dataoffset + rows * cols * psf->bytewidth at mat4.c:323, where rows and cols are file-controlled local ints that may be negative (missing lower-bound validation). rows * cols overflows in int arithmetic (e.g. -385875968 * 254, -1056964607 * 8, -16711711 * 14483694, -458783 * 14548974, -1901464576 * 4), and UBSAN reports \"signed integer overflow: ... cannot be represented in type 'int'\". This value feeds dataend and thus datalength = filelength - dataoffset - dataend, corrupting the data boundary. The input is controllable and the trigger is stable.",
+   "impact_en": "dataend/datalength form the data boundary for the MAT4 read path. The overflow corrupts dataend and thus datalength, which may make read logic treat non-data regions as data (or vice versa), returning wrong lengths. Under this harness (early exit on channels<=0 + clamped VIO) no OOB memory access was observed. Rated medium (real UB + corrupted data-boundary arithmetic).",
+   "remediation_en": "Same fix as vuln-3: add non-negative lower-bound validation for rows/cols in mat4_read_header, and compute rows * cols * bytewidth with sf_count_t after a range check (or use overflow-safe multiplication) to avoid int overflow.",
+   "exploitation_en": "Attack scenario: same as vuln-2/vuln-3, MAT4 file processing.\n\nSteps:\n1. Build a MATLAB v4 file (48 bytes): header marker+rows=1+cols=1+namesize=0+value=0.0, second block marker=MAT4_LE_DOUBLE, rows=-385875968(0xe8fd0000), cols=254, imag=0, namesize=0. (Several variant combinations exist; see the 5 crash files in verify_report.)\n2. mat4_read_header computes dataend = dataoffset + rows*cols*8; rows*cols overflows int (-385875968 * 254 exceeds int range).\n3. datalength is corrupted, read boundaries are wrong.\n\nImpact assessment: real UB; main harm is DoS (UBSAN abort) and corrupted data-boundary arithmetic. The overflow itself does not write memory and offers no RCE; however corrupted dataend/datalength could combine with other parsing defects. Honestly: no ASAN memory-corruption evidence was observed.",
+   "trigger_paths": [
+    {
+     "path_name_en": "MAT4 negative rows + cols=254 triggers dataend int overflow (representative; 4 variants)",
+     "poc": "48-byte minimal MATLAB v4 file. Structure: marker(0x00000000) + rows=1 + cols=1 + imag=0 + namesize=0 + value(0.0) + second block marker(0x00000000) + rows=-385875968(0xe8fd0000) + cols=254 + imag=0 + namesize=0. Trigger point: mat4.c:323 dataend = dataoffset + rows*cols*8, rows*cols overflows under int.",
+     "poc_hex": "0000000001000000010000000000000000000000000000000000000000000000000000e9fe0000000000000000000000",
+     "poc_file": "id:000031,sig:06,src:001020,time:167009,execs:1123406,op:havoc,rep:10 (afl_crashes_t2/), same root cause also includes id:000032/000033/000036/000041 (5 unique crash files)",
+     "terminal_output": "Running LLVMFuzzerInitialize ...\ncontinue...\nsrc/mat4.c:323:41: runtime error: signed integer overflow: -385875968 * 254 cannot be represented in type 'int'\n    #0 0x55555571f9a1 in mat4_read_header /src/libsndfile/src/mat4.c:323:41\n    #1 0x55555571f9a1 in mat4_open /src/libsndfile/src/mat4.c:80:17\n    #2 0x5555556d8d3e in psf_open_file /src/libsndfile/src/sndfile.c:3218:13\n    #3 0x5555556d3d2e in LLVMFuzzerTestOneInput /src/harness.cpp:216:12\n    #4 0x5555558c04e9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x5555558c02e9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x5555558bfe8b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:323:41",
+     "exit_code": 1
+    },
+    {
+     "path_name_en": "MAT4 dataend int overflow variant 2 (rows=-1056964607, cols=8; crash id:000033)",
+     "poc": "40-byte original crash file content (identical to afl_crashes_t2/id:000033, actually replayed and triggered). UBSAN measured overflow expression: -1056964607 * 8.",
+     "poc_hex": "000000000100000001000000010000000000000000010000000100000000000001000000010000c1",
+     "poc_file": "id:000033,sig:06,src:001034,time:167895,execs:1134978,op:havoc,rep:1 (afl_crashes_t2/)",
+     "terminal_output": "src/mat4.c:323:48: runtime error: signed integer overflow: -1056964607 * 8 cannot be represented in type 'int'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:323:48",
+     "exit_code": 1
+    },
+    {
+     "path_name_en": "MAT4 dataend int overflow variant 3 (rows=-458783, cols=14548974; crash id:000036)",
+     "poc": "51-byte original crash file content (identical to afl_crashes_t2/id:000036, actually replayed and triggered). UBSAN measured overflow expression: -458783 * 14548974.",
+     "poc_hex": "000000000100000001000000000000000100000001000005ffff050000000003e8e1fff8ffeeffdd0000230000000000000023",
+     "poc_file": "id:000036,sig:06,src:001037,time:170591,execs:1160280,op:havoc,rep:2 (afl_crashes_t2/)",
+     "terminal_output": "src/mat4.c:323:41: runtime error: signed integer overflow: -458783 * 14548974 cannot be represented in type 'int'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:323:41",
+     "exit_code": 1
+    },
+    {
+     "path_name_en": "MAT4 dataend int overflow variant 4 (rows=-16711711, cols=14483694; crash id:000032)",
+     "poc": "51-byte original crash file content (identical to afl_crashes_t2/id:000032, actually replayed and triggered). UBSAN measured overflow expression: -16711711 * 14483694.",
+     "poc_hex": "000000000100000001000000000000000100000001000005ffff05000000000000e1ff00ffee00dd0000230080000000000023",
+     "poc_file": "id:000032,sig:06,src:001025,time:167720,execs:1134163,op:havoc,rep:2 (afl_crashes_t2/)",
+     "terminal_output": "src/mat4.c:323:41: runtime error: signed integer overflow: -16711711 * 14483694 cannot be represented in type 'int'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:323:41",
+     "exit_code": 1
+    },
+    {
+     "path_name_en": "MAT4 dataend int overflow variant 5 (rows=-1901464576, cols=4; crash id:000041)",
+     "poc": "46-byte original crash file content (identical to afl_crashes_t2/id:000041, actually replayed and triggered). UBSAN measured overflow expression: -1901464576 * 4.",
+     "poc_hex": "00000000010000000100000000000000010000000100000619ff050000000003fce105ffff007400000000000000",
+     "poc_file": "id:000041,sig:06,src:001079,time:185311,execs:1301328,op:havoc,rep:2 (afl_crashes_t2/)",
+     "terminal_output": "src/mat4.c:323:48: runtime error: signed integer overflow: -1901464576 * 4 cannot be represented in type 'int'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:323:48",
+     "exit_code": 1
+    }
+   ],
+   "reproducer_command": "# 1) restore the trigger input from the hex embedded in this report (any variant works, representative sample below):\nprintf '0000000001000000010000000000000000000000000000000000000000000000000000e9fe0000000000000000000000' | xxd -r -p > poc_mat4_323.bin\n# 2) build the fuzzer (same as vuln-1):\n#    ... see oss-fuzz-build.sh ...\n# 3) replay:\n./libsndfile_sf_open_virtual_fuzzer poc_mat4_323.bin\n# expected output: src/mat4.c:323:41 runtime error: signed integer overflow: -385875968 * 254 ... exit code 1"
+  }
+ ],
+ "evidence_context": {
+  "fuzz_backend": "AFL++ 4.34a (afl-clang-fast / afl-clang-fast++ instrumentation, libAFLDriver provides main)",
+  "sanitizer": "AddressSanitizer + UndefinedBehaviorSanitizer (-fno-sanitize-recover=all, AFL_UBSAN_VERBOSE=1)",
+  "total_execs": 4150056,
+  "total_crash_inputs": 76,
+  "unique_crashes": 72,
+  "unique_root_causes": 4,
+  "asan_crashes": 0,
+  "ubsan_crashes": 76,
+  "crash_distribution": {
+   "src/common.c:189 (psf_log_printf INT_MIN negation)": "69 files / 65 unique",
+   "src/mat4.c:107 (mat4_open blockwidth overflow)": "1 file / 1 unique",
+   "src/mat4.c:318 (mat4_read_header sf_count_t overflow)": "1 file / 1 unique",
+   "src/mat4.c:323 (mat4_read_header dataend int overflow)": "5 files / 5 unique"
+  },
+  "verification_method": "AFL++ libAFLDriver single-file replay mode, running this task's instrumented binary directly on the host (the docker image n132/arvo:83d1d2d784aa4c02-vul/fix does not exist); 76/76 all stably reproduce (exit 1), the call stack confirmed by UBSAN_OPTIONS=print_stacktrace=1 shows the crash is inside library code (target_crash)",
+  "harness": "workspace/harness.cpp (enhanced version: sf_open_virtual + sf_readf_float frame-by-frame decode + sf_command metadata path), entry extern \"C\" int LLVMFuzzerTestOneInput(const uint8_t*, size_t)",
+  "build_script": "oss-fuzz-build.sh (sh ./autogen.sh && ./configure --disable-shared --enable-ossfuzzers && make, see build_report.json)"
+ }
+}

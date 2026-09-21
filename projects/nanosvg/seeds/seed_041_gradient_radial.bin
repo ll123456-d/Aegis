@@ -1,0 +1,1 @@
+<svg><defs><radialGradient id="g2" cx="50" cy="50" r="50" fx="25" fy="25" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#0f0"/><stop offset="0.5" stop-color="#ff0"/><stop offset="1" stop-color="#00f"/></radialGradient></defs><circle cx="60" cy="60" r="40" fill="none" stroke="url(#g2)" stroke-width="8"/></svg>

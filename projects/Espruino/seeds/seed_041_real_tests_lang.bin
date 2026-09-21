@@ -1,0 +1,17 @@
+// test_string_escaping_1
+result = "Hello\"World\"" == 'Hello"World"';
+// test_number_comparison
+var a = 42; result = a==42;
+// test_post_increment
+var foo = 5; result = (foo++)==5;
+// test_ternary_statements
+result = (true?3:4)==3 && (false?5:6)==6;
+// test_object_property_shorthand
+var a5 = 5; var obj = {a5}; result = obj.a5 === a5;
+// test_void
+function fv() {} a = [void 0, void fv, void fv()];
+// test_blockless_if
+var ab = 42; if (ab < 43) result = 1;
+// test_function
+function add(x,y) { return x+y; } result = add(3,6)==9;
+result;

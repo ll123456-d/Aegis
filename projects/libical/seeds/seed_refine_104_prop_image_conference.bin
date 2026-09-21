@@ -1,0 +1,10 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//<system>//refine2//EN
+BEGIN:VEVENT
+UID:108@<system>
+DTSTAMP:20200101T000000Z
+IMAGE:https://example.invalid/logo.png
+CONFERENCE:https://example.invalid/conf
+END:VEVENT
+END:VCALENDAR

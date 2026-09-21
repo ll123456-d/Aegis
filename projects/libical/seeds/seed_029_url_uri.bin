@@ -1,0 +1,5 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+URL:http://example.com/a?b=c;d=e
+URL:mailto:nobody@example.com
+END:VCALENDAR

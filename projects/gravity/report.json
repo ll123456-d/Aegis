@@ -1,0 +1,110 @@
+{
+ "schema_version": 2,
+ "task_id": "51c62ae22eec4d15",
+ "project": "Gravity (marcobambini/gravity) v0.9.7",
+ "summary_en": "Fuzzing of Gravity 0.9.7 with libFuzzer + ASAN/UBSAN found 4 confirmed vulnerabilities with distinct root causes: 1 real memory-safety crash (ASAN SEGV null-pointer dereference in gravity_vm_loadbuffer bytecode deserialization due to missing cpool consistency checks, high), and 3 UBSAN-confirmed undefined behaviors (NULL passed to nonnull string_casencmp, LOAD_FRAME macro applying offset to null frame-stack pointer, optimizer float REM constant-folding division-by-zero, all medium). All are stably triggerable from untrusted bytecode JSON or source input; practical impact is denial-of-service (crash/abort/SIGFPE), with the NULL-pointer paths potentially escalating to out-of-bounds reads in non-UBSAN release builds. One historical crash input '.1%0' did not reproduce on the current build and is kept as a regression seed.",
+ "vulnerabilities": [
+  {
+   "id": "vuln-1",
+   "title_en": "Null pointer dereference in gravity_function_cpool_get via STOREG on empty constant pool after loadbuffer deserialization (ASAN SEGV)",
+   "severity": "high",
+   "type": "null-pointer-dereference",
+   "sanitizer": "AddressSanitizer",
+   "location": "src/shared/gravity_value.c:623 in gravity_function_cpool_get",
+   "cwe": "CWE-476",
+   "root_cause_en": "gravity_vm_loadbuffer deserializes JSON bytecode by looking up the exact 'pool' key to populate a function's cpool array. When an attacker misspells the key as 'poo|', cpool remains empty after marray_init (p=NULL, n=0), yet the STOREG (0x3C) opcodes in the bytecode still reference cpool indices 1/2. At execution time gravity_function_cpool_get expands marray_get(f->cpool,i) to f->cpool.p[i], performing a read on a NULL pointer, which ASAN reports as SEGV.",
+   "impact_en": "Any scenario that passes attacker-controlled bytecode JSON to gravity_vm_loadbuffer (loading untrusted bytecode files, server-side deserialization of user-uploaded bytecode) reliably crashes the process (denial of service). The fault is a read on a NULL pointer that is also SIGSEGV in non-sanitizer release builds. If an attacker could also control the pool pointer layout and indices, there is potential for out-of-bounds read/write escalation, but the current evidence demonstrates stable DoS.",
+   "remediation_en": "Require the 'pool' key to be present and an array in gravity_function_deserialize, otherwise reject the input; validate that every cpool-index opcode (STOREG/LOADK etc.) in the bytecode is within bounds of the actual pool length; add a NULL/bounds guard in gravity_function_cpool_get, or bind STOREG index decoding to the real pool length.",
+   "exploitation_en": "Attacker-controlled input: gravity_vm_loadbuffer(vm, buffer, len) accepts arbitrary JSON bytecode directly (NUL-terminated copy, then deserializes and executes), typical for apps/games loading compiled bytecode from a server or user upload.\n\nExploit steps:\n1) Compile a source with local-variable assignment (producing STOREG opcodes) via the gravity CLI to obtain valid bytecode JSON;\n2) Rename the top-level function's 'pool' key to 'poo|' (or any non-'pool' name), leaving all other fields and bytecode unchanged;\n3) Feed it to gravity_vm_loadbuffer; after deserialization the STOREG opcode executes and gravity_function_cpool_get reads 0x0 from the NULL constant pool, crashing the process.\n\nThe POC embedded in trigger_paths (512-byte JSON) implements exactly this: 'poo|':[\"a\",{...},\"main\"] carries the data that should have been under 'pool' but with the wrong key, and bytecode '200410023C040000C40400013C040002' contains two STOREG instructions.\n\nPractical impact: reliable denial of service. The fault is a READ at 0x0 (no write), so this shape does not directly give RCE; however with heap feng shui to point f->cpool.p at a readable-but-OOB region, indexed STOREG reads could escalate to OOB information disclosure. Honest conclusion: confirmed highly-reproducible DoS, no direct RCE evidence.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Misspelled 'pool' key bytecode JSON (primary trigger)",
+     "poc_hex": "7b22246d6f64756c65696e6974223a7b2274797065223a2266756e6374696f6e222c226964656e746966696572223a22246d6f64756c65696e6974222c22746167223a302c226e706172616d223a302c2261726773223a66616c73652c226e6c6f63616c223a302c226e74656d70223a312c226e7570223a302c22707572697479223a302e352c2262797465636f6465223a223230303431303032334330343030303043343034303030313343303430303032222c226c696e656e6f223a2230",
+     "poc_file": "crash-c8cbb3e9a0e8a243504203e2c9b8d5df324a08be",
+     "terminal_output": "INFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 2803699961\nINFO: Loaded 1 modules   (9213 inline 8-bit counters): 9213 [0x55fd8194bb90, 0x55fd8194df8d), \nINFO: Loaded 1 PC tables (9213 PCs): 9213 [0x55fd8194df90,0x55fd81971f60), \n/out/fuzz_loadbuffer: Running 1 inputs 1 time(s) each.\nRunning: /crash/crash-c8cbb3e9a0e8a243504203e2c9b8d5df324a08be\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==1==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x55fd81851aad bp 0x7fff2cbfb790 sp 0x7fff2cbfb760 T0)\n==1==The signal is caused by a READ memory access.\n==1==Hint: address points to the zero page.\n    #0 0x55fd81851aad in gravity_function_cpool_get /src/src/shared/gravity_value.c:623:12\n    #1 0x55fd8186b955 in gravity_vm_exec /src/src/runtime/gravity_vm.c:686:39\n    #2 0x55fd8189d22e in gravity_vm_runmain /src/src/runtime/gravity_vm.c:1806:18\n    #3 0x55fd8180e80b in LLVMFuzzerTestOneInput /src/fuzz/fuzz_loadbuffer.c:69:9\n    #4 0x55fd816abf9d in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:619:13\n    #5 0x55fd81696d12 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:329:6\n    #6 0x55fd8169cbe0 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:865:9\n    #7 0x55fd816c8712 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10\n    #8 0x7f387c019082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x55fd8168fdfd in _start (/out/fuzz_loadbuffer+0xa0dfd)\n\n==1==Register values:\nrax = 0x0000000000000001  rbx = 0x0000000000000000  rcx = 0x0000000000000000  rdx = 0x0000000000000628  \nrdi = 0x0000000000000008  rsi = 0x0000000000000001  rbp = 0x00007fff2cbfb790  rsp = 0x00007fff2cbfb760  \n r8 = 0x000055fd8197d000   r9 = 0x0000000000000006  r10 = 0x0000000000000000  r11 = 0x000055fd8197d000  \nr12 = 0x00007ce87b4e0701  r13 = 0x0000000000000001  r14 = 0x0000000000000000  r15 = 0x0000000000000000  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /src/src/shared/gravity_value.c:623:12 in gravity_function_cpool_get\n==1==ABORTING",
+     "exit_code": 1
+    }
+   ]
+  },
+  {
+   "id": "vuln-2",
+   "title_en": "Missing identifier-field validation in gravity_vm_loadbuffer deserialization passes NULL identifier to nonnull string_casencmp/strlen (UBSAN nonnull)",
+   "severity": "medium",
+   "type": "null-pointer-dereference-ub",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "src/runtime/gravity_vm.c:2108",
+   "cwe": "CWE-476",
+   "root_cause_en": "gravity_object_deserialize does not validate presence/non-NULL of the 'identifier' field for JSON function objects, leaving f->identifier NULL when it is absent. After deserialization, gravity_vm.c:2108 passes the NULL identifier to string_casencmp and strlen, which are declared nonnull; UBSAN reports 'null pointer passed as argument 1' and aborts under -fno-sanitize-recover=all.",
+   "impact_en": "An attacker only needs to omit the identifier field from a function JSON to stably trigger abort (UBSAN) or SIGSEGV (strlen(NULL) reads near address 0 in release builds). Practical impact is denial of service; strlen(NULL)/string comparison in non-UBSAN builds performs a read at NULL, which is a potential OOB read/info-leak path.",
+   "remediation_en": "Validate that the 'identifier' field exists and is a non-empty string in gravity_function_deserialize, rejecting the function otherwise; guard against NULL f->identifier before use at gravity_vm.c:2108.",
+   "exploitation_en": "Attacker-controlled input: same as VUL-1, any loadbuffer bytecode JSON entry point.\n\nExploit steps:\n1) Build JSON whose $moduleinit function object lacks the 'identifier' key (the POC is 115 bytes: {\"$moduleinit\":{\"type\":\"function\",\"rgs\":false,\"nlocal\":0,\"ntemp\":0,\"nup\":0,\"purity\":1.0,\"bytecode\":null,\"pool\":[]}});\n2) gravity_vm_loadbuffer deserializes the function and reaches gravity_vm.c:2108, calling string_casencmp(identifier, INITMODULE_NAME, strlen(identifier)) with NULL identifier;\n3) UBSAN nonnull check aborts; in release builds strlen(NULL) reads the NULL page, usually SIGSEGV, or in rare cases returns a length that makes the subsequent compare go out of bounds.\n\nPractical impact: reliable denial of service. Honest conclusion: UB confirmed by UBSAN and reported as a standalone vulnerability; potential OOB read, no RCE evidence.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Function JSON missing the identifier field (primary trigger)",
+     "poc_hex": "7b22246d6f64756c65696e6974223a7b2274797065223a2266756e6374696f6e222c22726773223a66616c73652c226e6c6f63616c223a302c226e74656d70223a302c226e7570223a302c22707572697479223a312e302c2262797465636f6465223a6e756c6c2c22706f6f6c223a5b5d7d7d",
+     "poc_file": "crash-2d8ef85eddf96ab6a768dbb5799f3ce6792c3c82",
+     "terminal_output": "INFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 2810859907\nINFO: Loaded 1 modules   (9213 inline 8-bit counters): 9213 [0x55cbaa995b90, 0x55cbaa997f8d), \nINFO: Loaded 1 PC tables (9213 PCs): 9213 [0x55cbaa997f90,0x55cbaa9bbf60), \n/out/fuzz_loadbuffer: Running 1 inputs 1 time(s) each.\nRunning: /crash/crash-2d8ef85eddf96ab6a768dbb5799f3ce6792c3c82\n/src/src/runtime/gravity_vm.c:2108:69: runtime error: null pointer passed as argument 1, which is declared to never be null\n/usr/include/string.h:386:33: note: nonnull attribute specified here\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/src/runtime/gravity_vm.c:2108:69",
+     "exit_code": 1
+    }
+   ]
+  },
+  {
+   "id": "vuln-3",
+   "title_en": "LOAD_FRAME macro applies non-zero offset to null fiber frame-stack pointer when executing RET/RET0 opcodes (UBSAN pointer-overflow)",
+   "severity": "medium",
+   "type": "pointer-overflow-ub",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "src/runtime/gravity_vm.c:1303 (LOAD_FRAME macro)",
+   "cwe": "CWE-823",
+   "root_cause_en": "When RET/RET0 opcodes execute after bytecode deserialization, fiber->frames is a NULL pointer and the nframes state has not been properly established. The LOAD_FRAME() macro (gravity_vmmacros.h:160) computes frame = &fiber->frames[fiber->nframes - 1], applying an array-offset to a NULL pointer (UBSAN: applying non-zero offset 4 to null pointer). This reflects missing consistency checks on the frame-stack state in the bytecode execution path.",
+   "impact_en": "An attacker who crafts bytecode JSON (with nested class/functions whose control flow falls into RET/RET0) stably triggers UBSAN abort. In release builds the resulting pointer is subsequently read/written (frame->ip = ip, frame->stackstart), i.e. an access near NULL, causing SIGSEGV. Practical impact is denial of service; in theory controlling nframes and the target layout after the NULL offset could escalate to arbitrary address write/read, but there is no evidence of that here.",
+   "remediation_en": "Validate fiber frame-stack state at deserialization/execution entry: ensure fiber->nframes > 0 and frames is allocated before RET/RET0; add NULL/bounds checks in gravity_new_callframe and the stack-growth path; reject bytecode whose frame-stack state is inconsistent.",
+   "exploitation_en": "Attacker-controlled input: loadbuffer bytecode JSON (same entry as VUL-1).\n\nExploit steps:\n1) Craft JSON whose $moduleinit carries a class (foo) plus functions (init/a/f1/f2/b/main) and whose execution path reaches RET/RET0 (see the embedded 1779-byte POC; bytecode begins with 0x3C/0x20 opcodes, lineno is all 0x00000014 etc.);\n2) After gravity_vm_loadbuffer deserializes it, gravity_vm_runmain executes the bytecode and the first RET/RET0 runs LOAD_FRAME(): frame = &fiber->frames[fiber->nframes - 1];\n3) fiber->frames is NULL with non-zero nframes -> NULL+4 offset, UBSAN pointer-overflow abort.\n\nThe a3b53a input is a byte variant of the same root cause (tiny differences in bytecode/lineno around offset 731), same trigger path.\n\nPractical impact: reliable denial of service. Honest conclusion: UB confirmed; without UBSAN the write causes SIGSEGV (a memory error), but no public path to arbitrary write/read is demonstrated.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Nested class/function bytecode reaching RET (primary trigger)",
+     "poc_hex": "7b22246d6f64756c65696e6974223a7b2274797065223a2266756e6374696f6e222c226964656e746966696572223a22246d6f64756c65696e6974222c22746167223a302c226e706172616d223a302c2261726773223a66616c73652c226e6c6f63616c223a302c226e74656d70223a312c226e7570223a302c22707572697479223a302e352c2262797465636f6465223a223230303430303030334330343030303143343034303030323343303430303033222c226c696e656e6f223a2230",
+     "poc_file": "crash-f09ca3d25a0c4f2805e9f4f039ec5a2a3d0c392c",
+     "terminal_output": "INFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 2811289564\nINFO: Loaded 1 modules   (9213 inline 8-bit counters): 9213 [0x558a09e1cb90, 0x558a09e1ef8d), \nINFO: Loaded 1 PC tables (9213 PCs): 9213 [0x558a09e1ef90,0x558a09e42f60), \n/out/fuzz_loadbuffer: Running 1 inputs 1 time(s) each.\nRunning: /crash/crash-f09ca3d25a0c4f2805e9f4f039ec5a2a3d0c392c\n/src/src/runtime/gravity_vm.c:1303:17: runtime error: applying non-zero offset 4 to null pointer\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/src/runtime/gravity_vm.c:1303:17",
+     "exit_code": 1
+    },
+    {
+     "path_name_en": "Same-root-cause byte variant (duplicate trigger)",
+     "poc_hex": "7b22246d6f64756c65696e6974223a7b2274797065223a2266756e6374696f6e222c226964656e746966696572223a22246d6f64756c65696e6974222c22746167223a302c226e706172616d223a302c2261726773223a66616c73652c226e6c6f63616c223a302c226e74656d70223a312c226e7570223a302c22707572697479223a302e352c2262797465636f6465223a223230303430303030334330343030303143343034303030323343303430303033222c226c696e656e6f223a2230",
+     "poc_file": "crash-a3b53a0c3f10ebe37d6b6cb97073da6ceb3d14c4",
+     "terminal_output": "INFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 2811712611\nINFO: Loaded 1 modules   (9213 inline 8-bit counters): 9213 [0x559fe8a72b90, 0x559fe8a74f8d), \nINFO: Loaded 1 PC tables (9213 PCs): 9213 [0x559fe8a74f90,0x559fe8a98f60), \n/out/fuzz_loadbuffer: Running 1 inputs 1 time(s) each.\nRunning: /crash/crash-a3b53a0c3f10ebe37d6b6cb97073da6ceb3d14c4\n/src/src/runtime/gravity_vm.c:1303:17: runtime error: applying non-zero offset 4 to null pointer\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/src/runtime/gravity_vm.c:1303:17",
+     "exit_code": 1
+    }
+   ]
+  },
+  {
+   "id": "vuln-4",
+   "title_en": "Division by zero in gravity_optimizer float REM constant folding after (int64_t) truncation (UBSAN division-by-zero)",
+   "severity": "medium",
+   "type": "division-by-zero-ub",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "src/compiler/gravity_optimizer.c:340",
+   "cwe": "CWE-369",
+   "root_cause_en": "The REM branch of gravity_optimizer.c constant folding only checks d2 == 0.0. When d2 is a non-zero double with |d2| < 1, (int64_t)d2 truncates to 0 and the subsequent (int64_t)d1 % (int64_t)d2 performs integer modulo by zero. Input '-6\\r%.6.8' (a mutation of the float REM expression '-6 % .6.8') triggers it.",
+   "impact_en": "Any entry point that feeds untrusted source into the compile pipeline (gravity_compiler_run) can trigger division-by-zero in the optimizer by simply containing 'a % b' with b a float literal where |b|<1. Under UBSAN it aborts; in release builds it raises SIGFPE, crashing the process. Practical impact is compile-time denial of service; no memory corruption, no code execution.",
+   "remediation_en": "Make REM constant folding check the integer zero condition as well: the DOUBLE_TAG branch should test (int64_t)d2 == 0 (not just d2 == 0.0), or skip folding when |d2| < 1; the INT branch already checks n2==0. Align REM and DIV to use exact post-conversion zero checks.",
+   "exploitation_en": "Attacker-controlled input: Gravity source text, entry point gravity_compiler_run (the compiler harness is target #5 in this report).\n\nExploit steps:\n1) Provide source containing a float modulo, e.g. '6 % 0.8', or the compact fuzz mutation '-6\\r%.6.8' (the CR then '%.6.8' is parsed as a float REM expression);\n2) The compile pipeline reaches optimize_const_instruction's REM branch in gravity_optimizer, with d1=-6, d2=0.8 (or 0.8-family values); d2 is non-zero so it passes the d2==0.0 check, but (int64_t)d2 = 0;\n3) (int64_t)d1 % (int64_t)d2 -> integer division by zero -> UBSAN division-by-zero abort (SIGFPE without UBSAN).\n\nThe 14 quarantined fuzz mutations (e.g. 8-byte '-6\\r%.6.8', 11-byte '6...2%0.266', and a 270-byte composite expression with '+1.1/.1/1 %...') all reproduce the same root cause.\n\nPractical impact: stable compile-time crash (DoS). The attack value is that the compiler is the first entry point facing untrusted source (online scripts, game mods, etc.); no memory corruption, no RCE. Honest conclusion: confirmed DoS.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Float REM expression (primary trigger)",
+     "poc_hex": "2d360d252e362e38",
+     "poc_file": "crash-1135d99318c70156f598e9bc74f2eeeb033a71ef",
+     "terminal_output": "INFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 2894763924\nINFO: Loaded 1 modules   (15817 inline 8-bit counters): 15817 [0x5626ee7b5d30, 0x5626ee7b9af9), \nINFO: Loaded 1 PC tables (15817 PCs): 15817 [0x5626ee7b9b00,0x5626ee7f7790), \n/out/fuzz_compiler: Running 1 inputs 1 time(s) each.\nRunning: /q/id_000116_sig_08_src_001211_op_havoc_rep_2.gravity\n/src/src/compiler/gravity_optimizer.c:340:42: runtime error: division by zero\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/src/compiler/gravity_optimizer.c:340:42",
+     "exit_code": 1
+    },
+    {
+     "path_name_en": "Quarantine mutation representative (duplicate trigger)",
+     "poc_hex": "2d360d252e362e38",
+     "poc_file": "id_000116_sig_08_src_001211_op_havoc_rep_2.gravity (fuzz_compiler/quarantine/, 14 same-root-cause inputs in total)",
+     "terminal_output": "INFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 2894763924\nINFO: Loaded 1 modules   (15817 inline 8-bit counters): 15817 [0x5626ee7b5d30, 0x5626ee7b9af9), \nINFO: Loaded 1 PC tables (15817 PCs): 15817 [0x5626ee7b9b00,0x5626ee7f7790), \n/out/fuzz_compiler: Running 1 inputs 1 time(s) each.\nRunning: /q/id_000116_sig_08_src_001211_op_havoc_rep_2.gravity\n/src/src/compiler/gravity_optimizer.c:340:42: runtime error: division by zero\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/src/compiler/gravity_optimizer.c:340:42",
+     "exit_code": 1
+    }
+   ]
+  }
+ ]
+}

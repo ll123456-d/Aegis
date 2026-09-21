@@ -1,0 +1,4 @@
+track name=fuzzbed description="x"
+chr1	100	200	region1	900	+
+chr1	300	450	region2	500	-
+chr2	10	20	region3

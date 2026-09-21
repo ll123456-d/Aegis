@@ -1,0 +1,6 @@
+# coding: Shift_JIS
+# 表ソ
+s = "表ソ"
+p s
+t = "あい"
+p t.length

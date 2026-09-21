@@ -1,0 +1,5 @@
+double: "line1
+  line2
+  line3"
+single: 'line1
+  line2'

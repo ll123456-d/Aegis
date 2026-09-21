@@ -1,0 +1,1 @@
+func f(){ return __LINE__ + __COLUMN__ + __FILE__ + __CLASS__ + _args + _func } @special #macro var a = 1;

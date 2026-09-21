@@ -1,0 +1,1 @@
+var a = 42; var b = 3.14159; var c = 1.25e-2; var d = 1.25E+2; var e = 0xDEADbeef; var f = 0b0101; var g = 0o7777; var h = .5; var i = 0.; var j = 1e; var k = 09; var l = 0b2; var m = 0xG;

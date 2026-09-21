@@ -1,0 +1,7 @@
+Math.PI; Math.abs(-3); Math.floor(1.9); Math.ceil(1.1); Math.round(1.5);
+Math.max(1,2); Math.min(1,2); Math.pow(2,8); Math.sqrt(16); Math.random();
+isNaN(NaN); isFinite(1/0); parseInt('42'); parseFloat('3.14'); Number('7');
+Date.now(); new Date().getTime(); new Date('2020-01-02').getTime();
+Array.isArray([]); String(123); Boolean(0); Object.keys({a:1,b:2});
+var buf = E.toUint8Array('AB'); buf.length;
+typeof Math; typeof JSON; typeof Date; typeof E;

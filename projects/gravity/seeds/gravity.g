@@ -1,0 +1,1 @@
+{"$moduleinit":{"type":"function","identifier":"$moduleinit","tag":0,"nparam":0,"args":false,"nlocal":0,"ntemp":1,"nup":0,"purity":0.5,"bytecode":"200400013C040000200400033C040002","lineno":"00000001000000010000000100000001","pool":["s","héllo wörld 中文 😀  ","t","caféé"]}}

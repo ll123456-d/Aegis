@@ -1,0 +1,3 @@
+base: &anchor [1, 2]
+copy: *anchor
+self: &selfref {self: *selfref}

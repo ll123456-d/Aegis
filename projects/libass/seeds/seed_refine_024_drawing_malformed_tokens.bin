@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 854
+PlayResY: 480
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default, Arial, 20, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 1, 2, 10, 10, 10, 1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\p1}m .5 .5 l 1. 1. 2e1 3e-1 p 4 4{\p0}dot tokens
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\p1}m +5 +5 l 5e-3 1e2 100000 100000 c 1 2 3 4{\p0}plus exp tokens
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\p1}m 0 0 l 5e 1e+ 1e- --5 p 0 0{\p0}malformed exp
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\p1}m nan 0 l 0 inf l 500 500{\p0}nan inf drawing

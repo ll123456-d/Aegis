@@ -1,0 +1,53 @@
+a = nil
+p a&.b
+p a&.b(1)
+p a&.[](1)
+p a&.[]=(1, 2)
+p a&.&.b
+p a&.b&.c
+x = 1
+y = 2
+p x <=> y
+p x === y
+p x ** y
+p x << 2
+p x >> 2
+p x =~ y
+p x !~ y
+p x + y
+p x - y
+p x * y
+p x / y
+p x % y
+p x & y
+p x | y
+p x ^ y
+p ~x
+p x && y
+p x || y
+p !x
+p x != y
+p x <= y
+p x >= y
+p x < y
+p x > y
+p x == y
+p x = y
+p x += y
+p x -= y
+p x *= y
+p x /= y
+p x %= y
+p x **= y
+p x <<= y
+p x >>= y
+p x &= y
+p x |= y
+p x ^= y
+p x ||= y
+p x &&= y
+p x&.y
+p x&.y(1)
+p x&.[](1)
+p x&.[]=(1, 2)
+p x&.&.y

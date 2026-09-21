@@ -1,0 +1,7 @@
+var s='0'; for(var i=0;i<60;i++) s='['+s+']';
+var a=JSON.parse(s);
+var t='0'; for(var j=0;j<40;j++) t='{"k":'+t+'}';
+var b=JSON.parse(t);
+var u='0'; for(var k=0;k<30;k++) u='[1,{"x":'+u+',"y":[2]}]';
+var c=JSON.parse(u);
+a[0][0][0] + b.k.k.k + c[1].x[1].x;

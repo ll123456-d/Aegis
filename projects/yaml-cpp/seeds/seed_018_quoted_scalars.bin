@@ -1,0 +1,3 @@
+a: 'single''quote'
+b: "double \"quoted\"\n\t\r"
+c: "\x41\u0042\U00000043"

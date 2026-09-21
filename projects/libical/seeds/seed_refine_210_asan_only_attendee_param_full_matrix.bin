@@ -1,0 +1,8 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//<system>//refine3//EN
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE;RELTYPE=PARENT;DELEGATED-TO="mailto:a@x.invalid";DELEGATED-FROM="mailto:b@x.invalid";MEMBER="mailto:c@x.invalid";SENT-BY="mailto:d@x.invalid";LANGUAGE=en-US;CN="Refine Three";ALTREP="cid:part1":mailto:refine3@<system>.invalid
+ORGANIZER;CN=Owner;CUTYPE=GROUP;SENT-BY="mailto:o@x.invalid":mailto:owner@x.invalid
+X-BIN;ENCODING=BASE64;VALUE=BINARY:AAECAwQ=
+X-FMT;FMTTYPE=text/plain;CHARSET=UTF-8;VALUE=TEXT:hello
+END:VCALENDAR

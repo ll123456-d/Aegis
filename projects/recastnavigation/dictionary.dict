@@ -1,0 +1,53 @@
+# ============================================================================
+# <system> AFL++ dictionary: dtNavMesh::addTile (RecastNavigation)
+# target: Detour/Source/DetourNavMesh.cpp:914 addTile
+#
+# Target binary format: Detour navigation tile (dtMeshHeader + 8 data segments)
+# All integer fields are little-endian int32, floats are IEEE754 LE.
+# Source: Detour/Include/DetourNavMesh.h struct definitions + DetourCommon.h constants
+# ============================================================================
+
+# --- dtMeshHeader magic / version (DetourNavMesh.h:70-73) ---
+magic_dnav="VAND"
+version_7="\x07\x00\x00\x00"
+
+# --- header count field common values (int32 LE) ---
+count_zero="\x00\x00\x00\x00"
+count_one="\x01\x00\x00\x00"
+count_two="\x02\x00\x00\x00"
+count_three="\x03\x00\x00\x00"
+
+# --- dangerous count values (trigger integer overflow at addTile 984-1002 pointer advancement) ---
+maxlink_0x40000000="\x00\x00\x00\x40"
+vertcount_0x20000000="\x00\x00\x00\x20"
+polycount_neg3="\xfd\xff\xff\xff"
+maxlink_0x80000000_neg="\x00\x00\x00\x80"
+detailmesh_0x20000000="\x00\x00\x00\x20"
+detailtri_0x40000000="\x00\x00\x00\x40"
+bvtree_0x10000000="\x00\x00\x00\x10"
+offmesh_0x0e000000="\x00\x00\x00\x0e"
+vertcount_10000="\x10\x27\x00\x00"
+polycount_65="\x41\x00\x00\x00"
+
+# --- Detour internal constants (DetourNavMesh.h:85-88) ---
+null_link_32="\xff\xff\xff\xff"
+ext_link_flag="\x00\x80"
+mesh_null_idx_16="\xff\xff"
+offmesh_bidir="\x01\x00\x00\x00"
+
+# --- dtPoly::areaAndtype / type bits (DetourNavMesh.h:179-187) ---
+polytype_ground="\x00"
+polytype_offmesh="\x40"
+
+# --- dtMeshHeader float field common values ---
+float_1_0="\x00\x00\x80\x3f"
+float_0_6="\x9a\x99\x19\x3f"
+float_0_9="\x66\x66\x66\x3f"
+float_2_0="\x00\x00\x00\x40"
+float_5_0="\x00\x00\xa0\x40"
+float_30_0="\x00\x00\xf0\x41"
+
+# --- dtPolyDetail (12B) / dtPoly (32B) struct tokens ---
+dmesh_tri1="\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01"
+dmesh_tri0="\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+detailtri_012="\x00\x01\x02\x00"

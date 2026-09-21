@@ -1,0 +1,13 @@
+var arr=[3,1,4,1,5,9,2,6];
+arr.map(function(x){return x*2;});
+arr.forEach(function(v,i){ this.sum=(this.sum||0)+v; },{});
+arr.filter(function(x){return x%2;});
+arr.reduce(function(acc,x){return acc+x;},0);
+arr.indexOf(5); arr.find(function(x){return x>5;}); arr.includes(9);
+arr.join('-'); arr.slice(2,5);
+arr.splice(1,2,10,10); arr.reverse(); arr.sort(function(a,b){return a-b;});
+arr.push(100); arr.pop(); arr.shift(); arr.unshift(0); arr.fill(1,0,2);
+arr.every(function(x){return x>=0;}); arr.some(function(x){return x>50;});
+var total=0; for(var v of arr) total+=v; total;
+var ta = new Uint8Array([9,8,7]); ta.length + ta[1];
+var va = [1,2]; va.map(function(x){return x*3;}); va.forEach(function(v){v;});

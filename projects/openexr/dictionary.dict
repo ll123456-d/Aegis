@@ -1,0 +1,117 @@
+# AFL++ dictionary -- OpenEXR (arvo_59070, openexr_exrcorecheck_fuzzer)
+# Target call: checkOpenEXRFile((const char*)data, size, true, true, true)  -> OpenEXRCore(C) path
+# Generation basis (verified line by line against the source):
+#   internal_file.h:12-19 (version mask + flags)
+#   internal_constants.h (required attribute names)
+#   openexr_attr.h (compression / pixel type / storage / tile level+round mode)
+#   internal_dwa_helpers.h:35-53 (DataSizesSingle counter ordering)
+#   internal_dwa_classifier.h:93-112 (bug: len incremented before bounds check)
+#   internal_dwa_compressor.h:1497 (readChannelRules: LE uint16 ruleSize)
+#   parse_header.c:2467/2359 (magic+flags / lines-per-chunk)
+#   chunk.c:696-938 (scanline chunk leader: y,dataSize; multipart preceding partnum)
+
+# ---- File header ----
+magic_exr="\x76\x2f\x31\x01"
+version_2="\x02\x00\x00\x00"
+version_flags_tiled="\x02\x02\x00\x00"
+version_flags_longnames="\x02\x04\x00\x00"
+version_flags_nonimage="\x02\x08\x00\x00"
+version_flags_multipart="\x02\x10\x00\x00"
+version_flags_nonimage_tiled="\x02\x0a\x00\x00"
+version_flags_all="\x02\x1e\x00\x00"
+
+# ---- Required attribute names ----
+attr_channels="channels\x00"
+attr_compression="compression\x00"
+attr_dataWindow="dataWindow\x00"
+attr_displayWindow="displayWindow\x00"
+attr_lineOrder="lineOrder\x00"
+attr_pixelAspectRatio="pixelAspectRatio\x00"
+attr_screenWindowCenter="screenWindowCenter\x00"
+attr_screenWindowWidth="screenWindowWidth\x00"
+attr_tiles="tiles\x00"
+attr_name="name\x00"
+attr_type="type\x00"
+attr_version="version\x00"
+attr_chunkCount="chunkCount\x00"
+
+# ---- property type names ----
+attr_typ_chlist="chlist\x00"
+attr_typ_box2i="box2i\x00"
+attr_typ_compression="compression\x00"
+attr_typ_lineOrder="lineOrder\x00"
+attr_typ_float="float\x00"
+attr_typ_v2f="v2f\x00"
+attr_typ_tiledesc="tiledesc\x00"
+attr_typ_string="string\x00"
+attr_typ_int="int\x00"
+attr_typ_chromaticities="chromaticities\x00"
+attr_typ_keycode="keycode\x00"
+attr_typ_timecode="timecode\x00"
+attr_typ_m33f="m33f\x00"
+attr_typ_preview="preview\x00"
+attr_typ_envmap="envmap\x00"
+attr_typ_rational="rational\x00"
+attr_typ_unknown="wibble\x00"
+
+# ---- part type string values ----
+type_scanlineimage="scanlineimage\x00"
+type_tiledimage="tiledimage\x00"
+type_deepscanline="deepscanline\x00"
+type_deeptile="deeptile\x00"
+
+# ---- compression enums (openexr_compression.h) ----
+comp_none="\x00"
+comp_rle="\x01"
+comp_zips="\x02"
+comp_zip="\x03"
+comp_piz="\x04"
+comp_pxr24="\x05"
+comp_b44="\x06"
+comp_b44a="\x07"
+comp_dwaa="\x08"
+comp_dwab="\x09"
+
+# ---- lineOrder ----
+lineorder_incr="\x00"
+lineorder_decr="\x02"
+
+# ---- pixel type + sample rate ----
+pixeltype_uint="\x00\x00\x00\x00"
+pixeltype_half="\x01\x00\x00\x00"
+pixeltype_float="\x02\x00\x00\x00"
+sampling_1_1="\x01\x00\x00\x00\x01\x00\x00\x00"
+
+# ---- tiledesc level / round mode bytes ----
+tile_onelevel="\x00"
+tile_mipmap="\x01"
+tile_ripmap="\x02"
+tile_round_up="\x10"
+
+# ---- DWA chunk counter (11 x little-endian uint64) ----
+dwa_counter_version_0="\x00\x00\x00\x00\x00\x00\x00\x00"
+dwa_counter_version_1="\x01\x00\x00\x00\x00\x00\x00\x00"
+dwa_counter_version_2="\x02\x00\x00\x00\x00\x00\x00\x00"
+dwa_counter_version_3="\x03\x00\x00\x00\x00\x00\x00\x00"
+dwa_counter_zero="\x00\x00\x00\x00\x00\x00\x00\x00"
+
+# ---- DWA rule section ruleSize (LE uint16) boundary values ----
+dwa_rulesize_128="\x80\x00"
+dwa_rulesize_129="\x81\x00"
+dwa_rulesize_131="\x83\x00"
+dwa_rulesize_133_golden="\x85\x00"
+dwa_rulesize_200="\xc8\x00"
+dwa_rulesize_max="\xff\xff"
+
+# ---- DWA rule string form ----
+dwa_rule_nulterm="A\x00"
+dwa_rule_value_type="\x10\x01"
+dwa_rule_noeol="AAAAAAAAAAAAAAAA"
+
+# ---- other struct constants ----
+box2i_zero="\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+attr_term="\x00"
+
+# ---- embedded compressed stream headers (ZIP/ZIPS go through zlib) ----
+zlib_header="\x78\x9c"
+zlib_header_best="\x78\xda"

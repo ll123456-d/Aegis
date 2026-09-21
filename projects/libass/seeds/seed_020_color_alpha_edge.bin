@@ -1,0 +1,10 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 854
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default, Arial, 20, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 1, 2, 10, 10, 10, 1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:04.00,Default,,0,0,0,,{\1c&HFFFFFFFF&\2c&H80000000&\3c&H7FFFFFFF&\1a-5&\2a&HFF&\fs+5\fs-3\b1000\i-1\q9\an0\a0\p-5\pbo-2\kt-3\kf-2\ko-1\k0\be-9\blur-2\clip(-5,-5,-1,-1)\move(-10,-10,10,10)\org(-1,-2)\t(0,100,\fs-4)\fad(-50,200)}  edge colors

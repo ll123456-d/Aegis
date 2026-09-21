@@ -1,0 +1,83 @@
+#
+# QuickJS JS_ReadObject deserializer dictionary
+# Source: quickjs.c JS_ReadObject series (BC_VERSION=5) + quickjs-opcode.h
+# Purpose: help AFL++/libFuzzer recognize the structural tokens of QCAM bytecode
+#
+
+# ---------- header magic and version ----------
+qcam_version="\x05"
+qcam_header_0atom="\x05\x00"
+qcam_header_2atom="\x05\x02"
+
+# ---------- BC_TAG object graph tags (quickjs.c:37484-37502) ----------
+bc_tag_null="\x01"
+bc_tag_undefined="\x02"
+bc_tag_bool_false="\x03"
+bc_tag_bool_true="\x04"
+bc_tag_int32="\x05"
+bc_tag_float64="\x06"
+bc_tag_string="\x07"
+bc_tag_object="\x08"
+bc_tag_array="\x09"
+bc_tag_big_int="\x0a"
+bc_tag_template_object="\x0b"
+bc_tag_function_bytecode="\x0c"
+bc_tag_module="\x0d"
+bc_tag_typed_array="\x0e"
+bc_tag_array_buffer="\x0f"
+bc_tag_shared_array_buffer="\x10"
+bc_tag_date="\x11"
+bc_tag_object_value="\x12"
+bc_tag_object_reference="\x13"
+
+# ---------- function bytecode count (leb128 boundary values) ----------
+# neg1_5b is the 5-byte leb128 encoding of -1, key to the issue3 underflow
+leb_0="\x00"
+leb_1="\x01"
+neg1_5b="\xff\xff\xff\xff\x0f"
+i32_max_5b="\xff\xff\xff\xff\x07"
+i32_max_1_5b="\x80\x80\x80\x80\x08"
+
+# ---------- key opcodes (quickjs-opcode.h DEF order) ----------
+op_push_i32="\x01"
+op_push_const="\x02"
+op_fclosure="\x03"
+op_push_atom_value="\x04"
+op_undefined="\x06"
+op_null="\x07"
+op_drop="\x0e"
+op_dup="\x11"
+op_call="\x22"
+op_apply="\x27"
+op_return="\x28"
+op_return_undef="\x29"
+op_throw_error="\x31"
+op_get_field="\x3d"
+op_put_field="\x3f"
+op_get_loc="\x55"
+op_get_arg="\x58"
+op_get_var_ref="\x5b"
+op_if_false="\x68"
+op_goto="\x6a"
+
+# ---------- atom encoding (bc_get_atom, quickjs.c:38550) ----------
+atom_tagged_int_0="\x01"
+atom_tagged_int_1="\x03"
+atom_builtin_idx1="\x02"
+atom_builtin_idx2="\x04"
+atom_builtin_idx6="\x0c"
+atom_table_first="\xe6\x03"
+
+# ---------- string encoding (JS_ReadString, quickjs.c:38563) ----------
+str_len1_ascii="\x02"
+str_len2_ascii="\x04"
+str_len3_ascii="\x06"
+str_wide_flag="\x01"
+
+# ---------- flags (JS_READ_OBJ_*, quickjs.h:991-994) ----------
+flags_bytecode="\x01"
+flags_sab="\x04"
+flags_reference="\x08"
+
+# ---------- shared header for known crash/malformed seeds (FUNCTION_BYTECODE bare header) ----------
+poc_fn_header="\x05\x00\x0c\x00\x00"

@@ -1,0 +1,4 @@
+# -*- coding: utf-8 -*-
+# encoding: shift_jis
+s = "日本語"
+p __ENCODING__

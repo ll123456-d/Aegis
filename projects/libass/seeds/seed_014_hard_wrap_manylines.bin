@@ -1,0 +1,10 @@
+[Script Info]
+ScriptType: v4.00+
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default, Arial, 20, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 1, 2, 10, 10, 10, 1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:04.00,Default,,0,0,0,,seg00\Nseg01\Nseg02\Nseg03\Nseg04\Nseg05\Nseg06\Nseg07\Nseg08\Nseg09\Nseg10\Nseg11\Nseg12\Nseg13\Nseg14\Nseg15\Nseg16\Nseg17\Nseg18\Nseg19\Nseg20\Nseg21\Nseg22\Nseg23\Nseg24\Nseg25\Nseg26\Nseg27\Nseg28\Nseg29\Nseg30\Nseg31\Nseg32\Nseg33\Nseg34\Nseg35\Nseg36\Nseg37\Nseg38\Nseg39\Nlast

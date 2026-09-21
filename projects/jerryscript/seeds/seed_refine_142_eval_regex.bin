@@ -1,0 +1,1 @@
+EVALvar re = /ab+c/gi; var s = 'aaabbbcccABC'; var m = s.match(re); var ok = re.test('abbbc'); ok ? m.length : 0;
