@@ -34,19 +34,6 @@ e2e/
         |-- replay/               # independent re-run logs (stability, exit codes)
         `-- evidence/             # replay script and representative-sample mapping
 ```
-
-## Ground-truth-matched tasks
-
-The benchmark annotates one known defect per task. We classify each task by where
-our findings landed:
-
-| Category | Tasks | Meaning |
-|---|---:|---|
-| Exact match | 20 | Finding is in the annotated ground-truth function |
-| Adjacent / same file | 3 | Finding is in a neighbouring function or the same file |
-| Real defect, other location | 4 | A genuine defect elsewhere in the same project |
-| No confirmation | 3 | No root cause confirmed under the fixed budget |
-
 ## What the system was given
 
 For each task the workspace contained only:
