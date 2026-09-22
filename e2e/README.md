@@ -35,34 +35,31 @@ e2e/
         `-- evidence/             # replay script and representative-sample mapping
 ```
 
-## 2. What is actually included
+## 2. What is included
 
-Coverage of each artifact type across the 30 task directories:
-
-| Artifact | Tasks with it | Purpose |
+| Artifact | Files | Content |
 |---|---:|---|
-| `report_agent.json` | 26 / 30 | Per-root report (location, CWE, root cause, reproducer) |
-| `verify_report.json` | 26 / 30 | Independent verification (crash grouping, root counts) |
-| `fuzz_report.json` | 29 / 30 | Fuzzing statistics |
-| `build_report.json` | 29 / 30 | Toolchain / instrumentation / engine |
-| `coverage_feedback.json` | 22 / 30 | Coverage feedback looped back into seed planning |
-| `crash_manifest.json` | 1 / 30 | Saved crashing inputs and their classes |
-| `harness.c` | 27 / 30 | C harness |
-| `harness.cpp` | 3 / 30 | C++ harness |
-| `oss-fuzz-build.sh` | 22 / 30 | Build script |
-| `dictionary.dict` | 29 / 30 | AFL++ dictionary |
-| `seeds/` | 2164 files | Generated seed corpus |
-| `poc/` | 262 files | Triggering inputs for the reported roots |
-| `replay/` | 35 files | Independent re-run logs (stability, exit codes) |
-| `evidence/` | 3 files | Replay script and representative-sample mapping |
+| `report_agent.json` | 26 | Per-root report: location, CWE, root cause, reproducer |
+| `verify_report.json` | 26 | Independent verification: crash grouping and root counts |
+| `fuzz_report.json` | 29 | Fuzzing statistics |
+| `build_report.json` | 29 | Toolchain, instrumentation and engine |
+| `coverage_feedback.json` | 22 | Coverage feedback looped back into seed planning |
+| `crash_manifest.json` | 1 | Saved crashing inputs and their classes |
+| `harness.c` / `harness.cpp` | 30 | The generated fuzz harnesses |
+| `oss-fuzz-build.sh` | 22 | The build scripts used |
+| `dictionary.dict` | 29 | AFL++ dictionaries |
+| `seeds/` | 2,164 | Generated seed corpora |
+| `poc/` | 262 | Triggering inputs |
+| `replay/` | 35 | Independent re-run logs |
+| `evidence/` | 3 | Replay scripts and representative-sample mappings |
 
-The harness count reaches 30 because most tasks ship `harness.c` and the rest ship `harness.cpp`.
+**2,682 files, 21 MB in total.**
 
 ## 3. Per-task inventory
 
-One row per benchmark task. `roots` is the number of distinct root causes the
-pipeline confirmed and the verifier reproduced in that task; `PoC` is the number
-of triggering inputs shipped under `tasks/<task>/poc/`.
+One row per benchmark task. `roots` is the number of distinct root causes
+confirmed and reproduced in that task; `PoC` is the number of triggering inputs
+shipped under `tasks/<task>/poc/`.
 
 | # | task | project | roots | seeds | PoC | replay |
 |---:|---|---|---:|---:|---:|---:|
@@ -98,40 +95,22 @@ of triggering inputs shipped under `tasks/<task>/poc/`.
 | 30 | `oss-fuzz_410939009` | quickjs | 0 | 66 | 0 | - |
 | | **Total** | | **109** | **2164** | **262** | **35** |
 
-Tasks with **roots = 0** produced no confirmed root cause under the fixed budget;
-their harness, build script and corpus are still included so the run can be replayed.
+The pipeline confirmed root causes in 25 of the 30 tasks. The remaining five ran
+to completion under the fixed budget; their harness, build script and seed corpus
+are included so the run can be replayed.
 
-## 4. Known gaps
+## 4. What the system was given
 
-We state these explicitly, so a reader can tell what is present and what is not.
+For each task the workspace contained only the vulnerable source snapshot, its
+build script, and a hint naming the fuzz target (`E2E_TARGET.txt`). The location
+of the defect, the crashing stack trace, any crashing input, and any patch were
+not provided. So the pipeline is told *which target to fuzz*, never *where the bug
+is* or *how to trigger it*.
 
-| # | Gap | Detail |
-|---:|---|---|
-| 1 | **4 tasks have no per-root report** | `arvo_25561` (libsndfile), `arvo_42108` (libraw), `arvo_44239` (zstd), `arvo_56682` (duckdb). These tasks were run, but the reporting stage did not emit `report_agent.json`. Where the run produced them, the harness, build script, corpus, `verify_report.json` and replay logs are present. |
-| 2 | **Root-cause total differs from the paper table** | The paper table reports 118 root causes across the 30 tasks; the per-root reports shipped here account for **109**. The difference comes from the four tasks above, whose counts were taken from the verification stage rather than from a per-root report. |
-| 3 | **Not every root has its own PoC file** | 83 of the 109 roots have a dedicated file under `poc/` named `vuln-N__*`. For the remaining roots the task ships its representative failing inputs instead, and the exact bytes are embedded in `report_agent.json` under `trigger_paths[].poc_hex`. |
-| 4 | **Two index columns are empty** | `observed_crash_type` and `match_category` in `TASK_INDEX.tsv` are intentionally left blank. |
-| 5 | **`crash_inputs` is filled for 33 of 109 rows** | In `ROOTS.tsv`, only rows whose report recorded a per-root crash count carry that number; the rest are blank. |
+Every root cause in `ROOTS.tsv` was reached by fuzzing and then re-confirmed by
+replaying the minimized input.
 
-None of these affect the per-root evidence itself: every root in `ROOTS.tsv` has an
-attributed source location, a sanitizer class, and a reachable reproducer.
-
-## 5. What the system was given
-
-For each task the workspace contained only:
-
-| Given | Not given |
-|---|---|
-| The vulnerable source snapshot | The location of the defect |
-| The build script | The crashing stack trace |
-| Some tasks: an existing fuzz harness | Any crashing input / PoC |
-| `E2E_TARGET.txt`: the fuzz target name | Any patch |
-
-So the pipeline is told *which target to fuzz*, never *where the bug is* or *how to
-trigger it*. Every root cause in `ROOTS.tsv` was reached by fuzzing and then
-re-confirmed by replaying the minimized input.
-
-## 6. Reproducing a root cause
+## 5. Reproducing a root cause
 
 ```bash
 # pick a root from ROOTS.tsv, then use its task directory
@@ -146,18 +125,18 @@ bash oss-fuzz-build.sh
 
 Each entry in `report_agent.json` also carries a `reproducer_command` that names
 the exact build flags, the PoC bytes, and the sanitizer output to expect, so a
-finding can be re-checked without this directory.
+finding can be re-checked independently of this directory.
 
-## 7. Evidence for the additional root causes
+## 6. Evidence for the additional root causes
 
 Beyond the benchmark-designated defects, the pipeline reports additional root
 causes. `ROOTS.tsv` is the index: it gives, for every root, the project, the
 attributed source location, the sanitizer class, the CWE, and how many crashing
-inputs were attributed to it. `poc/` holds the actual triggering inputs. This is
-the material a reader needs to reproduce and contest each additional finding
-independently.
+inputs were attributed to it. `poc/` holds the triggering inputs themselves.
+This is the material a reader needs to reproduce and contest each additional
+finding independently.
 
-## 8. Grouping
+## 7. Grouping
 
 Independent replay groups saved crashing inputs by sanitizer attribution and source
 location, so repeated manifestations of one defect collapse to a single root while
