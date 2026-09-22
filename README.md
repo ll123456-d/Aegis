@@ -7,6 +7,9 @@ dictionary, and a structured report describing every root cause we confirmed, to
 with a minimized proof-of-concept and a standalone reproducer command.
 
 **43 projects | 121 confirmed root causes | 3377 files.**
+
+The disclosure status of every report is tracked below and updated as upstream
+projects respond and CVE records are published (Section 8).
 Upstream issue identifiers are withheld for double-blind review.
 
 ---
@@ -178,3 +181,64 @@ completeness.
 - `report_raw.json` retains the intermediate agent trace (including notes on inputs that
   were tried and rejected) so the derivation is auditable.
 
+## 8. Disclosure status
+
+Each confirmed root cause below is tracked from the moment it is reported until
+the upstream project responds and, where applicable, a CVE record is published.
+This table is updated as those events arrive. Upstream issue identifiers are
+withheld for double-blind review.
+
+| Status | Reports |
+|---|---:|
+| CVE identifier assigned | 35 |
+| Validated patch submitted | 8 |
+| Resolved by the maintainer | 7 |
+| Reported, not yet resolved | 34 |
+| **Total** | **84** |
+
+### Per project
+
+| Project | Reports | Status |
+|---|---:|---|
+| cJSON | 1 | CVE identifier assigned |
+| Espruino | 3 | CVE identifier assigned / Resolved by the maintainer / Reported, not yet resolved |
+| flatcc | 2 | CVE identifier assigned / Reported, not yet resolved |
+| gpac | 2 | CVE identifier assigned / Reported, not yet resolved |
+| gravity | 6 | CVE identifier assigned / Reported, not yet resolved |
+| jsmn | 1 | CVE identifier assigned |
+| libconfini | 2 | CVE identifier assigned / Validated patch submitted |
+| libical | 1 | CVE identifier assigned |
+| libjpeg-turbo | 2 | CVE identifier assigned / Reported, not yet resolved |
+| libsndfile | 1 | CVE identifier assigned |
+| libvips | 1 | CVE identifier assigned |
+| libxls | 4 | CVE identifier assigned / Reported, not yet resolved |
+| mxml | 1 | CVE identifier assigned |
+| nanosvg | 1 | CVE identifier assigned |
+| nDPI | 2 | CVE identifier assigned / Reported, not yet resolved |
+| openexr | 1 | CVE identifier assigned |
+| simdjson | 2 | CVE identifier assigned / Validated patch submitted |
+| sumatrapdf | 2 | CVE identifier assigned / Reported, not yet resolved |
+| yaml-cpp | 1 | CVE identifier assigned |
+| yara | 3 | CVE identifier assigned / Reported, not yet resolved |
+| Bento4 | 2 | Validated patch submitted / CVE identifier assigned |
+| hiredis | 3 | Validated patch submitted / CVE identifier assigned / Reported, not yet resolved |
+| libass | 1 | Validated patch submitted |
+| libming | 4 | Validated patch submitted / CVE identifier assigned |
+| mp4v2 | 1 | Validated patch submitted |
+| libtiff | 2 | Resolved by the maintainer / Reported, not yet resolved |
+| libucl | 1 | Resolved by the maintainer |
+| libwebsockets | 1 | Resolved by the maintainer |
+| sqlcipher | 1 | Resolved by the maintainer |
+| assimp | 1 | Reported, not yet resolved |
+| cgltf | 3 | Reported, not yet resolved / CVE identifier assigned |
+| fontforge | 1 | Reported, not yet resolved |
+| htslib | 3 | Reported, not yet resolved / Resolved by the maintainer |
+| jerryscript | 1 | Reported, not yet resolved |
+| ldns | 2 | Reported, not yet resolved / Resolved by the maintainer |
+| libmdbx | 1 | Reported, not yet resolved |
+| libsamplerate | 2 | Reported, not yet resolved / CVE identifier assigned |
+| lz4 | 1 | Reported, not yet resolved |
+| mruby | 5 | Reported, not yet resolved / CVE identifier assigned |
+| OpenJPEG | 1 | Reported, not yet resolved |
+| quickjs | 3 | Reported, not yet resolved / CVE identifier assigned |
+| recastnavigation | 5 | Reported, not yet resolved / CVE identifier assigned |
