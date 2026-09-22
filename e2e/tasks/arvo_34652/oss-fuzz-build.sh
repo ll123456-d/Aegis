@@ -1,7 +1,7 @@
 #!/bin/bash
 # =============================================================================
 # oss-fuzz-build.sh — mruby (ARVO 34652) with AFL++ instrumentation
-# task_id : vigile2e_arvo_34652
+# task_id : aegise2e_arvo_34652
 # backend : afl++  (afl-clang-fast / afl-clang-fast++, libAFLDriver.a, ASAN+UBSAN)
 #
 # Goal: compile the mruby interpreter + LLVMFuzzerTestOneInput harness into something AFL++ can drive

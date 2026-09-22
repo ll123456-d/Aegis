@@ -1,4 +1,4 @@
-# AFL++ dictionary for htslib hts_open_fuzzer (task <system>e2e_arvo_24097)
+# AFL++ dictionary for htslib hts_open_fuzzer (task AEGISe2e_arvo_24097)
 # Cover all magic number decision branches of hts_detect_format (hts.c:311) + VCF/BCF/SAM structure tokens
 # Source: hts.c:311-450 (hts_detect_format), bgzf.c:73/819 (BGZF block/check_header),
 #       vcf.c:780-860 (bcf_hdr_parse), vcf.c:2206-2410 (vcf_parse_format)

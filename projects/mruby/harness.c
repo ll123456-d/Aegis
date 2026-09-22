@@ -1,5 +1,5 @@
 /*
- * <system> fuzz harness for mruby (https://github.com/mruby/mruby)
+ * AEGIS fuzz harness for mruby (https://github.com/mruby/mruby)
  *
  * Target : mrb_load_detect_file_cxt() -- auto format detection load entry point
  * File   : mrbgems/mruby-compiler/src/mruby_compat.c:508

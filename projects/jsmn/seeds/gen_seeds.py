@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-<system> jsmn seed generator
+AEGIS jsmn seed generator
 Target chain: LLVMFuzzerTestOneInput -> jsmn_init -> jsmn_parse(jsmn.h:268)
           -> (r>=0) dump(harness.c:32)  [recursive traversal of the token tree]
 

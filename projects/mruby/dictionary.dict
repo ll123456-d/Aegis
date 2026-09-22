@@ -1,5 +1,5 @@
 # =============================================================================
-# <system> AFL++ dictionary — mruby mrb_load_detect_file_cxt
+# AEGIS AFL++ dictionary — mruby mrb_load_detect_file_cxt
 # Target: mrb_load_detect_file_cxt(mrb, FILE*, mrb_ccontext*)
 #   first 4 bytes "RITE" -> mrb_load_irep_buf_cxt (RITE bytecode deserialization + VM execution)
 #   otherwise        -> mrb_load_nstring_cxt (Ruby source Prism parsing + compilation + execution)

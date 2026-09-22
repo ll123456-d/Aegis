@@ -1,6 +1,6 @@
 #!/bin/bash -eux
 # =============================================================================
-# oss-fuzz-build.sh  --  libsndfile 1.0.31  (ARVO / VIGIL-E2E arvo_25561)
+# oss-fuzz-build.sh  --  libsndfile 1.0.31  (ARVO / AEGIS-E2E arvo_25561)
 #
 #   Backend   : AFL++ 4.34a   (afl-clang-fast / afl-clang-fast++)
 #   Sanitizer : ASAN + UBSAN  (AFL_USE_ASAN=1, AFL_USE_UBSAN=1)

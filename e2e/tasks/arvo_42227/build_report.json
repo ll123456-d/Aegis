@@ -21,11 +21,11 @@
   {
    "name": "cmsIT8_load_fuzzer",
    "binary": "/out/cmsIT8_load_fuzzer",
-   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/build/cmsIT8_load_fuzzer",
+   "host_binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/build/cmsIT8_load_fuzzer",
    "entry_api": "cmsIT8LoadFromMem",
    "rank": 1,
    "is_e2e_target": true,
-   "harness_source": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/harness.c",
+   "harness_source": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/harness.c",
    "size_bytes": 6290160,
    "afl_instrumented": true,
    "link_check": "nm shows __afl_area_ptr / __afl_auto_init / __afl_prev_loc, and exports T LLVMFuzzerTestOneInput (unmangled C symbol)"
@@ -33,7 +33,7 @@
   {
    "name": "cms_transform_fuzzer",
    "binary": "/out/cms_transform_fuzzer",
-   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/build/cms_transform_fuzzer",
+   "host_binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/build/cms_transform_fuzzer",
    "entry_api": "cmsCreateTransform / cmsDoTransform",
    "rank": 2,
    "is_e2e_target": false,
@@ -44,7 +44,7 @@
   {
    "name": "cms_overwrite_transform_fuzzer",
    "binary": "/out/cms_overwrite_transform_fuzzer",
-   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/build/cms_overwrite_transform_fuzzer",
+   "host_binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/build/cms_overwrite_transform_fuzzer",
    "entry_api": "cmsOpenProfileFromMem / cmsCreateTransform",
    "rank": 3,
    "is_e2e_target": false,
@@ -82,11 +82,11 @@
   "run_command": "docker run --rm -v <SRC>:/srclocal -v <WS>:/ws -v <OUT_HOST>:/out -e OUT=/out -e SRC=/src gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /srclocal/oss-fuzz-build.sh",
   "fuzz_command": "docker run --rm -v <corpus>:/in -v <aflout>:/aflout -v <host_build>:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'export AFL_PATH=/src/aflplusplus; export PATH=/src/aflplusplus:$PATH; export ASAN_OPTIONS=abort_on_error=1:symbolize=0:allocator_may_return_null=1:detect_leaks=0; export AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_IGNORE_PROBLEMS=1; afl-fuzz -i /in -o /aflout -m none -- /out/cmsIT8_load_fuzzer @@'",
   "seed_corpus": [
-   "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/seeds/seed_cgats17_benign.txt"
+   "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/seeds/seed_cgats17_benign.txt"
   ],
   "known_crash_seeds": [
-   "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/seeds/poc_unterminated_quote.txt",
-   "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/seeds/crash_InStringSymbol_SEGV.txt"
+   "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/seeds/poc_unterminated_quote.txt",
+   "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/seeds/crash_InStringSymbol_SEGV.txt"
   ],
   "m_value": "-m none required (ASAN binary; afl-fuzz will auto-disable memory limits due to ASAN)",
   "do_not_use": "afl-showmap reports 'Program timed off' and Captured 0 tuples for this libAFLDriver target (a compatibility issue between showmap and driver persistent mode); this does **not** mean instrumentation is broken -- defer to afl-fuzz (measured 746 edges, 1200 execs/s)."
@@ -105,7 +105,7 @@
    "saved_hangs": 14,
    "crash_signal": "sig:04 (SIGILL = UBSAN non-recoverable trap)",
    "conclusion": "60 seconds of pure fuzzing naturally found 8 crashes, proving instrumentation is effective, the target is fuzzable, and the vulnerability is reachable.",
-   "artifacts": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/verify/afl_trial/crashes/ (8 crash inputs) and /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/verify/afl_trial/fuzzer_stats"
+   "artifacts": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/verify/afl_trial/crashes/ (8 crash inputs) and /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/verify/afl_trial/fuzzer_stats"
   },
   "poc_replay_on_afl_binary": "ASAN_OPTIONS=abort_on_error=1:allocator_may_return_null=1:detect_leaks=0 /out/cmsIT8_load_fuzzer seeds/poc_unterminated_quote.txt -> exit 132 (SIGILL), consistent with UBSAN trap expectation; no text report on this binary, which is inherent behavior of the AFL++ backend.",
   "benign_replay": "seeds/seed_cgats17_benign.txt -> exit 0, no sanitizer report, indicating the harness init/teardown paths are correct and there is no LeakSanitizer noise."
@@ -114,12 +114,12 @@
   "purpose": "Readable crash report version for the Triager (vanilla clang, no AFL instrumentation, not placed in OUT to avoid being mistaken for a fuzz target)",
   "diag_asan": {
    "build": "clang -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address -Iinclude harness.c src/*.c -o diag_asan -lm -lpthread",
-   "log": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/verify/diag_asan_poc.log",
+   "log": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/verify/diag_asan_poc.log",
    "result": "ERROR: AddressSanitizer: SEGV on unknown address 0x000000000010; #1 __asan_memcpy / #2 StringAppend src/cmscgats.c:394 / #3 InStringSymbol src/cmscgats.c:764 -- consistent with the crash path predicted by project_profile, confirming the underlying vulnerability is a genuine library defect (not a harness defect)."
   },
   "diag_all": {
    "build": "clang -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined -Iinclude harness.c src/*.c -o diag_all -lm -lpthread",
-   "log": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/verify/diag_all_poc.log",
+   "log": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_42227/verify/diag_all_poc.log",
    "result": "First prints 'src/cmscgats.c:394:16: runtime error: null pointer passed as argument 1, which is declared to never be null' (UBSAN recover mode), followed by an ASAN SEGV at the same location."
   }
  },

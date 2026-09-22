@@ -1,5 +1,5 @@
 /*
- * <system> fuzz harness — ldns (NLnet Labs) 1.9.3
+ * AEGIS fuzz harness — ldns (NLnet Labs) 1.9.3
  *
  * Target: ldns_wire2pkt()   [wire2host.c:406]
  *     ldns_status ldns_wire2pkt(ldns_pkt **packet, const uint8_t *data, size_t len)

@@ -31,7 +31,7 @@
 ==1066544==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7d4ff70e2dcc at pc 0x55555567d166 bp 0x7fffffffdbd0 sp 0x7fffffffdbc8
 READ of size 2 at 0x7d4ff70e2dcc thread T0
     #0 0x55555567d165 in xls_getCSS /src/libxls/src/xlstool.c:822:100
-    #1 0x55555567571c in LLVMFuzzerTestOneInput /src/<system>_task/harness.c:43:17
+    #1 0x55555567571c in LLVMFuzzerTestOneInput /src/AEGIS_task/harness.c:43:17
     #2 0x55555569e9d9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7
     #3 0x55555569e7d9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c
     #4 0x55555569e37b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10
@@ -45,7 +45,7 @@ freed by thread T0 here:
     #1 0x55555568c744 in xls_addXF8 /src/libxls/src/xls.c:691:18
     #2 0x55555568c744 in xls_parseWorkBook /src/libxls/src/xls.c:993:19
     #3 0x55555569acd4 in xls_open_ole /src/libxls/src/xls.c:1507:14
-    #4 0x5555556756f8 in LLVMFuzzerTestOneInput /src/<system>_task/harness.c:30:24
+    #4 0x5555556756f8 in LLVMFuzzerTestOneInput /src/AEGIS_task/harness.c:30:24
     #5 0x55555569e9d9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7
 
 previously allocated by thread T0 here:
@@ -91,7 +91,7 @@ AddressSanitizer:DEADLYSIGNAL
 ==1066541==The signal is caused by a READ memory access.
     #0 0x55555569d7e3 in xls_dumpSummary /src/libxls/src/xls.c:1771:4
     #1 0x55555569d01f in xls_summaryInfo /src/libxls/src/xls.c:1711:2
-    #2 0x55555567570c in LLVMFuzzerTestOneInput /src/<system>_task/harness.c:38:27
+    #2 0x55555567570c in LLVMFuzzerTestOneInput /src/AEGIS_task/harness.c:38:27
     #3 0x55555569e9d9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7
     #4 0x55555569e7d9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c
     #5 0x55555569e37b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10

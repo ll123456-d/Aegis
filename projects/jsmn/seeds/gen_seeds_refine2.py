@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 r"""
-<system> jsmn seed_refine2 generation script (feedback suggestion ③: large buffer seed >4KB)
+AEGIS jsmn seed_refine2 generation script (feedback suggestion ③: large buffer seed >4KB)
 
 Based on coverage_feedback.json suggestion ③ "large buffer seeds: >4KB extremely long nesting/extremely long numbers,
 trigger jsmn deep boundaries and dump recursion pressure".

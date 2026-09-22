@@ -1,5 +1,5 @@
 MD5Version 10
-commandline "<system>"
+commandline "AEGIS"
 
 mesh {
 	shader "test"

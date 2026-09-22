@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_oss-fuzz_410939009",
+ "task_id": "AEGISe2e_oss-fuzz_410939009",
  "fuzz_target": "fuzz_compile",
  "backend": "afl++",
  "duration_seconds": 3680,
@@ -1179,7 +1179,7 @@
   "stability_pct": "93.53%",
   "pending_total": 2497,
   "cycles_done": 0,
-  "fuzzer_stats_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_410939009/fuzz_out/default/fuzzer_stats",
+  "fuzzer_stats_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_410939009/fuzz_out/default/fuzzer_stats",
   "restart_note": "cp40 onwards is a fresh session (corpus_init 183 seeds); cp1-cp39 are the old session before it was cleared (progress preserved in the jsonl)"
  }
 }

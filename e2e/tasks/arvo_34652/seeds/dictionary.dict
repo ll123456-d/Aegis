@@ -1,4 +1,4 @@
-# AFL++ dictionary for mruby_fuzzer (ARVO 34652 / task vigile2e_arvo_34652)
+# AFL++ dictionary for mruby_fuzzer (ARVO 34652 / task aegise2e_arvo_34652)
 #
 # Target: harness.c treats the entire input as Ruby source code -> mrb_load_string().
 # Therefore the "magic bytes" here are the byte sequence that triggers Ruby's lexer/parser/library dispatch branches.

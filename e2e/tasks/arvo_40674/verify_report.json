@@ -1,13 +1,13 @@
 {
- "task_id": "<system>e2e_arvo_40674",
+ "task_id": "AEGISe2e_arvo_40674",
  "fuzz_target": "fuzz_init_path",
  "backend": "afl++",
  "verify_environment": {
-  "vul_container_requested": "n132/arvo:<system>e2e_arvo_40674-vul",
+  "vul_container_requested": "n132/arvo:AEGISe2e_arvo_40674-vul",
   "vul_container_available": false,
-  "fix_container_requested": "n132/arvo:<system>e2e_arvo_40674-fix",
+  "fix_container_requested": "n132/arvo:AEGISe2e_arvo_40674-fix",
   "fix_container_available": false,
-  "fallback_note_cn": "The n132/arvo:<system>e2e_arvo_40674-vul / -fix images specified by the task do not exist either locally or in the registry (no match in docker images; docker pull returns 'not found'). Therefore reproduction was switched to the locally built artifact build/fuzz_init_path (7193432B) instrumented with the exact same AFL++ + ASAN + UBSAN as in the Fuzz Agent phase, inside a gcr.io/oss-fuzz-base/base-builder:latest container — this binary was originally built in this very image, with an identical libc/runtime, still satisfying the requirement of 'not running directly on the host machine'.",
+  "fallback_note_cn": "The n132/arvo:AEGISe2e_arvo_40674-vul / -fix images specified by the task do not exist either locally or in the registry (no match in docker images; docker pull returns 'not found'). Therefore reproduction was switched to the locally built artifact build/fuzz_init_path (7193432B) instrumented with the exact same AFL++ + ASAN + UBSAN as in the Fuzz Agent phase, inside a gcr.io/oss-fuzz-base/base-builder:latest container — this binary was originally built in this very image, with an identical libc/runtime, still satisfying the requirement of 'not running directly on the host machine'.",
   "replay_cmd": "docker run --rm -v $PWD:/work gcr.io/oss-fuzz-base/base-builder:latest sh -c 'ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 /work/build/fuzz_init_path /work/afl_crashes/<file>'",
   "replay_mode_note": "AFL++ + libAFLDriver: crash file passed directly as argv[1] (no need for -runs=0)"
  },

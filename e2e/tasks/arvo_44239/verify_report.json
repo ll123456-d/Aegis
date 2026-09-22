@@ -1,11 +1,11 @@
 {
- "task_id": "<system>e2e_arvo_44239",
+ "task_id": "AEGISe2e_arvo_44239",
  "report_author": "Verifier Agent",
  "verify_backend": "afl++ (replay semantics: the crash file is directly executed as argv[1]; libAFLDriver provides main)",
  "fuzz_target": "sequence_compression_api_asan",
  "binary_replayed": "out/sequence_compression_api_asan, sha256=105869524aeb9bdb54a1fe7e135af549ace09146d7045e1d823ef084ede99f28 (consistent with build_report.json artifacts_sha256)",
  "container_used": "ubuntu:22.04 (with /out:ro and crash directory:ro mounted) + gcr.io/oss-fuzz-base/base-builder:latest (local patched A/B recompilation)",
- "environment_note": "zh: The task-specified images n132/arvo:<system>e2e_arvo_44239-vul and n132/arvo:<system>e2e_arvo_44239-fix both do not exist on this machine (docker image inspect fails), so per the replay semantics of backend=afl++, this round's build artifacts are executed directly inside a Docker container; the binary sha256 has been verified against build_report.json. The missing fix does not block confirmation: the ASAN evidence alone already satisfies all conditions of confirmed_vul, and additionally a bonus A/B was done with a locally isomorphic patch.",
+ "environment_note": "zh: The task-specified images n132/arvo:AEGISe2e_arvo_44239-vul and n132/arvo:AEGISe2e_arvo_44239-fix both do not exist on this machine (docker image inspect fails), so per the replay semantics of backend=afl++, this round's build artifacts are executed directly inside a Docker container; the binary sha256 has been verified against build_report.json. The missing fix does not block confirmation: the ASAN evidence alone already satisfies all conditions of confirmed_vul, and additionally a bonus A/B was done with a locally isomorphic patch.",
  "input_files_glob": "fuzz_report.json:crash_files(65) + afl_crashes_v4(18) + afl_crashes_ubsan_noise(13)",
  "total_crashes_input": 65,
  "additional_crashes_input": {
@@ -74,7 +74,7 @@
   "unverified": 0
  },
  "bonus_fix_verification": {
-  "official_fix_container": "n132/arvo:<system>e2e_arvo_44239-fix -- does not exist (docker image inspect failed), cannot be run",
+  "official_fix_container": "n132/arvo:AEGISe2e_arvo_44239-fix -- does not exist (docker image inspect failed), cannot be run",
   "substitute": "Local isomorphic patch A/B: /tmp/vp_ab/{vul,fix} two same-provenance trees, recompiled with clang 22 (base-builder) + -O1 -g -fsanitize=address, only the fix tree adds at the ZSTD_compressSequences_internal block loop entry a capacity check equivalent to ZSTD_compress_frameChunk(zstd_compress.c:3952)",
   "result": {
    "vul_ref": "65/65 inputs rc=134 + ASAN heap-buffer-overflow (pc /ab/out/vul+0x19dcef -> ZSTD_noCompressLiterals zstd_compress_literals.c:49)",
@@ -123,7 +123,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -151,7 +151,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -179,7 +179,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -207,7 +207,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -235,7 +235,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -263,7 +263,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -291,7 +291,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -319,7 +319,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -347,7 +347,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -375,7 +375,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -403,7 +403,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -431,7 +431,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -459,7 +459,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -487,7 +487,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -515,7 +515,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -543,7 +543,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -571,7 +571,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -599,7 +599,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -627,7 +627,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -655,7 +655,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -683,7 +683,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -711,7 +711,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -739,7 +739,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -767,7 +767,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -795,7 +795,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -823,7 +823,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -851,7 +851,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -879,7 +879,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -907,7 +907,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -935,7 +935,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -963,7 +963,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -991,7 +991,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1019,7 +1019,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1047,7 +1047,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1075,7 +1075,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1103,7 +1103,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1131,7 +1131,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1159,7 +1159,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1187,7 +1187,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1215,7 +1215,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1243,7 +1243,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1271,7 +1271,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1299,7 +1299,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1327,7 +1327,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1355,7 +1355,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1383,7 +1383,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1411,7 +1411,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1439,7 +1439,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1467,7 +1467,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1495,7 +1495,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1523,7 +1523,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1551,7 +1551,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1579,7 +1579,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1607,7 +1607,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1635,7 +1635,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1663,7 +1663,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1691,7 +1691,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1719,7 +1719,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1747,7 +1747,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1775,7 +1775,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1803,7 +1803,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1831,7 +1831,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1859,7 +1859,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1887,7 +1887,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",
@@ -1915,7 +1915,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Task image n132/arvo:<system>e2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
+    "result": "Task image n132/arvo:AEGISe2e_arvo_44239-fix does not exist; switch to local isomorphic patch A/B verification, see bonus_fix_verification"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_write",

@@ -1,10 +1,10 @@
 {
  "schema_version": 2,
- "task_id": "<system>e2e_arvo_24465",
+ "task_id": "AEGISe2e_arvo_24465",
  "project": "assimp",
  "backend": "afl++",
  "fuzz_target_binary": "build/assimp_fuzzer (harness.c, official fuzz/assimp_fuzzer.cc reused as-is -> Assimp::Importer::ReadFileFromMemory)",
- "replay_env_note": "Docker images n132/arvo:<system>e2e_arvo_24465-vul/-fix were neither built nor pushed (this machine's registry has no such images). All 71 crashes were directly reproduced using the locally built artifact build/assimp_fuzzer (AFL++ 4.34a PCGUARD + ASAN + UBSAN, libAFLDriver ExecuteFilesOnyByOne(argv[1]=crash)), with ASAN_OPTIONS='abort_on_error=1:detect_leaks=0:symbolize=1:handle_sigill=1'. All reproduction logs are stored in verify/replay_all/*.log. During the fuzz phase, verify/replay_iter3|replay_iter4 logs are also available for cross-corroboration.",
+ "replay_env_note": "Docker images n132/arvo:AEGISe2e_arvo_24465-vul/-fix were neither built nor pushed (this machine's registry has no such images). All 71 crashes were directly reproduced using the locally built artifact build/assimp_fuzzer (AFL++ 4.34a PCGUARD + ASAN + UBSAN, libAFLDriver ExecuteFilesOnyByOne(argv[1]=crash)), with ASAN_OPTIONS='abort_on_error=1:detect_leaks=0:symbolize=1:handle_sigill=1'. All reproduction logs are stored in verify/replay_all/*.log. During the fuzz phase, verify/replay_iter3|replay_iter4 logs are also available for cross-corroboration.",
  "total_crashes_input": 71,
  "unique_crashes": 71,
  "unique_root_causes": 12,
@@ -71,7 +71,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -118,7 +118,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -155,7 +155,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -191,7 +191,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -243,7 +243,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -280,7 +280,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -318,7 +318,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -356,7 +356,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -392,7 +392,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -432,7 +432,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -470,7 +470,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   },
   {
@@ -506,7 +506,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+    "result": "The fix image n132/arvo:AEGISe2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
    }
   }
  ],

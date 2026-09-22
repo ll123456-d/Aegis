@@ -59,7 +59,7 @@ SUMMARY: libFuzzer: out-of-memory
 # standalone reproduction command (runs on any machine; requires clang 10+ and libFuzzer support)
 # =============================================================
 # note: cJSON is a single-file library, cJSON.c/cJSON.h/cJSON_Utils.c/cJSON_Utils.h are located in
-# repository root; harness.c is the <system> driver (source see harness_source below).
+# repository root; harness.c is the AEGIS driver (source see harness_source below).
 #
 # step 1: generate the POC input (rebuild poc1.bin from the poc content embedded in the report)
 python3 - <<'EOF'

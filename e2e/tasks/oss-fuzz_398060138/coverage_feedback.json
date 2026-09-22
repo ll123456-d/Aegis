@@ -16,8 +16,8 @@
  "hangs_found": 0,
  "new_crashes_this_round": 2,
  "new_crash_files": [
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_12_723d65d3d4cb.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_13_bd8d08a63a22.bin"
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_12_723d65d3d4cb.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_13_bd8d08a63a22.bin"
  ],
  "backend": "afl++",
  "suggestion": "No need to further refine seeds. The next step should shift to verification and root-cause localization: (1) run afl-tmin minimization on the 2 ASAN crashes and confirm root-cause attribution (current evidence points to a mismatch between the actual sizes of ctxt->nodemem and lastChild->content in xmlSAX2Text of SAX2.c, whose necessary trigger condition is OOM injection failurePos≈28, independent of maxChunkSize/opts); (2) if fuzzing is to continue, it is recommended to scan failurePos exhaustively over 1..200 and focus on the text-node reallocation points in SAX2.c; (3) H1 (htmlParseData integer wraparound) remains unreachable at fuzzing scale, so its priority is lowered."

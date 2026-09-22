@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "task_id": "<system>e2e_arvo_11945",
+ "task_id": "AEGISe2e_arvo_11945",
  "project": "yara (VirusTotal YARA 3.8.1, libyara dotnet module)",
  "harness": {
   "fuzz_target": "dotnet_fuzzer",
@@ -21,7 +21,7 @@
    "confirmed_vul x7"
   ],
   "hangs": "4 hang inputs replayed with timeout 30 -> all exit 0 with no sanitizer report (benign, not vulnerabilities)",
-  "fix_container": "unavailable (n132/arvo:<system>e2e_arvo_11945-fix not present locally); findings confirmed by independent ASAN evidence in the native build container"
+  "fix_container": "unavailable (n132/arvo:AEGISe2e_arvo_11945-fix not present locally); findings confirmed by independent ASAN evidence in the native build container"
  },
  "vulnerabilities": [
   {

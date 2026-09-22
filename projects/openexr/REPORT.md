@@ -56,7 +56,7 @@ Address 0x7b378b3d02a1 is located in stack of thread T0 at offset 161 in frame
 **Reproducer command.**
 
 ```bash
-# ================= standalone reproducible command (runnable on any machine, not depending on the <system> server) =================
+# ================= standalone reproducible command (runnable on any machine, not depending on the AEGIS server) =================
 # the POC content is fully embedded in this report (hex); the first step restores it to a local file.
 # step 1: restore the trigger input
 python3 - <<'PY'
@@ -114,7 +114,7 @@ PC=0x555555bfe1aa
 **Reproducer command.**
 
 ```bash
-# ================= standalone reproducible command (runnable on any machine, not depending on the <system> server) =================
+# ================= standalone reproducible command (runnable on any machine, not depending on the AEGIS server) =================
 # the POC content is fully embedded in this report (hex); the first step restores it to a local file.
 # step 1: restore the trigger input
 python3 - <<'PY'
@@ -172,7 +172,7 @@ PC=0x555555c1be44
 **Reproducer command.**
 
 ```bash
-# ================= standalone reproducible command (runnable on any machine, not depending on the <system> server) =================
+# ================= standalone reproducible command (runnable on any machine, not depending on the AEGIS server) =================
 # the POC content is fully embedded in this report (hex); the first step restores it to a local file.
 # step 1: restore the trigger input
 python3 - <<'PY'
@@ -220,7 +220,7 @@ PC=0x5555556d70b1
 **Reproducer command.**
 
 ```bash
-# ================= standalone reproducible command (runnable on any machine, not depending on the <system> server) =================
+# ================= standalone reproducible command (runnable on any machine, not depending on the AEGIS server) =================
 # the POC content is fully embedded in this report (hex); the first step restores it to a local file.
 # step 1: restore the trigger input
 python3 - <<'PY'
@@ -279,7 +279,7 @@ PC=0x5555556c7c6c
 **Reproducer command.**
 
 ```bash
-# ================= standalone reproducible command (runnable on any machine, not depending on the <system> server) =================
+# ================= standalone reproducible command (runnable on any machine, not depending on the AEGIS server) =================
 # the POC content is fully embedded in this report (hex); the first step restores it to a local file.
 # step 1: restore the trigger input
 python3 - <<'PY'

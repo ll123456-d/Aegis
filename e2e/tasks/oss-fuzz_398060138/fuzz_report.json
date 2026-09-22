@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_oss-fuzz_398060138",
+ "task_id": "AEGISe2e_oss-fuzz_398060138",
  "fuzz_target": "html",
  "target_functions_covered": [
   "LLVMFuzzerTestOneInput",
@@ -10,7 +10,7 @@
  ],
  "backend": "afl++",
  "afl_driver": "/src/aflplusplus/afl-fuzz (++4.34a, version-matched to afl-clang-fast instrumentation)",
- "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/build/html",
+ "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/build/html",
  "rounds_completed": 3,
  "duration_seconds": 1520,
  "final_cov_edges": 20477,
@@ -504,19 +504,19 @@
   }
  ],
  "crash_files": [
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_01_fab1d73fcd7a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_02_138fa4fc92ce.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_03_c72660f78b4a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_04_cdcbf94d22de.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_05_5619b2a98e09.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_06_aa9a6660f9d9.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_07_69fbd1acefe0.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_08_d385eaaf3bbf.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_09_71a0eaf71d4d.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_10_cbc38d3054cb.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_11_b946606f04a2.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_12_723d65d3d4cb.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_13_bd8d08a63a22.bin"
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_01_fab1d73fcd7a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_02_138fa4fc92ce.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_03_c72660f78b4a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_04_cdcbf94d22de.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_05_5619b2a98e09.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_06_aa9a6660f9d9.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_07_69fbd1acefe0.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_08_d385eaaf3bbf.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_09_71a0eaf71d4d.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_10_cbc38d3054cb.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_11_b946606f04a2.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_12_723d65d3d4cb.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/afl_crashes/crash_13_bd8d08a63a22.bin"
  ],
  "crash_analysis": {
   "total": 13,

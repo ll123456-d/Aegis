@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_55980",
+ "task_id": "AEGISe2e_arvo_55980",
  "fuzz_target": "xml",
  "target_binary": "/root/cge2e/work/arvo_55980/out/xml",
  "harness_source": "fuzz/xml.c (upstream OSS-Fuzz harness) + fuzz/fuzz.c",

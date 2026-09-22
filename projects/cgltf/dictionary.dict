@@ -206,7 +206,7 @@
 "\"KHR_materials_emissive_strength\""
 "\"emissiveStrength"\""
 
-# ---- <system> additions: GLB binary / base64 / extended words discovered from source ----
+# ---- AEGIS additions: GLB binary / base64 / extended words discovered from source ----
 glb_magic="\x67\x6c\x74\x46"
 glb_version_2="\x02\x00\x00\x00"
 json_chunk_magic="\x4a\x53\x4f\x4e"

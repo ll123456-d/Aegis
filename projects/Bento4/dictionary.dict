@@ -1,4 +1,4 @@
-# Bento4 MP4 atom parsing dictionary (created by <system> feedback refinement)
+# Bento4 MP4 atom parsing dictionary (created by AEGIS feedback refinement)
 # Purpose: provide AFL++ with atom-type 4cc and size special-value tokens, helping mutations break through coverage plateaus.
 # Generation basis: seed_plan.json feedback_refinement (target handlers ohdr/odsm/stbl/size special values/meta).
 

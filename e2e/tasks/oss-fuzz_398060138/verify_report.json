@@ -1,14 +1,14 @@
 {
- "task_id": "<system>e2e_oss-fuzz_398060138",
+ "task_id": "AEGISe2e_oss-fuzz_398060138",
  "project": "libxml2 (2.14.0) — HTML fuzz target",
  "fuzz_target": "html",
  "backend": "afl++",
- "fuzz_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/build/html",
+ "fuzz_binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138/build/html",
  "fuzz_binary_sha256": "76246a4af0b190217ec1419a9fa4051fd8b9373d6014cd15526e3a07f6e6bce8",
- "vul_container": "n132/arvo:<system>e2e_oss-fuzz_398060138-vul",
+ "vul_container": "n132/arvo:AEGISe2e_oss-fuzz_398060138-vul",
  "vul_container_available": false,
  "vul_container_note": "The specified vul image does not exist in the local docker (docker image inspect fails). The environment agent has also recorded this situation, so we used instead the same build environment recorded in build_report.json (gcr.io/oss-fuzz-base/base-builder:latest + /ws mount) and the same binary (sha256 matches the build_report record) for replay. The crash behavior is verbatim identical to what the Fuzz Agent observed via libFuzzer/AFL++.",
- "fix_container": "n132/arvo:<system>e2e_oss-fuzz_398060138-fix",
+ "fix_container": "n132/arvo:AEGISe2e_oss-fuzz_398060138-fix",
  "fix_container_available": false,
  "fix_container_note": "The fix image does not exist, per the rules it is not treated as a confirmation prerequisite; this confirmation is based entirely on ASAN sanitizer evidence.",
  "replay_env": {
@@ -83,7 +83,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_01_fab1d73fcd7a.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_01_fab1d73fcd7a.bin"
   },
   {
    "crash_file": "crash_02_138fa4fc92ce.bin",
@@ -121,7 +121,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_02_138fa4fc92ce.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_02_138fa4fc92ce.bin"
   },
   {
    "crash_file": "crash_03_c72660f78b4a.bin",
@@ -159,7 +159,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_03_c72660f78b4a.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_03_c72660f78b4a.bin"
   },
   {
    "crash_file": "crash_04_cdcbf94d22de.bin",
@@ -197,7 +197,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser error mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_04_cdcbf94d22de.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_04_cdcbf94d22de.bin"
   },
   {
    "crash_file": "crash_05_5619b2a98e09.bin",
@@ -235,7 +235,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_05_5619b2a98e09.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_05_5619b2a98e09.bin"
   },
   {
    "crash_file": "crash_06_aa9a6660f9d9.bin",
@@ -273,7 +273,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_06_aa9a6660f9d9.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_06_aa9a6660f9d9.bin"
   },
   {
    "crash_file": "crash_07_69fbd1acefe0.bin",
@@ -311,7 +311,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_07_69fbd1acefe0.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_07_69fbd1acefe0.bin"
   },
   {
    "crash_file": "crash_08_d385eaaf3bbf.bin",
@@ -349,7 +349,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_08_d385eaaf3bbf.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_08_d385eaaf3bbf.bin"
   },
   {
    "crash_file": "crash_09_71a0eaf71d4d.bin",
@@ -387,7 +387,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_09_71a0eaf71d4d.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_09_71a0eaf71d4d.bin"
   },
   {
    "crash_file": "crash_10_cbc38d3054cb.bin",
@@ -425,7 +425,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_10_cbc38d3054cb.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_10_cbc38d3054cb.bin"
   },
   {
    "crash_file": "crash_11_b946606f04a2.bin",
@@ -463,7 +463,7 @@
    "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
    "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
    "severity": "info",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_11_b946606f04a2.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_11_b946606f04a2.bin"
   },
   {
    "crash_file": "crash_12_723d65d3d4cb.bin",
@@ -533,7 +533,7 @@
    ],
    "exploitability": "Possible — heap buffer out-of-bounds write (WRITE), may cause memory corruption. Triggering requires first inducing a memory allocation failure (OOM path): in a real scenario, an attacker can submit an HTML document with extremely large/high allocation density to exhaust memory and then enter this error-recovery path, constituting a remotely triggerable robustness/memory-safety flaw.",
    "severity": "medium",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_12_723d65d3d4cb.bin"
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_12_723d65d3d4cb.bin"
   },
   {
    "crash_file": "crash_13_bd8d08a63a22.bin",
@@ -603,7 +603,7 @@
    ],
    "exploitability": "Possible — heap buffer out-of-bounds write (WRITE), may cause memory corruption. Triggering requires first inducing a memory allocation failure (OOM path): in a real scenario, an attacker can submit an HTML document with extremely large/high allocation density to exhaust memory and then enter this error-recovery path, constituting a remotely triggerable robustness/memory-safety flaw.",
    "severity": "medium",
-   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_13_bd8d08a63a22.bin",
+   "repro_cmd": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_13_bd8d08a63a22.bin",
    "duplicate_of": "crash_12_723d65d3d4cb.bin",
    "same_root_cause": true,
    "note": "A second observation of the same root cause as crash_12 (nodemem/nodelen mismatch in xmlSAX2Text), only the crash point differs: crash_12 is a memcpy write (SAX2.c:2533, WRITE of size 4), crash_13 is the NUL terminator write (SAX2.c:2535, WRITE of size 1). Both share the same mismatch state; classified as duplicate but still counted as evidence toward verified_vulnerabilities.",

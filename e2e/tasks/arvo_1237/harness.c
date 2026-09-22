@@ -1,6 +1,6 @@
 /* harness.c -- fuzzshark_ip_proto-udp
  *
- * AEGIS harness for task vigile2e_arvo_1237 (Wireshark 2.1.1 dev snapshot,
+ * AEGIS harness for task aegise2e_arvo_1237 (Wireshark 2.1.1 dev snapshot,
  * 2016-07-14).
  *
  * This file is a thin, self-contained copy of the project's own, authoritative

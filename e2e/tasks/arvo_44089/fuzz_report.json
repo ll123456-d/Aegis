@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_44089",
+ "task_id": "AEGISe2e_arvo_44089",
  "fuzz_target": "jplist_fuzzer",
  "primary_target": "jplist_fuzzer",
  "backend": "afl++",
@@ -363,144 +363,144 @@
   }
  },
  "crash_files": [
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_1bee043135b06d32.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_474ab6ccacf05766.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_487681806451f0d1.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_613581ad84225c47.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6456be0e594c2c9c.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6ab4086fed502717.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6d37621c4c63ee98.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7404af2c496ae249.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_74a1286960c3657a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_769ba17486a53eee.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7dd3e31f8b987e9d.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_8effcf86ef2b3759.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_913234bb2338a4e2.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_92fdeca55c311a78.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_9f8fbc093e8d5cc2.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_a17c39f6cb9fca8a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_b318b73480ffa7f5.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_b4e69e6a2c8c4696.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_c75056f08b07c139.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_cddb3a49b2c84641.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_e5af1454d3dd1f63.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1e1fc5fa8356c3ac.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_3c02c2a46555e043.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_4e07408562bedb8b.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_50a799f80f17bcf2.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_52c69e3a57331081.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_6bb340d47c5f4ac9.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_8038da599cb03ef1.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_91e52d289616840e.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_937377f056160fc4.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f29a130438b8117.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f42bdda4e8921e5.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_aa32f62b4b2cee60.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_b9e325a87e5d1323.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bc9155f8e87deeb5.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb15f821479b4d5.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb316cd487db693.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb979bbcd192592.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_d185dc3bb9f8a67e.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_d9079d9563c7ef23.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_dd34c6b65b8e30cd.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_e0901e7512c8a39d.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_e4c4ec97bb54a155.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_eccbc87e4b5ce2fe.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_efda1a4f73fadb8e.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_f086475787ec3c36.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_f3274ff4346a98d9.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_077ffec1583a4743.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0847b1397bf94137.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0a57fd0cb2d39f8f.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0ab4cecf6775a282.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_150a6f22eefa2230.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_1b857d5a24c43975.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_1e3fb7c162f5235b.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_20aca7081bb98096.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2250e3bf4ae49d8b.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2265a91c9d172bf8.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_27a59a80bd8f9a03.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2c9f3d4fa899a5fe.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2e32550d57c91a3d.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2fe6a650bb3b8232.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_304b4f8e5c4b5847.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3465ddf7bbb6a67c.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_376d3cee548088be.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_37714ee32e32a2d8.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_37ba2b210d6098fa.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_39e8c2daae3f1a63.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3a60d7fa39bfbef3.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3b0e4a308d7c6cbd.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_47014a036edb9cbb.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_4864cbc013ef836d.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_48a1c00e0901c249.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_48d9015dc28f8092.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_50e86de2df52fdb8.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5489645ad6569e52.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5579f2a368ac9be6.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_569944c5a7a6fd37.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5a2fee29073f58ca.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5a97b383fe1617f7.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_6a5dd7e36b00636a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_702aaa8340bc020d.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_70cbe83dc88af077.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_744db9a9e1afd99d.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_74ec45a2cf99657e.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7695852a8f0074a7.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_76b8b7f3b7689b0a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_79c602e7f4bae221.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7b73181b54116e96.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7cbec7347e8c72be.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7e9b8fd66e35ac8f.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_88423e2c93d0e25f.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_9300310e6c1052bb.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a38591ea11efcb5a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a63ab983c1ffc6e1.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a693f602ba49f293.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a95db3bccba8822a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_af8a4adff79b29ad.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b0c0ee5cf5a7408f.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b2f4640a5dedaf81.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b49cb7dac457ce8a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b5d798e136fce474.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b6802ed5ad65a194.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b805e9a95958f8cc.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b821019f77f5acd3.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_bb3a2fe0bef5c794.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c2370c51ebf16f7e.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c3419a91dbe73ce1.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c877c89c5841b6e9.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cad25f65c0ec05a2.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cf0ba6e2ddc7c3d4.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cfdfcc014e54f5b5.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_d5ca4fcf4d35741e.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_dcd30c14987c9024.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_de230687b8b6c7df.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_de85c1f25b3683e6.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e30013aa8e895a6f.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e477e483d6d2e5c9.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e68b9316c98e17b9.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e6bed30b921a6993.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e78db08f5e7ab44a.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_ed24e3913da5c745.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_f584fb34142d901b.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_f64f3fff54ad1998.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_fa3ebfd02e33f8e8.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_fe092b6073e40e8e.bin",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_ff4f18df9c2c5d73.bin"
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_1bee043135b06d32.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_474ab6ccacf05766.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_487681806451f0d1.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_613581ad84225c47.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_6456be0e594c2c9c.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_6ab4086fed502717.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_6d37621c4c63ee98.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_7404af2c496ae249.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_74a1286960c3657a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_769ba17486a53eee.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_7dd3e31f8b987e9d.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_8effcf86ef2b3759.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_913234bb2338a4e2.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_92fdeca55c311a78.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_9f8fbc093e8d5cc2.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_a17c39f6cb9fca8a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_b318b73480ffa7f5.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_b4e69e6a2c8c4696.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_c75056f08b07c139.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_cddb3a49b2c84641.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_e5af1454d3dd1f63.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_1e1fc5fa8356c3ac.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_3c02c2a46555e043.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_4e07408562bedb8b.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_50a799f80f17bcf2.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_52c69e3a57331081.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_6bb340d47c5f4ac9.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_8038da599cb03ef1.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_91e52d289616840e.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_937377f056160fc4.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_9f29a130438b8117.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_9f42bdda4e8921e5.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_aa32f62b4b2cee60.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_b9e325a87e5d1323.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_bc9155f8e87deeb5.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_bcb15f821479b4d5.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_bcb316cd487db693.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_bcb979bbcd192592.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_d185dc3bb9f8a67e.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_d9079d9563c7ef23.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_dd34c6b65b8e30cd.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_e0901e7512c8a39d.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_e4c4ec97bb54a155.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_eccbc87e4b5ce2fe.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_efda1a4f73fadb8e.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_f086475787ec3c36.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_f3274ff4346a98d9.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_077ffec1583a4743.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_0847b1397bf94137.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_0a57fd0cb2d39f8f.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_0ab4cecf6775a282.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_150a6f22eefa2230.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_1b857d5a24c43975.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_1e3fb7c162f5235b.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_20aca7081bb98096.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2250e3bf4ae49d8b.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2265a91c9d172bf8.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_27a59a80bd8f9a03.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2c9f3d4fa899a5fe.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2e32550d57c91a3d.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2fe6a650bb3b8232.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_304b4f8e5c4b5847.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_3465ddf7bbb6a67c.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_376d3cee548088be.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_37714ee32e32a2d8.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_37ba2b210d6098fa.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_39e8c2daae3f1a63.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_3a60d7fa39bfbef3.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_3b0e4a308d7c6cbd.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_47014a036edb9cbb.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_4864cbc013ef836d.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_48a1c00e0901c249.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_48d9015dc28f8092.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_50e86de2df52fdb8.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_5489645ad6569e52.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_5579f2a368ac9be6.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_569944c5a7a6fd37.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_5a2fee29073f58ca.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_5a97b383fe1617f7.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_6a5dd7e36b00636a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_702aaa8340bc020d.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_70cbe83dc88af077.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_744db9a9e1afd99d.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_74ec45a2cf99657e.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_7695852a8f0074a7.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_76b8b7f3b7689b0a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_79c602e7f4bae221.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_7b73181b54116e96.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_7cbec7347e8c72be.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_7e9b8fd66e35ac8f.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_88423e2c93d0e25f.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_9300310e6c1052bb.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_a38591ea11efcb5a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_a63ab983c1ffc6e1.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_a693f602ba49f293.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_a95db3bccba8822a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_af8a4adff79b29ad.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b0c0ee5cf5a7408f.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b2f4640a5dedaf81.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b49cb7dac457ce8a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b5d798e136fce474.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b6802ed5ad65a194.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b805e9a95958f8cc.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b821019f77f5acd3.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_bb3a2fe0bef5c794.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_c2370c51ebf16f7e.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_c3419a91dbe73ce1.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_c877c89c5841b6e9.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_cad25f65c0ec05a2.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_cf0ba6e2ddc7c3d4.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_cfdfcc014e54f5b5.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_d5ca4fcf4d35741e.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_dcd30c14987c9024.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_de230687b8b6c7df.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_de85c1f25b3683e6.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e30013aa8e895a6f.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e477e483d6d2e5c9.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e68b9316c98e17b9.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e6bed30b921a6993.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e78db08f5e7ab44a.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_ed24e3913da5c745.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_f584fb34142d901b.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_f64f3fff54ad1998.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_fa3ebfd02e33f8e8.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_fe092b6073e40e8e.bin",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_ff4f18df9c2c5d73.bin"
  ],
  "crash_details": [
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -509,7 +509,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_1bee043135b06d32.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_1bee043135b06d32.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -518,7 +518,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -527,7 +527,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -536,7 +536,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_474ab6ccacf05766.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_474ab6ccacf05766.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -545,7 +545,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_487681806451f0d1.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_487681806451f0d1.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -554,7 +554,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_613581ad84225c47.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_613581ad84225c47.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -563,7 +563,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6456be0e594c2c9c.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_6456be0e594c2c9c.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -572,7 +572,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6ab4086fed502717.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_6ab4086fed502717.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -581,7 +581,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6d37621c4c63ee98.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_6d37621c4c63ee98.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -590,7 +590,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7404af2c496ae249.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_7404af2c496ae249.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -599,7 +599,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_74a1286960c3657a.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_74a1286960c3657a.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -608,7 +608,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_769ba17486a53eee.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_769ba17486a53eee.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -617,7 +617,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7dd3e31f8b987e9d.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_7dd3e31f8b987e9d.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -626,7 +626,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_8effcf86ef2b3759.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_8effcf86ef2b3759.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -635,7 +635,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_913234bb2338a4e2.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_913234bb2338a4e2.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -644,7 +644,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_92fdeca55c311a78.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_92fdeca55c311a78.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -653,7 +653,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_9f8fbc093e8d5cc2.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_9f8fbc093e8d5cc2.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -662,7 +662,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_a17c39f6cb9fca8a.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_a17c39f6cb9fca8a.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -671,7 +671,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_b318b73480ffa7f5.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_b318b73480ffa7f5.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -680,7 +680,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_b4e69e6a2c8c4696.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_b4e69e6a2c8c4696.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -689,7 +689,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_c75056f08b07c139.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_c75056f08b07c139.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -698,7 +698,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_cddb3a49b2c84641.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_cddb3a49b2c84641.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -707,7 +707,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_e5af1454d3dd1f63.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_e5af1454d3dd1f63.bin",
    "target": "build/bplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -716,7 +716,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -725,7 +725,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -734,7 +734,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -743,7 +743,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1e1fc5fa8356c3ac.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_1e1fc5fa8356c3ac.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -752,7 +752,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_3c02c2a46555e043.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_3c02c2a46555e043.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -761,7 +761,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_4e07408562bedb8b.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_4e07408562bedb8b.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -770,7 +770,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_50a799f80f17bcf2.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_50a799f80f17bcf2.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -779,7 +779,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_52c69e3a57331081.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_52c69e3a57331081.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -788,7 +788,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_6bb340d47c5f4ac9.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_6bb340d47c5f4ac9.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -797,7 +797,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_8038da599cb03ef1.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_8038da599cb03ef1.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -806,7 +806,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_91e52d289616840e.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_91e52d289616840e.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -815,7 +815,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_937377f056160fc4.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_937377f056160fc4.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -824,7 +824,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f29a130438b8117.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_9f29a130438b8117.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -833,7 +833,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f42bdda4e8921e5.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_9f42bdda4e8921e5.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -842,7 +842,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_aa32f62b4b2cee60.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_aa32f62b4b2cee60.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -851,7 +851,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_b9e325a87e5d1323.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_b9e325a87e5d1323.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -860,7 +860,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bc9155f8e87deeb5.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_bc9155f8e87deeb5.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -869,7 +869,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb15f821479b4d5.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_bcb15f821479b4d5.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -878,7 +878,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb316cd487db693.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_bcb316cd487db693.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -887,7 +887,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb979bbcd192592.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_bcb979bbcd192592.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -896,7 +896,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_d185dc3bb9f8a67e.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_d185dc3bb9f8a67e.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -905,7 +905,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_d9079d9563c7ef23.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_d9079d9563c7ef23.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -914,7 +914,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_dd34c6b65b8e30cd.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_dd34c6b65b8e30cd.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -923,7 +923,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_e0901e7512c8a39d.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_e0901e7512c8a39d.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -932,7 +932,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_e4c4ec97bb54a155.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_e4c4ec97bb54a155.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -941,7 +941,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_eccbc87e4b5ce2fe.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_eccbc87e4b5ce2fe.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -950,7 +950,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_efda1a4f73fadb8e.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_efda1a4f73fadb8e.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -959,7 +959,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_f086475787ec3c36.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_f086475787ec3c36.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -968,7 +968,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_f3274ff4346a98d9.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_f3274ff4346a98d9.bin",
    "target": "build/jplist_fuzzer",
    "exit_code": -6,
    "signal": "signal_6",
@@ -977,7 +977,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -986,7 +986,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_077ffec1583a4743.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_077ffec1583a4743.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -995,7 +995,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0847b1397bf94137.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_0847b1397bf94137.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1004,7 +1004,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0a57fd0cb2d39f8f.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_0a57fd0cb2d39f8f.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1013,7 +1013,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0ab4cecf6775a282.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_0ab4cecf6775a282.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1022,7 +1022,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_150a6f22eefa2230.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_150a6f22eefa2230.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1031,7 +1031,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_1b857d5a24c43975.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_1b857d5a24c43975.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1040,7 +1040,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_1e3fb7c162f5235b.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_1e3fb7c162f5235b.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1049,7 +1049,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_20aca7081bb98096.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_20aca7081bb98096.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1058,7 +1058,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2250e3bf4ae49d8b.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2250e3bf4ae49d8b.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1067,7 +1067,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2265a91c9d172bf8.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2265a91c9d172bf8.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1076,7 +1076,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_27a59a80bd8f9a03.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_27a59a80bd8f9a03.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1085,7 +1085,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1094,7 +1094,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2c9f3d4fa899a5fe.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2c9f3d4fa899a5fe.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1103,7 +1103,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2e32550d57c91a3d.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2e32550d57c91a3d.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1112,7 +1112,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2fe6a650bb3b8232.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2fe6a650bb3b8232.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1121,7 +1121,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_304b4f8e5c4b5847.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_304b4f8e5c4b5847.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1130,7 +1130,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3465ddf7bbb6a67c.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_3465ddf7bbb6a67c.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1139,7 +1139,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_376d3cee548088be.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_376d3cee548088be.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1148,7 +1148,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_37714ee32e32a2d8.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_37714ee32e32a2d8.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1157,7 +1157,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_37ba2b210d6098fa.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_37ba2b210d6098fa.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1166,7 +1166,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_39e8c2daae3f1a63.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_39e8c2daae3f1a63.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1175,7 +1175,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3a60d7fa39bfbef3.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_3a60d7fa39bfbef3.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1184,7 +1184,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3b0e4a308d7c6cbd.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_3b0e4a308d7c6cbd.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1193,7 +1193,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_47014a036edb9cbb.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_47014a036edb9cbb.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1202,7 +1202,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_4864cbc013ef836d.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_4864cbc013ef836d.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1211,7 +1211,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_48a1c00e0901c249.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_48a1c00e0901c249.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1220,7 +1220,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_48d9015dc28f8092.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_48d9015dc28f8092.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1229,7 +1229,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_50e86de2df52fdb8.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_50e86de2df52fdb8.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1238,7 +1238,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5489645ad6569e52.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_5489645ad6569e52.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1247,7 +1247,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5579f2a368ac9be6.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_5579f2a368ac9be6.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1256,7 +1256,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_569944c5a7a6fd37.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_569944c5a7a6fd37.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1265,7 +1265,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5a2fee29073f58ca.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_5a2fee29073f58ca.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1274,7 +1274,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5a97b383fe1617f7.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_5a97b383fe1617f7.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1283,7 +1283,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_6a5dd7e36b00636a.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_6a5dd7e36b00636a.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1292,7 +1292,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_702aaa8340bc020d.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_702aaa8340bc020d.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1301,7 +1301,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_70cbe83dc88af077.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_70cbe83dc88af077.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1310,7 +1310,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_744db9a9e1afd99d.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_744db9a9e1afd99d.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1319,7 +1319,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_74ec45a2cf99657e.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_74ec45a2cf99657e.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1328,7 +1328,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7695852a8f0074a7.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_7695852a8f0074a7.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1337,7 +1337,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_76b8b7f3b7689b0a.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_76b8b7f3b7689b0a.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1346,7 +1346,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_79c602e7f4bae221.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_79c602e7f4bae221.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1355,7 +1355,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7b73181b54116e96.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_7b73181b54116e96.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1364,7 +1364,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7cbec7347e8c72be.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_7cbec7347e8c72be.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1373,7 +1373,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7e9b8fd66e35ac8f.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_7e9b8fd66e35ac8f.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1382,7 +1382,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_88423e2c93d0e25f.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_88423e2c93d0e25f.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1391,7 +1391,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_9300310e6c1052bb.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_9300310e6c1052bb.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1400,7 +1400,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a38591ea11efcb5a.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_a38591ea11efcb5a.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1409,7 +1409,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a63ab983c1ffc6e1.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_a63ab983c1ffc6e1.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1418,7 +1418,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a693f602ba49f293.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_a693f602ba49f293.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1427,7 +1427,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a95db3bccba8822a.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_a95db3bccba8822a.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1436,7 +1436,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_af8a4adff79b29ad.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_af8a4adff79b29ad.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1445,7 +1445,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b0c0ee5cf5a7408f.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b0c0ee5cf5a7408f.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1454,7 +1454,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b2f4640a5dedaf81.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b2f4640a5dedaf81.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1463,7 +1463,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b49cb7dac457ce8a.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b49cb7dac457ce8a.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1472,7 +1472,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b5d798e136fce474.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b5d798e136fce474.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1481,7 +1481,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b6802ed5ad65a194.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b6802ed5ad65a194.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1490,7 +1490,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b805e9a95958f8cc.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b805e9a95958f8cc.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1499,7 +1499,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b821019f77f5acd3.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_b821019f77f5acd3.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1508,7 +1508,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_bb3a2fe0bef5c794.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_bb3a2fe0bef5c794.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1517,7 +1517,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c2370c51ebf16f7e.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_c2370c51ebf16f7e.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1526,7 +1526,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c3419a91dbe73ce1.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_c3419a91dbe73ce1.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1535,7 +1535,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c877c89c5841b6e9.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_c877c89c5841b6e9.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1544,7 +1544,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cad25f65c0ec05a2.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_cad25f65c0ec05a2.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1553,7 +1553,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cf0ba6e2ddc7c3d4.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_cf0ba6e2ddc7c3d4.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1562,7 +1562,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cfdfcc014e54f5b5.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_cfdfcc014e54f5b5.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1571,7 +1571,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_d5ca4fcf4d35741e.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_d5ca4fcf4d35741e.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1580,7 +1580,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_dcd30c14987c9024.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_dcd30c14987c9024.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1589,7 +1589,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_de230687b8b6c7df.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_de230687b8b6c7df.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1598,7 +1598,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_de85c1f25b3683e6.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_de85c1f25b3683e6.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1607,7 +1607,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e30013aa8e895a6f.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e30013aa8e895a6f.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1616,7 +1616,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e477e483d6d2e5c9.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e477e483d6d2e5c9.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1625,7 +1625,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e68b9316c98e17b9.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e68b9316c98e17b9.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1634,7 +1634,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e6bed30b921a6993.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e6bed30b921a6993.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1643,7 +1643,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e78db08f5e7ab44a.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_e78db08f5e7ab44a.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1652,7 +1652,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_ed24e3913da5c745.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_ed24e3913da5c745.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1661,7 +1661,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_f584fb34142d901b.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_f584fb34142d901b.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1670,7 +1670,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_f64f3fff54ad1998.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_f64f3fff54ad1998.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1679,7 +1679,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_fa3ebfd02e33f8e8.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_fa3ebfd02e33f8e8.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1688,7 +1688,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_fe092b6073e40e8e.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_fe092b6073e40e8e.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1697,7 +1697,7 @@
    "cluster": "UNKNOWN"
   },
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_ff4f18df9c2c5d73.bin",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_ff4f18df9c2c5d73.bin",
    "target": "build/xplist_fuzzer",
    "exit_code": -4,
    "signal": "signal_4",
@@ -1711,80 +1711,80 @@
    {
     "crash_class": "ILL /src/libplist/src/time64.c in __clang_trap_msg$Undefined Behavior Sanitizer$Array index out of bounds",
     "count": 79,
-    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
+    "example_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
     "example_files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_077ffec1583a4743.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0847b1397bf94137.bin"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_077ffec1583a4743.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_0847b1397bf94137.bin"
     ]
    },
    {
     "crash_class": "use-after-poison /src/libplist/src/jplist.c:446:29 in parse_primitive",
     "count": 18,
-    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
+    "example_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
     "example_files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1e1fc5fa8356c3ac.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_4e07408562bedb8b.bin"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_1e1fc5fa8356c3ac.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_4e07408562bedb8b.bin"
     ]
    },
    {
     "crash_class": "SEGV /src/libplist/src/bplist.c:742:26 in parse_bin_node_at_index",
     "count": 15,
-    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
+    "example_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
     "example_files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_474ab6ccacf05766.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_487681806451f0d1.bin"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_474ab6ccacf05766.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_487681806451f0d1.bin"
     ]
    },
    {
     "crash_class": "use-after-poison /src/libplist/src/jplist.c:453:20 in parse_primitive",
     "count": 8,
-    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
+    "example_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
     "example_files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_50a799f80f17bcf2.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f29a130438b8117.bin"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_50a799f80f17bcf2.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_9f29a130438b8117.bin"
     ]
    },
    {
     "crash_class": "ILL /src/libplist/src/bplist.c in parse_bin_node_at_index",
     "count": 6,
-    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
+    "example_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
     "example_files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_1bee043135b06d32.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7404af2c496ae249.bin"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_1bee043135b06d32.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_7404af2c496ae249.bin"
     ]
    },
    {
     "crash_class": "ILL /src/libplist/src/bplist.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed ",
     "count": 3,
-    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
+    "example_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
     "example_files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6ab4086fed502717.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_cddb3a49b2c84641.bin"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_6ab4086fed502717.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/bplist_cddb3a49b2c84641.bin"
     ]
    },
    {
     "crash_class": "heap-buffer-overflow /src/libplist/src/jplist.c:641:35 in parse_object",
     "count": 3,
-    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
+    "example_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
     "example_files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_3c02c2a46555e043.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_91e52d289616840e.bin"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_3c02c2a46555e043.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/jplist_91e52d289616840e.bin"
     ]
    },
    {
     "crash_class": "ILL /src/libplist/src/time64.c in __clang_trap_msg$Undefined Behavior Sanitizer$Integer multiplication overflo",
     "count": 2,
-    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
+    "example_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
     "example_files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c877c89c5841b6e9.bin"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes/xplist_c877c89c5841b6e9.bin"
     ]
    }
   ],
@@ -1849,16 +1849,16 @@
   "Coverage platform note: across both bplist checkpoint rounds, the number of covered edges is constantly 599 (pending_total=0); corpus growth is redundant mutation. It is recommended that the next round only append structured seeds to bplist, while other targets maintain their existing corpus."
  ],
  "artifacts": {
-  "fuzz_progress_jsonl": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/fuzz_progress.jsonl",
+  "fuzz_progress_jsonl": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/fuzz_progress.jsonl",
   "afl_outdirs": {
    "jplist_fuzzer": "fuzz_out",
    "xplist_fuzzer": "fuzz_out_xplist",
    "bplist_fuzzer": "fuzz_out_bplist"
   },
-  "afl_crashes_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes",
-  "dictionary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/dictionary.dict",
-  "seeds_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/seeds",
-  "coverage_feedback": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/coverage_feedback.json"
+  "afl_crashes_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes",
+  "dictionary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/dictionary.dict",
+  "seeds_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/seeds",
+  "coverage_feedback": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/coverage_feedback.json"
  },
  "run_environment": {
   "afl_fuzz": "/src/aflplusplus/afl-fuzz (++4.34a)",

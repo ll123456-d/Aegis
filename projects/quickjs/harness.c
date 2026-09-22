@@ -1,4 +1,4 @@
-/* Copyright 2026 <system> Harness Generation Agent
+/* Copyright 2026 AEGIS Harness Generation Agent
  *
  * quickjs_readobject_fuzzer: a clean, pure deserialization fuzz target for
  * QuickJS JS_ReadObject() (binary bytecode / object-graph deserializer).

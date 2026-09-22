@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# <system> oss-fuzz-build.sh
+# AEGIS oss-fuzz-build.sh
 #   Project : ldns 1.9.3 (NLnet Labs) -- autotools (hand-written Makefile.in, not automake)
 #   Target : ldns_wire2pkt() [wire2host.c:406]  DNS wire packet parsing main entry point
 #   backend: AFL++ 4.34a  (afl-clang-fast + libAFLDriver.a + ASAN + UBSAN)

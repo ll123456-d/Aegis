@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# <system> GPAC OSS-Fuzz build script (AFL++ backend)
+# AEGIS GPAC OSS-Fuzz build script (AFL++ backend)
 # -----------------------------------------------------------------------------
 # Target: build AFL++-instrumented for GPAC BIFS/LASeR scene decoding harness (harness.c)
 #       fuzz binary, for /src/aflplusplus/afl-fuzz (v4.34a) to run.

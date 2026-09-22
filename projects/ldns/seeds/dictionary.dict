@@ -1,4 +1,4 @@
-# <system> AFL++ dictionary — ldns 1.9.3 / ldns_wire2pkt (wire2host.c:406)
+# AEGIS AFL++ dictionary — ldns 1.9.3 / ldns_wire2pkt (wire2host.c:406)
 # All values come from measured constants in ldns/rr.h, rr.c (rdata_field_descriptors), wire2host.c.
 # DNS wire is network byte order (big-endian), so all numeric values are written as big-endian literals.
 

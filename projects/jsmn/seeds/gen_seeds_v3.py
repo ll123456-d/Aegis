@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 r"""
-<system> Seed Planning Agent — jsmn (jsmn.h) seed generator v3
+AEGIS Seed Planning Agent — jsmn (jsmn.h) seed generator v3
 ============================================================
 Target chain: LLVMFuzzerTestOneInput -> jsmn_init -> jsmn_parse(data,size,toks[1024])
           -> (r>=0) dump(js, toks, p.toknext, 0)

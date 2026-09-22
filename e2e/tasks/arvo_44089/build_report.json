@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_44089",
+ "task_id": "AEGISe2e_arvo_44089",
  "project": "libplist (Apple property list library) — JSON parser target jplist_fuzzer",
  "build_success": true,
  "backend": "afl++",
@@ -15,7 +15,7 @@
   {
    "name": "jplist_fuzzer",
    "binary": "OUT/jplist_fuzzer",
-   "host_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/build/jplist_fuzzer",
+   "host_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/build/jplist_fuzzer",
    "entry_point": "LLVMFuzzerTestOneInput",
    "entry_api": "plist_from_json",
    "entry_api_signature": "plist_err_t plist_from_json(const char *json, uint32_t length, plist_t *plist)",
@@ -43,7 +43,7 @@
   {
    "name": "xplist_fuzzer",
    "binary": "OUT/xplist_fuzzer",
-   "host_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/build/xplist_fuzzer",
+   "host_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/build/xplist_fuzzer",
    "entry_point": "LLVMFuzzerTestOneInput",
    "entry_api": "plist_from_xml",
    "is_primary": false,
@@ -52,7 +52,7 @@
   {
    "name": "bplist_fuzzer",
    "binary": "OUT/bplist_fuzzer",
-   "host_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/build/bplist_fuzzer",
+   "host_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/build/bplist_fuzzer",
    "entry_point": "LLVMFuzzerTestOneInput",
    "entry_api": "plist_from_bin",
    "is_primary": false,

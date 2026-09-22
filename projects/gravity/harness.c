@@ -1,5 +1,5 @@
 //
-// <system> libFuzzer/AFL++ fuzz harness for Gravity (marcobambini/gravity)
+// AEGIS libFuzzer/AFL++ fuzz harness for Gravity (marcobambini/gravity)
 // Target (rank 1): gravity_compiler_run()
 //   gravity_closure_t *gravity_compiler_run(gravity_compiler_t *compiler,
 //                                           const char *source, size_t len,
@@ -36,7 +36,7 @@
 #if defined(__has_include)
 #  if __has_include(<sanitizer/lsan_interface.h>)
 #    include <sanitizer/lsan_interface.h>
-#    define <system>_HAVE_LSAN 1
+#    define AEGIS_HAVE_LSAN 1
 #  endif
 #endif
 
@@ -58,7 +58,7 @@ static gravity_vm *g_anchor_vm = NULL;   // anchor VM: keeps the core class hier
 int LLVMFuzzerInitialize (int *argc, char ***argv) {
     (void)argc; (void)argv;
 
-#ifdef <system>_HAVE_LSAN
+#ifdef AEGIS_HAVE_LSAN
     __lsan_disable();   // anchor VM's one-time global object lives forever, not a leak; disable LSAN to avoid false positives from forked child processes
 #endif
 

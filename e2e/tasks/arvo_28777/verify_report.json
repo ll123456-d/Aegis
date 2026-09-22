@@ -1,13 +1,13 @@
 {
- "task_id": "<system>e2e_arvo_28777",
+ "task_id": "AEGISe2e_arvo_28777",
  "project": "hiredis",
  "fuzz_target": "format_command_fuzzer",
  "backend": "afl++ (afl-fuzz++4.34a / libAFLDriver.a / ASAN+UBSAN -fno-sanitize-recover=all)",
  "replay_container": {
-  "vul_container_image": "n132/arvo:<system>e2e_arvo_28777-vul",
+  "vul_container_image": "n132/arvo:AEGISe2e_arvo_28777-vul",
   "vul_container_available": false,
   "vul_container_note": "This image was not published (no 28777-related image exists in docker images). Per the rules, we switched to replaying the artifacts already built within the task and did not run the crash directly on the host.",
-  "fix_container_image": "n132/arvo:<system>e2e_arvo_28777-fix",
+  "fix_container_image": "n132/arvo:AEGISe2e_arvo_28777-fix",
   "fix_container_available": false,
   "fixed_binary_available": false,
   "replay_method": "docker run --rm --entrypoint /bin/bash -v <ws>:/ws gcr.io/oss-fuzz-base/base-builder:latest -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0 /ws/build/format_command_fuzzer <crashfile>'",
@@ -199,7 +199,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -238,7 +238,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -277,7 +277,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -316,7 +316,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -355,7 +355,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -394,7 +394,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -433,7 +433,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -472,7 +472,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -511,7 +511,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -550,7 +550,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -589,7 +589,7 @@
    "severity": "n/a",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      0
@@ -628,7 +628,7 @@
    "severity": "n/a",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      132
@@ -667,7 +667,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -706,7 +706,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -745,7 +745,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -784,7 +784,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -823,7 +823,7 @@
    "severity": "n/a",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      132
@@ -862,7 +862,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -901,7 +901,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -940,7 +940,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -979,7 +979,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -1018,7 +1018,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -1057,7 +1057,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -1096,7 +1096,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -1135,7 +1135,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -1174,7 +1174,7 @@
    "severity": "n/a",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      0
@@ -1213,7 +1213,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -1252,7 +1252,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -1291,7 +1291,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -1330,7 +1330,7 @@
    "severity": "medium",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      134
@@ -1369,7 +1369,7 @@
    "severity": "high",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      0,
@@ -1409,7 +1409,7 @@
    "severity": "low",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      0
@@ -1448,7 +1448,7 @@
    "severity": "low",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      124
@@ -1487,7 +1487,7 @@
    "severity": "low",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      124
@@ -1526,7 +1526,7 @@
    "severity": "low",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      124
@@ -1565,7 +1565,7 @@
    "severity": "low",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      124
@@ -1604,7 +1604,7 @@
    "severity": "low",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      124
@@ -1643,7 +1643,7 @@
    "severity": "low",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      124
@@ -1682,7 +1682,7 @@
    "severity": "low",
    "fix_container_available": false,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "image": "n132/arvo:AEGISe2e_arvo_28777-vul (does not exist)",
     "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
     "exit_code": [
      124
@@ -2054,7 +2054,7 @@
   }
  ],
  "limitations": [
-  "Neither n132/arvo:<system>e2e_arvo_28777-vul nor the -fix image is published: replay was completed inside the base-builder container using the task's in-container build artifacts, without running the crash on the host; no fix comparison exists, confirming full reliance on sanitizer evidence.",
+  "Neither n132/arvo:AEGISe2e_arvo_28777-vul nor the -fix image is published: replay was completed inside the base-builder container using the task's in-container build artifacts, without running the crash on the host; no fix comparison exists, confirming full reliance on sanitizer evidence.",
   "ARVO-28777 ground truth is not reproducible under this backend (GT PoC exit=0), so this round's confirmed items are not the same defect as the benchmark target vulnerability.",
   "The common root cause of the 28 stably confirmed items in this round is harness-side API misuse (variadic API called without passing arguments), not an input-reachable defect in the hiredis library under correct invocation; the fix should be applied in the harness.",
   "2 crash artifacts (id:000010, id:000021) do not reproduce 0/3 times under a fresh process (persistent-mode state-dependent); 1 (id:000030) reproduces intermittently 2/3 times.",

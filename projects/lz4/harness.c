@@ -1,5 +1,5 @@
 /**
- * <system> fuzz harness for LZ4 decompression APIs.
+ * AEGIS fuzz harness for LZ4 decompression APIs.
  *
  * Focus: the deprecated / unsafe `LZ4_decompress_fast` family (currently NOT
  * covered by the 10 upstream OSS-Fuzz targets) plus the core safe entry

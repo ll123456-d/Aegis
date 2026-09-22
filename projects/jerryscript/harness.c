@@ -14,7 +14,7 @@
  */
 
 /*
- * <system> fuzz harness for JerryScript 3.0.0 (commit b706935).
+ * AEGIS fuzz harness for JerryScript 3.0.0 (commit b706935).
  *
  * covers three target functions (dispatched by the first 4 bytes of input):
  *   - prefix "SNAP" + valid snapshot bytes -> jerry_exec_snapshot (snapshot bytecode deserialization surface)

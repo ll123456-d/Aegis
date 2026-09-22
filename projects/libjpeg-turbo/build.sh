@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # ============================================================================
-# <system> OSS-Fuzz build script for libjpeg-turbo v3.2.1
+# AEGIS OSS-Fuzz build script for libjpeg-turbo v3.2.1
 # Backend: AFL++ 4.34a  (afl-clang-fast + libAFLDriver.a + ASAN + UBSAN)
 #
 # Fuzz target: tj3LoadImage12() / tj3LoadImage16()

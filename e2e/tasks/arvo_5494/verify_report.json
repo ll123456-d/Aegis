@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_5494",
+ "task_id": "AEGISe2e_arvo_5494",
  "project": "mupdf 1.12.0",
  "fuzz_target": "pdf_fuzzer",
  "backend": "afl++",
@@ -9,11 +9,11 @@
  "unique_root_causes": 4,
  "verified_vulnerabilities_count": 4,
  "replay_environment": {
-  "requested_vul_container": "n132/arvo:<system>e2e_arvo_5494-vul",
+  "requested_vul_container": "n132/arvo:AEGISe2e_arvo_5494-vul",
   "requested_vul_container_present": false,
-  "requested_fix_container": "n132/arvo:<system>e2e_arvo_5494-fix",
+  "requested_fix_container": "n132/arvo:AEGISe2e_arvo_5494-fix",
   "requested_fix_container_present": false,
-  "reason": "A full listing of docker images confirms that no n132/arvo:<system>e2e_arvo_5494-* image exists for this task, and docker pull n132/arvo:<system>e2e_arvo_5494-vul returns not found. build_report.json is in a stale, unfilled state with build_success=false / fuzz_targets=[]. The Fuzzing agent actually self-built a binary fuzz/pdf_fuzzer in the workspace consistent with the AFL++ instrumented version.",
+  "reason": "A full listing of docker images confirms that no n132/arvo:AEGISe2e_arvo_5494-* image exists for this task, and docker pull n132/arvo:AEGISe2e_arvo_5494-vul returns not found. build_report.json is in a stale, unfilled state with build_success=false / fuzz_targets=[]. The Fuzzing agent actually self-built a binary fuzz/pdf_fuzzer in the workspace consistent with the AFL++ instrumented version.",
   "container_actually_used": "gcr.io/oss-fuzz-base/base-builder:latest (mounted with -v <task>:/work, executes ./fuzz/pdf_fuzzer inside the container, satisfying the constraint of \"do not run crash files directly on the host\")",
   "binary_actually_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed in as argv)",
   "control_binary": "/work/fuzz/pdf_fuzzer_upstream (compiled from the unmodified source/fuzz/pdf_fuzzer.cc in the repo, used for harness attribution control)",
@@ -162,7 +162,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_open_memory(stream-open.c:235, allocates stream) -> fz_open_document_with_stream -> [parse failure/repair path] -> fz_drop_document(document.c:192) -> pdf_drop_document_imp(pdf-xref.c:1487, FREE stream) -> fz_drop_stream(stream-open.c:70) -> fz_drop_imp(fitz-imp.h:191, USE-AFTER-FREE)",
    "exploitability": "likely -- after free, reference-count read-modify-write is still performed on the 88-byte stream structure, a UAF that can be triggered repeatedly; this time a READ of size 4 was observed, and if the allocator reuses that block the write path can cause memory corruption. Cross-checked with the unmodified upstream harness in the repo (source/fuzz/pdf_fuzzer.cc): the crash point and free point match exactly, proving the defect is introduced by the library and reproducible via the project's own fuzz entry point, not caused by this task's harness.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -237,13 +237,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/afl_discovered_id000001_heap_uaf.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/afl_discovered_id000001_heap_uaf.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/afl_discovered_id000001_heap_uaf.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/afl_discovered_id000001_heap_uaf.pdf.run2.log"
    ],
    "input_sha256": "d6e1260e9e91cd217c646d71c191ce3dcfa5303e468c99d9c9759fc35991fbe7"
   },
@@ -281,7 +281,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number(util.c:261) -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:403) -> pdf_load_linear_shading(pdf-shade.c:132) -> pdf_sample_shade_function(pdf-shade.c:44) -> pdf_sample_composite_shade_function(pdf-shade.c:19) -> pdf_eval_function(pdf-function.c:1438) -> eval_postscript_func(pdf-function.c:924) -> ps_run(pdf-function.c:509) -> ps_index(pdf-function.c:321)",
    "exploitability": "likely -- the out-of-bounds read size and offset are determined by the PostScript content in the file (the N in `N index` can reach st->sp), and the read 8-byte pointer value is pushed back onto the stack and may be used as a subsequent operand, which can cause information disclosure or subsequent dereference anomalies.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -305,13 +305,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint1_ps_index_stack_buffer_underflow.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint1_ps_index_stack_buffer_underflow.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint1_ps_index_stack_buffer_underflow.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint1_ps_index_stack_buffer_underflow.pdf.run2.log"
    ],
    "input_sha256": "922d60ef5725fd0ccb18fe51328f5e3a713721ec5dfd65a468a706ef04654a47"
   },
@@ -349,7 +349,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number(util.c:261) -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:403) -> pdf_load_linear_shading(pdf-shade.c:132) -> pdf_sample_shade_function(pdf-shade.c:44) -> pdf_sample_composite_shade_function(pdf-shade.c:19) -> pdf_eval_function(pdf-function.c:1438) -> eval_postscript_func(pdf-function.c:924) -> ps_run(pdf-function.c:509) -> ps_index(pdf-function.c:321)",
    "exploitability": "likely -- the out-of-bounds read size and offset are determined by the PostScript content in the file (the N in `N index` can reach st->sp), and the read 8-byte pointer value is pushed back onto the stack and may be used as a subsequent operand, which can cause information disclosure or subsequent dereference anomalies.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -373,13 +373,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint1_variant_seed004_shading2.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint1_variant_seed004_shading2.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint1_variant_seed004_shading2.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint1_variant_seed004_shading2.pdf.run2.log"
    ],
    "input_sha256": "e06f0c4cad5d78c6927df6140beaee2b71b0357f89eec6694c4839fb814d7908"
   },
@@ -417,7 +417,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number(util.c:261) -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:403) -> pdf_load_linear_shading(pdf-shade.c:132) -> pdf_sample_shade_function(pdf-shade.c:44) -> pdf_sample_composite_shade_function(pdf-shade.c:19) -> pdf_eval_function(pdf-function.c:1438) -> eval_postscript_func(pdf-function.c:924) -> ps_run(pdf-function.c:509) -> ps_index(pdf-function.c:321)",
    "exploitability": "likely -- the out-of-bounds read size and offset are determined by the PostScript content in the file (the N in `N index` can reach st->sp), and the read 8-byte pointer value is pushed back onto the stack and may be used as a subsequent operand, which can cause information disclosure or subsequent dereference anomalies.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -441,13 +441,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint1_variant_seed009_allops.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint1_variant_seed009_allops.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint1_variant_seed009_allops.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint1_variant_seed009_allops.pdf.run2.log"
    ],
    "input_sha256": "0b7811610ec7a3010ce77d7194c32ac1633629b256106c69c335df908dff8c15"
   },
@@ -485,7 +485,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number -> ... -> pdf_load_function(pdf-function.c:1445) -> parse_code(pdf-function.c:776, 242~243 levels of recursion) -> stack exhaustion",
    "exploitability": "likely(DoS) -- a single PDF (with nested brace function bodies) can deterministically exhaust the stack and crash the process, which is a classic denial of service; the random SUMMARY landing sites (pdf-lex.c:450 / memory.c:42) indicate pure stack space exhaustion rather than a defect in a specific frame.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -514,13 +514,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint2_parse_code_unbounded_recursion.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint2_parse_code_unbounded_recursion.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint2_parse_code_unbounded_recursion.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint2_parse_code_unbounded_recursion.pdf.run2.log"
    ],
    "input_sha256": "404d3dc4ab3fde07f387bf8c859911369f88d708ce5adedd7727c4346287e896"
   },
@@ -558,7 +558,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number -> ... -> pdf_load_function(pdf-function.c:1445) -> parse_code(pdf-function.c:776, 242~243 levels of recursion) -> stack exhaustion",
    "exploitability": "likely(DoS) -- a single PDF (with nested brace function bodies) can deterministically exhaust the stack and crash the process, which is a classic denial of service; the random SUMMARY landing sites (pdf-lex.c:450 / memory.c:42) indicate pure stack space exhaustion rather than a defect in a specific frame.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -582,13 +582,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint2_variant_seed010_deepnest.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/hint2_variant_seed010_deepnest.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint2_variant_seed010_deepnest.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/hint2_variant_seed010_deepnest.pdf.run2.log"
    ],
    "input_sha256": "4e4f11995766b925510007dab4e7211b79ce5874c6771e21a2eb5ad2429244c8"
   },
@@ -626,7 +626,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:402) -> pdf_load_shading_dict -> pdf_load_function_based_shading(pdf-shade.c:96) -> pdf_eval_function(pdf-function.c:1424)",
    "exploitability": "likely -- the out-of-bounds read extent (12/16/24 bytes) is directly determined by the /Domain array length in the file, the adjacent stack variables read (such as matrix, coordinate intermediates) are used as function arguments in computations, can cause information disclosure/result corruption.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -655,13 +655,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf.run2.log"
    ],
    "input_sha256": "ad909d61ff16e4ef2767d6b2e75a948d75b5666fa96dd109865f698880c74f26"
   },
@@ -699,7 +699,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:402) -> pdf_load_shading_dict -> pdf_load_function_based_shading(pdf-shade.c:96) -> pdf_eval_function(pdf-function.c:1424)",
    "exploitability": "likely -- the out-of-bounds read extent (12/16/24 bytes) is directly determined by the /Domain array length in the file, the adjacent stack variables read (such as matrix, coordinate intermediates) are used as function arguments in computations, can cause information disclosure/result corruption.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -728,13 +728,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf.run2.log"
    ],
    "input_sha256": "8a6e270b6a33b486acf4282a1027bdba18b77b1212a16bce0444a0449b78daad"
   },
@@ -772,7 +772,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:402) -> pdf_load_shading_dict -> pdf_load_function_based_shading(pdf-shade.c:96) -> pdf_eval_function(pdf-function.c:1424)",
    "exploitability": "likely -- the out-of-bounds read extent (12/16/24 bytes) is directly determined by the /Domain array length in the file, the adjacent stack variables read (such as matrix, coordinate intermediates) are used as function arguments in computations, can cause information disclosure/result corruption.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -801,13 +801,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf.run2.log"
    ],
    "input_sha256": "a6e581fa24d3f6dac8591f1ca934ed5062e0ec5353c6c2b5c4930d2639010605"
   },
@@ -845,7 +845,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:402) -> pdf_load_shading_dict -> pdf_load_function_based_shading(pdf-shade.c:96) -> pdf_eval_function(pdf-function.c:1424)",
    "exploitability": "likely -- the out-of-bounds read extent (12/16/24 bytes) is directly determined by the /Domain array length in the file, the adjacent stack variables read (such as matrix, coordinate intermediates) are used as function arguments in computations, can cause information disclosure/result corruption.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -877,13 +877,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf.run2.log"
    ],
    "input_sha256": "f2ae074bf4c951cbae9008f5b872c43ec804b666c1f471e8c4b6a43d46eb51de"
   },
@@ -921,7 +921,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:402) -> pdf_load_shading_dict -> pdf_load_function_based_shading(pdf-shade.c:96) -> pdf_eval_function(pdf-function.c:1424)",
    "exploitability": "likely -- the out-of-bounds read extent (12/16/24 bytes) is directly determined by the /Domain array length in the file, the adjacent stack variables read (such as matrix, coordinate intermediates) are used as function arguments in computations, can cause information disclosure/result corruption.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -950,13 +950,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf.run2.log"
    ],
    "input_sha256": "bfcb8235bda253621e66696a34054a9e40ab16395f71135214929015b007e83c"
   },
@@ -994,7 +994,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:402) -> pdf_load_shading_dict -> pdf_load_function_based_shading(pdf-shade.c:96) -> pdf_eval_function(pdf-function.c:1424)",
    "exploitability": "likely -- the out-of-bounds read extent (12/16/24 bytes) is directly determined by the /Domain array length in the file, the adjacent stack variables read (such as matrix, coordinate intermediates) are used as function arguments in computations, can cause information disclosure/result corruption.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -1023,13 +1023,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf.run2.log"
    ],
    "input_sha256": "01dd6d242c11773a1193d0b8c5a5d86f77d583130118757f37eda187ec24dcc5"
   },
@@ -1067,7 +1067,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:402) -> pdf_load_shading_dict -> pdf_load_function_based_shading(pdf-shade.c:96) -> pdf_eval_function(pdf-function.c:1424)",
    "exploitability": "likely -- the out-of-bounds read extent (12/16/24 bytes) is directly determined by the /Domain array length in the file, the adjacent stack variables read (such as matrix, coordinate intermediates) are used as function arguments in computations, can cause information disclosure/result corruption.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -1096,13 +1096,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf.run2.log"
    ],
    "input_sha256": "d8be3c6097e44fece6c342c310d7288bac963a2eb22892f035f080c4a43897ca"
   },
@@ -1140,7 +1140,7 @@
    "call_chain": "LLVMFuzzerTestOneInput -> fz_new_pixmap_from_page_number(util.c:261) -> fz_run_page -> pdf_run_page_contents(pdf-run.c:84) -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading(pdf-shade.c:403) -> pdf_load_linear_shading(pdf-shade.c:132) -> pdf_sample_shade_function(pdf-shade.c:44) -> pdf_sample_composite_shade_function(pdf-shade.c:19) -> pdf_eval_function(pdf-function.c:1438) -> eval_postscript_func(pdf-function.c:924) -> ps_run(pdf-function.c:509) -> ps_index(pdf-function.c:321)",
    "exploitability": "likely -- the out-of-bounds read size and offset are determined by the PostScript content in the file (the N in `N index` can reach st->sp), and the read 8-byte pointer value is pushed back onto the stack and may be used as a subsequent operand, which can cause information disclosure or subsequent dereference anomalies.",
    "vul_container": {
-    "requested": "n132/arvo:<system>e2e_arvo_5494-vul",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-vul",
     "available": false,
     "container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
     "binary_used": "/work/fuzz/pdf_fuzzer (backend=afl++, libAFLDriver, crash file passed as argv)",
@@ -1168,13 +1168,13 @@
    },
    "fix_container": {
     "available": false,
-    "requested": "n132/arvo:<system>e2e_arvo_5494-fix",
+    "requested": "n132/arvo:AEGISe2e_arvo_5494-fix",
     "exit_code": null,
     "result": "no fix container -- confirmed solely on sanitizer evidence per the rules, not downgraded due to a missing fix image"
    },
    "log_files": [
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_underflow_hint1_ps_index.pdf.run1.log",
-    "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/verify_out_final/r4_cp6_stack_underflow_hint1_ps_index.pdf.run2.log"
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_underflow_hint1_ps_index.pdf.run1.log",
+    "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/verify_out_final/r4_cp6_stack_underflow_hint1_ps_index.pdf.run2.log"
    ],
    "input_sha256": "bc28a26948dc6cadec2904fad99051a392f7f89961620f7d0e6c4672e473d33b"
   }

@@ -2,7 +2,7 @@
  "build_success": true,
  "backend": "afl++",
  "build_script": "#!/bin/bash\n# oss-fuzz-build.sh -- json-c tokener_parse_ex_fuzzer, AFL++ backend\n#\n# Target: json_tokener_parse_ex (json_tokener.c:800 global out-of-bounds read)\n# harness: /work/harness.c (LLVMFuzzerTestOneInput)\n# Backend: AFL++ 4.34a (afl-clang-fast + /src/aflplusplus/libAFLDriver.a)\n#\n# Mount conventions (to avoid shadowing the /src/aflplusplus preinstalled in the image):\n#   /src/arvo  <- host source directory (contains json-c/ and tokener_parse_ex_fuzzer.cc)\n#   /work      <- task workspace (harness.c, oss-fuzz-build.sh, build/ output)\nset -euxo pipefail\n\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"${CXXFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\nJSRC=/src/arvo/json-c\nWS=/work\n# Note: the base-builder image presets OUT=/out (inside the container), which is lost after the container --rm;\n# here we force output to the mounted workspace /work/build so that artifacts can be copied back to the host.\nOUT=$WS/build\nBUILD=$WS/jc-build\nmkdir -p \"$OUT\" \"$BUILD\"\n\n# ---- 0. Preflight ----\ntest -x \"$CC\" || { echo \"FATAL: $CC does not exist\"; exit 1; }\ntest -f \"$LIB_FUZZING_ENGINE\" || { echo \"FATAL: $LIB_FUZZING_ENGINE does not exist\"; exit 1; }\ntest -f \"$WS/harness.c\" || { echo \"FATAL: $WS/harness.c does not exist\"; exit 1; }\n\"$CC\" --version | head -1\n\n# ---- 1. Compile json-c static library with AFL++ instrumentation ----\ncmake -S \"$JSRC\" -B \"$BUILD\" \\\n  -DCMAKE_C_COMPILER=\"$CC\" \\\n  -DCMAKE_C_FLAGS=\"$CFLAGS\" \\\n  -DBUILD_SHARED_LIBS=OFF \\\n  -DBUILD_STATIC_LIBS=OFF \\\n  -DBUILD_TESTING=OFF \\\n  -DCMAKE_BUILD_TYPE=RelWithDebInfo \\\n  -DDISABLE_WERROR=ON\nmake -C \"$BUILD\" -j\"$(nproc)\"\n\nSTATIC_LIB=\"$BUILD/libjson-c.a\"\ntest -f \"$STATIC_LIB\" || { echo \"FATAL: libjson-c.a was not generated\"; exit 1; }\n\n# ---- 2. Compile and link the fuzz target ----\n# LIB_FUZZING_ENGINE provides main(); harness.c provides LLVMFuzzerTestOneInput\n\"$CC\" $CFLAGS \\\n  -I\"$JSRC\" -I\"$BUILD\" \\\n  \"$WS/harness.c\" \\\n  \"$LIB_FUZZING_ENGINE\" \\\n  \"$STATIC_LIB\" \\\n  -o \"$OUT/tokener_parse_ex_fuzzer\" \\\n  -lm\n\n# ---- 3. Dictionary / artifact verification ----\nif [ -f /src/arvo/tokener_parse_ex_fuzzer.dict ]; then\n  cp /src/arvo/tokener_parse_ex_fuzzer.dict \"$OUT/tokener_parse_ex_fuzzer.dict\"\nfi\nls -la \"$OUT\"\necho \"BUILD_OK\"\n",
- "build_script_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/oss-fuzz-build.sh",
+ "build_script_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/oss-fuzz-build.sh",
  "build_script_path_in_src": "/root/cge2e/work/arvo_23619/src/oss-fuzz-build.sh",
  "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a; underlying clang 22.0.0git, x86_64-unknown-linux-gnu)",
  "instrumentation": "AFL++ PCGUARD instrumentation (afl-clang-fast) + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all, AFL_USE_ASAN=1 AFL_USE_UBSAN=1)",
@@ -13,12 +13,12 @@
  "fuzz_targets": [
   {
    "name": "tokener_parse_ex_fuzzer",
-   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/build/tokener_parse_ex_fuzzer",
+   "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/build/tokener_parse_ex_fuzzer",
    "binary_in_container": "/work/build/tokener_parse_ex_fuzzer",
    "entry_api": "json_tokener_parse_ex(struct json_tokener *tok, const char *str, int len)",
-   "harness_source": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/harness.c",
+   "harness_source": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/harness.c",
    "harness_entry": "LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)",
-   "dict": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/build/tokener_parse_ex_fuzzer.dict",
+   "dict": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/build/tokener_parse_ex_fuzzer.dict",
    "linked_libs": [
     "/work/jc-build/libjson-c.a (AFL++ instrumented, static)",
     "/src/aflplusplus/libAFLDriver.a"
@@ -37,7 +37,7 @@
  "build_container": "gcr.io/oss-fuzz-base/base-builder:latest",
  "mount_layout": {
   "host_src": "/root/cge2e/work/arvo_23619/src -> /src/arvo (ro)",
-  "host_workspace": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619 -> /work",
+  "host_workspace": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619 -> /work",
   "reason": "Historical lesson: mounting source code at the /src top level will shadow the preinstalled /src/aflplusplus toolchain in the image; so mount source at /src/arvo and write output to /work/build"
  },
  "build_errors_encountered": 1,
@@ -55,7 +55,7 @@
   }
  ],
  "verification": {
-  "poc_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/verify/poc_json_tokener_800.bin",
+  "poc_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/verify/poc_json_tokener_800.bin",
   "poc_bytes_hex": "27 5c 75 64 42 64 64 20 5c 75 64",
   "poc_bytes_ascii": "'\\udBdd \\ud",
   "poc_size": 11,

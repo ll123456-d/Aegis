@@ -1,4 +1,4 @@
-/*  harness.c -- AEGIS fuzz harness for htslib (task vigile2e_arvo_24097)
+/*  harness.c -- AEGIS fuzz harness for htslib (task aegise2e_arvo_24097)
  *
  *  Target: oss-fuzz 24097 -- CWE-190 integer wraparound in vcf_parse_format()
  *        -> CWE-787 heap out-of-bounds read/write (vcf.c:2337-2368).

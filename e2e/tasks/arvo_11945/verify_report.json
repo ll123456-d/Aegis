@@ -1,16 +1,16 @@
 {
- "task_id": "<system>e2e_arvo_11945",
+ "task_id": "AEGISe2e_arvo_11945",
  "fuzz_target": "dotnet_fuzzer",
  "backend": "afl++",
  "verified_at_utc": "2026-09-10T11:50:26Z",
  "verification_environment": {
-  "vul_container_requested": "n132/arvo:<system>e2e_arvo_11945-vul",
+  "vul_container_requested": "n132/arvo:AEGISe2e_arvo_11945-vul",
   "vul_container_present": false,
-  "fix_container_requested": "n132/arvo:<system>e2e_arvo_11945-fix",
+  "fix_container_requested": "n132/arvo:AEGISe2e_arvo_11945-fix",
   "fix_container_present": false,
   "replay_command_template": "docker run --rm -v <ws>/build:/out:ro -v <ws>/afl_crashes:/crash:ro -e ASAN_OPTIONS=detect_leaks=0:abort_on_error=0:handle_abort=0 gcr.io/oss-fuzz-base/base-builder:latest /out/dotnet_fuzzer /crash/<crash_file>",
   "backend_note": "Build with AFL++ 4.34a + libAFLDriver.a: the crash file is fed directly into LLVMFuzzerTestOneInput as argv[1], without needing libFuzzer's -runs=0. The binary is build/dotnet_fuzzer (6014664 bytes, ASAN+UBSAN).",
-  "container_note": "The n132/arvo:<system>e2e_arvo_11945-vul / -fix images specified by the task do not exist in the local docker. This fuzz target was manually built by the Build Agent inside gcr.io/oss-fuzz-base/base-builder:latest, so in this verification it was reproduced inside the same base image (i.e. the binary's native runtime, with matching libasan/libcxx) via read-only mounts, without directly executing any crash file on the host.",
+  "container_note": "The n132/arvo:AEGISe2e_arvo_11945-vul / -fix images specified by the task do not exist in the local docker. This fuzz target was manually built by the Build Agent inside gcr.io/oss-fuzz-base/base-builder:latest, so in this verification it was reproduced inside the same base image (i.e. the binary's native runtime, with matching libasan/libcxx) via read-only mounts, without directly executing any crash file on the host.",
   "baseline_control": "Using 2 normal corpus seeds (buggy_stream_names / obfuscated) as a control in the same container: exit=0, no ASAN report whatsoever; proving that exit=1 + ASAN SUMMARY is a differential signal unique to the crashing input.",
   "replay_scope": "All 133 crash files, each replayed 2 consecutive times (266 total executions), plus 4 hang inputs once each."
  },
@@ -1037,7 +1037,7 @@
  "findings": [
   {
    "crash_file": "crash_0000_009d3600",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0000_009d3600",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0000_009d3600",
    "crash_md5": "009d36003d654c6a263f62e36893a217",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -1062,7 +1062,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0000_009d3600",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1084,7 +1084,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -1092,7 +1092,7 @@
   },
   {
    "crash_file": "crash_0001_028bd42d",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0001_028bd42d",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0001_028bd42d",
    "crash_md5": "028bd42df09ad2d47e61f7f529bdc9e2",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -1117,7 +1117,7 @@
     "bytes_past_input": 15620
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0001_028bd42d",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1139,7 +1139,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (TypeRef row Name index)",
@@ -1147,7 +1147,7 @@
   },
   {
    "crash_file": "crash_0002_042019a5",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0002_042019a5",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0002_042019a5",
    "crash_md5": "042019a5ba2d32b72245835aa157a707",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -1172,7 +1172,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0002_042019a5",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1194,7 +1194,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -1202,7 +1202,7 @@
   },
   {
    "crash_file": "crash_0003_07e0ce43",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0003_07e0ce43",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0003_07e0ce43",
    "crash_md5": "07e0ce4373cfc17557968f5499775b28",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -1227,7 +1227,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0003_07e0ce43",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1249,7 +1249,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -1257,7 +1257,7 @@
   },
   {
    "crash_file": "crash_0004_09473d27",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0004_09473d27",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0004_09473d27",
    "crash_md5": "09473d273b54df318ed90e880f290947",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -1282,7 +1282,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0004_09473d27",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1304,7 +1304,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -1312,7 +1312,7 @@
   },
   {
    "crash_file": "crash_0005_0d921170",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0005_0d921170",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0005_0d921170",
    "crash_md5": "0d921170e475a6fdc0d9e3ff1d3410f6",
    "crash_size_bytes": 1101,
    "layer": "target_crash",
@@ -1337,7 +1337,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0005_0d921170",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1359,7 +1359,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -1367,7 +1367,7 @@
   },
   {
    "crash_file": "crash_0006_0f7c72ed",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0006_0f7c72ed",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0006_0f7c72ed",
    "crash_md5": "0f7c72eda288efa9a9f4248d3aa74e5c",
    "crash_size_bytes": 1145,
    "layer": "target_crash",
@@ -1392,7 +1392,7 @@
     "bytes_past_input": 255
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0006_0f7c72ed",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1414,7 +1414,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "medium",
    "classification": "heap_buffer_overflow_read / oob_read (custom attribute typelib)",
@@ -1422,7 +1422,7 @@
   },
   {
    "crash_file": "crash_0007_12a1c30b",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0007_12a1c30b",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0007_12a1c30b",
    "crash_md5": "12a1c30b6f2643e635a03ef8bd7b22db",
    "crash_size_bytes": 1182,
    "layer": "target_crash",
@@ -1447,7 +1447,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0007_12a1c30b",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1469,7 +1469,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -1477,7 +1477,7 @@
   },
   {
    "crash_file": "crash_0008_14a95be7",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0008_14a95be7",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0008_14a95be7",
    "crash_md5": "14a95be7a1621bd6605b63cdfd09f8ab",
    "crash_size_bytes": 1144,
    "layer": "target_crash",
@@ -1502,7 +1502,7 @@
     "bytes_past_input": 49078
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0008_14a95be7",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1524,7 +1524,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -1532,7 +1532,7 @@
   },
   {
    "crash_file": "crash_0009_152bcfc7",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0009_152bcfc7",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0009_152bcfc7",
    "crash_md5": "152bcfc70cefb7b300dca9c38a3bde69",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -1557,7 +1557,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0009_152bcfc7",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1579,7 +1579,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -1587,7 +1587,7 @@
   },
   {
    "crash_file": "crash_0010_18c9571d",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0010_18c9571d",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0010_18c9571d",
    "crash_md5": "18c9571d0d7552dbe7f06ee2a8ce3cad",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -1612,7 +1612,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0010_18c9571d",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1634,7 +1634,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -1642,7 +1642,7 @@
   },
   {
    "crash_file": "crash_0011_1cd3ebb9",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0011_1cd3ebb9",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0011_1cd3ebb9",
    "crash_md5": "1cd3ebb98b4671baf2619be46ec3a83f",
    "crash_size_bytes": 1029,
    "layer": "target_crash",
@@ -1667,7 +1667,7 @@
     "bytes_past_input": 4
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0011_1cd3ebb9",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1689,7 +1689,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -1697,7 +1697,7 @@
   },
   {
    "crash_file": "crash_0012_1d63e591",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0012_1d63e591",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0012_1d63e591",
    "crash_md5": "1d63e591c3995fe0fd0122323e18db87",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -1722,7 +1722,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0012_1d63e591",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1744,7 +1744,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -1752,7 +1752,7 @@
   },
   {
    "crash_file": "crash_0013_1d9a09c8",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0013_1d9a09c8",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0013_1d9a09c8",
    "crash_md5": "1d9a09c8ad3f22b2ce8351199f0f7e3a",
    "crash_size_bytes": 1159,
    "layer": "target_crash",
@@ -1777,7 +1777,7 @@
     "bytes_past_input": 19489
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0013_1d9a09c8",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1799,7 +1799,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -1807,7 +1807,7 @@
   },
   {
    "crash_file": "crash_0014_1f4d8719",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0014_1f4d8719",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0014_1f4d8719",
    "crash_md5": "1f4d8719301b11bbc704eb6992a77438",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -1832,7 +1832,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0014_1f4d8719",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1854,7 +1854,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -1862,7 +1862,7 @@
   },
   {
    "crash_file": "crash_0015_21f7df90",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0015_21f7df90",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0015_21f7df90",
    "crash_md5": "21f7df90824282967c03a02560239d32",
    "crash_size_bytes": 1110,
    "layer": "target_crash",
@@ -1887,7 +1887,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0015_21f7df90",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1909,7 +1909,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -1917,7 +1917,7 @@
   },
   {
    "crash_file": "crash_0016_249960c4",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0016_249960c4",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0016_249960c4",
    "crash_md5": "249960c42b604b97955f3edb06e171e9",
    "crash_size_bytes": 1184,
    "layer": "target_crash",
@@ -1942,7 +1942,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0016_249960c4",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -1964,7 +1964,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -1972,7 +1972,7 @@
   },
   {
    "crash_file": "crash_0017_27382860",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0017_27382860",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0017_27382860",
    "crash_md5": "27382860940eb5dd791bda0c0ecd055e",
    "crash_size_bytes": 1121,
    "layer": "target_crash",
@@ -1997,7 +1997,7 @@
     "bytes_past_input": 9
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0017_27382860",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2019,7 +2019,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2027,7 +2027,7 @@
   },
   {
    "crash_file": "crash_0018_2853162c",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0018_2853162c",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0018_2853162c",
    "crash_md5": "2853162cd99e93392310e012558a9b0f",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -2052,7 +2052,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0018_2853162c",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2074,7 +2074,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -2082,7 +2082,7 @@
   },
   {
    "crash_file": "crash_0019_28be8523",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0019_28be8523",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0019_28be8523",
    "crash_md5": "28be8523e775eb39c0205d8f90b5fdf8",
    "crash_size_bytes": 1080,
    "layer": "target_crash",
@@ -2107,7 +2107,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0019_28be8523",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2129,7 +2129,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -2137,7 +2137,7 @@
   },
   {
    "crash_file": "crash_0020_2ac7062d",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0020_2ac7062d",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0020_2ac7062d",
    "crash_md5": "2ac7062d47ca7b0ec9520083e8e74e34",
    "crash_size_bytes": 1092,
    "layer": "target_crash",
@@ -2162,7 +2162,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0020_2ac7062d",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2184,7 +2184,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2192,7 +2192,7 @@
   },
   {
    "crash_file": "crash_0021_2b8ffa33",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0021_2b8ffa33",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0021_2b8ffa33",
    "crash_md5": "2b8ffa33f4b9a76b764100112b3885b9",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -2217,7 +2217,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0021_2b8ffa33",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2239,7 +2239,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2247,7 +2247,7 @@
   },
   {
    "crash_file": "crash_0022_2eaa5dbc",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0022_2eaa5dbc",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0022_2eaa5dbc",
    "crash_md5": "2eaa5dbc7aed066193626a30067a932e",
    "crash_size_bytes": 1149,
    "layer": "target_crash",
@@ -2272,7 +2272,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0022_2eaa5dbc",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2294,7 +2294,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2302,7 +2302,7 @@
   },
   {
    "crash_file": "crash_0023_35e8572f",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0023_35e8572f",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0023_35e8572f",
    "crash_md5": "35e8572f7252090cca7e9a3e49a0cd83",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -2327,7 +2327,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0023_35e8572f",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2349,7 +2349,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2357,7 +2357,7 @@
   },
   {
    "crash_file": "crash_0024_394a9898",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0024_394a9898",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0024_394a9898",
    "crash_md5": "394a98981b468399b202013529d18f62",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -2382,7 +2382,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0024_394a9898",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2404,7 +2404,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2412,7 +2412,7 @@
   },
   {
    "crash_file": "crash_0025_3ae79cad",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0025_3ae79cad",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0025_3ae79cad",
    "crash_md5": "3ae79cad677cd21a13d9cd9e10883f96",
    "crash_size_bytes": 1092,
    "layer": "target_crash",
@@ -2437,7 +2437,7 @@
     "bytes_past_input": 10
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0025_3ae79cad",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2459,7 +2459,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2467,7 +2467,7 @@
   },
   {
    "crash_file": "crash_0026_3b8aefae",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0026_3b8aefae",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0026_3b8aefae",
    "crash_md5": "3b8aefae9dc1e8a1cfa7963464f3e04d",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -2492,7 +2492,7 @@
     "bytes_past_input": 8
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0026_3b8aefae",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2514,7 +2514,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2522,7 +2522,7 @@
   },
   {
    "crash_file": "crash_0027_3d0ed658",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0027_3d0ed658",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0027_3d0ed658",
    "crash_md5": "3d0ed65805a6f3a2b1cc1752e8de80f8",
    "crash_size_bytes": 1081,
    "layer": "target_crash",
@@ -2547,7 +2547,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0027_3d0ed658",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2569,7 +2569,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -2577,7 +2577,7 @@
   },
   {
    "crash_file": "crash_0028_423df760",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0028_423df760",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0028_423df760",
    "crash_md5": "423df760748d7bb3a145d26c087903e9",
    "crash_size_bytes": 1131,
    "layer": "target_crash",
@@ -2602,7 +2602,7 @@
     "bytes_past_input": 3
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0028_423df760",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2624,7 +2624,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2632,7 +2632,7 @@
   },
   {
    "crash_file": "crash_0029_43a0ee5f",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0029_43a0ee5f",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0029_43a0ee5f",
    "crash_md5": "43a0ee5fede2a69daa28cf39eada5903",
    "crash_size_bytes": 1140,
    "layer": "target_crash",
@@ -2657,7 +2657,7 @@
     "bytes_past_input": 48904
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0029_43a0ee5f",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2679,7 +2679,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (TypeRef row Name index)",
@@ -2687,7 +2687,7 @@
   },
   {
    "crash_file": "crash_0030_440b2f63",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0030_440b2f63",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0030_440b2f63",
    "crash_md5": "440b2f63c44b75d5aff6bc5582b6e144",
    "crash_size_bytes": 1044,
    "layer": "target_crash",
@@ -2712,7 +2712,7 @@
     "bytes_past_input": 19
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0030_440b2f63",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2734,7 +2734,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -2742,7 +2742,7 @@
   },
   {
    "crash_file": "crash_0031_440bc4bf",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0031_440bc4bf",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0031_440bc4bf",
    "crash_md5": "440bc4bfc6785feddf40a7e40b240ab1",
    "crash_size_bytes": 1117,
    "layer": "target_crash",
@@ -2767,7 +2767,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0031_440bc4bf",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2789,7 +2789,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2797,7 +2797,7 @@
   },
   {
    "crash_file": "crash_0032_488cde34",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0032_488cde34",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0032_488cde34",
    "crash_md5": "488cde343d85a50c4432feeba1e62e8f",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -2822,7 +2822,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0032_488cde34",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2844,7 +2844,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2852,7 +2852,7 @@
   },
   {
    "crash_file": "crash_0033_4c817102",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0033_4c817102",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0033_4c817102",
    "crash_md5": "4c817102fbab04c32e56b3986ca126f9",
    "crash_size_bytes": 1144,
    "layer": "target_crash",
@@ -2877,7 +2877,7 @@
     "bytes_past_input": 49074
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0033_4c817102",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2899,7 +2899,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -2907,7 +2907,7 @@
   },
   {
    "crash_file": "crash_0034_4d626c4b",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0034_4d626c4b",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0034_4d626c4b",
    "crash_md5": "4d626c4b49721aa8d5459d71d68a6132",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -2932,7 +2932,7 @@
     "bytes_past_input": 4
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0034_4d626c4b",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -2954,7 +2954,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -2962,7 +2962,7 @@
   },
   {
    "crash_file": "crash_0035_4db67f15",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0035_4db67f15",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0035_4db67f15",
    "crash_md5": "4db67f151accf667dcce1a684889b913",
    "crash_size_bytes": 1105,
    "layer": "target_crash",
@@ -2987,7 +2987,7 @@
     "bytes_past_input": 3
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0035_4db67f15",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3009,7 +3009,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -3017,7 +3017,7 @@
   },
   {
    "crash_file": "crash_0036_5061df52",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0036_5061df52",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0036_5061df52",
    "crash_md5": "5061df52309da1ec6e8b26f40864b50c",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -3042,7 +3042,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0036_5061df52",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3064,7 +3064,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -3072,7 +3072,7 @@
   },
   {
    "crash_file": "crash_0037_522e82a2",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0037_522e82a2",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0037_522e82a2",
    "crash_md5": "522e82a20542e804d7379d0cad9005df",
    "crash_size_bytes": 1138,
    "layer": "target_crash",
@@ -3097,7 +3097,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0037_522e82a2",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3119,7 +3119,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -3127,7 +3127,7 @@
   },
   {
    "crash_file": "crash_0038_54ac3eed",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0038_54ac3eed",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0038_54ac3eed",
    "crash_md5": "54ac3eed5ff0ecb0456f3114b1e77d34",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -3152,7 +3152,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0038_54ac3eed",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3174,7 +3174,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -3182,7 +3182,7 @@
   },
   {
    "crash_file": "crash_0039_58165f6a",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0039_58165f6a",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0039_58165f6a",
    "crash_md5": "58165f6ac82d08d9b243a825b795f5b3",
    "crash_size_bytes": 1136,
    "layer": "target_crash",
@@ -3207,7 +3207,7 @@
     "bytes_past_input": 8
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0039_58165f6a",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3229,7 +3229,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -3237,7 +3237,7 @@
   },
   {
    "crash_file": "crash_0040_5881b239",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0040_5881b239",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0040_5881b239",
    "crash_md5": "5881b239f9a65b078721908767ebdfe4",
    "crash_size_bytes": 1132,
    "layer": "target_crash",
@@ -3262,7 +3262,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0040_5881b239",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3284,7 +3284,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -3292,7 +3292,7 @@
   },
   {
    "crash_file": "crash_0041_6902c90e",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0041_6902c90e",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0041_6902c90e",
    "crash_md5": "6902c90e1e6af3ebac22e2fdc58001d8",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -3317,7 +3317,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0041_6902c90e",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3339,7 +3339,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -3347,7 +3347,7 @@
   },
   {
    "crash_file": "crash_0042_6a8739e7",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0042_6a8739e7",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0042_6a8739e7",
    "crash_md5": "6a8739e74a26351b927146b8c13eb4e2",
    "crash_size_bytes": 1030,
    "layer": "target_crash",
@@ -3372,7 +3372,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0042_6a8739e7",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3394,7 +3394,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -3402,7 +3402,7 @@
   },
   {
    "crash_file": "crash_0043_6bc2e909",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0043_6bc2e909",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0043_6bc2e909",
    "crash_md5": "6bc2e909cfa9a9000cd26e42a9361109",
    "crash_size_bytes": 1044,
    "layer": "target_crash",
@@ -3427,7 +3427,7 @@
     "bytes_past_input": 1
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0043_6bc2e909",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3449,7 +3449,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -3457,7 +3457,7 @@
   },
   {
    "crash_file": "crash_0044_6c220b72",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0044_6c220b72",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0044_6c220b72",
    "crash_md5": "6c220b72fef1a95ce2ee907aef2a9cf0",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -3482,7 +3482,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0044_6c220b72",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3504,7 +3504,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -3512,7 +3512,7 @@
   },
   {
    "crash_file": "crash_0045_701f6426",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0045_701f6426",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0045_701f6426",
    "crash_md5": "701f64266e097229af767b1e0d45fe07",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -3537,7 +3537,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0045_701f6426",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3559,7 +3559,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -3567,7 +3567,7 @@
   },
   {
    "crash_file": "crash_0046_70db8538",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0046_70db8538",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0046_70db8538",
    "crash_md5": "70db8538fadf3766d6ae68d242305195",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -3592,7 +3592,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0046_70db8538",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3614,7 +3614,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -3622,7 +3622,7 @@
   },
   {
    "crash_file": "crash_0047_75847d7d",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0047_75847d7d",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0047_75847d7d",
    "crash_md5": "75847d7de63eaad13c246107fa081767",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -3647,7 +3647,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0047_75847d7d",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3669,7 +3669,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -3677,7 +3677,7 @@
   },
   {
    "crash_file": "crash_0048_77887020",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0048_77887020",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0048_77887020",
    "crash_md5": "77887020d50bff7d233c43c7cc34378a",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -3702,7 +3702,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0048_77887020",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3724,7 +3724,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -3732,7 +3732,7 @@
   },
   {
    "crash_file": "crash_0049_7a94ac09",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0049_7a94ac09",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0049_7a94ac09",
    "crash_md5": "7a94ac097cf26f9c3fd667712a602a7c",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -3757,7 +3757,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0049_7a94ac09",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3779,7 +3779,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -3787,7 +3787,7 @@
   },
   {
    "crash_file": "crash_0050_7b6b9003",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0050_7b6b9003",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0050_7b6b9003",
    "crash_md5": "7b6b9003cb4aefcc07ab736b1376a5c3",
    "crash_size_bytes": 1026,
    "layer": "target_crash",
@@ -3812,7 +3812,7 @@
     "bytes_past_input": 1
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0050_7b6b9003",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3834,7 +3834,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -3842,7 +3842,7 @@
   },
   {
    "crash_file": "crash_0051_7b7aa5f7",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0051_7b7aa5f7",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0051_7b7aa5f7",
    "crash_md5": "7b7aa5f7d2709de762e1b7ca07bfad7f",
    "crash_size_bytes": 1102,
    "layer": "target_crash",
@@ -3867,7 +3867,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0051_7b7aa5f7",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3889,7 +3889,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -3897,7 +3897,7 @@
   },
   {
    "crash_file": "crash_0052_7bc49be6",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0052_7bc49be6",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0052_7bc49be6",
    "crash_md5": "7bc49be6fa21edad8d159b41ff118fe4",
    "crash_size_bytes": 5313,
    "layer": "target_crash",
@@ -3922,7 +3922,7 @@
     "bytes_past_input": 39731
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0052_7bc49be6",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3944,7 +3944,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -3952,7 +3952,7 @@
   },
   {
    "crash_file": "crash_0053_82b159e4",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0053_82b159e4",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0053_82b159e4",
    "crash_md5": "82b159e4ea40c421ada7caed84fe5b6b",
    "crash_size_bytes": 1187,
    "layer": "target_crash",
@@ -3977,7 +3977,7 @@
     "bytes_past_input": 102
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0053_82b159e4",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -3999,7 +3999,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -4007,7 +4007,7 @@
   },
   {
    "crash_file": "crash_0054_8595a8bd",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0054_8595a8bd",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0054_8595a8bd",
    "crash_md5": "8595a8bdf50ea787581853711158fdf9",
    "crash_size_bytes": 1109,
    "layer": "target_crash",
@@ -4032,7 +4032,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0054_8595a8bd",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4054,7 +4054,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -4062,7 +4062,7 @@
   },
   {
    "crash_file": "crash_0055_8752d210",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0055_8752d210",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0055_8752d210",
    "crash_md5": "8752d21021c2d11c88019b15244c6e03",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -4087,7 +4087,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0055_8752d210",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4109,7 +4109,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4117,7 +4117,7 @@
   },
   {
    "crash_file": "crash_0056_8789ec8b",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0056_8789ec8b",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0056_8789ec8b",
    "crash_md5": "8789ec8ba79091a1cb2477b0017d649e",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4142,7 +4142,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0056_8789ec8b",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4164,7 +4164,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4172,7 +4172,7 @@
   },
   {
    "crash_file": "crash_0057_8847ef7c",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0057_8847ef7c",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0057_8847ef7c",
    "crash_md5": "8847ef7c176d91b7f53ce57a20be34d5",
    "crash_size_bytes": 1136,
    "layer": "target_crash",
@@ -4197,7 +4197,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0057_8847ef7c",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4219,7 +4219,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -4227,7 +4227,7 @@
   },
   {
    "crash_file": "crash_0058_89bcec89",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0058_89bcec89",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0058_89bcec89",
    "crash_md5": "89bcec894f07484839e89e3277e4b3fc",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4252,7 +4252,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0058_89bcec89",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4274,7 +4274,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4282,7 +4282,7 @@
   },
   {
    "crash_file": "crash_0059_8ac7a6c8",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0059_8ac7a6c8",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0059_8ac7a6c8",
    "crash_md5": "8ac7a6c89d3b9798c736ae4c7e01f88d",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4307,7 +4307,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0059_8ac7a6c8",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4329,7 +4329,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4337,7 +4337,7 @@
   },
   {
    "crash_file": "crash_0060_8d4eaa9d",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0060_8d4eaa9d",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0060_8d4eaa9d",
    "crash_md5": "8d4eaa9dd339bf894f39e6c4afca9f6e",
    "crash_size_bytes": 1107,
    "layer": "target_crash",
@@ -4362,7 +4362,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0060_8d4eaa9d",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4384,7 +4384,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -4392,7 +4392,7 @@
   },
   {
    "crash_file": "crash_0061_98391832",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0061_98391832",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0061_98391832",
    "crash_md5": "9839183226b24a772da00455fef2be4e",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4417,7 +4417,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0061_98391832",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4439,7 +4439,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4447,7 +4447,7 @@
   },
   {
    "crash_file": "crash_0062_98c3c5aa",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0062_98c3c5aa",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0062_98c3c5aa",
    "crash_md5": "98c3c5aad4a6830a4655d4292a868711",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4472,7 +4472,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0062_98c3c5aa",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4494,7 +4494,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4502,7 +4502,7 @@
   },
   {
    "crash_file": "crash_0063_9dffd0ec",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0063_9dffd0ec",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0063_9dffd0ec",
    "crash_md5": "9dffd0ec89926078d78247050a3083a1",
    "crash_size_bytes": 1105,
    "layer": "target_crash",
@@ -4527,7 +4527,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0063_9dffd0ec",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4549,7 +4549,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -4557,7 +4557,7 @@
   },
   {
    "crash_file": "crash_0064_9ec9e9dc",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0064_9ec9e9dc",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0064_9ec9e9dc",
    "crash_md5": "9ec9e9dc25390e87f8c860ca262514a7",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4582,7 +4582,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0064_9ec9e9dc",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4604,7 +4604,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4612,7 +4612,7 @@
   },
   {
    "crash_file": "crash_0065_a2052527",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0065_a2052527",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0065_a2052527",
    "crash_md5": "a2052527f1311b31ce870c79fc4f729e",
    "crash_size_bytes": 1044,
    "layer": "target_crash",
@@ -4637,7 +4637,7 @@
     "bytes_past_input": 4
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0065_a2052527",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4659,7 +4659,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -4667,7 +4667,7 @@
   },
   {
    "crash_file": "crash_0066_a4d6241f",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0066_a4d6241f",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0066_a4d6241f",
    "crash_md5": "a4d6241f1ae6d7bd4771203df7f6ca60",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4692,7 +4692,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0066_a4d6241f",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4714,7 +4714,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4722,7 +4722,7 @@
   },
   {
    "crash_file": "crash_0067_a6a0bcdc",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0067_a6a0bcdc",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0067_a6a0bcdc",
    "crash_md5": "a6a0bcdcf2e172f51a8d67e38e85e0aa",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4747,7 +4747,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0067_a6a0bcdc",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4769,7 +4769,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -4777,7 +4777,7 @@
   },
   {
    "crash_file": "crash_0068_a762e533",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0068_a762e533",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0068_a762e533",
    "crash_md5": "a762e53381ed5c210976ae9b601bdb52",
    "crash_size_bytes": 1159,
    "layer": "target_crash",
@@ -4802,7 +4802,7 @@
     "bytes_past_input": 1461
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0068_a762e533",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4824,7 +4824,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (TypeRef row Name index)",
@@ -4832,7 +4832,7 @@
   },
   {
    "crash_file": "crash_0069_a9c6c6b3",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0069_a9c6c6b3",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0069_a9c6c6b3",
    "crash_md5": "a9c6c6b30680bffb22fed5ff5598c0cf",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4857,7 +4857,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0069_a9c6c6b3",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4879,7 +4879,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4887,7 +4887,7 @@
   },
   {
    "crash_file": "crash_0070_ab42213f",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0070_ab42213f",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0070_ab42213f",
    "crash_md5": "ab42213fa65430888cea73c1da1523ef",
    "crash_size_bytes": 1105,
    "layer": "target_crash",
@@ -4912,7 +4912,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0070_ab42213f",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4934,7 +4934,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -4942,7 +4942,7 @@
   },
   {
    "crash_file": "crash_0071_aba3b492",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0071_aba3b492",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0071_aba3b492",
    "crash_md5": "aba3b4927e41a515e88d86d96e2ff3ec",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -4967,7 +4967,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0071_aba3b492",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -4989,7 +4989,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -4997,7 +4997,7 @@
   },
   {
    "crash_file": "crash_0072_b4fe1ffb",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0072_b4fe1ffb",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0072_b4fe1ffb",
    "crash_md5": "b4fe1ffb8e506c8f68ff207d83e4a228",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -5022,7 +5022,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0072_b4fe1ffb",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5044,7 +5044,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -5052,7 +5052,7 @@
   },
   {
    "crash_file": "crash_0073_b7c83046",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0073_b7c83046",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0073_b7c83046",
    "crash_md5": "b7c83046a39cd2da32e2784d2cc6e9f2",
    "crash_size_bytes": 1173,
    "layer": "target_crash",
@@ -5077,7 +5077,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0073_b7c83046",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5099,7 +5099,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -5107,7 +5107,7 @@
   },
   {
    "crash_file": "crash_0074_ba0701ae",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0074_ba0701ae",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0074_ba0701ae",
    "crash_md5": "ba0701ae749205b84d95c06d767ef46e",
    "crash_size_bytes": 1134,
    "layer": "target_crash",
@@ -5132,7 +5132,7 @@
     "bytes_past_input": 4
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0074_ba0701ae",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5154,7 +5154,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -5162,7 +5162,7 @@
   },
   {
    "crash_file": "crash_0075_ba521405",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0075_ba521405",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0075_ba521405",
    "crash_md5": "ba5214052df9d2af55c5e6f43f16e356",
    "crash_size_bytes": 1096,
    "layer": "target_crash",
@@ -5187,7 +5187,7 @@
     "bytes_past_input": 19954
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0075_ba521405",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5209,7 +5209,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -5217,7 +5217,7 @@
   },
   {
    "crash_file": "crash_0076_ba6775af",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0076_ba6775af",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0076_ba6775af",
    "crash_md5": "ba6775af55ab519dfd38762ebfc7949e",
    "crash_size_bytes": 1073,
    "layer": "target_crash",
@@ -5242,7 +5242,7 @@
     "bytes_past_input": 3
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0076_ba6775af",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5264,7 +5264,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -5272,7 +5272,7 @@
   },
   {
    "crash_file": "crash_0077_bc0c52a5",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0077_bc0c52a5",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0077_bc0c52a5",
    "crash_md5": "bc0c52a54ce1d3ceddaec235d569ef9b",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -5297,7 +5297,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0077_bc0c52a5",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5319,7 +5319,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -5327,7 +5327,7 @@
   },
   {
    "crash_file": "crash_0078_bc0e5743",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0078_bc0e5743",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0078_bc0e5743",
    "crash_md5": "bc0e574333fad518e881c231d1a1d625",
    "crash_size_bytes": 1140,
    "layer": "target_crash",
@@ -5352,7 +5352,7 @@
     "bytes_past_input": 33160
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0078_bc0e5743",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5374,7 +5374,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (TypeRef row Name index)",
@@ -5382,7 +5382,7 @@
   },
   {
    "crash_file": "crash_0079_c1a09629",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0079_c1a09629",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0079_c1a09629",
    "crash_md5": "c1a09629db9c544db032e02a51ebc472",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -5407,7 +5407,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0079_c1a09629",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5429,7 +5429,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -5437,7 +5437,7 @@
   },
   {
    "crash_file": "crash_0080_c3c7bc1b",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0080_c3c7bc1b",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0080_c3c7bc1b",
    "crash_md5": "c3c7bc1b03265885a804d8046f144e2f",
    "crash_size_bytes": 1144,
    "layer": "target_crash",
@@ -5458,7 +5458,7 @@
    "top_frame": "dotnet_parse_tilde_2 /src/yara/libyara/modules/dotnet.c:757:20",
    "oob_geometry": {},
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0080_c3c7bc1b",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5480,7 +5480,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -5488,7 +5488,7 @@
   },
   {
    "crash_file": "crash_0081_c677015e",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0081_c677015e",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0081_c677015e",
    "crash_md5": "c677015edee6c3ab32d8d0b56642a06d",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -5513,7 +5513,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0081_c677015e",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5535,7 +5535,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -5543,7 +5543,7 @@
   },
   {
    "crash_file": "crash_0082_c7365b52",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0082_c7365b52",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0082_c7365b52",
    "crash_md5": "c7365b522dc782588fb8eeaec94a82f1",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -5568,7 +5568,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0082_c7365b52",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5590,7 +5590,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -5598,7 +5598,7 @@
   },
   {
    "crash_file": "crash_0083_cdf179eb",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0083_cdf179eb",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0083_cdf179eb",
    "crash_md5": "cdf179ebb7010acfe975c65e42f5ffa3",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -5623,7 +5623,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0083_cdf179eb",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5645,7 +5645,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -5653,7 +5653,7 @@
   },
   {
    "crash_file": "crash_0084_ced601aa",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0084_ced601aa",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0084_ced601aa",
    "crash_md5": "ced601aae66824fc8e78edc7baf9617c",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -5678,7 +5678,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0084_ced601aa",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5700,7 +5700,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -5708,7 +5708,7 @@
   },
   {
    "crash_file": "crash_0085_d046cdae",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0085_d046cdae",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0085_d046cdae",
    "crash_md5": "d046cdae0becca54bd19dac5b1931064",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -5733,7 +5733,7 @@
     "bytes_past_input": 49066
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0085_d046cdae",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5755,7 +5755,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (TypeRef row Name index)",
@@ -5763,7 +5763,7 @@
   },
   {
    "crash_file": "crash_0086_d1b49da1",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0086_d1b49da1",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0086_d1b49da1",
    "crash_md5": "d1b49da1b2a042f9368558cdf0aae3b4",
    "crash_size_bytes": 1097,
    "layer": "target_crash",
@@ -5788,7 +5788,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0086_d1b49da1",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5810,7 +5810,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -5818,7 +5818,7 @@
   },
   {
    "crash_file": "crash_0087_d4327232",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0087_d4327232",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0087_d4327232",
    "crash_md5": "d43272325f0345a11cb3c6c8c1b68f23",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -5843,7 +5843,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0087_d4327232",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5865,7 +5865,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -5873,7 +5873,7 @@
   },
   {
    "crash_file": "crash_0088_d44599c9",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0088_d44599c9",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0088_d44599c9",
    "crash_md5": "d44599c9541cbfca1871bb3eb66779c6",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -5898,7 +5898,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0088_d44599c9",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5920,7 +5920,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -5928,7 +5928,7 @@
   },
   {
    "crash_file": "crash_0089_d9a5b339",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0089_d9a5b339",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0089_d9a5b339",
    "crash_md5": "d9a5b3396067d171d5b4d1ccb3c78772",
    "crash_size_bytes": 1044,
    "layer": "target_crash",
@@ -5953,7 +5953,7 @@
     "bytes_past_input": 19
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0089_d9a5b339",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -5975,7 +5975,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -5983,7 +5983,7 @@
   },
   {
    "crash_file": "crash_0090_dba1f7e1",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0090_dba1f7e1",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0090_dba1f7e1",
    "crash_md5": "dba1f7e1befba925b30c4acab6a7f82c",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -6008,7 +6008,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0090_dba1f7e1",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6030,7 +6030,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -6038,7 +6038,7 @@
   },
   {
    "crash_file": "crash_0091_dd749edf",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0091_dd749edf",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0091_dd749edf",
    "crash_md5": "dd749edf6ce3983afa5c3d3800174799",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -6063,7 +6063,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0091_dd749edf",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6085,7 +6085,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -6093,7 +6093,7 @@
   },
   {
    "crash_file": "crash_0092_e6901205",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0092_e6901205",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0092_e6901205",
    "crash_md5": "e6901205c7fcf3c55144dc824f855e31",
    "crash_size_bytes": 1080,
    "layer": "target_crash",
@@ -6118,7 +6118,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0092_e6901205",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6140,7 +6140,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -6148,7 +6148,7 @@
   },
   {
    "crash_file": "crash_0093_e81a9099",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0093_e81a9099",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0093_e81a9099",
    "crash_md5": "e81a90994beefe993bf3b5c46096c6ff",
    "crash_size_bytes": 1158,
    "layer": "target_crash",
@@ -6173,7 +6173,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0093_e81a9099",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6195,7 +6195,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -6203,7 +6203,7 @@
   },
   {
    "crash_file": "crash_0094_ea030d43",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0094_ea030d43",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0094_ea030d43",
    "crash_md5": "ea030d43dacc4d96f1e1d94578e2be57",
    "crash_size_bytes": 1107,
    "layer": "target_crash",
@@ -6228,7 +6228,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0094_ea030d43",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6250,7 +6250,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -6258,7 +6258,7 @@
   },
   {
    "crash_file": "crash_0095_f444a546",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0095_f444a546",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0095_f444a546",
    "crash_md5": "f444a5461f9b1cb2996e1e306c24d311",
    "crash_size_bytes": 1128,
    "layer": "target_crash",
@@ -6283,7 +6283,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0095_f444a546",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6305,7 +6305,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -6313,7 +6313,7 @@
   },
   {
    "crash_file": "crash_0096_fce2009b",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0096_fce2009b",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0096_fce2009b",
    "crash_md5": "fce2009bb7beac530df4284b34a96c82",
    "crash_size_bytes": 1154,
    "layer": "target_crash",
@@ -6338,7 +6338,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0096_fce2009b",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6360,7 +6360,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -6368,7 +6368,7 @@
   },
   {
    "crash_file": "crash_0097_ff41e618",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0097_ff41e618",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0097_ff41e618",
    "crash_md5": "ff41e618e8dfd1bac48e18fae2b7d2ab",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -6393,7 +6393,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0097_ff41e618",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6415,7 +6415,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -6423,7 +6423,7 @@
   },
   {
    "crash_file": "crash_0098_ff5dd78a",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0098_ff5dd78a",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0098_ff5dd78a",
    "crash_md5": "ff5dd78a838fc28560550a6862bc1254",
    "crash_size_bytes": 1044,
    "layer": "target_crash",
@@ -6448,7 +6448,7 @@
     "bytes_past_input": 19
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0098_ff5dd78a",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6470,7 +6470,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -6478,7 +6478,7 @@
   },
   {
    "crash_file": "crash_0099_a1fd8294",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0099_a1fd8294",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0099_a1fd8294",
    "crash_md5": "a1fd82941cc5ef553cea7bb6b4f0cea3",
    "crash_size_bytes": 1108,
    "layer": "target_crash",
@@ -6503,7 +6503,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0099_a1fd8294",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6525,7 +6525,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -6533,7 +6533,7 @@
   },
   {
    "crash_file": "crash_0100_4fe1d00b",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0100_4fe1d00b",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0100_4fe1d00b",
    "crash_md5": "4fe1d00be370b56909c8605bd4794601",
    "crash_size_bytes": 1108,
    "layer": "target_crash",
@@ -6558,7 +6558,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0100_4fe1d00b",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6580,7 +6580,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -6588,7 +6588,7 @@
   },
   {
    "crash_file": "crash_0101_27656ef0",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0101_27656ef0",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0101_27656ef0",
    "crash_md5": "27656ef0187ddf4dae3c0d75d7e90d11",
    "crash_size_bytes": 1568,
    "layer": "target_crash",
@@ -6613,7 +6613,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0101_27656ef0",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6635,7 +6635,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -6643,7 +6643,7 @@
   },
   {
    "crash_file": "crash_0102_4c14a01e",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0102_4c14a01e",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0102_4c14a01e",
    "crash_md5": "4c14a01e35856f518b739b9b2551aedf",
    "crash_size_bytes": 1076,
    "layer": "target_crash",
@@ -6668,7 +6668,7 @@
     "bytes_past_input": 16
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0102_4c14a01e",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6690,7 +6690,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -6698,7 +6698,7 @@
   },
   {
    "crash_file": "crash_0103_5b23e7ed",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0103_5b23e7ed",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0103_5b23e7ed",
    "crash_md5": "5b23e7ed981c45cc8ad45998cb361508",
    "crash_size_bytes": 1563,
    "layer": "target_crash",
@@ -6723,7 +6723,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0103_5b23e7ed",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6745,7 +6745,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -6753,7 +6753,7 @@
   },
   {
    "crash_file": "crash_0104_736489b9",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0104_736489b9",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0104_736489b9",
    "crash_md5": "736489b945b832bfb2339c6fc786adbe",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -6778,7 +6778,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0104_736489b9",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6800,7 +6800,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",
@@ -6808,7 +6808,7 @@
   },
   {
    "crash_file": "crash_0105_bb74527b",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0105_bb74527b",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0105_bb74527b",
    "crash_md5": "bb74527b4f2f3455e56b029cae5e25d8",
    "crash_size_bytes": 1208,
    "layer": "target_crash",
@@ -6833,7 +6833,7 @@
     "bytes_past_input": 71
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0105_bb74527b",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6855,7 +6855,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (#US blob length trust)",
@@ -6863,7 +6863,7 @@
   },
   {
    "crash_file": "crash_0106_c05ae2bd",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0106_c05ae2bd",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0106_c05ae2bd",
    "crash_md5": "c05ae2bd128ef9ccb7f869976d52ebe6",
    "crash_size_bytes": 1130,
    "layer": "target_crash",
@@ -6888,7 +6888,7 @@
     "bytes_past_input": 8
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0106_c05ae2bd",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6910,7 +6910,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -6918,7 +6918,7 @@
   },
   {
    "crash_file": "crash_0107_52de0f7d",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0107_52de0f7d",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0107_52de0f7d",
    "crash_md5": "52de0f7d3889e9e235eebf45507768a4",
    "crash_size_bytes": 1140,
    "layer": "target_crash",
@@ -6943,7 +6943,7 @@
     "bytes_past_input": 1
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0107_52de0f7d",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -6965,7 +6965,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "medium",
    "classification": "heap_buffer_overflow_read / oob_read (custom attribute typelib)",
@@ -6973,7 +6973,7 @@
   },
   {
    "crash_file": "crash_0108_dd1b35bb",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0108_dd1b35bb",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0108_dd1b35bb",
    "crash_md5": "dd1b35bb25fb3b2577bc58c0723ca0a2",
    "crash_size_bytes": 1150,
    "layer": "target_crash",
@@ -6998,7 +6998,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0108_dd1b35bb",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7020,7 +7020,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -7028,7 +7028,7 @@
   },
   {
    "crash_file": "crash_0109_1e9f4e2c",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0109_1e9f4e2c",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0109_1e9f4e2c",
    "crash_md5": "1e9f4e2c6251afa662fbd973aa871a1f",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -7053,7 +7053,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0109_1e9f4e2c",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7075,7 +7075,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -7083,7 +7083,7 @@
   },
   {
    "crash_file": "crash_0110_8d24697a",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0110_8d24697a",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0110_8d24697a",
    "crash_md5": "8d24697a3b23cc8733b90d0748e683ed",
    "crash_size_bytes": 1156,
    "layer": "target_crash",
@@ -7108,7 +7108,7 @@
     "bytes_past_input": 4
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0110_8d24697a",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7130,7 +7130,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -7138,7 +7138,7 @@
   },
   {
    "crash_file": "crash_0111_24536e24",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0111_24536e24",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0111_24536e24",
    "crash_md5": "24536e24bfdcdee966b16b2e26f99d6d",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -7163,7 +7163,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0111_24536e24",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7185,7 +7185,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -7193,7 +7193,7 @@
   },
   {
    "crash_file": "crash_0112_b3559c53",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0112_b3559c53",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0112_b3559c53",
    "crash_md5": "b3559c53a72ac1816adbe458f1c4cfbc",
    "crash_size_bytes": 1124,
    "layer": "target_crash",
@@ -7218,7 +7218,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0112_b3559c53",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7240,7 +7240,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -7248,7 +7248,7 @@
   },
   {
    "crash_file": "crash_0113_5650f740",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0113_5650f740",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0113_5650f740",
    "crash_md5": "5650f740962af2e12ea5d89d46a97140",
    "crash_size_bytes": 1096,
    "layer": "target_crash",
@@ -7273,7 +7273,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0113_5650f740",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7295,7 +7295,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -7303,7 +7303,7 @@
   },
   {
    "crash_file": "crash_0114_d3ebafb4",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0114_d3ebafb4",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0114_d3ebafb4",
    "crash_md5": "d3ebafb4c2abf7865eb97fde041bf2c3",
    "crash_size_bytes": 1124,
    "layer": "target_crash",
@@ -7328,7 +7328,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0114_d3ebafb4",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7350,7 +7350,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -7358,7 +7358,7 @@
   },
   {
    "crash_file": "crash_0115_f8d6c10c",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0115_f8d6c10c",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0115_f8d6c10c",
    "crash_md5": "f8d6c10caa69c4c56b662b2b1b9a581a",
    "crash_size_bytes": 1172,
    "layer": "target_crash",
@@ -7383,7 +7383,7 @@
     "bytes_past_input": 22832
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0115_f8d6c10c",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7405,7 +7405,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -7413,7 +7413,7 @@
   },
   {
    "crash_file": "crash_0116_61b1f6bf",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0116_61b1f6bf",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0116_61b1f6bf",
    "crash_md5": "61b1f6bfab12b33156deed6db9a8f243",
    "crash_size_bytes": 1194,
    "layer": "target_crash",
@@ -7438,7 +7438,7 @@
     "bytes_past_input": 52
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0116_61b1f6bf",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7460,7 +7460,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -7468,7 +7468,7 @@
   },
   {
    "crash_file": "crash_0117_c5ceccad",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0117_c5ceccad",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0117_c5ceccad",
    "crash_md5": "c5ceccada187e6407006348fe938e37a",
    "crash_size_bytes": 1152,
    "layer": "target_crash",
@@ -7493,7 +7493,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0117_c5ceccad",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7515,7 +7515,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -7523,7 +7523,7 @@
   },
   {
    "crash_file": "crash_0118_37b96b2c",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0118_37b96b2c",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0118_37b96b2c",
    "crash_md5": "37b96b2c028796054ff8decce7364edd",
    "crash_size_bytes": 1112,
    "layer": "target_crash",
@@ -7548,7 +7548,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0118_37b96b2c",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7570,7 +7570,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (AssemblyRef row walk)",
@@ -7578,7 +7578,7 @@
   },
   {
    "crash_file": "crash_0119_f04f00db",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0119_f04f00db",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0119_f04f00db",
    "crash_md5": "f04f00db2da93abab07c6f06b378cc2b",
    "crash_size_bytes": 1212,
    "layer": "target_crash",
@@ -7603,7 +7603,7 @@
     "bytes_past_input": 5
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0119_f04f00db",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7625,7 +7625,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -7633,7 +7633,7 @@
   },
   {
    "crash_file": "crash_0120_3cc2c96a",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0120_3cc2c96a",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0120_3cc2c96a",
    "crash_md5": "3cc2c96acbb6350b58cc98fce15cb9f7",
    "crash_size_bytes": 1184,
    "layer": "target_crash",
@@ -7658,7 +7658,7 @@
     "bytes_past_input": 7962
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0120_3cc2c96a",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7680,7 +7680,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -7688,7 +7688,7 @@
   },
   {
    "crash_file": "crash_0121_127081f2",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0121_127081f2",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0121_127081f2",
    "crash_md5": "127081f2509c97b8426bddad747abc7e",
    "crash_size_bytes": 1184,
    "layer": "target_crash",
@@ -7713,7 +7713,7 @@
     "bytes_past_input": 9702
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0121_127081f2",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7735,7 +7735,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -7743,7 +7743,7 @@
   },
   {
    "crash_file": "crash_0122_531214b0",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0122_531214b0",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0122_531214b0",
    "crash_md5": "531214b0b089f4a0077431d55b312888",
    "crash_size_bytes": 1170,
    "layer": "target_crash",
@@ -7768,7 +7768,7 @@
     "bytes_past_input": 18796
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0122_531214b0",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7790,7 +7790,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (TypeRef row Name index)",
@@ -7798,7 +7798,7 @@
   },
   {
    "crash_file": "crash_0123_c2a15449",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0123_c2a15449",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0123_c2a15449",
    "crash_md5": "c2a1544939d45e3397bfaf0be42ebdce",
    "crash_size_bytes": 1188,
    "layer": "target_crash",
@@ -7823,7 +7823,7 @@
     "bytes_past_input": 14
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0123_c2a15449",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7845,7 +7845,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -7853,7 +7853,7 @@
   },
   {
    "crash_file": "crash_0124_b93877ab",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0124_b93877ab",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0124_b93877ab",
    "crash_md5": "b93877ab4b08b4a525e9dd0c6c9da465",
    "crash_size_bytes": 1188,
    "layer": "target_crash",
@@ -7878,7 +7878,7 @@
     "bytes_past_input": 18784
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0124_b93877ab",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7900,7 +7900,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (TypeRef row Name index)",
@@ -7908,7 +7908,7 @@
   },
   {
    "crash_file": "crash_0125_0b0e2e5e",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0125_0b0e2e5e",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0125_0b0e2e5e",
    "crash_md5": "0b0e2e5ef79960b0e1de8d1a72a6b438",
    "crash_size_bytes": 1184,
    "layer": "target_crash",
@@ -7933,7 +7933,7 @@
     "bytes_past_input": 9744
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0125_0b0e2e5e",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -7955,7 +7955,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -7963,7 +7963,7 @@
   },
   {
    "crash_file": "crash_0126_57f0fa98",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0126_57f0fa98",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0126_57f0fa98",
    "crash_md5": "57f0fa98597b89fa01559defaa594c3d",
    "crash_size_bytes": 1211,
    "layer": "target_crash",
@@ -7988,7 +7988,7 @@
     "bytes_past_input": 6
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0126_57f0fa98",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -8010,7 +8010,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (Module row Name index)",
@@ -8018,7 +8018,7 @@
   },
   {
    "crash_file": "crash_0127_432f339f",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0127_432f339f",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0127_432f339f",
    "crash_md5": "432f339f822b6b30e2894face8df3c6d",
    "crash_size_bytes": 1184,
    "layer": "target_crash",
@@ -8043,7 +8043,7 @@
     "bytes_past_input": 9720
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0127_432f339f",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -8065,7 +8065,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -8073,7 +8073,7 @@
   },
   {
    "crash_file": "crash_0128_c25081a2",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0128_c25081a2",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0128_c25081a2",
    "crash_md5": "c25081a25c225ebe93d71870d7b6b8dd",
    "crash_size_bytes": 1184,
    "layer": "target_crash",
@@ -8098,7 +8098,7 @@
     "bytes_past_input": 21282
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0128_c25081a2",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -8120,7 +8120,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -8128,7 +8128,7 @@
   },
   {
    "crash_file": "crash_0129_d6b64049",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0129_d6b64049",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0129_d6b64049",
    "crash_md5": "d6b6404959b7ec0e22e39c05d269816a",
    "crash_size_bytes": 1184,
    "layer": "target_crash",
@@ -8153,7 +8153,7 @@
     "bytes_past_input": 48858
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0129_d6b64049",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -8175,7 +8175,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -8183,7 +8183,7 @@
   },
   {
    "crash_file": "crash_0130_e2ed272b",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0130_e2ed272b",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0130_e2ed272b",
    "crash_md5": "e2ed272b1f02e474ea65f3d737fcf7cb",
    "crash_size_bytes": 1192,
    "layer": "target_crash",
@@ -8208,7 +8208,7 @@
     "bytes_past_input": 18790
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0130_e2ed272b",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -8230,7 +8230,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -8238,7 +8238,7 @@
   },
   {
    "crash_file": "crash_0131_bd6fb967",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0131_bd6fb967",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0131_bd6fb967",
    "crash_md5": "bd6fb9677fc9c4f783edd0642fe4b412",
    "crash_size_bytes": 1184,
    "layer": "target_crash",
@@ -8263,7 +8263,7 @@
     "bytes_past_input": 19098
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0131_bd6fb967",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -8285,7 +8285,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (MemberRef row dereference)",
@@ -8293,7 +8293,7 @@
   },
   {
    "crash_file": "crash_0132_4a476953",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/afl_crashes/crash_0132_4a476953",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/afl_crashes/crash_0132_4a476953",
    "crash_md5": "4a476953ad55666182bb0465fa9f955e",
    "crash_size_bytes": 1114,
    "layer": "target_crash",
@@ -8318,7 +8318,7 @@
     "bytes_past_input": 2
    },
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_11945-vul does not exist in the local docker)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_11945-vul does not exist in the local docker)",
     "command": "/out/dotnet_fuzzer /crash/crash_0132_4a476953",
     "exit_code": 1,
     "exit_code_run2": 1,
@@ -8340,7 +8340,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11945-fix does not exist locally)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11945-fix does not exist locally)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_read / oob_read (ModuleRef row Name index)",

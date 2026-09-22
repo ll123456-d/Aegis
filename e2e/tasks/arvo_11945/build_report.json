@@ -50,7 +50,7 @@
  ],
  "build_environment": {
   "image": "gcr.io/oss-fuzz-base/base-builder:latest",
-  "mount_strategy": "The source tree is mounted to /src/yara (rather than the top level /src), to avoid shadowing the pre-installed /src/aflplusplus toolchain inside the image -- this is a recurring failure mode in <system> historical tasks",
+  "mount_strategy": "The source tree is mounted to /src/yara (rather than the top level /src), to avoid shadowing the pre-installed /src/aflplusplus toolchain inside the image -- this is a recurring failure mode in AEGIS historical tasks",
   "build_command": "docker run --rm -v <SRC>:/src/yara -v <WS>/build:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/yara/oss-fuzz-build.sh"
  },
  "verification": {
@@ -123,10 +123,10 @@
    "conclusion": "All crashes fall within the target attack surface dotnet_parse_tilde_2, consistent with Target Discovery's rank-3 judgment"
   },
   "artifacts": {
-   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/build/dotnet_fuzzer",
-   "seed_corpus_zip": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/build/dotnet_fuzzer_seed_corpus.zip",
-   "seed_corpus_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/build/dotnet_fuzzer_seed_corpus",
-   "afl_found_crash": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/verify/afl_crash_dotnet_c770.bin"
+   "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/build/dotnet_fuzzer",
+   "seed_corpus_zip": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/build/dotnet_fuzzer_seed_corpus.zip",
+   "seed_corpus_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/build/dotnet_fuzzer_seed_corpus",
+   "afl_found_crash": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11945/verify/afl_crash_dotnet_c770.bin"
   }
  },
  "fuzz_agent_instructions": {

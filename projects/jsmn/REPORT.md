@@ -77,7 +77,7 @@ EOF
 #    git clone https://github.com/zserge/jsmn.git && cd jsmn
 #    # save reproduction_kit.harness_c as harness.c (the full source is embedded in this report)
 #
-# 3) build (instrumentation consistent with <system> build_report.json)
+# 3) build (instrumentation consistent with AEGIS build_report.json)
 export AFL_PATH=/path/to/aflplusplus
 export CC=$AFL_PATH/afl-clang-fast
 export AFL_USE_ASAN=1 AFL_USE_UBSAN=1

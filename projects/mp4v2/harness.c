@@ -1,4 +1,4 @@
-// <system> fuzz harness for mp4v2 (TechSmith fork)
+// AEGIS fuzz harness for mp4v2 (TechSmith fork)
 // Target chain: MP4ReadProvider -> MP4Dump / MP4ReadSample / MP4ReadSampleFromTime
 //
 // Primary target rank1: MP4ReadProvider

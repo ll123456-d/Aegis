@@ -1,5 +1,5 @@
 # ============================================================================
-# <system> AFL++ dictionary: dtNavMesh::addTile (RecastNavigation)
+# AEGIS AFL++ dictionary: dtNavMesh::addTile (RecastNavigation)
 # target: Detour/Source/DetourNavMesh.cpp:914 addTile
 #
 # Target binary format: Detour navigation tile (dtMeshHeader + 8 data segments)

@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# <system> Environment Adaptation -- libmdbx (v0.14.3-54-gb29502a1)
+# AEGIS Environment Adaptation -- libmdbx (v0.14.3-54-gb29502a1)
 #
 # Goal: use the **AFL++** toolchain inside gcr.io/oss-fuzz-base/base-builder
 #       (afl-clang-fast / afl-clang-fast++ + libAFLDriver.a + ASAN + UBSAN)
@@ -75,7 +75,7 @@ ls -la /src/aflplusplus/libAFLDriver.a
 ls -la "$SRCDIR/mdbx.c" "$SRCDIR/mdbx.h" "$HARNESSDIR/harness.c"
 
 # ---------------------------------------------------------------------------
-# 1. AFL++ environment (strictly per the <system> convention)
+# 1. AFL++ environment (strictly per the AEGIS convention)
 # ---------------------------------------------------------------------------
 export AFL_PATH=/src/aflplusplus
 export PATH=/src/aflplusplus:$PATH
@@ -110,7 +110,7 @@ echo "=== [vp] compile mdbx.c ==="
 set -x
 $CC $CFLAGS \
     -I"$SRCDIR" \
-    -DMDBX_BUILD_FLAGS=\"<system>-AFL++-4.34a-ASAN-UBSAN-noalign\" \
+    -DMDBX_BUILD_FLAGS=\"AEGIS-AFL++-4.34a-ASAN-UBSAN-noalign\" \
     -c "$SRCDIR/mdbx.c" -o "$WORK/mdbx.o"
 set +x
 

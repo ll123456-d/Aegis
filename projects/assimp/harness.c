@@ -1,5 +1,5 @@
 /*
- * <system> fuzz harness for assimp -- E2E benchmark task <system>e2e_arvo_24465.
+ * AEGIS fuzz harness for assimp -- E2E benchmark task AEGISe2e_arvo_24465.
  *
  * Authoritative target = official OSS-Fuzz fuzz target "assimp_fuzzer" (source tree fuzz/assimp_fuzzer.cc).
  * This harness is a verbatim reuse of the official harness, with no unrelated entry point created.

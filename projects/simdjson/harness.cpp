@@ -1,5 +1,5 @@
 // simdjson::dom::parser::parse_unpadded fuzz harness
-// (c) <system> Harness Generation Agent
+// (c) AEGIS Harness Generation Agent
 //
 // comprehensive harness covering the three targets rank 1-3 of target_functions.json:
 //   rank 1: simdjson::dom::parser::parse_unpadded(const uint8_t*, size_t)

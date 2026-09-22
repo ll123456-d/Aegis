@@ -1,6 +1,6 @@
 ply
 format ascii 1.0
-comment <system> PLY
+comment AEGIS PLY
 element vertex 111111111111loat x
 property float y
 property float z

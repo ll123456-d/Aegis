@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-#  oss-fuzz-build.sh -- htslib / hts_open_fuzzer  (task vigile2e_arvo_24097)
+#  oss-fuzz-build.sh -- htslib / hts_open_fuzzer  (task aegise2e_arvo_24097)
 #
 #  Goal: build with AFL++ (afl-clang-fast + libAFLDriver.a + ASAN + UBSAN)
 #       htslib static library and the hts_open_fuzzer fuzz target.

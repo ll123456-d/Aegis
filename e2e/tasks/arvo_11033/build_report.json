@@ -23,7 +23,7 @@
  "fuzz_targets": [
   {
    "name": "hb-shape-fuzzer",
-   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/build/hb-shape-fuzzer",
+   "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/build/hb-shape-fuzzer",
    "binary_in_container": "/out/hb-shape-fuzzer",
    "entry_api": "LLVMFuzzerTestOneInput",
    "harness_source": "harness.c (workspace) -> mounted as /src/harness.c",

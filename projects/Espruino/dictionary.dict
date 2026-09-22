@@ -1,4 +1,4 @@
-# <system> AFL++ dictionary for Espruino jspEvaluate (JS source text fuzzing)
+# AEGIS AFL++ dictionary for Espruino jspEvaluate (JS source text fuzzing)
 # Cover lexer reserved words/operator combinations/syntax punctuation + global builtins/methods + dangerous length templates
 
 kw_var="var"

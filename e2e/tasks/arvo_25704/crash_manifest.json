@@ -2,2761 +2,2761 @@
  "stable": [
   {
    "name": "crash_0001_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0001_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0001_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000003,sig:11,src:000003,time:84,execs:2592,op:havoc,rep:2"
   },
   {
    "name": "crash_0002_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0002_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0002_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000085,sig:11,src:000231,time:56034,execs:397428,op:havoc,rep:2"
   },
   {
    "name": "crash_0003_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0003_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0003_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000086,sig:11,src:000231,time:56042,execs:397457,op:havoc,rep:2"
   },
   {
    "name": "crash_0004_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0004_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0004_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000087,sig:11,src:000231,time:56055,execs:397524,op:havoc,rep:2"
   },
   {
    "name": "crash_0005_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0005_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0005_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000176,sig:04,src:000892,time:381595,execs:2868056,op:havoc,rep:1"
   },
   {
    "name": "crash_0006_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0006_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0006_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000177,sig:11,src:000892,time:384463,execs:2885404,op:havoc,rep:2"
   },
   {
    "name": "crash_0007_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0007_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0007_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000179,sig:06,src:000909,time:418608,execs:3161342,op:havoc,rep:2"
   },
   {
    "name": "crash_0008_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0008_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0008_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000181,sig:11,src:000926,time:425232,execs:3190380,op:havoc,rep:1"
   },
   {
    "name": "crash_0009_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0009_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0009_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000256,sig:11,src:000277,time:1055168,execs:7920254,op:havoc,rep:2"
   },
   {
    "name": "crash_0010_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0010_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0010_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000257,sig:11,src:000228,time:1055230,execs:7920475,op:havoc,rep:1"
   },
   {
    "name": "crash_0011_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0011_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0011_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000269,sig:04,src:000576,time:1056334,execs:7929383,op:havoc,rep:2"
   },
   {
    "name": "crash_0012_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0012_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0012_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000291,sig:04,src:000948,time:1059219,execs:7946288,op:havoc,rep:1"
   },
   {
    "name": "crash_0013_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0013_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0013_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000325,sig:04,src:000981,time:1065875,execs:7996706,op:quick,pos:40"
   },
   {
    "name": "crash_0014_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0014_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0014_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000326,sig:04,src:000981,time:1065956,execs:7997062,op:havoc,rep:1"
   },
   {
    "name": "crash_0015_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0015_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0015_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000361,sig:11,src:000939,time:1119861,execs:8435642,op:havoc,rep:4"
   },
   {
    "name": "crash_0016_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0016_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0016_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000000,sig:04,src:000003,time:60,execs:2423,op:quick,pos:16"
   },
   {
    "name": "crash_0017_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0017_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0017_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000001,sig:06,src:000003,time:64,execs:2424,op:quick,pos:17"
   },
   {
    "name": "crash_0018_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0018_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0018_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "crashes.2026-09-10-20:47:38__id:000002,sig:11,src:000003,time:66,execs:2426,op:quick,pos:19"
   },
   {
    "name": "crash_0019_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0019_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0019_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000004,sig:04,src:000003,time:92,execs:2605,op:havoc,rep:4"
   },
   {
    "name": "crash_0020_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0020_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0020_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000005,sig:04,src:000003,time:98,execs:2640,op:havoc,rep:3"
   },
   {
    "name": "crash_0021_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0021_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0021_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "crashes.2026-09-10-20:47:38__id:000006,sig:11,src:000003,time:118,execs:2756,op:havoc,rep:1"
   },
   {
    "name": "crash_0022_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0022_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0022_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000007,sig:06,src:000003,time:127,execs:2812,op:havoc,rep:2"
   },
   {
    "name": "crash_0023_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0023_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0023_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000008,sig:06,src:000003,time:147,execs:2915,op:havoc,rep:1"
   },
   {
    "name": "crash_0024_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0024_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0024_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "crashes.2026-09-10-20:47:38__id:000009,sig:11,src:000003,time:187,execs:3256,op:havoc,rep:3"
   },
   {
    "name": "crash_0025_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0025_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0025_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000010,sig:04,src:000003,time:247,execs:3647,op:havoc,rep:3"
   },
   {
    "name": "crash_0026_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0026_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0026_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "crashes.2026-09-10-20:47:38__id:000011,sig:11,src:000003,time:304,execs:4038,op:havoc,rep:3"
   },
   {
    "name": "crash_0027_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0027_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0027_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000012,sig:04,src:000003,time:357,execs:4300,op:havoc,rep:1"
   },
   {
    "name": "crash_0028_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0028_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0028_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000013,sig:04,src:000003,time:729,execs:7051,op:havoc,rep:3"
   },
   {
    "name": "crash_0029_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0029_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0029_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000014,sig:06,src:000003,time:863,execs:8013,op:havoc,rep:1"
   },
   {
    "name": "crash_0030_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0030_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0030_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000015,sig:04,src:000003,time:1256,execs:10806,op:havoc,rep:3"
   },
   {
    "name": "crash_0031_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0031_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0031_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000016,sig:04,src:000003,time:1730,execs:14115,op:havoc,rep:3"
   },
   {
    "name": "crash_0032_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0032_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0032_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000017,sig:04,src:000005,time:1964,execs:15955,op:flip1,pos:26"
   },
   {
    "name": "crash_0033_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0033_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0033_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000018,sig:04,src:000005,time:2202,execs:18105,op:havoc,rep:1"
   },
   {
    "name": "crash_0034_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0034_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0034_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000019,sig:04,src:000005,time:2486,execs:20810,op:havoc,rep:3"
   },
   {
    "name": "crash_0035_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0035_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0035_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000020,sig:04,src:000005,time:4463,execs:35506,op:havoc,rep:4"
   },
   {
    "name": "crash_0036_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0036_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0036_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000021,sig:06,src:000005,time:5319,execs:42299,op:havoc,rep:3"
   },
   {
    "name": "crash_0037_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0037_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0037_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000022,sig:04,src:000006,time:6070,execs:49923,op:havoc,rep:1"
   },
   {
    "name": "crash_0038_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0038_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0038_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000023,sig:06,src:000008,time:6162,execs:50593,op:quick,pos:3"
   },
   {
    "name": "crash_0039_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0039_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0039_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000024,sig:04,src:000010,time:6760,execs:52638,op:quick,pos:17"
   },
   {
    "name": "crash_0040_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0040_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0040_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000025,sig:06,src:000010,time:6772,execs:52680,op:quick,pos:33"
   },
   {
    "name": "crash_0041_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0041_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0041_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000026,sig:04,src:000010,time:6779,execs:52734,op:flip1,pos:16"
   },
   {
    "name": "crash_0042_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0042_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0042_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000027,sig:04,src:000010,time:6781,execs:52735,op:flip1,pos:16"
   },
   {
    "name": "crash_0043_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0043_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0043_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000028,sig:04,src:000010,time:6783,execs:52742,op:flip1,pos:18"
   },
   {
    "name": "crash_0044_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0044_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0044_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000029,sig:04,src:000010,time:6788,execs:52750,op:flip1,pos:19"
   },
   {
    "name": "crash_0045_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0045_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0045_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000030,sig:04,src:000010,time:6790,execs:52751,op:flip1,pos:19"
   },
   {
    "name": "crash_0046_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0046_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0046_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000031,sig:04,src:000010,time:6793,execs:52758,op:flip1,pos:20"
   },
   {
    "name": "crash_0047_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0047_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0047_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000032,sig:04,src:000010,time:6795,execs:52759,op:flip1,pos:20"
   },
   {
    "name": "crash_0048_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0048_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0048_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000033,sig:04,src:000010,time:6797,execs:52767,op:flip2,pos:16"
   },
   {
    "name": "crash_0049_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0049_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0049_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000034,sig:04,src:000010,time:6866,execs:53760,op:ext_UO,pos:16"
   },
   {
    "name": "crash_0050_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0050_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0050_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000035,sig:04,src:000010,time:6869,execs:53761,op:ext_UO,pos:16"
   },
   {
    "name": "crash_0051_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0051_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0051_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000036,sig:04,src:000010,time:6888,execs:53808,op:ext_UO,pos:18"
   },
   {
    "name": "crash_0052_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0052_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0052_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000037,sig:04,src:000010,time:6906,execs:53855,op:ext_UO,pos:19"
   },
   {
    "name": "crash_0053_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0053_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0053_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000038,sig:04,src:000010,time:6923,execs:53901,op:ext_UO,pos:20"
   },
   {
    "name": "crash_0054_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0054_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0054_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000039,sig:04,src:000010,time:6925,execs:53902,op:ext_UO,pos:20"
   },
   {
    "name": "crash_0055_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0055_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0055_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "crashes.2026-09-10-20:47:38__id:000041,sig:11,src:000010,time:7118,execs:54772,op:havoc,rep:1"
   },
   {
    "name": "crash_0056_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0056_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0056_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000042,sig:06,src:000010,time:7181,execs:54999,op:havoc,rep:2"
   },
   {
    "name": "crash_0057_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0057_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0057_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000044,sig:04,src:000010,time:7440,execs:55900,op:havoc,rep:1"
   },
   {
    "name": "crash_0058_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0058_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0058_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000045,sig:06,src:000010,time:8559,execs:59744,op:havoc,rep:1"
   },
   {
    "name": "crash_0059_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0059_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0059_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000047,sig:04,src:000010,time:11943,execs:71547,op:havoc,rep:2"
   },
   {
    "name": "crash_0060_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0060_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0060_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000048,sig:04,src:000012,time:15336,execs:84623,op:havoc,rep:1"
   },
   {
    "name": "crash_0061_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0061_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0061_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000049,sig:04,src:000187,time:15487,execs:86070,op:int16,pos:2,val:-128"
   },
   {
    "name": "crash_0062_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0062_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0062_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000050,sig:04,src:000015,time:16519,execs:92393,op:havoc,rep:3"
   },
   {
    "name": "crash_0063_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0063_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0063_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000051,sig:04,src:000077,time:17866,execs:104084,op:havoc,rep:2"
   },
   {
    "name": "crash_0064_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0064_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0064_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000052,sig:04,src:000080,time:18188,execs:107598,op:int16,pos:2,val:-128"
   },
   {
    "name": "crash_0065_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0065_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0065_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000053,sig:04,src:000270,time:18322,execs:108985,op:arith16,pos:29,val:be:+2"
   },
   {
    "name": "crash_0066_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0066_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0066_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000054,sig:04,src:000136,time:19142,execs:114299,op:havoc,rep:2"
   },
   {
    "name": "crash_0067_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0067_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0067_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000055,sig:04,src:000136,time:20159,execs:120503,op:havoc,rep:1"
   },
   {
    "name": "crash_0068_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0068_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0068_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000056,sig:04,src:000281,time:29014,execs:169582,op:arith16,pos:44,val:be:+4"
   },
   {
    "name": "crash_0069_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0069_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0069_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000057,sig:04,src:000325,time:29294,execs:172589,op:havoc,rep:1"
   },
   {
    "name": "crash_0070_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0070_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0070_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000058,sig:04,src:000325,time:29574,execs:174889,op:havoc,rep:2"
   },
   {
    "name": "crash_0071_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0071_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0071_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000059,sig:04,src:000183,time:34098,execs:203739,op:havoc,rep:2"
   },
   {
    "name": "crash_0072_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0072_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0072_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000060,sig:06,src:000183,time:36140,execs:216358,op:havoc,rep:2"
   },
   {
    "name": "crash_0073_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0073_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0073_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000061,sig:04,src:000277,time:46199,execs:301696,op:quick,pos:3"
   },
   {
    "name": "crash_0074_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0074_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0074_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000062,sig:04,src:000066,time:46323,execs:302885,op:int8,pos:29,val:+1"
   },
   {
    "name": "crash_0075_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0075_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0075_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000063,sig:04,src:000066,time:46346,execs:302949,op:int32,pos:27,val:+4096"
   },
   {
    "name": "crash_0076_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0076_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0076_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000064,sig:04,src:000244,time:46543,execs:305331,op:havoc,rep:1"
   },
   {
    "name": "crash_0077_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0077_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0077_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000065,sig:04,src:000415,time:46699,execs:306349,op:quick,pos:36"
   },
   {
    "name": "crash_0078_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0078_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0078_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000066,sig:04,src:000415,time:46704,execs:306363,op:quick,pos:38"
   },
   {
    "name": "crash_0079_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0079_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0079_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000067,sig:04,src:000415,time:46708,execs:306365,op:quick,pos:40"
   },
   {
    "name": "crash_0080_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0080_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0080_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000068,sig:04,src:000415,time:46741,execs:306530,op:int32,pos:37,val:-128"
   },
   {
    "name": "crash_0081_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0081_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0081_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000069,sig:04,src:000415,time:46748,execs:306535,op:int32,pos:37,val:be:+1"
   },
   {
    "name": "crash_0082_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0082_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0082_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000071,sig:04,src:000420,time:46944,execs:308789,op:flip1,pos:35"
   },
   {
    "name": "crash_0083_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0083_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0083_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000072,sig:04,src:000420,time:46989,execs:309243,op:havoc,rep:2"
   },
   {
    "name": "crash_0084_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0084_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0084_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000073,sig:04,src:000420,time:47001,execs:309319,op:havoc,rep:1"
   },
   {
    "name": "crash_0085_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0085_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0085_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000074,sig:04,src:000420,time:47144,execs:310013,op:havoc,rep:1"
   },
   {
    "name": "crash_0086_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0086_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0086_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000075,sig:04,src:000420,time:47278,execs:310787,op:havoc,rep:1"
   },
   {
    "name": "crash_0087_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0087_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0087_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000076,sig:04,src:000420,time:47482,execs:312075,op:havoc,rep:3"
   },
   {
    "name": "crash_0088_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0088_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0088_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000077,sig:04,src:000068,time:48283,execs:320294,op:havoc,rep:2"
   },
   {
    "name": "crash_0089_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0089_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0089_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000078,sig:04,src:000068,time:48367,execs:321062,op:havoc,rep:3"
   },
   {
    "name": "crash_0090_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0090_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0090_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000079,sig:04,src:000068,time:48460,execs:322212,op:havoc,rep:1"
   },
   {
    "name": "crash_0091_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0091_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0091_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000080,sig:04,src:000068,time:48624,execs:323873,op:havoc,rep:4"
   },
   {
    "name": "crash_0092_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0092_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0092_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000081,sig:04,src:000068,time:48971,execs:327412,op:havoc,rep:1"
   },
   {
    "name": "crash_0093_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0093_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0093_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000082,sig:04,src:000414,time:53639,execs:375603,op:havoc,rep:1"
   },
   {
    "name": "crash_0094_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0094_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0094_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000083,sig:04,src:000245,time:55409,execs:392598,op:havoc,rep:1"
   },
   {
    "name": "crash_0095_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0095_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0095_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000084,sig:04,src:000282,time:55661,execs:394364,op:havoc,rep:2"
   },
   {
    "name": "crash_0096_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0096_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0096_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000088,sig:04,src:000256,time:56422,execs:400845,op:havoc,rep:2"
   },
   {
    "name": "crash_0097_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0097_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0097_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000089,sig:06,src:000525,time:57201,execs:407499,op:havoc,rep:2"
   },
   {
    "name": "crash_0098_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0098_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0098_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000090,sig:06,src:000529,time:57307,execs:408390,op:havoc,rep:1"
   },
   {
    "name": "crash_0099_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0099_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0099_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000091,sig:06,src:000525,time:57806,execs:411108,op:int8,pos:24,val:-1"
   },
   {
    "name": "crash_0100_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0100_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0100_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000092,sig:06,src:000525,time:58646,execs:414726,op:havoc,rep:2"
   },
   {
    "name": "crash_0101_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0101_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0101_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000093,sig:06,src:000525,time:60541,execs:423850,op:havoc,rep:2"
   },
   {
    "name": "crash_0102_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0102_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0102_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000094,sig:06,src:000540,time:66718,execs:451088,op:havoc,rep:3"
   },
   {
    "name": "crash_0103_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0103_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0103_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000095,sig:04,src:000513,time:67032,execs:454135,op:havoc,rep:1"
   },
   {
    "name": "crash_0104_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0104_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0104_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000096,sig:06,src:000544,time:70041,execs:478335,op:havoc,rep:1"
   },
   {
    "name": "crash_0105_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0105_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0105_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000097,sig:04,src:000392,time:70804,execs:484834,op:havoc,rep:1"
   },
   {
    "name": "crash_0106_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0106_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0106_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000098,sig:04,src:000572,time:72350,execs:493026,op:havoc,rep:2"
   },
   {
    "name": "crash_0107_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0107_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0107_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000099,sig:04,src:000572,time:72529,execs:493924,op:havoc,rep:3"
   },
   {
    "name": "crash_0108_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0108_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0108_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000100,sig:06,src:000529,time:72739,execs:495099,op:havoc,rep:3"
   },
   {
    "name": "crash_0109_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0109_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0109_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000101,sig:04,src:000258,time:75166,execs:512038,op:havoc,rep:1"
   },
   {
    "name": "crash_0110_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0110_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0110_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000102,sig:04,src:000582,time:76443,execs:523492,op:havoc,rep:2"
   },
   {
    "name": "crash_0111_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0111_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0111_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000103,sig:04,src:000595,time:78357,execs:532681,op:flip2,pos:16"
   },
   {
    "name": "crash_0112_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0112_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0112_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000104,sig:04,src:000600,time:79706,execs:536206,op:havoc,rep:1"
   },
   {
    "name": "crash_0113_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0113_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0113_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000105,sig:04,src:000598,time:79876,execs:537527,op:havoc,rep:2"
   },
   {
    "name": "crash_0114_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0114_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0114_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000106,sig:04,src:000580,time:80117,execs:540305,op:havoc,rep:3"
   },
   {
    "name": "crash_0115_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0115_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0115_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000107,sig:04,src:000583,time:80196,execs:541150,op:havoc,rep:2"
   },
   {
    "name": "crash_0116_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0116_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0116_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000108,sig:04,src:000560,time:80518,execs:543360,op:havoc,rep:2"
   },
   {
    "name": "crash_0117_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0117_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0117_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000109,sig:04,src:000117,time:80725,execs:545084,op:havoc,rep:2"
   },
   {
    "name": "crash_0118_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0118_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0118_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000110,sig:04,src:000247,time:84136,execs:573295,op:havoc,rep:1"
   },
   {
    "name": "crash_0119_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0119_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0119_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000111,sig:04,src:000573,time:86527,execs:593709,op:havoc,rep:1"
   },
   {
    "name": "crash_0120_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0120_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0120_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000112,sig:04,src:000623,time:86626,execs:594487,op:havoc,rep:1"
   },
   {
    "name": "crash_0121_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0121_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0121_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000113,sig:04,src:000333,time:89484,execs:619080,op:havoc,rep:3"
   },
   {
    "name": "crash_0122_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0122_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0122_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000114,sig:04,src:000498,time:90884,execs:628679,op:havoc,rep:1"
   },
   {
    "name": "crash_0123_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0123_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0123_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000115,sig:04,src:000640,time:91288,execs:631662,op:havoc,rep:3"
   },
   {
    "name": "crash_0124_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0124_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0124_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000116,sig:04,src:000301,time:91957,execs:637400,op:havoc,rep:2"
   },
   {
    "name": "crash_0125_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0125_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0125_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000117,sig:04,src:000641,time:93821,execs:651046,op:havoc,rep:3"
   },
   {
    "name": "crash_0126_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0126_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0126_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000118,sig:04,src:000263,time:98259,execs:667082,op:havoc,rep:1"
   },
   {
    "name": "crash_0127_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0127_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0127_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000119,sig:06,src:000620,time:101711,execs:693021,op:havoc,rep:1"
   },
   {
    "name": "crash_0128_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0128_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0128_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000120,sig:04,src:000007,time:102545,execs:698932,op:havoc,rep:4"
   },
   {
    "name": "crash_0129_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0129_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0129_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000121,sig:04,src:000662,time:105509,execs:722014,op:havoc,rep:1"
   },
   {
    "name": "crash_0130_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0130_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0130_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000122,sig:06,src:000620,time:105857,execs:724673,op:havoc,rep:1"
   },
   {
    "name": "crash_0131_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0131_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0131_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000123,sig:04,src:000600,time:108034,execs:741398,op:havoc,rep:2"
   },
   {
    "name": "crash_0132_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0132_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0132_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000124,sig:04,src:000450,time:108158,execs:742132,op:havoc,rep:8"
   },
   {
    "name": "crash_0133_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0133_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0133_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000125,sig:04,src:000666,time:110357,execs:759795,op:havoc,rep:7"
   },
   {
    "name": "crash_0134_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0134_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0134_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000126,sig:04,src:000675,time:112900,execs:775418,op:havoc,rep:1"
   },
   {
    "name": "crash_0135_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0135_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0135_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000127,sig:06,src:000544,time:114257,execs:782407,op:havoc,rep:2"
   },
   {
    "name": "crash_0136_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0136_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0136_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000128,sig:04,src:000292,time:120583,execs:829677,op:havoc,rep:4"
   },
   {
    "name": "crash_0137_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0137_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0137_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000129,sig:04,src:000393,time:121544,execs:836990,op:havoc,rep:2"
   },
   {
    "name": "crash_0138_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0138_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0138_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000130,sig:04,src:000667,time:123012,execs:848757,op:havoc,rep:1"
   },
   {
    "name": "crash_0139_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0139_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0139_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000131,sig:04,src:000425,time:128418,execs:888390,op:havoc,rep:3"
   },
   {
    "name": "crash_0140_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0140_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0140_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000132,sig:04,src:000726,time:140812,execs:986491,op:havoc,rep:2"
   },
   {
    "name": "crash_0141_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0141_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0141_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000133,sig:04,src:000696,time:141059,execs:988612,op:havoc,rep:1"
   },
   {
    "name": "crash_0142_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0142_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0142_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000134,sig:04,src:000103,time:146811,execs:1043057,op:havoc,rep:2"
   },
   {
    "name": "crash_0143_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0143_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0143_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000135,sig:04,src:000127,time:148836,execs:1061007,op:havoc,rep:1"
   },
   {
    "name": "crash_0144_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0144_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0144_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000136,sig:04,src:000420,time:151192,execs:1079213,op:havoc,rep:2"
   },
   {
    "name": "crash_0145_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0145_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0145_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000137,sig:04,src:000348,time:160734,execs:1154429,op:havoc,rep:1"
   },
   {
    "name": "crash_0146_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0146_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0146_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000138,sig:04,src:000666,time:163851,execs:1182799,op:havoc,rep:2"
   },
   {
    "name": "crash_0147_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0147_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0147_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000139,sig:06,src:000624,time:170210,execs:1235277,op:havoc,rep:2"
   },
   {
    "name": "crash_0148_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0148_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0148_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000140,sig:04,src:000282,time:183233,execs:1332526,op:havoc,rep:2"
   },
   {
    "name": "crash_0149_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0149_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0149_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000141,sig:06,src:000102,time:185793,execs:1348126,op:havoc,rep:2"
   },
   {
    "name": "crash_0150_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0150_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0150_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000142,sig:04,src:000771,time:186436,execs:1352140,op:havoc,rep:1"
   },
   {
    "name": "crash_0151_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0151_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0151_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000143,sig:04,src:000572,time:188172,execs:1365199,op:havoc,rep:1"
   },
   {
    "name": "crash_0152_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0152_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0152_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000144,sig:04,src:000794,time:189806,execs:1377240,op:havoc,rep:1"
   },
   {
    "name": "crash_0153_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0153_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0153_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000145,sig:06,src:000724,time:194836,execs:1419958,op:havoc,rep:1"
   },
   {
    "name": "crash_0154_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0154_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0154_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000146,sig:04,src:000149,time:196063,execs:1429736,op:havoc,rep:1"
   },
   {
    "name": "crash_0155_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0155_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0155_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000147,sig:04,src:000142,time:197790,execs:1443782,op:havoc,rep:2"
   },
   {
    "name": "crash_0156_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0156_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0156_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000148,sig:06,src:000799,time:201041,execs:1471970,op:havoc,rep:1"
   },
   {
    "name": "crash_0157_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0157_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0157_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000149,sig:06,src:000785,time:217987,execs:1605176,op:havoc,rep:2"
   },
   {
    "name": "crash_0158_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0158_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0158_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000150,sig:06,src:000724,time:224162,execs:1653884,op:havoc,rep:1"
   },
   {
    "name": "crash_0159_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0159_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0159_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000151,sig:04,src:000425,time:224683,execs:1658561,op:havoc,rep:3"
   },
   {
    "name": "crash_0160_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0160_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0160_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000152,sig:06,src:000770,time:226467,execs:1673344,op:havoc,rep:1"
   },
   {
    "name": "crash_0161_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0161_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0161_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000153,sig:04,src:000782,time:226824,execs:1675776,op:havoc,rep:2"
   },
   {
    "name": "crash_0162_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0162_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0162_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000154,sig:06,src:000821,time:227919,execs:1684890,op:havoc,rep:1"
   },
   {
    "name": "crash_0163_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0163_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0163_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000155,sig:06,src:000821,time:228001,execs:1685154,op:havoc,rep:2"
   },
   {
    "name": "crash_0164_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0164_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0164_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000156,sig:06,src:000821,time:228864,execs:1688556,op:havoc,rep:2"
   },
   {
    "name": "crash_0165_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0165_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0165_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000157,sig:04,src:000575,time:241660,execs:1788677,op:havoc,rep:1"
   },
   {
    "name": "crash_0166_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0166_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0166_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000158,sig:04,src:000841,time:260382,execs:1932582,op:havoc,rep:2"
   },
   {
    "name": "crash_0167_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0167_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0167_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000159,sig:06,src:000825,time:264715,execs:1965338,op:havoc,rep:2"
   },
   {
    "name": "crash_0168_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0168_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0168_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000160,sig:04,src:000790,time:266296,execs:1976652,op:havoc,rep:2"
   },
   {
    "name": "crash_0169_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0169_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0169_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000161,sig:04,src:000847,time:268563,execs:1996267,op:havoc,rep:1"
   },
   {
    "name": "crash_0170_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0170_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0170_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000162,sig:04,src:000847,time:268861,execs:1997842,op:havoc,rep:2"
   },
   {
    "name": "crash_0171_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0171_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0171_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000163,sig:04,src:000847,time:269177,execs:1999580,op:havoc,rep:1"
   },
   {
    "name": "crash_0172_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0172_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0172_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000164,sig:04,src:000847,time:269923,execs:2003631,op:havoc,rep:1"
   },
   {
    "name": "crash_0173_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0173_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0173_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000165,sig:04,src:000843,time:288511,execs:2159517,op:havoc,rep:3"
   },
   {
    "name": "crash_0174_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0174_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0174_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000166,sig:06,src:000813,time:289057,execs:2164626,op:havoc,rep:1"
   },
   {
    "name": "crash_0175_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0175_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0175_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000167,sig:06,src:000825,time:317172,execs:2400885,op:havoc,rep:2"
   },
   {
    "name": "crash_0176_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0176_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0176_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000168,sig:04,src:000847,time:319346,execs:2419252,op:havoc,rep:4"
   },
   {
    "name": "crash_0177_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0177_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0177_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000169,sig:06,src:000857,time:321267,execs:2435983,op:havoc,rep:1"
   },
   {
    "name": "crash_0178_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0178_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0178_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000170,sig:06,src:000820,time:331789,execs:2515681,op:havoc,rep:1"
   },
   {
    "name": "crash_0179_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0179_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0179_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000171,sig:04,src:000798,time:336969,execs:2557911,op:havoc,rep:2"
   },
   {
    "name": "crash_0180_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0180_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0180_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000172,sig:04,src:000132,time:337586,execs:2563554,op:havoc,rep:2"
   },
   {
    "name": "crash_0181_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0181_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0181_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000173,sig:06,src:000873,time:358780,execs:2732894,op:havoc,rep:1"
   },
   {
    "name": "crash_0182_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0182_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0182_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000174,sig:04,src:000882,time:371954,execs:2823191,op:havoc,rep:2"
   },
   {
    "name": "crash_0183_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0183_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0183_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000175,sig:04,src:000882,time:372621,execs:2825652,op:havoc,rep:3"
   },
   {
    "name": "crash_0184_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0184_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0184_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000178,sig:06,src:000813,time:404404,execs:3040600,op:havoc,rep:1"
   },
   {
    "name": "crash_0185_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0185_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0185_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000180,sig:04,src:000919,time:422251,execs:3180431,op:havoc,rep:4"
   },
   {
    "name": "crash_0186_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0186_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0186_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000182,sig:04,src:000898,time:432088,execs:3237964,op:havoc,rep:1"
   },
   {
    "name": "crash_0187_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0187_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0187_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000183,sig:04,src:000847,time:438744,execs:3289247,op:havoc,rep:2"
   },
   {
    "name": "crash_0188_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0188_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0188_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000184,sig:04,src:000907,time:440285,execs:3300272,op:havoc,rep:1"
   },
   {
    "name": "crash_0189_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0189_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0189_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:47:38__id:000185,sig:06,src:000394,time:443613,execs:3323855,op:havoc,rep:2"
   },
   {
    "name": "crash_0190_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0190_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0190_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:47:38__id:000186,sig:04,src:000902,time:457956,execs:3432962,op:havoc,rep:1"
   },
   {
    "name": "crash_0191_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0191_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0191_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "crashes.2026-09-10-20:47:38__id:000187,sig:11,src:000959,time:481992,execs:3585071,op:havoc,rep:2"
   },
   {
    "name": "crash_0192_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0192_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0192_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000188,sig:04,src:000284,time:494695,execs:3675964,op:havoc,rep:1"
   },
   {
    "name": "crash_0193_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0193_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0193_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000189,sig:04,src:000168,time:496357,execs:3686239,op:havoc,rep:1"
   },
   {
    "name": "crash_0194_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0194_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0194_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000190,sig:04,src:000104,time:518350,execs:3829197,op:havoc,rep:1"
   },
   {
    "name": "crash_0195_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0195_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0195_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000191,sig:04,src:000991,time:519480,execs:3837837,op:havoc,rep:2"
   },
   {
    "name": "crash_0196_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0196_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0196_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000192,sig:04,src:000991,time:519760,execs:3839769,op:havoc,rep:2"
   },
   {
    "name": "crash_0197_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0197_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0197_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000193,sig:04,src:001004,time:532406,execs:3947107,op:havoc,rep:1"
   },
   {
    "name": "crash_0198_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0198_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0198_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000194,sig:04,src:001004,time:532559,execs:3948530,op:havoc,rep:2"
   },
   {
    "name": "crash_0199_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0199_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0199_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000195,sig:04,src:001006,time:534561,execs:3966280,op:havoc,rep:4"
   },
   {
    "name": "crash_0200_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0200_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0200_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000196,sig:04,src:001005,time:535303,execs:3975680,op:havoc,rep:3"
   },
   {
    "name": "crash_0201_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0201_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0201_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000197,sig:04,src:000998,time:543503,execs:4037614,op:havoc,rep:1"
   },
   {
    "name": "crash_0202_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0202_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0202_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000198,sig:04,src:001015,time:548737,execs:4074336,op:havoc,rep:2"
   },
   {
    "name": "crash_0203_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0203_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0203_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000199,sig:04,src:001010,time:551952,execs:4098302,op:havoc,rep:2"
   },
   {
    "name": "crash_0204_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0204_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0204_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000200,sig:04,src:000997,time:562977,execs:4182508,op:havoc,rep:4"
   },
   {
    "name": "crash_0205_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0205_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0205_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:49:29__id:000201,sig:04,src:001005,time:565660,execs:4202327,op:havoc,rep:2"
   },
   {
    "name": "crash_0206_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0206_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0206_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:50:59__id:000202,sig:04,src:001028,time:574283,execs:4266895,op:havoc,rep:1"
   },
   {
    "name": "crash_0207_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0207_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0207_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:50:59__id:000203,sig:04,src:001028,time:575010,execs:4271916,op:havoc,rep:2"
   },
   {
    "name": "crash_0208_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0208_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0208_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:50:59__id:000204,sig:04,src:001032,time:588298,execs:4369967,op:havoc,rep:5"
   },
   {
    "name": "crash_0209_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0209_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0209_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:50:59__id:000205,sig:04,src:001032,time:590244,execs:4385610,op:havoc,rep:1"
   },
   {
    "name": "crash_0210_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0210_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0210_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:50:59__id:000206,sig:04,src:001036,time:599044,execs:4454972,op:havoc,rep:1"
   },
   {
    "name": "crash_0211_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0211_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0211_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:50:59__id:000207,sig:04,src:001038,time:599856,execs:4461338,op:havoc,rep:2"
   },
   {
    "name": "crash_0212_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0212_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0212_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:50:59__id:000208,sig:04,src:001042,time:609395,execs:4539937,op:havoc,rep:2"
   },
   {
    "name": "crash_0213_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0213_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0213_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:50:59__id:000209,sig:04,src:001053,time:632229,execs:4725798,op:havoc,rep:1"
   },
   {
    "name": "crash_0214_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0214_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0214_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:52:44__id:000210,sig:04,src:001063,time:662319,execs:4973634,op:havoc,rep:1"
   },
   {
    "name": "crash_0215_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0215_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0215_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:52:44__id:000211,sig:04,src:001065,time:672203,execs:5050607,op:havoc,rep:2"
   },
   {
    "name": "crash_0216_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0216_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0216_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:52:44__id:000212,sig:04,src:000877,time:695555,execs:5246436,op:havoc,rep:2"
   },
   {
    "name": "crash_0217_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0217_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0217_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:52:44__id:000213,sig:04,src:000135,time:707235,execs:5338874,op:havoc,rep:2"
   },
   {
    "name": "crash_0218_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0218_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0218_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:52:44__id:000214,sig:04,src:001072,time:718256,execs:5427150,op:havoc,rep:1"
   },
   {
    "name": "crash_0219_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0219_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0219_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:54:13__id:000215,sig:04,src:001074,time:736753,execs:5575220,op:havoc,rep:1"
   },
   {
    "name": "crash_0220_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0220_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0220_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:54:13__id:000216,sig:04,src:001002,time:741516,execs:5599811,op:havoc,rep:2"
   },
   {
    "name": "crash_0221_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0221_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0221_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:54:13__id:000217,sig:06,src:000825,time:796992,execs:5967130,op:havoc,rep:2"
   },
   {
    "name": "crash_0222_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0222_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0222_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:55:40__id:000218,sig:04,src:001093,time:872317,execs:6486916,op:havoc,rep:1"
   },
   {
    "name": "crash_0223_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0223_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0223_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-20:55:40__id:000219,sig:04,src:001095,time:887237,execs:6617638,op:havoc,rep:1"
   },
   {
    "name": "crash_0224_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0224_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0224_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "crashes.2026-09-10-20:55:40__id:000220,sig:06,src:000297,time:887635,execs:6619748,op:havoc,rep:3"
   },
   {
    "name": "crash_0225_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0225_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0225_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-21:03:55__id:000221,sig:04,src:001061,time:989866,execs:7347568,op:havoc,rep:9"
   },
   {
    "name": "crash_0226_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0226_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0226_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-21:03:55__id:000222,sig:04,src:000965,time:1028158,execs:7673169,op:havoc,rep:2"
   },
   {
    "name": "crash_0227_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0227_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0227_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "crashes.2026-09-10-21:03:55__id:000223,sig:04,src:000494,time:1053736,execs:7905909,op:havoc,rep:3"
   },
   {
    "name": "crash_0228_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0228_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0228_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000225,sig:04,src:000208,time:1054009,execs:7910831,op:quick,pos:32"
   },
   {
    "name": "crash_0229_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0229_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0229_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000226,sig:06,src:000208,time:1054013,execs:7910832,op:quick,pos:33"
   },
   {
    "name": "crash_0230_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0230_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0230_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000227,sig:11,src:000208,time:1054015,execs:7910834,op:quick,pos:35"
   },
   {
    "name": "crash_0231_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0231_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0231_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000228,sig:04,src:000208,time:1054020,execs:7910889,op:havoc,rep:1"
   },
   {
    "name": "crash_0232_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0232_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0232_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000229,sig:06,src:000208,time:1054027,execs:7910932,op:havoc,rep:3"
   },
   {
    "name": "crash_0233_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0233_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0233_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000230,sig:06,src:000208,time:1054041,execs:7911018,op:havoc,rep:4"
   },
   {
    "name": "crash_0234_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0234_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0234_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000231,sig:04,src:000208,time:1054048,execs:7911039,op:havoc,rep:1"
   },
   {
    "name": "crash_0235_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0235_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0235_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000232,sig:11,src:000185,time:1054059,execs:7911093,op:quick,pos:2"
   },
   {
    "name": "crash_0236_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0236_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0236_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000233,sig:04,src:000185,time:1054061,execs:7911107,op:quick,pos:16"
   },
   {
    "name": "crash_0237_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0237_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0237_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000234,sig:11,src:000185,time:1054074,execs:7911161,op:havoc,rep:3"
   },
   {
    "name": "crash_0238_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0238_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0238_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000235,sig:06,src:000185,time:1054117,execs:7911415,op:havoc,rep:3"
   },
   {
    "name": "crash_0239_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0239_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0239_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000236,sig:11,src:000137,time:1054166,execs:7911691,op:havoc,rep:4"
   },
   {
    "name": "crash_0240_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0240_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0240_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000237,sig:06,src:000137,time:1054174,execs:7911746,op:havoc,rep:3"
   },
   {
    "name": "crash_0241_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0241_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0241_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000238,sig:06,src:000853,time:1054179,execs:7911776,op:quick,pos:16"
   },
   {
    "name": "crash_0242_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0242_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0242_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000239,sig:04,src:000853,time:1054184,execs:7911778,op:quick,pos:18"
   },
   {
    "name": "crash_0243_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0243_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0243_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000240,sig:11,src:000004,time:1054221,execs:7912048,op:havoc,rep:12"
   },
   {
    "name": "crash_0244_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0244_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0244_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000241,sig:04,src:000640,time:1054523,execs:7915506,op:quick,pos:2"
   },
   {
    "name": "crash_0245_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0245_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0245_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000242,sig:04,src:000640,time:1054525,execs:7915512,op:quick,pos:8"
   },
   {
    "name": "crash_0246_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0246_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0246_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000243,sig:04,src:000640,time:1054545,execs:7915742,op:havoc,rep:1"
   },
   {
    "name": "crash_0247_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0247_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0247_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000244,sig:06,src:000640,time:1054585,execs:7915988,op:havoc,rep:1"
   },
   {
    "name": "crash_0248_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0248_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0248_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000245,sig:04,src:000950,time:1054604,execs:7916190,op:quick,pos:19"
   },
   {
    "name": "crash_0249_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0249_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0249_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000246,sig:04,src:000950,time:1054607,execs:7916203,op:quick,pos:32"
   },
   {
    "name": "crash_0250_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0250_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0250_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000247,sig:04,src:000950,time:1054664,execs:7916472,op:havoc,rep:2"
   },
   {
    "name": "crash_0251_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0251_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0251_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000248,sig:04,src:000950,time:1054693,execs:7916581,op:havoc,rep:1"
   },
   {
    "name": "crash_0252_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0252_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0252_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000249,sig:04,src:000950,time:1054700,execs:7916611,op:havoc,rep:2"
   },
   {
    "name": "crash_0253_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0253_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0253_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000250,sig:04,src:000950,time:1054749,execs:7916764,op:havoc,rep:1"
   },
   {
    "name": "crash_0254_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0254_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0254_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000251,sig:11,src:000117,time:1054779,execs:7917000,op:havoc,rep:4"
   },
   {
    "name": "crash_0255_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0255_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0255_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000252,sig:06,src:000616,time:1054989,execs:7918402,op:havoc,rep:2"
   },
   {
    "name": "crash_0256_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0256_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0256_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000253,sig:04,src:000998,time:1055042,execs:7918778,op:quick,pos:26"
   },
   {
    "name": "crash_0257_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0257_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0257_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000254,sig:04,src:000998,time:1055095,execs:7919181,op:havoc,rep:2"
   },
   {
    "name": "crash_0258_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0258_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0258_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000255,sig:04,src:000998,time:1055120,execs:7919352,op:havoc,rep:2"
   },
   {
    "name": "crash_0259_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0259_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0259_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000258,sig:04,src:000991,time:1055303,execs:7921043,op:havoc,rep:1"
   },
   {
    "name": "crash_0260_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0260_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0260_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000259,sig:06,src:000837,time:1055448,execs:7922120,op:havoc,rep:2"
   },
   {
    "name": "crash_0261_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0261_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0261_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000260,sig:11,src:000837,time:1055450,execs:7922128,op:havoc,rep:3"
   },
   {
    "name": "crash_0262_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0262_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0262_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000261,sig:04,src:000472,time:1055485,execs:7922426,op:havoc,rep:4"
   },
   {
    "name": "crash_0263_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0263_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0263_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000262,sig:04,src:000144,time:1055531,execs:7922900,op:havoc,rep:3"
   },
   {
    "name": "crash_0264_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0264_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0264_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000263,sig:04,src:001108,time:1055550,execs:7922981,op:quick,pos:18"
   },
   {
    "name": "crash_0265_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0265_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0265_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000264,sig:06,src:000620,time:1055749,execs:7925066,op:quick,pos:26"
   },
   {
    "name": "crash_0266_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0266_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0266_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000265,sig:04,src:000785,time:1055780,execs:7925351,op:quick,pos:32"
   },
   {
    "name": "crash_0267_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0267_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0267_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000266,sig:04,src:000785,time:1055789,execs:7925394,op:havoc,rep:1"
   },
   {
    "name": "crash_0268_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0268_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0268_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000267,sig:04,src:000785,time:1055794,execs:7925424,op:havoc,rep:2"
   },
   {
    "name": "crash_0269_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0269_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0269_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000268,sig:06,src:000296,time:1056077,execs:7927439,op:quick,pos:8"
   },
   {
    "name": "crash_0270_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0270_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0270_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000270,sig:04,src:000725,time:1056370,execs:7929595,op:quick,pos:3"
   },
   {
    "name": "crash_0271_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0271_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0271_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000271,sig:04,src:000725,time:1056931,execs:7931647,op:havoc,rep:1"
   },
   {
    "name": "crash_0272_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0272_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0272_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000272,sig:06,src:000624,time:1057105,execs:7933008,op:havoc,rep:2"
   },
   {
    "name": "crash_0273_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0273_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0273_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000273,sig:11,src:000126,time:1057385,execs:7934477,op:havoc,rep:3"
   },
   {
    "name": "crash_0274_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0274_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0274_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000274,sig:04,src:001028,time:1057452,execs:7934818,op:quick,pos:24"
   },
   {
    "name": "crash_0275_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0275_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0275_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000275,sig:04,src:001028,time:1057459,execs:7934907,op:havoc,rep:2"
   },
   {
    "name": "crash_0276_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0276_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0276_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000276,sig:04,src:001028,time:1057469,execs:7934963,op:havoc,rep:2"
   },
   {
    "name": "crash_0277_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0277_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0277_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000277,sig:04,src:000594,time:1057670,execs:7936915,op:inf,rep:2"
   },
   {
    "name": "crash_0278_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0278_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0278_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000278,sig:04,src:000594,time:1057679,execs:7936924,op:quick,pos:8"
   },
   {
    "name": "crash_0279_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0279_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0279_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000279,sig:04,src:000594,time:1057692,execs:7936937,op:quick,pos:21"
   },
   {
    "name": "crash_0280_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0280_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0280_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000280,sig:04,src:000659,time:1058052,execs:7937795,op:havoc,rep:4"
   },
   {
    "name": "crash_0281_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0281_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0281_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000281,sig:06,src:000789,time:1058464,execs:7941004,op:havoc,rep:1"
   },
   {
    "name": "crash_0282_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0282_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0282_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000282,sig:04,src:000164,time:1058530,execs:7941459,op:havoc,rep:2"
   },
   {
    "name": "crash_0283_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0283_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0283_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000283,sig:04,src:000572,time:1058690,execs:7943335,op:havoc,rep:1"
   },
   {
    "name": "crash_0284_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0284_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0284_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000284,sig:04,src:000572,time:1058693,execs:7943338,op:havoc,rep:1"
   },
   {
    "name": "crash_0285_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0285_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0285_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000285,sig:04,src:000572,time:1058729,execs:7943493,op:havoc,rep:1"
   },
   {
    "name": "crash_0286_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0286_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0286_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000286,sig:04,src:000572,time:1058745,execs:7943548,op:havoc,rep:1"
   },
   {
    "name": "crash_0287_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0287_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0287_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000287,sig:04,src:000572,time:1058787,execs:7943728,op:havoc,rep:2"
   },
   {
    "name": "crash_0288_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0288_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0288_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000288,sig:04,src:000572,time:1058790,execs:7943745,op:havoc,rep:1"
   },
   {
    "name": "crash_0289_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0289_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0289_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000289,sig:04,src:000572,time:1058824,execs:7943912,op:havoc,rep:1"
   },
   {
    "name": "crash_0290_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0290_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0290_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000292,sig:11,src:000948,time:1059245,execs:7946374,op:havoc,rep:2"
   },
   {
    "name": "crash_0291_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0291_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0291_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000293,sig:11,src:000948,time:1059249,execs:7946384,op:havoc,rep:2"
   },
   {
    "name": "crash_0292_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0292_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0292_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000294,sig:11,src:000948,time:1059257,execs:7946420,op:havoc,rep:2"
   },
   {
    "name": "crash_0293_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0293_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0293_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000295,sig:04,src:000987,time:1059646,execs:7949596,op:havoc,rep:1"
   },
   {
    "name": "crash_0294_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0294_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0294_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000296,sig:04,src:000987,time:1059657,execs:7949688,op:havoc,rep:1"
   },
   {
    "name": "crash_0295_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0295_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0295_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000297,sig:04,src:000987,time:1059672,execs:7949828,op:havoc,rep:3"
   },
   {
    "name": "crash_0296_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0296_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0296_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000298,sig:04,src:000595,time:1059869,execs:7951289,op:havoc,rep:2"
   },
   {
    "name": "crash_0297_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0297_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0297_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000299,sig:04,src:000422,time:1060037,execs:7952183,op:havoc,rep:2"
   },
   {
    "name": "crash_0298_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0298_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0298_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000300,sig:06,src:000577,time:1060080,execs:7952753,op:havoc,rep:2"
   },
   {
    "name": "crash_0299_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0299_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0299_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000301,sig:04,src:000292,time:1060655,execs:7956599,op:havoc,rep:1"
   },
   {
    "name": "crash_0300_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0300_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0300_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000302,sig:06,src:000537,time:1061491,execs:7961431,op:havoc,rep:1"
   },
   {
    "name": "crash_0301_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0301_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0301_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000303,sig:04,src:000846,time:1061974,execs:7964634,op:quick,pos:34"
   },
   {
    "name": "crash_0302_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0302_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0302_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000304,sig:04,src:000420,time:1062087,execs:7965400,op:havoc,rep:2"
   },
   {
    "name": "crash_0303_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0303_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0303_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000305,sig:04,src:000933,time:1062447,execs:7968330,op:quick,pos:36"
   },
   {
    "name": "crash_0304_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0304_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0304_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000306,sig:04,src:000933,time:1062460,execs:7968413,op:havoc,rep:3"
   },
   {
    "name": "crash_0305_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0305_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0305_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000307,sig:06,src:000933,time:1062501,execs:7968748,op:havoc,rep:4"
   },
   {
    "name": "crash_0306_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0306_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0306_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000308,sig:06,src:000825,time:1062668,execs:7969944,op:havoc,rep:1"
   },
   {
    "name": "crash_0307_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0307_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0307_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000309,sig:04,src:000207,time:1062765,execs:7970818,op:havoc,rep:2"
   },
   {
    "name": "crash_0308_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0308_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0308_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000310,sig:06,src:000544,time:1062980,execs:7972206,op:havoc,rep:1"
   },
   {
    "name": "crash_0309_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0309_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0309_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000311,sig:04,src:000477,time:1063152,execs:7973830,op:havoc,rep:1"
   },
   {
    "name": "crash_0310_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0310_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0310_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000312,sig:04,src:000568,time:1063345,execs:7975251,op:havoc,rep:3"
   },
   {
    "name": "crash_0311_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0311_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0311_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000313,sig:04,src:000411,time:1063565,execs:7976831,op:havoc,rep:2"
   },
   {
    "name": "crash_0312_othersig11.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0312_othersig11.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0312_othersig11.bin",
    "kind": "other(sig=11)",
    "orig": "id:000314,sig:11,src:000911,time:1063738,execs:7978469,op:quick,pos:39"
   },
   {
    "name": "crash_0313_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0313_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0313_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000315,sig:04,src:000911,time:1063741,execs:7978487,op:havoc,rep:2"
   },
   {
    "name": "crash_0314_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0314_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0314_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000316,sig:06,src:000532,time:1064176,execs:7982778,op:havoc,rep:1"
   },
   {
    "name": "crash_0315_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0315_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0315_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000317,sig:04,src:000883,time:1064416,execs:7985092,op:havoc,rep:2"
   },
   {
    "name": "crash_0316_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0316_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0316_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000318,sig:04,src:000883,time:1064428,execs:7985203,op:havoc,rep:1"
   },
   {
    "name": "crash_0317_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0317_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0317_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000319,sig:04,src:000104,time:1064811,execs:7988760,op:havoc,rep:2"
   },
   {
    "name": "crash_0318_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0318_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0318_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000320,sig:04,src:000245,time:1064915,execs:7989445,op:havoc,rep:1"
   },
   {
    "name": "crash_0319_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0319_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0319_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000321,sig:04,src:000650,time:1065204,execs:7991760,op:havoc,rep:1"
   },
   {
    "name": "crash_0320_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0320_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0320_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000322,sig:04,src:001084,time:1065430,execs:7992913,op:quick,pos:24"
   },
   {
    "name": "crash_0321_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0321_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0321_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000323,sig:04,src:001084,time:1065462,execs:7993225,op:havoc,rep:2"
   },
   {
    "name": "crash_0322_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0322_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0322_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000324,sig:06,src:001113,time:1065489,execs:7993434,op:quick,pos:30"
   },
   {
    "name": "crash_0323_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0323_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0323_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000327,sig:06,src:000813,time:1066852,execs:8005123,op:havoc,rep:1"
   },
   {
    "name": "crash_0324_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0324_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0324_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000328,sig:04,src:000828,time:1067168,execs:8007680,op:havoc,rep:3"
   },
   {
    "name": "crash_0325_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0325_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0325_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000329,sig:04,src:000952,time:1070312,execs:8029047,op:havoc,rep:4"
   },
   {
    "name": "crash_0326_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0326_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0326_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000330,sig:06,src:000974,time:1070645,execs:8031112,op:havoc,rep:2"
   },
   {
    "name": "crash_0327_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0327_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0327_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000331,sig:06,src:000542,time:1071288,execs:8036026,op:havoc,rep:1"
   },
   {
    "name": "crash_0328_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0328_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0328_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000332,sig:04,src:000954,time:1071390,execs:8036913,op:havoc,rep:2"
   },
   {
    "name": "crash_0329_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0329_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0329_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000333,sig:04,src:001013,time:1076832,execs:8083208,op:havoc,rep:2"
   },
   {
    "name": "crash_0330_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0330_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0330_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000334,sig:04,src:000990,time:1077067,execs:8085164,op:havoc,rep:2"
   },
   {
    "name": "crash_0331_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0331_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0331_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000335,sig:04,src:000794,time:1078808,execs:8099591,op:havoc,rep:3"
   },
   {
    "name": "crash_0332_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0332_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0332_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000336,sig:04,src:001128,time:1079253,execs:8103248,op:havoc,rep:1"
   },
   {
    "name": "crash_0333_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0333_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0333_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000337,sig:04,src:001009,time:1081610,execs:8123578,op:havoc,rep:2"
   },
   {
    "name": "crash_0334_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0334_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0334_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000338,sig:04,src:001009,time:1081616,execs:8123643,op:havoc,rep:2"
   },
   {
    "name": "crash_0335_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0335_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0335_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000339,sig:04,src:000964,time:1081850,execs:8125472,op:havoc,rep:1"
   },
   {
    "name": "crash_0336_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0336_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0336_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000340,sig:04,src:000143,time:1082357,execs:8130108,op:havoc,rep:3"
   },
   {
    "name": "crash_0337_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0337_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0337_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000341,sig:04,src:001038,time:1083913,execs:8144502,op:havoc,rep:1"
   },
   {
    "name": "crash_0338_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0338_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0338_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000342,sig:04,src:000147,time:1085123,execs:8155096,op:havoc,rep:1"
   },
   {
    "name": "crash_0339_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0339_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0339_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000343,sig:06,src:000873,time:1085634,execs:8158202,op:havoc,rep:2"
   },
   {
    "name": "crash_0340_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0340_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0340_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000344,sig:06,src:000799,time:1086601,execs:8166672,op:havoc,rep:1"
   },
   {
    "name": "crash_0341_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0341_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0341_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000345,sig:04,src:000570,time:1087385,execs:8173417,op:havoc,rep:1"
   },
   {
    "name": "crash_0342_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0342_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0342_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000346,sig:04,src:001011,time:1089978,execs:8192529,op:havoc,rep:2"
   },
   {
    "name": "crash_0343_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0343_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0343_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000347,sig:04,src:001011,time:1090011,execs:8192778,op:havoc,rep:1"
   },
   {
    "name": "crash_0344_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0344_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0344_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000348,sig:04,src:000985,time:1095013,execs:8234127,op:havoc,rep:1"
   },
   {
    "name": "crash_0345_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0345_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0345_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000349,sig:04,src:000855,time:1096643,execs:8246517,op:havoc,rep:1"
   },
   {
    "name": "crash_0346_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0346_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0346_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000350,sig:04,src:000846,time:1097038,execs:8249276,op:havoc,rep:1"
   },
   {
    "name": "crash_0347_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0347_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0347_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000351,sig:06,src:000857,time:1097273,execs:8251661,op:havoc,rep:1"
   },
   {
    "name": "crash_0348_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0348_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0348_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000352,sig:04,src:000005,time:1099072,execs:8263168,op:havoc,rep:1"
   },
   {
    "name": "crash_0349_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0349_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0349_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000353,sig:04,src:000841,time:1099756,execs:8269325,op:havoc,rep:4"
   },
   {
    "name": "crash_0350_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0350_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0350_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000354,sig:04,src:001121,time:1100288,execs:8273327,op:havoc,rep:3"
   },
   {
    "name": "crash_0351_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0351_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0351_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000355,sig:04,src:000995,time:1103861,execs:8299455,op:havoc,rep:2"
   },
   {
    "name": "crash_0352_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0352_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0352_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000356,sig:04,src:000354,time:1112293,execs:8371547,op:havoc,rep:2"
   },
   {
    "name": "crash_0353_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0353_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0353_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000357,sig:04,src:001044,time:1114616,execs:8392188,op:havoc,rep:3"
   },
   {
    "name": "crash_0354_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0354_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0354_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000358,sig:04,src:001044,time:1114635,execs:8392353,op:havoc,rep:4"
   },
   {
    "name": "crash_0355_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0355_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0355_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000359,sig:06,src:000577,time:1115111,execs:8396545,op:havoc,rep:1"
   },
   {
    "name": "crash_0356_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0356_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0356_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000360,sig:06,src:000857,time:1116271,execs:8405255,op:havoc,rep:1"
   },
   {
    "name": "crash_0357_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0357_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0357_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000362,sig:04,src:000425,time:1120673,execs:8442344,op:havoc,rep:1"
   },
   {
    "name": "crash_0358_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0358_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0358_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000363,sig:04,src:000963,time:1121905,execs:8453148,op:havoc,rep:1"
   },
   {
    "name": "crash_0359_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0359_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0359_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000364,sig:04,src:001042,time:1125741,execs:8478998,op:havoc,rep:1"
   },
   {
    "name": "crash_0360_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0360_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0360_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000365,sig:04,src:000822,time:1131020,execs:8520129,op:havoc,rep:2"
   },
   {
    "name": "crash_0361_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0361_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0361_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000366,sig:04,src:000290,time:1133957,execs:8545203,op:havoc,rep:1"
   },
   {
    "name": "crash_0362_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0362_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0362_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000367,sig:04,src:000456,time:1137466,execs:8573690,op:havoc,rep:1"
   },
   {
    "name": "crash_0363_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0363_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0363_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000368,sig:04,src:000301,time:1139361,execs:8588684,op:havoc,rep:1"
   },
   {
    "name": "crash_0364_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0364_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0364_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000369,sig:04,src:001171,time:1145070,execs:8632397,op:havoc,rep:1"
   },
   {
    "name": "crash_0365_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0365_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0365_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000370,sig:04,src:000574,time:1145308,execs:8634167,op:havoc,rep:2"
   },
   {
    "name": "crash_0366_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0366_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0366_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000371,sig:04,src:000665,time:1150875,execs:8680148,op:havoc,rep:3"
   },
   {
    "name": "crash_0367_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0367_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0367_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000372,sig:06,src:001173,time:1156091,execs:8720860,op:havoc,rep:2"
   },
   {
    "name": "crash_0368_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0368_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0368_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000373,sig:04,src:000847,time:1157387,execs:8732550,op:havoc,rep:1"
   },
   {
    "name": "crash_0369_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0369_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0369_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000374,sig:04,src:000847,time:1157415,execs:8732717,op:havoc,rep:2"
   },
   {
    "name": "crash_0370_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0370_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0370_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000375,sig:06,src:001173,time:1159607,execs:8748074,op:havoc,rep:1"
   },
   {
    "name": "crash_0371_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0371_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0371_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000376,sig:06,src:001187,time:1162789,execs:8772451,op:havoc,rep:1"
   },
   {
    "name": "crash_0372_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0372_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0372_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000377,sig:06,src:001180,time:1191683,execs:9007153,op:havoc,rep:1"
   },
   {
    "name": "crash_0373_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0373_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0373_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000378,sig:04,src:001171,time:1198256,execs:9054835,op:havoc,rep:3"
   },
   {
    "name": "crash_0374_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0374_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0374_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000379,sig:06,src:001201,time:1199706,execs:9063357,op:havoc,rep:1"
   },
   {
    "name": "crash_0375_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0375_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0375_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000380,sig:06,src:001199,time:1201878,execs:9075973,op:havoc,rep:2"
   },
   {
    "name": "crash_0376_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0376_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0376_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000381,sig:06,src:001225,time:1202775,execs:9083617,op:havoc,rep:7"
   },
   {
    "name": "crash_0377_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0377_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0377_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000382,sig:06,src:001179,time:1204409,execs:9099154,op:havoc,rep:1"
   },
   {
    "name": "crash_0378_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0378_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0378_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000383,sig:06,src:000886,time:1219250,execs:9208454,op:havoc,rep:2"
   },
   {
    "name": "crash_0379_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0379_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0379_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000385,sig:04,src:001036,time:1231037,execs:9286114,op:havoc,rep:1"
   },
   {
    "name": "crash_0380_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0380_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0380_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000386,sig:04,src:001236,time:1248360,execs:9407366,op:havoc,rep:2"
   },
   {
    "name": "crash_0381_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0381_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0381_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000387,sig:04,src:001236,time:1248377,execs:9407471,op:havoc,rep:2"
   },
   {
    "name": "crash_0382_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0382_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0382_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000388,sig:04,src:001236,time:1248454,execs:9408207,op:havoc,rep:2"
   },
   {
    "name": "crash_0383_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0383_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0383_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000389,sig:04,src:001238,time:1249327,execs:9415311,op:havoc,rep:6"
   },
   {
    "name": "crash_0384_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0384_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0384_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000390,sig:04,src:001238,time:1249385,execs:9415894,op:havoc,rep:4"
   },
   {
    "name": "crash_0385_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0385_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0385_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000391,sig:04,src:001238,time:1250001,execs:9420622,op:havoc,rep:1"
   },
   {
    "name": "crash_0386_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0386_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0386_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000392,sig:04,src:001239,time:1251900,execs:9432536,op:havoc,rep:5"
   },
   {
    "name": "crash_0387_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0387_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0387_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000393,sig:04,src:001240,time:1252716,execs:9438624,op:havoc,rep:2"
   },
   {
    "name": "crash_0388_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0388_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0388_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000394,sig:04,src:001237,time:1255408,execs:9454788,op:havoc,rep:3"
   },
   {
    "name": "crash_0389_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0389_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0389_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000395,sig:04,src:001234,time:1255821,execs:9457830,op:havoc,rep:2"
   },
   {
    "name": "crash_0390_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0390_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0390_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000396,sig:04,src:001253,time:1258691,execs:9478908,op:havoc,rep:5"
   },
   {
    "name": "crash_0391_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0391_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0391_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000397,sig:04,src:001151,time:1267776,execs:9549483,op:havoc,rep:1"
   },
   {
    "name": "crash_0392_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0392_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0392_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000398,sig:04,src:001255,time:1273637,execs:9599476,op:havoc,rep:1"
   },
   {
    "name": "crash_0393_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0393_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0393_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000399,sig:04,src:001248,time:1283123,execs:9662094,op:havoc,rep:1"
   },
   {
    "name": "crash_0394_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0394_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0394_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000401,sig:06,src:000825,time:1299057,execs:9781567,op:havoc,rep:1"
   },
   {
    "name": "crash_0395_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0395_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0395_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000402,sig:04,src:001254,time:1325460,execs:9966368,op:havoc,rep:4"
   },
   {
    "name": "crash_0396_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0396_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0396_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000403,sig:04,src:000877,time:1326127,execs:9972702,op:havoc,rep:5"
   },
   {
    "name": "crash_0397_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0397_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0397_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000404,sig:06,src:000620,time:1327224,execs:9981075,op:havoc,rep:3"
   },
   {
    "name": "crash_0398_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0398_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0398_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000405,sig:04,src:000667,time:1331880,execs:10015375,op:havoc,rep:2"
   },
   {
    "name": "crash_0399_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0399_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0399_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000406,sig:04,src:001028,time:1337897,execs:10056293,op:havoc,rep:2"
   },
   {
    "name": "crash_0400_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0400_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0400_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000407,sig:04,src:001270,time:1348287,execs:10120103,op:havoc,rep:1"
   },
   {
    "name": "crash_0401_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0401_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0401_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000408,sig:06,src:001271,time:1363713,execs:10223830,op:havoc,rep:1"
   },
   {
    "name": "crash_0402_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0402_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0402_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000409,sig:04,src:001268,time:1364979,execs:10232391,op:havoc,rep:1"
   },
   {
    "name": "crash_0403_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0403_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0403_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000410,sig:04,src:001082,time:1376821,execs:10319212,op:havoc,rep:2"
   },
   {
    "name": "crash_0404_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0404_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0404_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000411,sig:04,src:001272,time:1388872,execs:10416159,op:havoc,rep:4"
   },
   {
    "name": "crash_0405_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0405_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0405_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000412,sig:04,src:001274,time:1394785,execs:10461829,op:havoc,rep:2"
   },
   {
    "name": "crash_0406_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0406_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0406_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000413,sig:04,src:001274,time:1408059,execs:10553720,op:havoc,rep:2"
   },
   {
    "name": "crash_0407_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0407_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0407_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000414,sig:06,src:000873,time:1416886,execs:10628641,op:havoc,rep:1"
   },
   {
    "name": "crash_0408_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0408_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0408_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000415,sig:04,src:001274,time:1418233,execs:10635853,op:havoc,rep:2"
   },
   {
    "name": "crash_0409_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0409_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0409_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000416,sig:06,src:001199,time:1439598,execs:10797237,op:havoc,rep:2"
   },
   {
    "name": "crash_0410_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0410_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0410_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000417,sig:06,src:001276,time:1444047,execs:10830014,op:havoc,rep:1"
   },
   {
    "name": "crash_0411_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0411_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0411_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000418,sig:04,src:001286,time:1450428,execs:10882346,op:havoc,rep:7"
   },
   {
    "name": "crash_0412_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0412_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0412_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000419,sig:04,src:001214,time:1458749,execs:10940385,op:havoc,rep:5"
   },
   {
    "name": "crash_0413_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0413_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0413_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000420,sig:04,src:001290,time:1473207,execs:11054750,op:havoc,rep:1"
   },
   {
    "name": "crash_0414_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0414_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0414_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000421,sig:06,src:000848,time:1475757,execs:11074020,op:havoc,rep:2"
   },
   {
    "name": "crash_0415_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0415_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0415_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000422,sig:06,src:001185,time:1481087,execs:11113204,op:havoc,rep:1"
   },
   {
    "name": "crash_0416_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0416_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0416_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000423,sig:04,src:001294,time:1485534,execs:11147293,op:havoc,rep:5"
   },
   {
    "name": "crash_0417_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0417_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0417_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000424,sig:04,src:001295,time:1487353,execs:11161572,op:havoc,rep:2"
   },
   {
    "name": "crash_0418_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0418_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0418_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000425,sig:04,src:001073,time:1491913,execs:11194940,op:havoc,rep:2"
   },
   {
    "name": "crash_0419_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0419_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0419_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000426,sig:04,src:000165,time:1504727,execs:11290794,op:havoc,rep:2"
   },
   {
    "name": "crash_0420_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0420_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0420_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000427,sig:04,src:001234,time:1512587,execs:11351407,op:havoc,rep:1"
   },
   {
    "name": "crash_0421_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0421_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0421_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000428,sig:04,src:001291,time:1514663,execs:11369912,op:havoc,rep:1"
   },
   {
    "name": "crash_0422_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0422_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0422_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000429,sig:04,src:001291,time:1517630,execs:11391857,op:havoc,rep:1"
   },
   {
    "name": "crash_0423_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0423_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0423_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000430,sig:04,src:001073,time:1549909,execs:11626517,op:havoc,rep:2"
   },
   {
    "name": "crash_0424_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0424_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0424_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000431,sig:06,src:000535,time:1565829,execs:11745657,op:havoc,rep:2"
   },
   {
    "name": "crash_0425_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0425_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0425_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000432,sig:04,src:001228,time:1575752,execs:11823658,op:havoc,rep:2"
   },
   {
    "name": "crash_0426_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0426_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0426_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000433,sig:04,src:001246,time:1583222,execs:11875634,op:havoc,rep:4"
   },
   {
    "name": "crash_0427_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0427_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0427_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000434,sig:04,src:001232,time:1590774,execs:11936907,op:havoc,rep:2"
   },
   {
    "name": "crash_0428_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0428_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0428_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000435,sig:04,src:000415,time:1609123,execs:12087382,op:havoc,rep:1"
   },
   {
    "name": "crash_0429_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0429_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0429_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000436,sig:04,src:000004,time:1615210,execs:12141660,op:havoc,rep:2"
   },
   {
    "name": "crash_0430_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0430_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0430_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000437,sig:04,src:000580,time:1651519,execs:12381467,op:havoc,rep:3"
   },
   {
    "name": "crash_0431_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0431_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0431_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000438,sig:04,src:001311,time:1668420,execs:12497340,op:quick,pos:56"
   },
   {
    "name": "crash_0432_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0432_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0432_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000439,sig:06,src:001180,time:1670852,execs:12511746,op:havoc,rep:1"
   },
   {
    "name": "crash_0433_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0433_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0433_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000440,sig:06,src:001311,time:1693580,execs:12607790,op:havoc,rep:2"
   },
   {
    "name": "crash_0434_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0434_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0434_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000441,sig:04,src:001258,time:1701675,execs:12659233,op:havoc,rep:2"
   },
   {
    "name": "crash_0435_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0435_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0435_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000442,sig:04,src:000361,time:1701807,execs:12660030,op:havoc,rep:3"
   },
   {
    "name": "crash_0436_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0436_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0436_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000443,sig:04,src:001258,time:1712566,execs:12736060,op:havoc,rep:2"
   },
   {
    "name": "crash_0437_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0437_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0437_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000444,sig:04,src:001246,time:1731489,execs:12893396,op:havoc,rep:2"
   },
   {
    "name": "crash_0438_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0438_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0438_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000445,sig:06,src:001316,time:1760689,execs:13150737,op:havoc,rep:1"
   },
   {
    "name": "crash_0439_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0439_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0439_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000446,sig:06,src:001129,time:1761915,execs:13160142,op:havoc,rep:2"
   },
   {
    "name": "crash_0440_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0440_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0440_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000447,sig:06,src:001301,time:1770935,execs:13226366,op:havoc,rep:2"
   },
   {
    "name": "crash_0441_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0441_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0441_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000448,sig:04,src:001301,time:1771049,execs:13226753,op:havoc,rep:2"
   },
   {
    "name": "crash_0442_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0442_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0442_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000449,sig:06,src:001167,time:1772533,execs:13234811,op:havoc,rep:1"
   },
   {
    "name": "crash_0443_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0443_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0443_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000450,sig:04,src:001318,time:1773892,execs:13242938,op:havoc,rep:3"
   },
   {
    "name": "crash_0444_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0444_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0444_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000451,sig:06,src:001318,time:1773898,execs:13242944,op:havoc,rep:6"
   },
   {
    "name": "crash_0445_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0445_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0445_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000452,sig:04,src:001318,time:1773954,execs:13243291,op:havoc,rep:3"
   },
   {
    "name": "crash_0446_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0446_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0446_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000453,sig:04,src:001308,time:1775840,execs:13257061,op:havoc,rep:4"
   },
   {
    "name": "crash_0447_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0447_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0447_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000454,sig:06,src:001322,time:1802013,execs:13462312,op:havoc,rep:1"
   },
   {
    "name": "crash_0448_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0448_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0448_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000455,sig:04,src:000893,time:1803343,execs:13472724,op:havoc,rep:2"
   },
   {
    "name": "crash_0449_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0449_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0449_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000456,sig:06,src:000617,time:1803375,execs:13472945,op:havoc,rep:2"
   },
   {
    "name": "crash_0450_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0450_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0450_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000457,sig:04,src:001326,time:1837621,execs:13748764,op:havoc,rep:1"
   },
   {
    "name": "crash_0451_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0451_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0451_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000458,sig:06,src:000813,time:1855891,execs:13887670,op:havoc,rep:1"
   },
   {
    "name": "crash_0452_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0452_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0452_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000459,sig:04,src:001251,time:1887253,execs:14110608,op:havoc,rep:1"
   },
   {
    "name": "crash_0453_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0453_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0453_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000460,sig:04,src:000627,time:1893510,execs:14159929,op:havoc,rep:3"
   },
   {
    "name": "crash_0454_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0454_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0454_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000461,sig:06,src:000825,time:1909168,execs:14279790,op:havoc,rep:1"
   },
   {
    "name": "crash_0455_othersig6.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0455_othersig6.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0455_othersig6.bin",
    "kind": "other(sig=6)",
    "orig": "id:000462,sig:06,src:001305,time:1952203,execs:14612245,op:havoc,rep:2"
   },
   {
    "name": "crash_0456_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0456_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0456_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000463,sig:04,src:001331,time:1974464,execs:14787390,op:havoc,rep:2"
   },
   {
    "name": "crash_0457_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0457_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0457_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000464,sig:04,src:000946,time:1975659,execs:14797182,op:havoc,rep:1"
   },
   {
    "name": "crash_0458_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0458_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0458_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000465,sig:04,src:000632,time:1990230,execs:14910263,op:havoc,rep:2"
   },
   {
    "name": "crash_0459_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0459_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0459_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000466,sig:04,src:001334,time:1992096,execs:14923817,op:havoc,rep:1"
   },
   {
    "name": "crash_0460_othersig4.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0460_othersig4.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0460_othersig4.bin",
    "kind": "other(sig=4)",
    "orig": "id:000467,sig:04,src:001335,time:1997781,execs:14972181,op:havoc,rep:1"
   }
@@ -2764,91 +2764,91 @@
  "ground_truth": [
   {
    "name": "crash_0001_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0001_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0001_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000003,sig:11,src:000003,time:84,execs:2592,op:havoc,rep:2"
   },
   {
    "name": "crash_0002_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0002_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0002_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000085,sig:11,src:000231,time:56034,execs:397428,op:havoc,rep:2"
   },
   {
    "name": "crash_0003_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0003_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0003_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000086,sig:11,src:000231,time:56042,execs:397457,op:havoc,rep:2"
   },
   {
    "name": "crash_0004_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0004_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0004_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000087,sig:11,src:000231,time:56055,execs:397524,op:havoc,rep:2"
   },
   {
    "name": "crash_0005_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0005_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0005_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000176,sig:04,src:000892,time:381595,execs:2868056,op:havoc,rep:1"
   },
   {
    "name": "crash_0006_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0006_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0006_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000177,sig:11,src:000892,time:384463,execs:2885404,op:havoc,rep:2"
   },
   {
    "name": "crash_0007_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0007_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0007_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000179,sig:06,src:000909,time:418608,execs:3161342,op:havoc,rep:2"
   },
   {
    "name": "crash_0008_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0008_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0008_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "crashes.2026-09-10-20:47:38__id:000181,sig:11,src:000926,time:425232,execs:3190380,op:havoc,rep:1"
   },
   {
    "name": "crash_0009_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0009_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0009_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000256,sig:11,src:000277,time:1055168,execs:7920254,op:havoc,rep:2"
   },
   {
    "name": "crash_0010_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0010_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0010_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000257,sig:11,src:000228,time:1055230,execs:7920475,op:havoc,rep:1"
   },
   {
    "name": "crash_0011_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0011_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0011_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000269,sig:04,src:000576,time:1056334,execs:7929383,op:havoc,rep:2"
   },
   {
    "name": "crash_0012_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0012_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0012_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000291,sig:04,src:000948,time:1059219,execs:7946288,op:havoc,rep:1"
   },
   {
    "name": "crash_0013_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0013_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0013_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000325,sig:04,src:000981,time:1065875,execs:7996706,op:quick,pos:40"
   },
   {
    "name": "crash_0014_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0014_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0014_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000326,sig:04,src:000981,time:1065956,execs:7997062,op:havoc,rep:1"
   },
   {
    "name": "crash_0015_heap_buffer_overflow.bin",
-   "path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_25704/afl_crashes_repro/crash_0015_heap_buffer_overflow.bin",
+   "path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_25704/afl_crashes_repro/crash_0015_heap_buffer_overflow.bin",
    "kind": "heap-buffer-overflow",
    "orig": "id:000361,sig:11,src:000939,time:1119861,execs:8435642,op:havoc,rep:4"
   }

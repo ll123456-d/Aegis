@@ -1,19 +1,19 @@
 {
- "task_id": "<system>e2e_arvo_34652",
+ "task_id": "AEGISe2e_arvo_34652",
  "fuzz_target": "mruby_fuzzer",
  "backend": "afl++",
- "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/build/mruby_fuzzer",
+ "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/build/mruby_fuzzer",
  "afl_fuzz": "/src/aflplusplus/afl-fuzz (afl-fuzz++4.34a, strictly matching the afl-clang-fast instrumenter version; the incompatible /usr/bin/afl-fuzz was not used)",
  "input_file_arg": "@@",
  "instrumentation": "afl-clang-fast (LLVM-PCGUARD) + /src/aflplusplus/libAFLDriver.a + ASAN + UBSAN; the libmruby.a body itself is also fully rebuilt and instrumented with afl-clang-fast",
  "target_mode": "persistent shmem_testcase deferred",
- "seed_input_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/fuzz/seeds_in_r1",
- "afl_output_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/fuzz/afl_out",
+ "seed_input_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/fuzz/seeds_in_r1",
+ "afl_output_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/fuzz/afl_out",
  "afl_run_logs": [
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/fuzz/afl_r1.log",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/fuzz/afl_r2.log"
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/fuzz/afl_r1.log",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/fuzz/afl_r2.log"
  ],
- "dictionary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/dictionary.dict",
+ "dictionary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/dictionary.dict",
  "initial_seed_count": 216,
  "seed_selection_note": "All 237 candidate inputs under seeds/ were individually tested: 21 directly trigger the ASAN abort (including the ground-truth PoC seed_000) and have been moved into fuzz/known_crashers as known reproducer cases, retaining only the 216 seeds measured not to crash as the initial corpus, to avoid reporting crashes during the dry-run calibration phase and thereby masking the fuzzer's own ability to discover defects via mutation. The retained corpus covers the sprintf formatting branches, the %f exponent threshold (seed_036 is only 1 byte away from triggering), width/prec boundaries, percent literals, heredoc, interpolation, eval, pack/Math/String#ext, etc.",
  "duration_seconds": 160,
@@ -31,15 +31,15 @@
  "plateau_detected": false,
  "seed_refinement_requested": false,
  "crash_files": [
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000000,sig:06,src:000069,time:80364,execs:21428,op:havoc,rep:1",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000001,sig:06,src:000069,time:83128,execs:22461,op:havoc,rep:1",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000002,sig:06,src:000069,time:88117,execs:24258,op:havoc,rep:1",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000003,sig:06,src:000069,time:92300,execs:25901,op:havoc,rep:2",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000004,sig:06,src:000069,time:93830,execs:26489,op:havoc,rep:3",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000005,sig:06,src:000069,time:95925,execs:27285,op:havoc,rep:1",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000006,sig:06,src:000069,time:107049,execs:31474,op:havoc,rep:1",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000007,sig:06,src:000069,time:108367,execs:31968,op:havoc,rep:4",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000008,sig:06,src:000069,time:111685,execs:33231,op:havoc,rep:2"
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000000,sig:06,src:000069,time:80364,execs:21428,op:havoc,rep:1",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000001,sig:06,src:000069,time:83128,execs:22461,op:havoc,rep:1",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000002,sig:06,src:000069,time:88117,execs:24258,op:havoc,rep:1",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000003,sig:06,src:000069,time:92300,execs:25901,op:havoc,rep:2",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000004,sig:06,src:000069,time:93830,execs:26489,op:havoc,rep:3",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000005,sig:06,src:000069,time:95925,execs:27285,op:havoc,rep:1",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000006,sig:06,src:000069,time:107049,execs:31474,op:havoc,rep:1",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000007,sig:06,src:000069,time:108367,execs:31968,op:havoc,rep:4",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000008,sig:06,src:000069,time:111685,execs:33231,op:havoc,rep:2"
  ],
  "crash_reproduction": [
   {

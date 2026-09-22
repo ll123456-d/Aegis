@@ -1,5 +1,5 @@
 /*
- * <system> fuzz harness for libass 0.17.5
+ * AEGIS fuzz harness for libass 0.17.5
  * Target (rank 1): ass_read_memory (libass/ass.c:1599)
  *
  * Data flow:

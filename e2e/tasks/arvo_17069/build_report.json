@@ -1,11 +1,11 @@
 {
- "task_id": "<system>e2e_arvo_17069",
+ "task_id": "AEGISe2e_arvo_17069",
  "build_success": true,
  "backend": "afl++",
  "build_script": "#!/bin/bash\n# OSS-Fuzz build script for FLAC + libogg fuzzers, AFL++ backend.\n#\n# Target: $OUT/fuzzer_decoder  (E2E rank-1, source: $SRC/flac-fuzzers/fuzzer_decoder.cpp)\n#         $OUT/fuzzer_encoder  (secondary, same source tree)\n#\n# Instrumentation: AFL++ 4.34a (afl-clang-fast / afl-clang-fast++)\n#                  + ASAN + UBSAN + libAFLDriver.a (provides main())\n#\n# NOTE on mounts: the source tree is mounted at /src, which hides the image's\n# own /src/aflplusplus. The harness therefore re-mounts the AFL++ toolchain\n# explicitly at /src/aflplusplus (see run_build.sh).\n\nset -e\n\n# ---------------------------------------------------------------------------\n# 1. AFL++ toolchain environment\n# ---------------------------------------------------------------------------\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport CFLAGS=\"$CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all -DASAN\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\nexport ASAN_OPTIONS=\"detect_leaks=0\"\nexport UBSAN_OPTIONS=\"print_stacktrace=1\"\nexport LDFLAGS=\"$LDFLAGS -fsanitize=address,undefined\"\n\necho \"=== AFL++ toolchain ===\"\n$CC --version | head -2\necho \"CC=$CC\"\necho \"CXX=$CXX\"\necho \"LIB_FUZZING_ENGINE=$LIB_FUZZING_ENGINE\"\necho \"CFLAGS=$CFLAGS\"\necho \"CXXFLAGS=$CXXFLAGS\"\n\n# ---------------------------------------------------------------------------\n# 2. Build dependencies: autotools (not shipped in base-builder)\n#    NOTE: on Ubuntu focal the `libtool` package provides libtoolize/m4 only;\n#    the /usr/bin/libtool driver lives in `libtool-bin`. FLAC's autogen.sh\n#    hard-fails without it.\n# ---------------------------------------------------------------------------\nif ! command -v autoreconf >/dev/null 2>&1 || ! command -v libtool >/dev/null 2>&1; then\n    echo \"=== installing autotools ===\"\n    apt-get update -qq || true\n    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \\\n        autoconf automake libtool libtool-bin gettext pkg-config\nfi\nfor p in autoreconf libtoolize libtool gettext pkg-config; do\n    printf '%s: ' \"$p\"; command -v \"$p\" || echo MISSING\ndone\n\n# autogen.sh bails out early if any of its required programs is missing;\n# fall back to a direct autoreconf in that case.\nautogen () {\n    if [ -x ./autogen.sh ]; then\n        ./autogen.sh || {\n            echo \"autogen.sh failed -> falling back to autoreconf\"\n            touch config.rpath 2>/dev/null || true\n            autoreconf --install --force\n        }\n    fi\n}\n\n# ---------------------------------------------------------------------------\n# 3. libogg (static, installed to $SRC/libogg-install)\n# ---------------------------------------------------------------------------\necho \"=== building libogg ===\"\nmkdir -p \"$SRC/libogg-install\"\ncd \"$SRC/ogg\"\nif [ ! -f \"$SRC/libogg-install/lib/libogg.a\" ] || [ ! -x ./configure ]; then\n    autogen\n    ./configure --prefix=\"$SRC/libogg-install\" --enable-static --disable-shared\n    make -j\"$(nproc)\"\n    make install\nelse\n    echo \"libogg already built, reusing $SRC/libogg-install/lib/libogg.a\"\nfi\nls -la \"$SRC/libogg-install/lib/libogg.a\"\n\n# ---------------------------------------------------------------------------\n# 4. FLAC (static libFLAC / libFLAC++)\n# ---------------------------------------------------------------------------\necho \"=== building FLAC ===\"\ncd \"$SRC/flac\"\nif [ ! -f \"$SRC/flac/src/libFLAC/.libs/libFLAC.a\" ] || [ ! -x ./configure ]; then\n    autogen\n    LD_LIBRARY_PATH=\"$SRC/libogg-install/lib\" ./configure \\\n        --with-ogg=\"$SRC/libogg-install\" \\\n        --enable-static \\\n        --disable-shared \\\n        --disable-oggtest \\\n        --disable-examples \\\n        --disable-xmms-plugin\n    make -j\"$(nproc)\"\nelse\n    echo \"libFLAC already built, reusing static archives\"\nfi\n\nls -la \"$SRC/flac/src/libFLAC/.libs/libFLAC.a\" \"$SRC/flac/src/libFLAC++/.libs/libFLAC++.a\"\n\n# ---------------------------------------------------------------------------\n# 5. Fuzz targets (AFL++ + libAFLDriver.a provides main())\n# ---------------------------------------------------------------------------\necho \"=== building fuzz targets ===\"\nmkdir -p \"$OUT\"\ncd \"$SRC/flac-fuzzers\"\n\nFLAC_LIBS=\"$SRC/flac/src/libFLAC++/.libs/libFLAC++.a $SRC/flac/src/libFLAC/.libs/libFLAC.a $SRC/libogg-install/lib/libogg.a\"\n\n$CXX $CXXFLAGS -I \"$SRC/fuzzing-headers/include\" -I \"$SRC/flac/include/\" \\\n    fuzzer_decoder.cpp \\\n    $FLAC_LIBS \\\n    \"$LIB_FUZZING_ENGINE\" \\\n    -o \"$OUT/fuzzer_decoder\"\n\n$CXX $CXXFLAGS -I \"$SRC/fuzzing-headers/include\" -I \"$SRC/flac/include/\" \\\n    fuzzer_encoder.cpp \\\n    $FLAC_LIBS \\\n    \"$LIB_FUZZING_ENGINE\" \\\n    -o \"$OUT/fuzzer_encoder\"\n\n# Dictionary for the encoder target (optional fuzzing aid)\n[ -f fuzzer_encoder.dict ] && cp fuzzer_encoder.dict \"$OUT/\"\n\necho \"=== build done ===\"\nls -la \"$OUT\"\n",
  "build_script_path": "/root/cge2e/work/arvo_17069/src/oss-fuzz-build.sh",
- "reproduce_command": "docker run --rm -v /root/cge2e/work/arvo_17069/src:/src -v /root/<system>-runtime/aflplusplus:/src/aflplusplus -v <TASK>/out:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/oss-fuzz-build.sh",
- "mount_note": "Important: mounting the source tree at /src will shadow the image's bundled /src/aflplusplus (the AFL++ toolchain). Therefore you must additionally mount /root/<system>-runtime/aflplusplus separately at /src/aflplusplus; only with both mounts coexisting can you have both the source code and afl-clang-fast/libAFLDriver.a.",
+ "reproduce_command": "docker run --rm -v /root/cge2e/work/arvo_17069/src:/src -v /root/AEGIS-runtime/aflplusplus:/src/aflplusplus -v <TASK>/out:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/oss-fuzz-build.sh",
+ "mount_note": "Important: mounting the source tree at /src will shadow the image's bundled /src/aflplusplus (the AFL++ toolchain). Therefore you must additionally mount /root/AEGIS-runtime/aflplusplus separately at /src/aflplusplus; only with both mounts coexisting can you have both the source code and afl-clang-fast/libAFLDriver.a.",
  "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a wrapper, clang 22.0.0git)",
  "compiler_cxx": "/src/aflplusplus/afl-clang-fast++ (AFL++ 4.34a wrapper, clang 22.0.0git)",
  "instrumentation": "AFL++ 4.34a PCGUARD (afl-clang-fast) + ASAN + UBSAN (-fno-sanitize-recover=all) + libAFLDriver.a",
@@ -29,7 +29,7 @@
  "fuzz_targets": [
   {
    "name": "fuzzer_decoder",
-   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_17069/out/fuzzer_decoder",
+   "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_17069/out/fuzzer_decoder",
    "out_path": "$OUT/fuzzer_decoder",
    "container_path": "/out/fuzzer_decoder",
    "size_bytes": 5127952,
@@ -44,7 +44,7 @@
   },
   {
    "name": "fuzzer_encoder",
-   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_17069/out/fuzzer_encoder",
+   "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_17069/out/fuzzer_encoder",
    "out_path": "$OUT/fuzzer_encoder",
    "container_path": "/out/fuzzer_encoder",
    "size_bytes": 6075416,
@@ -83,11 +83,11 @@
    "attempt": 1,
    "error": "Environment-level pitfall (not in the script): mounting the source tree at /src shadows the image's built-in /src/aflplusplus, making afl-clang-fast / libAFLDriver.a / afl-fuzz all invisible",
    "root_cause": "docker run -v <src>:/src overrides the image /src layer",
-   "fix": "Separate mounts: -v <src>:/src plus an additional -v /root/<system>-runtime/aflplusplus:/src/aflplusplus (<system> historical experience \\\"separate app from toolchain mounts\\\")"
+   "fix": "Separate mounts: -v <src>:/src plus an additional -v /root/AEGIS-runtime/aflplusplus:/src/aflplusplus (AEGIS historical experience \\\"separate app from toolchain mounts\\\")"
   }
  ],
  "build_log": {
-  "log_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_17069/build2.log",
+  "log_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_17069/build2.log",
   "success_marker": "=== build done ===",
   "out_listing": [
    "fuzzer_decoder  (5127952 bytes)",
@@ -96,7 +96,7 @@
   ]
  },
  "fuzz_agent_notes": [
-  "Driver path: /src/aflplusplus/afl-fuzz (inside container), host path is /root/<system>-runtime/aflplusplus/afl-fuzz; version afl-fuzz++4.34a, must match the instrumentation version.",
+  "Driver path: /src/aflplusplus/afl-fuzz (inside container), host path is /root/AEGIS-runtime/aflplusplus/afl-fuzz; version afl-fuzz++4.34a, must match the instrumentation version.",
   "Binary path: <TASK>/out/fuzzer_decoder (host), inside the container /out/fuzzer_decoder.",
   "Must use -m none: ASAN targets require unlimited memory; recommended AFL_USE_ASAN=1 / ASAN_OPTIONS=detect_leaks=0:abort_on_error=1.",
   "Verified run mode: persistent shmem_testcase deferred (libAFLDriver.a provides main and __AFL_LOOP).",

@@ -1,4 +1,4 @@
-// <system> fuzz harness for yaml-cpp 0.9.0
+// AEGIS fuzz harness for yaml-cpp 0.9.0
 // Target: YAML::Load(const std::string&) / YAML::LoadAll(const std::string&)
 // (rank 1 + rank 2, sharing the same fuzz buffer, direct_buffer zero-initialized)
 //

@@ -1,6 +1,6 @@
 {
  "plateau_detected": false,
- "task_id": "<system>e2e_arvo_59070",
+ "task_id": "AEGISe2e_arvo_59070",
  "fuzz_target": "openexr_exrcorecheck_fuzzer",
  "backend": "afl++",
  "stop_reason": "crash",

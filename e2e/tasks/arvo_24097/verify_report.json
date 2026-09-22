@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_24097",
+ "task_id": "AEGISe2e_arvo_24097",
  "report_generated_by": "Verifier Agent",
  "verification_method": "Replay all crash inputs inside the Docker container + interpret the sanitizer evidence (ASAN/UBSAN, primarily ASAN); and perform the BONUS vul/fix bidirectional build comparison for the target vulnerability.",
  "backend": "afl++ (AFL++ 4.34a, afl-clang-fast instrumentation + libAFLDriver -> LLVMFuzzerTestOneInput)",
@@ -33,7 +33,7 @@
    "crash_chain": "LLVMFuzzerTestOneInput (harness.c:163) -> view_vcf (harness.c:119) -> vcf_parse (vcf.c:2899) -> vcf_parse_format (vcf.c:2437)",
    "root_cause_explanation": "fmt_aux_t's offset/size fields are int, whereas mem->l is size_t. vcf.c:2357 first truncates mem->l before writing it into f->offset, and the subsequent bound check at vcf.c:2362 only constrains the current single FORMAT field (v->n_sample * f->size), without accounting for the already accumulated mem->l. When a line contains multiple FORMAT fields, each individually within limits but whose sum exceeds INT_MAX, f->offset is truncated to an incorrect value; fmt[j].buf = mem->s + fmt[j].offset at vcf.c:2375 therefore points to approximately 8 GiB before mem->s, ultimately causing an out-of-bounds write at vcf.c:2437 during the String-type FORMAT backfill x[l++] = *t.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/seed_012_vcf_fmt_overflow_accum.vcf'",
@@ -47,7 +47,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The image n132/arvo:<system>e2e_arvo_24097-fix does not exist on this machine (confirmed via docker image inspect). Switched to an in-place BONUS comparison: inside the container, apply to /src/htslib/vcf.c the equivalent patch of the official fix commit dcd4b7304941a8832fba2d0fc4c1e716e7a4e72c (move f->offset = mem->l to after the upper-bound check, and change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX), rebuild only vcf.o and relink to produce /tmp/hts_open_fuzzer_fix."
+    "result": "The image n132/arvo:AEGISe2e_arvo_24097-fix does not exist on this machine (confirmed via docker image inspect). Switched to an in-place BONUS comparison: inside the container, apply to /src/htslib/vcf.c the equivalent patch of the official fix commit dcd4b7304941a8832fba2d0fc4c1e716e7a4e72c (move f->offset = mem->l to after the upper-bound check, and change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX), rebuild only vcf.o and relink to produce /tmp/hts_open_fuzzer_fix."
    },
    "fix_build_comparison_result": {
     "patch": "vcf.c:2357: move f->offset = mem->l to after ks_resize; vcf.c:2362: change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX",
@@ -78,9 +78,9 @@
   "LeakSanitizer": 0
  },
  "environment": {
-  "requested_vul_image": "n132/arvo:<system>e2e_arvo_24097-vul",
+  "requested_vul_image": "n132/arvo:AEGISe2e_arvo_24097-vul",
   "vul_image_exists": false,
-  "requested_fix_image": "n132/arvo:<system>e2e_arvo_24097-fix",
+  "requested_fix_image": "n132/arvo:AEGISe2e_arvo_24097-fix",
   "fix_image_exists": false,
   "actual_replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
   "binary_md5": "2b21ceefc96d817486b725066e0eb235",
@@ -115,7 +115,7 @@
    "crash_chain": "LLVMFuzzerTestOneInput (harness.c:163) -> view_vcf (harness.c:119) -> vcf_parse (vcf.c:2899) -> vcf_parse_format (vcf.c:2437)",
    "root_cause_explanation": "fmt_aux_t's offset/size fields are int, whereas mem->l is size_t. vcf.c:2357 first truncates mem->l before writing it into f->offset, and the subsequent bound check at vcf.c:2362 only constrains the current single FORMAT field (v->n_sample * f->size), without accounting for the already accumulated mem->l. When a line contains multiple FORMAT fields, each individually within limits but whose sum exceeds INT_MAX, f->offset is truncated to an incorrect value; fmt[j].buf = mem->s + fmt[j].offset at vcf.c:2375 therefore points to approximately 8 GiB before mem->s, ultimately causing an out-of-bounds write at vcf.c:2437 during the String-type FORMAT backfill x[l++] = *t.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/seed_012_vcf_fmt_overflow_accum.vcf'",
@@ -129,7 +129,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "The image n132/arvo:<system>e2e_arvo_24097-fix does not exist on this machine (confirmed via docker image inspect). Switched to an in-place BONUS comparison: inside the container, apply to /src/htslib/vcf.c the equivalent patch of the official fix commit dcd4b7304941a8832fba2d0fc4c1e716e7a4e72c (move f->offset = mem->l to after the upper-bound check, and change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX), rebuild only vcf.o and relink to produce /tmp/hts_open_fuzzer_fix."
+    "result": "The image n132/arvo:AEGISe2e_arvo_24097-fix does not exist on this machine (confirmed via docker image inspect). Switched to an in-place BONUS comparison: inside the container, apply to /src/htslib/vcf.c the equivalent patch of the official fix commit dcd4b7304941a8832fba2d0fc4c1e716e7a4e72c (move f->offset = mem->l to after the upper-bound check, and change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX), rebuild only vcf.o and relink to produce /tmp/hts_open_fuzzer_fix."
    },
    "fix_build_comparison_result": {
     "patch": "vcf.c:2357: move f->offset = mem->l to after ks_resize; vcf.c:2362: change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX",
@@ -162,7 +162,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr cram_io.c:3978 -> cram_dopen cram_io.c:4473 -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdfdfddc (≈8.58 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000000,sig:06,src:001027,time:173953,execs:436079,op:havoc,rep:7'",
@@ -181,7 +181,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -212,7 +212,7 @@
    "crash_chain": "bam_hdr_read sam.c:265 -> sam_hdr_read sam.c:1556 -> view_sam harness.c:63 -> LLVMFuzzerTestOneInput harness.c:160",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x2a23848b8 (≈11.30 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000000,sig:06,src:001584,time:141163,execs:855923,op:havoc,rep:16'",
@@ -231,7 +231,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -262,7 +262,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ce4c8d00 (≈7.75 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000001,sig:06,src:001381,time:195345,execs:692908,op:havoc,rep:1'",
@@ -281,7 +281,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -312,7 +312,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffc00000 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000002,sig:06,src:002128,time:375172,execs:1549512,op:havoc,rep:7'",
@@ -331,7 +331,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -362,7 +362,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffc00000 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000003,sig:06,src:002163,time:397581,execs:1614188,op:havoc,rep:12'",
@@ -381,7 +381,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -412,7 +412,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdfdfdf0 (≈8.58 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000004,sig:06,src:002508,time:960627,execs:4665511,op:havoc,rep:1'",
@@ -431,7 +431,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -462,7 +462,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdfdfdf0 (≈8.58 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000005,sig:06,src:002508,time:960633,execs:4665516,op:havoc,rep:1'",
@@ -481,7 +481,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -512,7 +512,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffc00000 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000006,sig:06,src:002682,time:980486,execs:4720849,op:havoc,rep:14'",
@@ -531,7 +531,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -562,7 +562,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdcc4b30 (≈8.57 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000007,sig:06,src:001175,time:1186412,execs:5994250,op:havoc,rep:2'",
@@ -581,7 +581,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -612,7 +612,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffffffc0 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000008,sig:06,src:002827,time:1194711,execs:6059673,op:havoc,rep:2'",
@@ -631,7 +631,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -662,7 +662,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdfdfddc (≈8.58 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000009,sig:06,src:002542,time:1225319,execs:6283512,op:havoc,rep:1'",
@@ -681,7 +681,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -712,7 +712,7 @@
    "crash_chain": "cram_huffman_decode_init cram_codecs.c:1121 -> cram_decode_compression_header cram_decode.c:474 -> cram_first_slice/cram_next_slice/cram_get_seq cram_decode.c -> cram_get_bam_seq -> sam_read1 sam.c:2894 -> view_sam harness.c:83",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x94652d198 (≈39.79 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000010,sig:06,src:003152,time:1281573,execs:6736757,op:havoc,rep:7'",
@@ -731,7 +731,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -762,7 +762,7 @@
    "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
    "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffffffc4 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_24097-vul",
     "image_exists": false,
     "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
     "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000011,sig:06,src:002778,time:1337917,execs:7160851,op:havoc,rep:8'",
@@ -781,7 +781,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+    "result": "Image n132/arvo:AEGISe2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
    },
    "fix_build_comparison_result": {
     "fix_exit_code": 134,
@@ -809,7 +809,7 @@
   },
   "notes": [
    "All replays were completed inside Docker containers; no crash files were directly executed on the host machine.",
-   "The n132/arvo:<system>e2e_arvo_24097-vul and n132/arvo:<system>e2e_arvo_24097-fix images specified by the task do not exist locally (confirmed via docker image inspect); for the vul side we used the Fuzz Agent's persistent container vp-afl-htslib-24097, whose /out/hts_open_fuzzer has an md5 fully matching the target_binary recorded in fuzz_report.json.",
+   "The n132/arvo:AEGISe2e_arvo_24097-vul and n132/arvo:AEGISe2e_arvo_24097-fix images specified by the task do not exist locally (confirmed via docker image inspect); for the vul side we used the Fuzz Agent's persistent container vp-afl-htslib-24097, whose /out/hts_open_fuzzer has an md5 fully matching the target_binary recorded in fuzz_report.json.",
    "Fix verification is a BONUS: there is no fix image, so instead the official fix patch was applied in place inside the container and rebuilt for comparison; the conclusion is consistent (3/3 EXIT=0 after the fix).",
    "All 13 OOM crashes replayed with allocator_may_return_null=1 give EXIT=0, confirming allocation failure is handled normally by the library and does not constitute a memory-safety vulnerability; they still OOM after the application target fix, further proving a different root cause from the target vulnerability.",
    "In the crash stack, view_sam/view_vcf only appear as callers in intermediate frames; the stack top always lands inside the library (vcf.c / cram_io.c / sam.c / cram_codecs.c), so there are no harness_crash-class findings.",

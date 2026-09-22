@@ -37,7 +37,7 @@
   {
    "attempt": 1,
    "error": "docker run -v <source>:/src mounts the host directory at the /src top level, shadowing the image's preinstalled /src/aflplusplus, causing AFL_PATH/afl-clang-fast to be lost",
-   "fix": "In the same docker run, append a nested mount -v /root/<system>-runtime/aflplusplus:/src/aflplusplus (nested bind mount verified to work; /src/aflplusplus is available inside the container and is version 4.34a)"
+   "fix": "In the same docker run, append a nested mount -v /root/AEGIS-runtime/aflplusplus:/src/aflplusplus (nested bind mount verified to work; /src/aflplusplus is available inside the container and is version 4.34a)"
   },
   {
    "attempt": 2,

@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_11167",
+ "task_id": "AEGISe2e_arvo_11167",
  "fuzz_target": "objects_fuzzer",
  "target_binary": "/out/objects_fuzzer",
  "target_source_api": "git_object__from_raw (BLOB/TREE/COMMIT/TAG four-way enumeration)",
@@ -129,7 +129,7 @@
   "precise_driver": "verify/precise_driver.c -> precise_driver_v: performs an exact-size malloc on the input (no trailing slack), eliminating the poison effect of libAFLDriver's 1MB test buffer, letting ASAN directly rule it a heap-buffer-overflow.",
   "stability": "For each root cause, the representative input was re-run 3 times each; the Sanitizer type, crash function and file:line were fully identical (3/3 stable)."
  },
- "environment_note": "The task-designated n132/arvo:<system>e2e_arvo_11167-vul and -fix images do not exist on this host's docker nor on docker.io (docker pull -> not found), so fix_container_available=false, and no vul/fix differential confirmation was performed (per the rules this is BONUS and does not block confirmation). Reproduction was performed inside a gcr.io/oss-fuzz-base/base-builder:latest container exactly matching the build_report.json build script, using the same binary /out/objects_fuzzer produced by the Build Agent (AFL++ 4.34a + libAFLDriver + ASAN/UBSAN); toolchain and build artifacts are identical, so the evidence is equivalent. The conclusion is based entirely on sanitizer evidence.",
+ "environment_note": "The task-designated n132/arvo:AEGISe2e_arvo_11167-vul and -fix images do not exist on this host's docker nor on docker.io (docker pull -> not found), so fix_container_available=false, and no vul/fix differential confirmation was performed (per the rules this is BONUS and does not block confirmation). Reproduction was performed inside a gcr.io/oss-fuzz-base/base-builder:latest container exactly matching the build_report.json build script, using the same binary /out/objects_fuzzer produced by the Build Agent (AFL++ 4.34a + libAFLDriver + ASAN/UBSAN); toolchain and build artifacts are identical, so the evidence is equivalent. The conclusion is based entirely on sanitizer evidence.",
  "no_false_positive_filter": "All 41 crash inputs are <=116 bytes, all below the 117-byte threshold of the build-layer sha1dc UBSAN trap (>=117B causes SIGILL exit=132 at git_odb_hash), so the crash pool contains no build-layer false crashes; the 41 files have mutually distinct md5s (41 unique contents), and root causes converge to 3.",
  "findings": [
   {
@@ -160,13 +160,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/ground_truth_tree_octal_no_space.dat",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/ground_truth_tree_octal_no_space.dat",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -208,13 +208,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_010",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_010",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -256,13 +256,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_011",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_011",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -304,13 +304,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_012",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_012",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -352,13 +352,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_015",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_015",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -400,13 +400,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_020",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_020",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -448,13 +448,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_028",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_028",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -496,13 +496,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_029",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_029",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -544,13 +544,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_037",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_037",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -592,13 +592,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_042",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_042",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -640,13 +640,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_044",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_044",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -688,13 +688,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_046",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_046",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -736,13 +736,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_048",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_048",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -784,13 +784,13 @@
      "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
      "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_d4_signature_tz",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_d4_signature_tz",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -832,13 +832,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D1_116byte",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D1_116byte",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -880,13 +880,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D1_min_1byte",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D1_min_1byte",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -928,13 +928,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D1_min_2byte",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D1_min_2byte",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -976,13 +976,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D3_116byte_a",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D3_116byte_a",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1024,13 +1024,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D3_116byte_b",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D3_116byte_b",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1072,13 +1072,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D3_116byte_c",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D3_116byte_c",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1120,13 +1120,13 @@
      "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
      "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D4_107byte",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D4_107byte",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1168,13 +1168,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_000_sig06_116B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_000_sig06_116B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1216,13 +1216,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_001_sig06_33B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_001_sig06_33B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1264,13 +1264,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_002_sig06_116B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_002_sig06_116B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1312,13 +1312,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_003_sig06_116B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_003_sig06_116B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1360,13 +1360,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_004_sig06_83B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_004_sig06_83B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1408,13 +1408,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_005_sig06_116B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_005_sig06_116B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1456,13 +1456,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_006_sig06_26B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_006_sig06_26B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1504,13 +1504,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_007_sig06_116B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_007_sig06_116B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1552,13 +1552,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000056_sig_06_src_sig06_88B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000056_sig_06_src_sig06_88B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1600,13 +1600,13 @@
      "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
      "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000057_sig_06_src_sig06_65B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000057_sig_06_src_sig06_65B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1648,13 +1648,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000058_sig_06_src_sig06_7B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000058_sig_06_src_sig06_7B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1696,13 +1696,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000059_sig_06_src_sig06_75B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000059_sig_06_src_sig06_75B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1744,13 +1744,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000060_sig_06_src_sig06_116B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000060_sig_06_src_sig06_116B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1792,13 +1792,13 @@
      "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
      "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000061_sig_06_src_sig06_101B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000061_sig_06_src_sig06_101B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1840,13 +1840,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000062_sig_06_src_sig06_38B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000062_sig_06_src_sig06_38B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1888,13 +1888,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000063_sig_06_src_sig06_116B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000063_sig_06_src_sig06_116B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1936,13 +1936,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000064_sig_06_src_sig06_42B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000064_sig_06_src_sig06_42B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -1984,13 +1984,13 @@
      "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
      "#4 main /vulnws/verify/precise_driver.c:30:2"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000065_sig_06_src_sig06_16B",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000065_sig_06_src_sig06_16B",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -2032,13 +2032,13 @@
      "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
      "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/seed_d3_commit_author_overflow.bin",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/seed_d3_commit_author_overflow.bin",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",
@@ -2080,13 +2080,13 @@
      "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
      "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
     ],
-    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/seed_rf017_D4_tz_minus",
+    "replay_command": "docker run --rm -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/out:/out:ro -v /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/seed_rf017_D4_tz_minus",
     "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
    },
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_11167-fix image does not exist)"
    },
    "precision_evidence": {
     "driver": "precise_driver_v (exact-size malloc, ASAN)",

@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_17069",
+ "task_id": "AEGISe2e_arvo_17069",
  "plateau_detected": false,
  "trigger": "crash_masked_not_plateau",
  "trigger_explanation": "This round was non-coverage stagnation: within 80s the decoder added 947 new corpus units, coverage grew continuously from 14.42%->20.58%; termination was early per the CRASH rule (164 reproducible crashes produced within 80s), and the plateau condition of 'two consecutive checkpoints with no new units' did not occur. The reason for still writing back this file is that all crashes are UBSAN traps, the ground-truth ASan out-of-bounds read is still not hit, and seed-level targeted corrections are needed.",
@@ -41,9 +41,9 @@
  "suggestion": "The next-round seed must simultaneously satisfy all 4 of the following conditions, none may be missing: (1) [most critical] the 4-byte little-endian length prefix of the GetData block fed to the decoder must be >= 8192, and must be immediately followed by a complete LPC/Fixed subframe rice residual stream, so that a single read_callback can push br->words to 2048; (2) make rice decoding, with the buffer in the full state, advance br->consumed_words to exactly 2048 and br->consumed_bits == 0 — only then does `br->buffer[2048] << 0` not trigger shift UB, making it a pure ASan heap-buffer-overflow READ of size 4; (3) avoid upstream UB traps throughout: bps strictly within 4..32, blocksize legal, LPC/Fixed order compatible with blocksize (to avoid shift-exponent UB in FLAC__lpc_restore_signal / FLAC__fixed_restore_signal / read_raw_int32 preempting), and stop using inputs like read_subframe_constant_ with bps=33; (4) preserve the val < end condition (nvals not filled), otherwise the process_tail loop exits normally and never reaches line 872.",
  "build_side_note": "Strongly recommend the Build Agent produce a pure ASan build (drop -fsanitize=undefined, or at least add -fno-sanitize=shift specifically for bitreader.c), otherwise even if the seed satisfies the above conditions, the shift UB at line 872 will still preempt with SIGILL and mask the ASan report, causing the Verifier to see only SIGILL and not the heap-buffer-overflow text.",
  "reusable_corpus": {
-  "decoder_queue": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_17069/fuzz_out_decoder_r3/default/queue",
+  "decoder_queue": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_17069/fuzz_out_decoder_r3/default/queue",
   "decoder_corpus_count": 993,
-  "encoder_queue": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_17069/fuzz_out_encoder_r3/default/queue",
+  "encoder_queue": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_17069/fuzz_out_encoder_r3/default/queue",
   "encoder_corpus_count": 201,
   "note": "The two queues retained all AFL corpus from this round (decoder coverage 20.58%, the highest in this task's history). The next round should continue with an empty input directory + this queue, and should not re-inject the original seeds."
  }

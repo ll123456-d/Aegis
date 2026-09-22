@@ -1,4 +1,4 @@
-/* AEGIS harness for E2E benchmark task vigile2e_oss-fuzz_410939009 (QuickJS).
+/* AEGIS harness for E2E benchmark task aegise2e_oss-fuzz_410939009 (QuickJS).
  *
  * This file is a verbatim reuse of the OSS-Fuzz official harness
  *   fuzz/fuzz_compile.c   (project: quickjs, https://github.com/google/oss-fuzz)

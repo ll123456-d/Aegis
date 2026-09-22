@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-# libass 0.17.5 — OSS-Fuzz / <system> build script (AFL++ backend)
+# libass 0.17.5 — OSS-Fuzz / AEGIS build script (AFL++ backend)
 #
 # Target function: ass_read_memory (rank 1, libass/ass.c:1599)
 #   harness: $SRC/harness.c  ->  LLVMFuzzerTestOneInput

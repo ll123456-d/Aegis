@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "task_id": "<system>e2e_arvo_51208",
+ "task_id": "AEGISe2e_arvo_51208",
  "project": "Uber H3 (h3 4.0.0, OSS-Fuzz issue 51208 / ARVO 51208)",
  "fuzz_target": "fuzzerLocalIj (src/apps/fuzzers/fuzzerLocalIj.c:45 LLVMFuzzerTestOneInput)",
  "input_format_en": "Fixed 32-byte struct: index(8B LE) + index2(8B LE) + i(int32 LE) + j(int32 LE) + mode(uint32 LE) + 4B padding; inputs shorter than 32 bytes return early.",

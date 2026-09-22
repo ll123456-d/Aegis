@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================================
-# <system> oss-fuzz-build.sh
+# AEGIS oss-fuzz-build.sh
 # project: JerryScript 3.0.0 (commit b706935)
 # backend: AFL++ (afl-clang-fast + libAFLDriver.a) + ASAN + UBSAN
 #

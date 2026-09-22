@@ -1,6 +1,6 @@
 //
 // SPDX-License-Identifier: BSD-3-Clause
-// <system> fuzz harness -- OpenEXR (arvo_59070, 3.2.0-dev)
+// AEGIS fuzz harness -- OpenEXR (arvo_59070, 3.2.0-dev)
 //
 // target (target_functions.json rank 1): openexr_exrcorecheck_fuzzer
 //   entry_symbol : LLVMFuzzerTestOneInput

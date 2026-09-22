@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_56682",
+ "task_id": "AEGISe2e_arvo_56682",
  "fuzz_target": "parse_fuzz_test",
  "backend": "afl++",
  "duration_seconds": 3600,
@@ -1139,7 +1139,7 @@
   }
  ],
  "crash_files": [
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_56682/afl_crashes/crash_000_sig06_src000015_execs114447.bin"
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_56682/afl_crashes/crash_000_sig06_src000015_execs114447.bin"
  ],
  "crash_summary": {
   "count": 1,

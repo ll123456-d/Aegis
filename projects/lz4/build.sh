@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # =============================================================================
-# oss-fuzz-build.sh — <system> AFL++ build script for the LZ4 decompression
+# oss-fuzz-build.sh — AEGIS AFL++ build script for the LZ4 decompression
 # fuzz harness (targets: LZ4_decompress_fast / _usingDict / LZ4_decompress_safe
 # / LZ4F_decompress).
 #

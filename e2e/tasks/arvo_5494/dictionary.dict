@@ -1,4 +1,4 @@
-# AEGIS dictionary for mupdf 1.12 pdf_fuzzer (task vigile2e_arvo_5494)
+# AEGIS dictionary for mupdf 1.12 pdf_fuzzer (task aegise2e_arvo_5494)
 # Covers PDF structure keywords / Type4 PostScript operators / shading / image filters / fonts / encryption
 magic_pdf17="%PDF-1.7"
 magic_pdf15="%PDF-1.5"

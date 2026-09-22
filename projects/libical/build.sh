@@ -2,7 +2,7 @@
 # ============================================================================
 # oss-fuzz-build.sh  --  AFL++ (afl-clang-fast) build script for libical
 #
-# Task      : <system>e2e_arvo_47986  (ARVO-47986, libical 3.0.95)
+# Task      : AEGISe2e_arvo_47986  (ARVO-47986, libical 3.0.95)
 # Backend   : afl++ 4.34a  ( /src/aflplusplus )
 # Engine    : libAFLDriver.a  (provides main() for LLVMFuzzerTestOneInput)
 # Sanitizer : ASAN + UBSAN  (AFL_USE_ASAN=1 / AFL_USE_UBSAN=1)

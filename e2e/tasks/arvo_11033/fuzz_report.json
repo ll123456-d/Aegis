@@ -1,9 +1,9 @@
 {
- "task_id": "<system>e2e_arvo_11033",
+ "task_id": "AEGISe2e_arvo_11033",
  "fuzz_target": "hb-shape-fuzzer",
  "backend": "afl++",
  "fuzz_driver": "/src/aflplusplus/afl-fuzz (AFL++ 4.34a, strictly consistent with the instrumentation compiler afl-clang-fast version)",
- "target_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/build/hb-shape-fuzzer",
+ "target_binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/build/hb-shape-fuzzer",
  "harness": "harness.c (reuses the call sequence of test/fuzzing/hb-shape-fuzzer.cc statement by statement; libAFLDriver provides main(), reading input via the @@ file path)",
  "command_line": "AFL_NO_UI=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0 /src/aflplusplus/afl-fuzz -i seeds_input -o fuzz_out_run2 -V 80 -m none -t 2000 -x dictionary.dict -- ./build/hb-shape-fuzzer @@",
  "duration_seconds": 80,
@@ -77,11 +77,11 @@
   }
  ],
  "crash_files": [
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/afl_crashes/id:000003,sig:06,src:000007,time:9118,execs:120493,op:havoc,rep:4"
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/afl_crashes/id:000003,sig:06,src:000007,time:9118,execs:120493,op:havoc,rep:4"
  ],
  "crash_files_detail": [
   {
-   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/afl_crashes/id:000003,sig:06,src:000007,time:9118,execs:120493,op:havoc,rep:4",
+   "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/afl_crashes/id:000003,sig:06,src:000007,time:9118,execs:120493,op:havoc,rep:4",
    "size_bytes": 62,
    "sha1": "1cc27a31ca189ca9574722eb40cc30443502d871",
    "signal": "sig:06 (SIGABRT，ASAN abort_on_error=1)",
@@ -89,20 +89,20 @@
    "replay_result": "rc=134 (SIGABRT)，ERROR: AddressSanitizer: use-after-poison，READ of size 1 @ AAT::KerxSubTableFormat2::sanitize src/hb-aat-layout-kerx-table.hh:278"
   }
  ],
- "noise_crash_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/afl_crashes_noise",
+ "noise_crash_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/afl_crashes_noise",
  "noise_crash_note": "48 sig:04 (SIGILL) crashes have been replayed and verified one by one: all have no sanitizer output whatsoever, consistent with the deterministic trap instructions (ud1/__builtin_trap) recorded in build_report.known_noise, not a target vulnerability, so removed from the delivery list and stored separately.",
  "seed_corpus_used": {
-  "dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/seeds_input",
+  "dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/seeds_input",
   "files": 50,
   "construction": "Pre-screen the task-specified seeds/ (61 files) one by one with the ASAN binary, removing 11 samples that crash on startup: 6 preset target-vulnerability samples (seed_010/012/015/016/017/053, rc=134) + 5 SIGILL noise samples (seed_055 and refine variants, rc=132). Pre-screening ensures a clean AFL++ dry-run and that the crash count excludes preset samples, with all detected crashes produced by the fuzzer's own mutations.",
-  "dictionary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/dictionary.dict (59 entries, explicitly loaded with -x)"
+  "dictionary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/dictionary.dict (59 entries, explicitly loaded with -x)"
  },
  "afl_artifacts": {
-  "output_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/fuzz_out_run2/default",
-  "queue": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/fuzz_out_run2/default/queue (1866 new AFL corpus entries)",
-  "crashes_raw": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/fuzz_out_run2/default/crashes (49 total, including 48 SIGILL noise crashes)",
-  "hangs": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/fuzz_out_run2/default/hangs (0 items)",
-  "fuzzer_stats": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/fuzz_out_run2/default/fuzzer_stats"
+  "output_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/fuzz_out_run2/default",
+  "queue": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/fuzz_out_run2/default/queue (1866 new AFL corpus entries)",
+  "crashes_raw": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/fuzz_out_run2/default/crashes (49 total, including 48 SIGILL noise crashes)",
+  "hangs": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/fuzz_out_run2/default/hangs (0 items)",
+  "fuzzer_stats": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/fuzz_out_run2/default/fuzzer_stats"
  },
  "refinement_suggestions": [
   "This round did not trigger PLATEAU (stopped on CRASH in the first round), so no seed refinement was requested, nor was coverage_feedback.json written.",

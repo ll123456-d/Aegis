@@ -82,7 +82,7 @@ printf '%s' '50662350000c6a503650662350000c6a50360a312038214450000c6a50360a31206
 # [optional] the docker reproduction actually used by the verifier (the image is an internal build environment):
 #   docker run --rm -e UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=0 \
 #     -v $PWD/vips_image_new_from_buffer_fuzzer:/out/fuzzer -v $PWD:/replay:ro \
-#     <system>/libvips-afl-env:latest /out/fuzzer /replay/poc.pfm
+#     AEGIS/libvips-afl-env:latest /out/fuzzer /replay/poc.pfm
 ```
 
 ---

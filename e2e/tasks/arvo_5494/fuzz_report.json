@@ -1,12 +1,12 @@
 {
- "task_id": "<system>e2e_arvo_5494",
+ "task_id": "AEGISe2e_arvo_5494",
  "fuzz_target": "pdf_fuzzer",
  "backend": "afl++",
  "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
  "afl_version": "++4.34a",
- "target_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/fuzz/pdf_fuzzer",
+ "target_binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/fuzz/pdf_fuzzer",
  "fuzz_mode": "persistent shmem_testcase (libAFLDriver, @@ passes the file path), AFL++ instrumentation + ASAN",
- "output_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/fuzz_out_r4",
+ "output_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/fuzz_out_r4",
  "duration_seconds": 480,
  "checkpoint_round_sec": 80,
  "final_cov_edges": 6507,
@@ -191,30 +191,30 @@
   }
  ],
  "crash_files": [
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_underflow_hint1_ps_index.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_ps_index_stack_buffer_underflow.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_variant_seed004_shading2.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_variant_seed009_allops.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint2_parse_code_unbounded_recursion.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint2_variant_seed010_deepnest.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/afl_discovered_id000001_heap_uaf.pdf"
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_underflow_hint1_ps_index.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint1_ps_index_stack_buffer_underflow.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint1_variant_seed004_shading2.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint1_variant_seed009_allops.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint2_parse_code_unbounded_recursion.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint2_variant_seed010_deepnest.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/afl_discovered_id000001_heap_uaf.pdf"
  ],
  "crash_files_this_campaign": [
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf",
-  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_underflow_hint1_ps_index.pdf"
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf",
+  "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_underflow_hint1_ps_index.pdf"
  ],
  "crash_replay_verified": {
   "method": "Replay each crash individually with ./fuzz/pdf_fuzzer <file> (ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:allocator_may_return_null=1)",
@@ -227,13 +227,13 @@
     "count": 7,
     "exit_code": 134,
     "files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf"
     ]
    },
    {
@@ -242,10 +242,10 @@
     "count": 3,
     "exit_code": 134,
     "files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_underflow_hint1_ps_index.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_ps_index_stack_buffer_underflow.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_variant_seed004_shading2.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_variant_seed009_allops.pdf"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/r4_cp6_stack_underflow_hint1_ps_index.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint1_ps_index_stack_buffer_underflow.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint1_variant_seed004_shading2.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint1_variant_seed009_allops.pdf"
     ]
    },
    {
@@ -254,8 +254,8 @@
     "count": 2,
     "exit_code": 134,
     "files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint2_parse_code_unbounded_recursion.pdf",
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint2_variant_seed010_deepnest.pdf"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint2_parse_code_unbounded_recursion.pdf",
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/hint2_variant_seed010_deepnest.pdf"
     ]
    },
    {
@@ -264,7 +264,7 @@
     "count": 1,
     "exit_code": 134,
     "files": [
-     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/afl_discovered_id000001_heap_uaf.pdf"
+     "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/afl_crashes/afl_discovered_id000001_heap_uaf.pdf"
     ]
    }
   ]

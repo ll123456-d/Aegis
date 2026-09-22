@@ -1,5 +1,5 @@
 /*
-** <system> fuzz harness for libsamplerate 0.2.2 - target: src_process().
+** AEGIS fuzz harness for libsamplerate 0.2.2 - target: src_process().
 **
 ** The library is a pure-DSP sample-rate converter.  The public attack
 ** surface is the caller-controlled SRC_DATA numeric fields

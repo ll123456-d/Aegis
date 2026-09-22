@@ -1,4 +1,4 @@
-// <system> fuzz harness: dtNavMesh::addTile (RecastNavigation)
+// AEGIS fuzz harness: dtNavMesh::addTile (RecastNavigation)
 //
 // Target attack surface (rank 1):
 //   dtNavMesh::addTile(unsigned char* data, int dataSize, int flags,

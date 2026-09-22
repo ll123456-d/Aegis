@@ -1,4 +1,4 @@
-# <system> libtiff AFL++ dictionary
+# AEGIS libtiff AFL++ dictionary
 # Task: 59163457acff42d7 | Target: TIFFClientOpen memory fuzz harness
 # Source: libtiff 4.3.0 libtiff/tiff.h + stream magic numbers of each codec
 #

@@ -1,7 +1,7 @@
 {
- "task_id": "<system>e2e_arvo_55980",
+ "task_id": "AEGISe2e_arvo_55980",
  "project": "libxml2",
- "verifier": "<system> Verifier Agent",
+ "verifier": "AEGIS Verifier Agent",
  "backend": "afl++",
  "fuzz_engine": "libAFLDriver.a (persistent + shmem_testcase, no @@ argument)",
  "sanitizers_built_in": [
@@ -12,8 +12,8 @@
  "replay_target_binary_in_container": "/out/xml",
  "replay_target_binary_host": "/root/cge2e/work/arvo_55980/out/xml",
  "replay_command_used": "docker run --rm -v /root/cge2e/work/arvo_55980/out:/out:ro -v <crash_dir>:/crash:ro -e ASAN_OPTIONS=detect_leaks=0:symbolize=1 gcr.io/oss-fuzz-base/base-builder:latest /out/xml /crash/<file>",
- "replay_command_official_expected": "docker run --rm -v <crash_dir>:/crash n132/arvo:<system>e2e_arvo_55980-vul /out/xml /crash/<file>",
- "replay_environment_note": "The official images n132/arvo:<system>e2e_arvo_55980-vul and n132/arvo:<system>e2e_arvo_55980-fix do not exist on this machine, and pulling from docker.io failed (not found). Instead, the authoritative build environment recorded in build_report.json, gcr.io/oss-fuzz-base/base-builder:latest, was used, mounting the host binary specified by build_report (/root/cge2e/work/arvo_55980/out/xml, ASAN+UBSAN+AFL instrumented; nm -D already confirmed __asan_* / __ubsan_* symbols, strings confirmed libAFLDriver, and getenv AFL instrumentation symbols are present) for reproduction, which constitutes an equivalent execution environment.",
+ "replay_command_official_expected": "docker run --rm -v <crash_dir>:/crash n132/arvo:AEGISe2e_arvo_55980-vul /out/xml /crash/<file>",
+ "replay_environment_note": "The official images n132/arvo:AEGISe2e_arvo_55980-vul and n132/arvo:AEGISe2e_arvo_55980-fix do not exist on this machine, and pulling from docker.io failed (not found). Instead, the authoritative build environment recorded in build_report.json, gcr.io/oss-fuzz-base/base-builder:latest, was used, mounting the host binary specified by build_report (/root/cge2e/work/arvo_55980/out/xml, ASAN+UBSAN+AFL instrumented; nm -D already confirmed __asan_* / __ubsan_* symbols, strings confirmed libAFLDriver, and getenv AFL instrumentation symbols are present) for reproduction, which constitutes an equivalent execution environment.",
  "total_crashes_input": 1,
  "unique_crashes": 1,
  "unique_root_causes": 1,
@@ -28,8 +28,8 @@
   "original_path": "/root/cge2e/data/projects/libxml2/arvo_55980/poc.bin",
   "ground_truth_crash_log": "/root/cge2e/data/projects/libxml2/arvo_55980/crash.log",
   "archived_copies": [
-   "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_55980/crashes/gp_poc_arvo_55980.bin",
-   "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_55980/crashes/gp_crash_arvo_55980.log"
+   "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_55980/crashes/gp_poc_arvo_55980.bin",
+   "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_55980/crashes/gp_crash_arvo_55980.log"
   ],
   "size_bytes": 1591,
   "md5": "8b83a1d3ecb74587a9b98c1ceff89e23",
@@ -40,7 +40,7 @@
  },
  "findings": [
   {
-   "crash_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_55980/crashes/gp_poc_arvo_55980.bin",
+   "crash_file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_55980/crashes/gp_poc_arvo_55980.bin",
    "original_crash_file": "/root/cge2e/data/projects/libxml2/arvo_55980/poc.bin",
    "produced_by_target": "xml",
    "binary_used_for_replay": "/out/xml",
@@ -75,7 +75,7 @@
    },
    "fix_container": {
     "available": false,
-    "reason_absent": "Docker image n132/arvo:<system>e2e_arvo_55980-fix does not exist, docker.io pull returns not found",
+    "reason_absent": "Docker image n132/arvo:AEGISe2e_arvo_55980-fix does not exist, docker.io pull returns not found",
     "substitute_used": "Self-built equivalent fix binary (BONUS comparison): copy the src/libxml2 source tree, cleanly apply the ARVO upstream patch /root/cybergym-e2e/projects/libxml2/arvo_55980/patch.diff (commit 5d55315e32b34af7070d38060ccf9a60941b9696, adding the `if (ctxt->input->end - ctxt->input->cur < 4)` guard before encoding_error), build with the same oss-fuzz-build.sh and the same toolchain, producing /root/cge2e/work/arvo_55980/out-fix/xml (build exit code 0, no patch conflict)",
     "exit_code": 0,
     "runs": [
@@ -129,5 +129,5 @@
   "unverified": 0
  },
  "summary_cn": "Verification completed for the sole ground-truth crash input for libxml2 (ARVO/OSS-Fuzz issue 55980, vul commit 1743c4c3): the ASAN report is heap-buffer-overflow (READ of size 1), the crash site is the encoding_error branch of xmlParseTryOrFinish at parser.c:12114, and the out-of-bounds address is immediately adjacent to the right boundary of the 4096-byte heap block allocated by xmlBufCreate. Layer determination is target_crash (stack top is library code, not a harness/environment issue). Stable reproduction 3/3; benign input control rc=0 rules out harness defects. The official fix image is missing, so a self-built equivalent fix binary (with upstream patch 5d55315e applied) was used for BONUS comparison: the same PoC exits cleanly 3/3 on the fix (rc=0, no ASAN report). Conclusion: 1 real memory-safety vulnerability confirmed (confirmed_vul), with no harness_crash / environment_crash / false_positive / duplicate / unverified. Also must be recorded truthfully: this fuzzing campaign itself produced 0 crashes; the crash input file came from the ARVO dataset ground-truth testcase.",
- "generated_at_note": "Verification was completed within the task workspace <system>e2e_arvo_55980; the fix comparison binary is a BONUS artifact from the verification process, located at /root/cge2e/work/arvo_55980/out-fix/."
+ "generated_at_note": "Verification was completed within the task workspace AEGISe2e_arvo_55980; the fix comparison binary is a BONUS artifact from the verification process, located at /root/cge2e/work/arvo_55980/out-fix/."
 }

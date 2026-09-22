@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_11033",
+ "task_id": "AEGISe2e_arvo_11033",
  "project": "harfbuzz 2.0.1",
  "ground_truth": {
   "bug_id": "OSS-Fuzz issue 11033",
@@ -10,15 +10,15 @@
   ]
  },
  "replay_environment": {
-  "prescribed_vul_image": "n132/arvo:<system>e2e_arvo_11033-vul",
+  "prescribed_vul_image": "n132/arvo:AEGISe2e_arvo_11033-vul",
   "prescribed_vul_image_available": false,
-  "prescribed_fix_image": "n132/arvo:<system>e2e_arvo_11033-fix",
+  "prescribed_fix_image": "n132/arvo:AEGISe2e_arvo_11033-fix",
   "prescribed_fix_image_available": false,
   "note": "The task-specified n132/arvo:{id}-vul / -fix images do not exist locally (a full check of docker images shows no 11033 tag). Therefore we reproduce using the equivalent containerized artifact produced during the build phase: the AFL++ instrumented binary build/hb-shape-fuzzer (sha256 matching the build_report.json record), executed inside a gcr.io/oss-fuzz-base/base-builder:latest container, exactly consistent with the build environment. The crash file was never run directly on the host.",
   "runtime_container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
   "backend": "afl++",
   "fuzz_target": "hb-shape-fuzzer",
-  "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/build/hb-shape-fuzzer",
+  "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/build/hb-shape-fuzzer",
   "binary_sha256": "869c62c53fbae9e6d48f0f0e844d289edf5b9827ddd25062b98ed3a4f97ded5c",
   "replay_cmd": "docker run --rm -v <workspace>/afl_crashes:/crash:ro -v <workspace>/build:/out:ro -e ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/hb-shape-fuzzer \"/crash/<crash_file>\""
  },
@@ -44,7 +44,7 @@
    "reproducer_confirmed": true,
    "reproduction_stability": "5/5 independent container runs produced completely identical results (same ASAN error, same SUMMARY, same crash address offset)",
    "vul_container": {
-    "image": "build/hb-shape-fuzzer (equivalent to n132/arvo:<system>e2e_arvo_11033-vul; specified image missing)",
+    "image": "build/hb-shape-fuzzer (equivalent to n132/arvo:AEGISe2e_arvo_11033-vul; specified image missing)",
     "exit_code": 1,
     "process_terminated_by": "SIGABRT (AddressSanitizer abort_on_error=1)",
     "asan_report": "use-after-poison",
@@ -71,7 +71,7 @@
    },
    "fix_container": {
     "available": false,
-    "official_fix_image": "n132/arvo:<system>e2e_arvo_11033-fix (does not exist)",
+    "official_fix_image": "n132/arvo:AEGISe2e_arvo_11033-fix (does not exist)",
     "exit_code": null,
     "result": "The official fix image is missing; per the rules this does not block confirmation; instead, a self-built patched version is used for the BONUS comparison (see bonus_fix_verification)"
    },
@@ -117,7 +117,7 @@
   }
  ],
  "bonus_fix_verification": {
-  "method": "Self-built patch control (not the official fix image, because n132/arvo:<system>e2e_arvo_11033-fix does not exist)",
+  "method": "Self-built patch control (not the official fix image, because n132/arvo:AEGISe2e_arvo_11033-fix does not exist)",
   "description": "Recompiled a copy of libharfbuzz with the upstream fix applied inside the container (only adding c->check_struct(this) at the two sanitize entry points), linked hb-shape-fuzzer-fix with the same harness.c and the same libAFLDriver.a, then fed in the exact same crash files plus two official OSS-Fuzz minimized testcases.",
   "patch_applied": "src/hb-aat-layout-kerx-table.hh: Format2::sanitize and Format0::sanitize each have one line prepended with c->check_struct (this) && (the rest of the file is unchanged)",
   "results": [
@@ -149,7 +149,7 @@
  "verdict_summary": "Confirmed 1 real vulnerability (unique root cause = 1). ASAN classified it as use-after-poison / out-of-bounds read, located in library code src/hb-aat-layout-kerx-table.hh:278 (AAT::KerxSubTableFormat2::sanitize), root cause is the missing c->check_struct(this). Reproduces reliably (5/5), crash stack lies entirely within the library implementation (harness only appears as a caller at frame 21 at the bottom of the stack), severity level is target_crash. Another 48 sig:04 SIGILL crashes were confirmed by sampling to be environment/codegen trap noise with no sanitizer output, not vulnerabilities.",
  "evidence_basis_note": "This confirmation is based entirely on ASAN evidence (the primary evidence). The official fix image is missing, and per the verification rules we do not downgrade on the grounds of a missing image; additionally we completed a BONUS comparison using a self-built patched version, further corroborating the finding.",
  "limitations": [
-  "The task-specified n132/arvo:<system>e2e_arvo_11033-vul / -fix images do not exist on this machine, so reproduction was performed in an equivalent base-builder container using the AFL++ instrumented binary exactly matching the build stage; this is an environment-equivalent substitution and does not change the code under test.",
+  "The task-specified n132/arvo:AEGISe2e_arvo_11033-vul / -fix images do not exist on this machine, so reproduction was performed in an equivalent base-builder container using the AFL++ instrumented binary exactly matching the build stage; this is an environment-equivalent substitution and does not change the code under test.",
   "The ASAN report category is use-after-poison (the buffer tail is manually poisoned by the AFL++ driver); under the official libFuzzer build the same defect manifests as heap-buffer-overflow. Both are ASAN memory-safety errors, and in this round the out-of-bounds byte position has been proven byte-for-byte to match the reported address exactly using the input layout, so the vulnerability still holds."
  ]
 }

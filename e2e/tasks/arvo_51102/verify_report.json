@@ -1,11 +1,11 @@
 {
- "task_id": "<system>e2e_arvo_51102",
+ "task_id": "AEGISe2e_arvo_51102",
  "project": "hunspell",
  "fuzz_target": "affdicfuzzer",
  "backend": "afl++",
  "verification_env": {
-  "requested_vul_container": "n132/arvo:<system>e2e_arvo_51102-vul",
-  "requested_fix_container": "n132/arvo:<system>e2e_arvo_51102-fix",
+  "requested_vul_container": "n132/arvo:AEGISe2e_arvo_51102-vul",
+  "requested_fix_container": "n132/arvo:AEGISe2e_arvo_51102-fix",
   "note": "Neither of the two arvo images exists in the local docker (both `docker images` and `docker image inspect` report No such image). Reproduced instead inside the equivalent-environment container 1cc8f8c30259 (gcr.io/oss-fuzz-base/base-builder + this task's build artifacts mounted as /out/affdicfuzzer, the same 19,788,600-byte binary as host_binary in build_report.json), which still satisfies the constraint of \"not running crash files directly on the host\".",
   "replay_cmd_used": "docker exec -e ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=1 -e UBSAN_OPTIONS=print_stacktrace=1 1cc8f8c30259 /out/affdicfuzzer <crash_file>",
   "binary": "/out/affdicfuzzer (AFL++ backend, libAFLDriver, ASAN+UBSAN, -fno-sanitize-recover=all)",
@@ -85,7 +85,7 @@
  "findings": [
   {
    "crash_file": "id:000000,sig:06,src:000002,time:2365,execs:2066,op:flip4,pos:18",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000000,sig:06,src:000002,time:2365,execs:2066,op:flip4,pos:18",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000000,sig:06,src:000002,time:2365,execs:2066,op:flip4,pos:18",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -99,7 +99,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7b7a5c2e0076",
@@ -110,7 +110,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -129,7 +129,7 @@
   },
   {
    "crash_file": "id:000001,sig:06,src:000002,time:2837,execs:2266,op:flip16,pos:18",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000001,sig:06,src:000002,time:2837,execs:2266,op:flip16,pos:18",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000001,sig:06,src:000002,time:2837,execs:2266,op:flip16,pos:18",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -143,7 +143,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7b4fbc4e0076",
@@ -154,7 +154,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -173,7 +173,7 @@
   },
   {
    "crash_file": "id:000002,sig:06,src:000002,time:2936,execs:2308,op:flip32,pos:16",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000002,sig:06,src:000002,time:2936,execs:2308,op:flip32,pos:16",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000002,sig:06,src:000002,time:2936,execs:2308,op:flip32,pos:16",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -187,7 +187,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7bbec8ce0076",
@@ -198,7 +198,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -217,7 +217,7 @@
   },
   {
    "crash_file": "id:000003,sig:06,src:000002,time:2943,execs:2309,op:flip32,pos:18",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000003,sig:06,src:000002,time:2943,execs:2309,op:flip32,pos:18",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000003,sig:06,src:000002,time:2943,execs:2309,op:flip32,pos:18",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -231,7 +231,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7c076dbe0076",
@@ -242,7 +242,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -261,7 +261,7 @@
   },
   {
    "crash_file": "id:000004,sig:06,src:000002,time:4136,execs:2952,op:arith8,pos:18,val:-11",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000004,sig:06,src:000002,time:4136,execs:2952,op:arith8,pos:18,val:-11",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000004,sig:06,src:000002,time:4136,execs:2952,op:arith8,pos:18,val:-11",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -275,7 +275,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7be584be0076",
@@ -286,7 +286,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -305,7 +305,7 @@
   },
   {
    "crash_file": "id:000005,sig:06,src:000002,time:6324,execs:3752,op:arith16,pos:18,val:-11",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000005,sig:06,src:000002,time:6324,execs:3752,op:arith16,pos:18,val:-11",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000005,sig:06,src:000002,time:6324,execs:3752,op:arith16,pos:18,val:-11",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -319,7 +319,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7b8795ee0076",
@@ -330,7 +330,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -349,7 +349,7 @@
   },
   {
    "crash_file": "id:000006,sig:06,src:000002,time:7237,execs:4146,op:int8,pos:16,val:-1",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000006,sig:06,src:000002,time:7237,execs:4146,op:int8,pos:16,val:-1",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000006,sig:06,src:000002,time:7237,execs:4146,op:int8,pos:16,val:-1",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -363,7 +363,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7bfeaa6e0072",
@@ -374,7 +374,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -393,7 +393,7 @@
   },
   {
    "crash_file": "id:000007,sig:06,src:000002,time:7853,execs:4508,op:int16,pos:16,val:be:+255",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000007,sig:06,src:000002,time:7853,execs:4508,op:int16,pos:16,val:be:+255",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000007,sig:06,src:000002,time:7853,execs:4508,op:int16,pos:16,val:be:+255",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -407,7 +407,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7b4fb64e0074",
@@ -418,7 +418,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -437,7 +437,7 @@
   },
   {
    "crash_file": "id:000008,sig:06,src:000002,time:7900,execs:4520,op:int16,pos:18,val:-1",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000008,sig:06,src:000002,time:7900,execs:4520,op:int16,pos:18,val:-1",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000008,sig:06,src:000002,time:7900,execs:4520,op:int16,pos:18,val:-1",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -451,7 +451,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7b9cf90e0076",
@@ -462,7 +462,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -481,7 +481,7 @@
   },
   {
    "crash_file": "id:000009,sig:06,src:000002,time:12754,execs:7421,op:ext_UO,pos:18",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000009,sig:06,src:000002,time:12754,execs:7421,op:ext_UO,pos:18",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000009,sig:06,src:000002,time:12754,execs:7421,op:ext_UO,pos:18",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -495,7 +495,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7bdc3aee0076",
@@ -506,7 +506,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -525,7 +525,7 @@
   },
   {
    "crash_file": "id:000010,sig:06,src:000002,time:21834,execs:13747,op:havoc,rep:2",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000010,sig:06,src:000002,time:21834,execs:13747,op:havoc,rep:2",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000010,sig:06,src:000002,time:21834,execs:13747,op:havoc,rep:2",
    "input_size_bytes": 37,
    "layer": "target_crash",
    "route_to": "report",
@@ -539,7 +539,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7bfe041e0072",
@@ -550,7 +550,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -569,7 +569,7 @@
   },
   {
    "crash_file": "id:000011,sig:06,src:000002,time:44994,execs:17747,op:havoc,rep:7",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000011,sig:06,src:000002,time:44994,execs:17747,op:havoc,rep:7",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000011,sig:06,src:000002,time:44994,execs:17747,op:havoc,rep:7",
    "input_size_bytes": 45,
    "layer": "target_crash",
    "route_to": "report",
@@ -583,7 +583,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7b449d6e0072",
@@ -594,7 +594,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -613,7 +613,7 @@
   },
   {
    "crash_file": "id:000012,sig:06,src:000002,time:63871,execs:19294,op:havoc,rep:5",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000012,sig:06,src:000002,time:63871,execs:19294,op:havoc,rep:5",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000012,sig:06,src:000002,time:63871,execs:19294,op:havoc,rep:5",
    "input_size_bytes": 64,
    "layer": "target_crash",
    "route_to": "report",
@@ -627,7 +627,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "container-overflow",
     "asan_summary": "READ of size 2 at 0x7ba26a3e00d2",
@@ -638,7 +638,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -657,7 +657,7 @@
   },
   {
    "crash_file": "id:000013,sig:06,src:000002,time:65860,execs:20358,op:havoc,rep:13",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000013,sig:06,src:000002,time:65860,execs:20358,op:havoc,rep:13",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000013,sig:06,src:000002,time:65860,execs:20358,op:havoc,rep:13",
    "input_size_bytes": 106,
    "layer": "target_crash",
    "route_to": "report",
@@ -671,7 +671,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "container-overflow",
     "asan_summary": "READ of size 2 at 0x7b83d5ce0076",
@@ -682,7 +682,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -701,7 +701,7 @@
   },
   {
    "crash_file": "id:000014,sig:06,src:000002,time:66466,execs:20787,op:havoc,rep:13",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000014,sig:06,src:000002,time:66466,execs:20787,op:havoc,rep:13",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000014,sig:06,src:000002,time:66466,execs:20787,op:havoc,rep:13",
    "input_size_bytes": 139,
    "layer": "target_crash",
    "route_to": "report",
@@ -715,7 +715,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7bd180fe0076",
@@ -726,7 +726,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -745,7 +745,7 @@
   },
   {
    "crash_file": "id:000015,sig:06,src:000002,time:67089,execs:21066,op:havoc,rep:8",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000015,sig:06,src:000002,time:67089,execs:21066,op:havoc,rep:8",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000015,sig:06,src:000002,time:67089,execs:21066,op:havoc,rep:8",
    "input_size_bytes": 68,
    "layer": "target_crash",
    "route_to": "report",
@@ -759,7 +759,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "container-overflow",
     "asan_summary": "READ of size 2 at 0x7b43b5fe0046",
@@ -770,7 +770,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -789,7 +789,7 @@
   },
   {
    "crash_file": "id:000016,sig:06,src:000002,time:67106,execs:21076,op:havoc,rep:4",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000016,sig:06,src:000002,time:67106,execs:21076,op:havoc,rep:4",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000016,sig:06,src:000002,time:67106,execs:21076,op:havoc,rep:4",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -803,7 +803,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7bf527ce0076",
@@ -814,7 +814,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {
@@ -833,7 +833,7 @@
   },
   {
    "crash_file": "id:000017,sig:06,src:000002,time:71827,execs:23973,op:havoc,rep:2",
-   "crash_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/afl_crashes/id:000017,sig:06,src:000002,time:71827,execs:23973,op:havoc,rep:2",
+   "crash_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51102/afl_crashes/id:000017,sig:06,src:000002,time:71827,execs:23973,op:havoc,rep:2",
    "input_size_bytes": 36,
    "layer": "target_crash",
    "route_to": "report",
@@ -847,7 +847,7 @@
    "location": "src/hunspell/suggestmgr.cxx:769  SuggestMgr::forgotchar_utf",
    "root_cause_location": "src/hunspell/suggestmgr.cxx:131 -> suggestmgr.hxx:104 (size_t ctryl) <- csutil.cxx u8_u16 return -1",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-vul (does not exist on this machine; reproduced using the equivalent environment container 1cc8f8c30259 + /out/affdicfuzzer)",
     "exit_code": 134,
     "asan_report": "heap-buffer-overflow",
     "asan_summary": "READ of size 2 at 0x7c06ca4e0074",
@@ -858,7 +858,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_51102-fix",
+    "image": "n132/arvo:AEGISe2e_arvo_51102-fix",
     "result": "Image does not exist (docker image inspect returns No such image) -- per the rules this does not block confirmation; instead, a bonus patch rebuild was used for verification"
    },
    "bonus_fix_rebuild": {

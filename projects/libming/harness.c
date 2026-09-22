@@ -1,5 +1,5 @@
 /*
- * <system> fuzz harness for libming (SWF output library)
+ * AEGIS fuzz harness for libming (SWF output library)
  *
  * Target function: newSWFPrebuiltClip_fromInput(SWFInput)
  *   - Complete SWF parsing entry point: openswf() header parsing + zlib

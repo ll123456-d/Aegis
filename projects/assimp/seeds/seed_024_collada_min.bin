@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
   <asset>
-    <contributor><author><system></author></contributor>
+    <contributor><author>AEGIS</author></contributor>
     <created>2026-01-01T00:00:00Z</created>
     <modified>2026-01-01T00:00:00Z</modified>
     <unit name="meter" meter="1"/>

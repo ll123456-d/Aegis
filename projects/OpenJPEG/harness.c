@@ -1,5 +1,5 @@
 /*
- * <system> fuzz harness for OpenJPEG 2.5.2
+ * AEGIS fuzz harness for OpenJPEG 2.5.2
  * Target: opj_read_header (CVE-2024-56827, PPM/PPT heap-buffer-overflow)
  *
  * Structure based on upstream OSS-Fuzz harness

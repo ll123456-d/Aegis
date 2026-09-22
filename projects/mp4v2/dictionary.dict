@@ -1,4 +1,4 @@
-# <system> AFL++ dictionary for mp4v2 (TechSmith fork)
+# AEGIS AFL++ dictionary for mp4v2 (TechSmith fork)
 # Target chain: LLVMFuzzerTestOneInput -> MP4ReadProvider -> MP4Atom::factory(atom dispatch)
 # Collected from src/mp4atom.cpp factory table / src/atom_standard.cpp layout / static_analysis.json
 # Atomic types are all 4-byte magic (including space padding), dispatched at file offset 4..8

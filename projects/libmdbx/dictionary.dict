@@ -1,5 +1,5 @@
 # ============================================================================
-# libmdbx (.mdbx) AFL++ dictionary  —  <system> Seed Planning Agent
+# libmdbx (.mdbx) AFL++ dictionary  —  AEGIS Seed Planning Agent
 # Target: mdbx_env_open + mdbx_env_chk (libmdbx v0.14.3-54-gb29502a1)
 # Source: mdbx-internals.h (magic/page header/node layout) + measured from seeds/mdbx_valid_seed.mdbx
 # Description: All little-endian byte order; tokens are used so the fuzzer directly hits structural branches rather than blindly mutating

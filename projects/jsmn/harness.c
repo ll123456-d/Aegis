@@ -1,5 +1,5 @@
 /*
- * <system> jsmn fuzz harness
+ * AEGIS jsmn fuzz harness
  *
  * target chain (target_functions.json):
  *   rank1 jsmn_parse - library core parse entry (JSMN_API extern, inline in the header),

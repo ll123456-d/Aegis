@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_23619",
+ "task_id": "AEGISe2e_arvo_23619",
  "fuzz_target": "tokener_parse_ex_fuzzer",
  "backend": "afl++",
  "target_api": "json_tokener_parse_ex",
@@ -9,13 +9,13 @@
  "unique_root_causes": 1,
  "verified_vulnerabilities_count": 2,
  "repro_environment": {
-  "note": "The task-specified image n132/arvo:<system>e2e_arvo_23619-vul and -fix do not exist either locally or in the docker.io registry (docker pull -> 'not found'). Therefore reproduction uses the same image that built this fuzz target, gcr.io/oss-fuzz-base/base-builder:latest (locally available, i.e., the build_container recorded in build_report.json), mounting the task workspace to /work, and using the same binary recorded in build_report.json, /work/build/tokener_parse_ex_fuzzer, to replay the crash files produced by tokener_parse_ex_fuzzer listed in fuzz_report.json.",
+  "note": "The task-specified image n132/arvo:AEGISe2e_arvo_23619-vul and -fix do not exist either locally or in the docker.io registry (docker pull -> 'not found'). Therefore reproduction uses the same image that built this fuzz target, gcr.io/oss-fuzz-base/base-builder:latest (locally available, i.e., the build_container recorded in build_report.json), mounting the task workspace to /work, and using the same binary recorded in build_report.json, /work/build/tokener_parse_ex_fuzzer, to replay the crash files produced by tokener_parse_ex_fuzzer listed in fuzz_report.json.",
   "container": "gcr.io/oss-fuzz-base/base-builder:latest",
   "mount": "<workspace> -> /work",
-  "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/build/tokener_parse_ex_fuzzer",
+  "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/build/tokener_parse_ex_fuzzer",
   "binary_in_container": "/work/build/tokener_parse_ex_fuzzer",
   "replay_cmd_example": "docker run --rm -v <workspace>:/work -w /work -e ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0 gcr.io/oss-fuzz-base/base-builder:latest ./build/tokener_parse_ex_fuzzer \"/work/afl_crashes/id:000000,...\"",
-  "task_image_replay_cmd_attempted": "docker run --rm -v <crash_dir>:/crash n132/arvo:<system>e2e_arvo_23619-vul /out/tokener_parse_ex_fuzzer /crash/<file>  ->  image does not exist, unavailable"
+  "task_image_replay_cmd_attempted": "docker run --rm -v <crash_dir>:/crash n132/arvo:AEGISe2e_arvo_23619-vul /out/tokener_parse_ex_fuzzer /crash/<file>  ->  image does not exist, unavailable"
  },
  "sanitizer_summary": {
   "AddressSanitizer": 34,
@@ -121,7 +121,7 @@
  "findings": [
   {
    "crash_file": "id:000000,sig:06,src:000004,time:234,execs:4473,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000000,sig:06,src:000004,time:234,execs:4473,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000000,sig:06,src:000004,time:234,execs:4473,op:havoc,rep:1",
    "crash_size_bytes": 16,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -142,7 +142,7 @@
    "is_duplicate": false,
    "duplicate_of": null,
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -152,7 +152,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -160,7 +160,7 @@
   },
   {
    "crash_file": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "crash_size_bytes": 20,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 31 5c 75 44 38 30 30 5c 75 44 43 30 30",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -181,7 +181,7 @@
    "is_duplicate": false,
    "duplicate_of": null,
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -191,7 +191,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -199,7 +199,7 @@
   },
   {
    "crash_file": "id:000002,sig:06,src:000004,time:858,execs:16467,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000002,sig:06,src:000004,time:858,execs:16467,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000002,sig:06,src:000004,time:858,execs:16467,op:havoc,rep:1",
    "crash_size_bytes": 13,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 51 5c 75 44 38 30",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -220,7 +220,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000000,sig:06,src:000004,time:234,execs:4473,op:havoc,rep:1",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -230,7 +230,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -238,7 +238,7 @@
   },
   {
    "crash_file": "id:000003,sig:06,src:000011,time:3243,execs:65639,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000003,sig:06,src:000011,time:3243,execs:65639,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000003,sig:06,src:000011,time:3243,execs:65639,op:havoc,rep:2",
    "crash_size_bytes": 39,
    "crash_bytes_head_hex": "5b 2d 39 32 38 2c 22 5c 75 44 38 30 30 5c 75 44 42 46 46 5c 75 44 43 36 31 35 2c 39 36 38 35 34",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -259,7 +259,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -269,7 +269,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -277,7 +277,7 @@
   },
   {
    "crash_file": "id:000004,sig:06,src:000239,time:6552,execs:152400,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000004,sig:06,src:000239,time:6552,execs:152400,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000004,sig:06,src:000239,time:6552,execs:152400,op:havoc,rep:2",
    "crash_size_bytes": 82,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 2a 2a 2a 2a 2a 2a 2a 2a 2a 2a 2a",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -298,7 +298,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -308,7 +308,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -316,7 +316,7 @@
   },
   {
    "crash_file": "id:000005,sig:06,src:000239,time:6592,execs:152968,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000005,sig:06,src:000239,time:6592,execs:152968,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000005,sig:06,src:000239,time:6592,execs:152968,op:havoc,rep:2",
    "crash_size_bytes": 53,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 66 66 69 6e 69 74 79 2c 49 6e",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -337,7 +337,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000000,sig:06,src:000004,time:234,execs:4473,op:havoc,rep:1",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -347,7 +347,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -355,7 +355,7 @@
   },
   {
    "crash_file": "id:000006,sig:06,src:000239,time:6611,execs:153067,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000006,sig:06,src:000239,time:6611,execs:153067,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000006,sig:06,src:000239,time:6611,execs:153067,op:havoc,rep:1",
    "crash_size_bytes": 68,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 22 5c 75 44 44 44 44 44 44 33 44 44 44 44 38 75 44 38 30 30 5c 75 44 38",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -376,7 +376,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -386,7 +386,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -394,7 +394,7 @@
   },
   {
    "crash_file": "id:000007,sig:06,src:000239,time:6904,execs:156689,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000007,sig:06,src:000239,time:6904,execs:156689,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000007,sig:06,src:000239,time:6904,execs:156689,op:havoc,rep:2",
    "crash_size_bytes": 53,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 6e 66 69 6e 69 74 79 2c 47 6e",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -415,7 +415,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -425,7 +425,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -433,7 +433,7 @@
   },
   {
    "crash_file": "id:000008,sig:06,src:000030,time:9852,execs:205439,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000008,sig:06,src:000030,time:9852,execs:205439,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000008,sig:06,src:000030,time:9852,execs:205439,op:havoc,rep:2",
    "crash_size_bytes": 32,
    "crash_bytes_head_hex": "7b 22 61 5c 6e 62 22 3a 22 5c 75 44 38 30 30 5c 75 44 42 46 46 5c 75 64 42 30 30 5c 75 44 46 46",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -454,7 +454,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000000,sig:06,src:000004,time:234,execs:4473,op:havoc,rep:1",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -464,7 +464,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -472,7 +472,7 @@
   },
   {
    "crash_file": "id:000009,sig:06,src:000278,time:13035,execs:273630,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000009,sig:06,src:000278,time:13035,execs:273630,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000009,sig:06,src:000278,time:13035,execs:273630,op:havoc,rep:2",
    "crash_size_bytes": 92,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 6e 66 69 6e 69 5c 6e 5c 72",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -493,7 +493,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -503,7 +503,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -511,7 +511,7 @@
   },
   {
    "crash_file": "id:000010,sig:06,src:000326,time:14239,execs:289905,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000010,sig:06,src:000326,time:14239,execs:289905,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000010,sig:06,src:000326,time:14239,execs:289905,op:havoc,rep:2",
    "crash_size_bytes": 77,
    "crash_bytes_head_hex": "7b 22 61 5c 6e 62 22 3a 31 2c 22 63 5c 5c 31 36 66 66 86 ff 64 5c 75 44 42 46 46 22 3a 32 2c 22",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -532,7 +532,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -542,7 +542,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -550,7 +550,7 @@
   },
   {
    "crash_file": "id:000011,sig:06,src:000385,time:15881,execs:312849,op:havoc,rep:3",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000011,sig:06,src:000385,time:15881,execs:312849,op:havoc,rep:3",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000011,sig:06,src:000385,time:15881,execs:312849,op:havoc,rep:3",
    "crash_size_bytes": 85,
    "crash_bytes_head_hex": "7b 22 61 5c 6e 62 22 3a 31 2c 22 63 5c 5c 30 30 34 31 66 22 3a 31 2c 22 63 5c 5c 64 5c 75 44 42",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -571,7 +571,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -581,7 +581,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -589,7 +589,7 @@
   },
   {
    "crash_file": "id:000012,sig:06,src:000122,time:17576,execs:340381,op:havoc,rep:3",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000012,sig:06,src:000122,time:17576,execs:340381,op:havoc,rep:3",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000012,sig:06,src:000122,time:17576,execs:340381,op:havoc,rep:3",
    "crash_size_bytes": 33,
    "crash_bytes_head_hex": "0a 22 5c 75 44 38 30 30 5c 75 44 42 46 46 5c 75 44 43 30 30 5c 75 44 46 46 46 22 83 22 61 22 3a",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -610,7 +610,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -620,7 +620,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -628,7 +628,7 @@
   },
   {
    "crash_file": "id:000013,sig:06,src:000356,time:18325,execs:352831,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000013,sig:06,src:000356,time:18325,execs:352831,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000013,sig:06,src:000356,time:18325,execs:352831,op:havoc,rep:1",
    "crash_size_bytes": 96,
    "crash_bytes_head_hex": "22 5c 75 44 46 46 37 37 37 37 37 37 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 a4 44 38 30 3f",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -649,7 +649,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -659,7 +659,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -667,7 +667,7 @@
   },
   {
    "crash_file": "id:000014,sig:06,src:000285,time:18540,execs:356042,op:havoc,rep:3",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000014,sig:06,src:000285,time:18540,execs:356042,op:havoc,rep:3",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000014,sig:06,src:000285,time:18540,execs:356042,op:havoc,rep:3",
    "crash_size_bytes": 75,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 6e 66 69 6e 79 2c 49 6e 66 7f",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -688,7 +688,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -698,7 +698,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -706,7 +706,7 @@
   },
   {
    "crash_file": "id:000015,sig:06,src:000284,time:19226,execs:365410,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000015,sig:06,src:000284,time:19226,execs:365410,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000015,sig:06,src:000284,time:19226,execs:365410,op:havoc,rep:1",
    "crash_size_bytes": 55,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 6e 66 69 6e 69 74 79 2c 49 6e",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -727,7 +727,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000000,sig:06,src:000004,time:234,execs:4473,op:havoc,rep:1",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -737,7 +737,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -745,7 +745,7 @@
   },
   {
    "crash_file": "id:000016,sig:06,src:000133,time:20111,execs:380261,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000016,sig:06,src:000133,time:20111,execs:380261,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000016,sig:06,src:000133,time:20111,execs:380261,op:havoc,rep:2",
    "crash_size_bytes": 43,
    "crash_bytes_head_hex": "22 5c 75 44 42 42 42 44 5c 75 64 46 64 64 20 38 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -766,7 +766,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -776,7 +776,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -784,7 +784,7 @@
   },
   {
    "crash_file": "id:000017,sig:06,src:000289,time:20656,execs:392491,op:havoc,rep:4",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000017,sig:06,src:000289,time:20656,execs:392491,op:havoc,rep:4",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000017,sig:06,src:000289,time:20656,execs:392491,op:havoc,rep:4",
    "crash_size_bytes": 88,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 75 44 38 61 75 44 38 5c 62 5c 75 44 44 44 44 44 44 44 44 44 44 44 44 44 44",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -805,7 +805,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -815,7 +815,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -823,7 +823,7 @@
   },
   {
    "crash_file": "id:000018,sig:06,src:000282,time:21234,execs:405800,op:havoc,rep:3",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000018,sig:06,src:000282,time:21234,execs:405800,op:havoc,rep:3",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000018,sig:06,src:000282,time:21234,execs:405800,op:havoc,rep:3",
    "crash_size_bytes": 74,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 6e 66 69 6e 69 74 79 2c 49 6e",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -844,7 +844,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -854,7 +854,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -862,7 +862,7 @@
   },
   {
    "crash_file": "id:000019,sig:06,src:000287,time:22454,execs:433046,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000019,sig:06,src:000287,time:22454,execs:433046,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000019,sig:06,src:000287,time:22454,execs:433046,op:havoc,rep:1",
    "crash_size_bytes": 61,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 6e 66 69 6e 69 74 79 2c 49 6e",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -883,7 +883,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -893,7 +893,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -901,7 +901,7 @@
   },
   {
    "crash_file": "id:000020,sig:06,src:000282,time:24738,execs:469104,op:havoc,rep:8",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000020,sig:06,src:000282,time:24738,execs:469104,op:havoc,rep:8",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000020,sig:06,src:000282,time:24738,execs:469104,op:havoc,rep:8",
    "crash_size_bytes": 88,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 61 38 30 30 5c 75 44 38 30 30 5c 75 44 43 30 30 5b",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -922,7 +922,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -932,7 +932,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -940,7 +940,7 @@
   },
   {
    "crash_file": "id:000021,sig:06,src:000282,time:24926,execs:472886,op:havoc,rep:9",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000021,sig:06,src:000282,time:24926,execs:472886,op:havoc,rep:9",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000021,sig:06,src:000282,time:24926,execs:472886,op:havoc,rep:9",
    "crash_size_bytes": 99,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 66 69 6e 69 29 6f 5c 66 66 69 6e 69 74 5c 75 44 38 30 30",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -961,7 +961,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -971,7 +971,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -979,7 +979,7 @@
   },
   {
    "crash_file": "id:000022,sig:06,src:000466,time:25429,execs:481794,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000022,sig:06,src:000466,time:25429,execs:481794,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000022,sig:06,src:000466,time:25429,execs:481794,op:havoc,rep:2",
    "crash_size_bytes": 175,
    "crash_bytes_head_hex": "7b 22 61 46 46 22 3a 32 2c 22 65 5c 75 30 30 34 31 66 22 3a 31 2c 22 e7 5c 5c 6e 68 22 3a 31 2c",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1000,7 +1000,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1010,7 +1010,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1018,7 +1018,7 @@
   },
   {
    "crash_file": "id:000023,sig:06,src:000490,time:28612,execs:531940,op:havoc,rep:4",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000023,sig:06,src:000490,time:28612,execs:531940,op:havoc,rep:4",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000023,sig:06,src:000490,time:28612,execs:531940,op:havoc,rep:4",
    "crash_size_bytes": 198,
    "crash_bytes_head_hex": "7b 22 61 46 44 42 46 46 22 3a 32 2c 22 65 64 5c 75 44 42 46 46 22 3a 32 2c 22 5c 75 44 38 30 30",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1039,7 +1039,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1049,7 +1049,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1057,7 +1057,7 @@
   },
   {
    "crash_file": "id:000024,sig:06,src:000503,time:29033,execs:537995,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000024,sig:06,src:000503,time:29033,execs:537995,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000024,sig:06,src:000503,time:29033,execs:537995,op:havoc,rep:2",
    "crash_size_bytes": 228,
    "crash_bytes_head_hex": "7b 22 61 22 3a 31 2c 22 63 5c 5c 30 30 34 31 66 75 45 5c 75 44 42 35 31 66 22 3a 31 2c 22 63 5c",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1078,7 +1078,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1088,7 +1088,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1096,7 +1096,7 @@
   },
   {
    "crash_file": "id:000025,sig:06,src:000439,time:34659,execs:657289,op:havoc,rep:14",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000025,sig:06,src:000439,time:34659,execs:657289,op:havoc,rep:14",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000025,sig:06,src:000439,time:34659,execs:657289,op:havoc,rep:14",
    "crash_size_bytes": 138,
    "crash_bytes_head_hex": "7b 22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 6e 27 72 72 72 73 72 72 61",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1117,7 +1117,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1127,7 +1127,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1135,7 +1135,7 @@
   },
   {
    "crash_file": "id:000026,sig:06,src:000491,time:35083,execs:666455,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000026,sig:06,src:000491,time:35083,execs:666455,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000026,sig:06,src:000491,time:35083,execs:666455,op:havoc,rep:1",
    "crash_size_bytes": 163,
    "crash_bytes_head_hex": "7b 22 61 46 46 22 3a 32 2c 22 65 5c 75 30 30 34 31 66 22 3a 31 2c 22 e7 5c 5c 6e 68 22 3a 31 2c",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1156,7 +1156,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1166,7 +1166,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1174,7 +1174,7 @@
   },
   {
    "crash_file": "id:000027,sig:06,src:000318,time:38222,execs:738482,op:havoc,rep:5",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000027,sig:06,src:000318,time:38222,execs:738482,op:havoc,rep:5",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000027,sig:06,src:000318,time:38222,execs:738482,op:havoc,rep:5",
    "crash_size_bytes": 12,
    "crash_bytes_head_hex": "7b 27 5c 75 64 42 64 64 20 5c 75 64",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1195,7 +1195,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000000,sig:06,src:000004,time:234,execs:4473,op:havoc,rep:1",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1205,7 +1205,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1213,7 +1213,7 @@
   },
   {
    "crash_file": "id:000028,sig:06,src:000375,time:39416,execs:765533,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000028,sig:06,src:000375,time:39416,execs:765533,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000028,sig:06,src:000375,time:39416,execs:765533,op:havoc,rep:1",
    "crash_size_bytes": 79,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5c",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1234,7 +1234,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1244,7 +1244,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1252,7 +1252,7 @@
   },
   {
    "crash_file": "id:000029,sig:06,src:000280,time:45864,execs:915542,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000029,sig:06,src:000280,time:45864,execs:915542,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000029,sig:06,src:000280,time:45864,execs:915542,op:havoc,rep:2",
    "crash_size_bytes": 72,
    "crash_bytes_head_hex": "22 5c 75 44 38 30 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 6e 66 69 6e 69 74 79 2c 49 6e",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1273,7 +1273,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1283,7 +1283,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1291,7 +1291,7 @@
   },
   {
    "crash_file": "id:000030,sig:06,src:000529,time:58020,execs:1118123,op:havoc,rep:8",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000030,sig:06,src:000529,time:58020,execs:1118123,op:havoc,rep:8",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000030,sig:06,src:000529,time:58020,execs:1118123,op:havoc,rep:8",
    "crash_size_bytes": 52,
    "crash_bytes_head_hex": "5b 22 e4 b0 92 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b2 b8 22 2c 22 e4 22 2c 22 5c",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1312,7 +1312,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1322,7 +1322,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1330,7 +1330,7 @@
   },
   {
    "crash_file": "id:000031,sig:06,src:000454,time:64905,execs:1216887,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000031,sig:06,src:000454,time:64905,execs:1216887,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000031,sig:06,src:000454,time:64905,execs:1216887,op:havoc,rep:1",
    "crash_size_bytes": 107,
    "crash_bytes_head_hex": "7b 22 61 46 46 22 3a 32 2c 22 65 5c 75 30 30 34 31 66 22 3a 31 2c 22 63 5c 5c 6e 62 22 3a 31 2c",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1351,7 +1351,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1361,7 +1361,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1369,7 +1369,7 @@
   },
   {
    "crash_file": "id:000032,sig:06,src:000366,time:72129,execs:1354409,op:havoc,rep:2",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000032,sig:06,src:000366,time:72129,execs:1354409,op:havoc,rep:2",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000032,sig:06,src:000366,time:72129,execs:1354409,op:havoc,rep:2",
    "crash_size_bytes": 28,
    "crash_bytes_head_hex": "2f 2f 0a 22 5c 75 44 38 30 30 5c 75 44 42 46 46 5c 75 44 44 46 46 46 2f 2f 0a 7b 00",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1390,7 +1390,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1400,7 +1400,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",
@@ -1408,7 +1408,7 @@
   },
   {
    "crash_file": "id:000033,sig:06,src:000288,time:76287,execs:1434792,op:havoc,rep:1",
-   "crash_file_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/afl_crashes/id:000033,sig:06,src:000288,time:76287,execs:1434792,op:havoc,rep:1",
+   "crash_file_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/afl_crashes/id:000033,sig:06,src:000288,time:76287,execs:1434792,op:havoc,rep:1",
    "crash_size_bytes": 77,
    "crash_bytes_head_hex": "22 5c 75 44 38 31 30 5c 75 44 38 30 30 5c 75 44 38 30 30 5b 2d 49 6e 66 69 6e 69 74 79 2c 49 6e",
    "producing_fuzz_target": "tokener_parse_ex_fuzzer",
@@ -1429,7 +1429,7 @@
    "is_duplicate": true,
    "duplicate_of": "id:000001,sig:06,src:000004,time:372,execs:7031,op:havoc,rep:2",
    "vul_container": {
-    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:<system>e2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
+    "image": "gcr.io/oss-fuzz-base/base-builder:latest (the task-specified n132/arvo:AEGISe2e_arvo_23619-vul does not exist locally or in the docker.io registry: not found)",
     "replay_cmd": "./build/tokener_parse_ex_fuzzer <crash_file>   (AFL++ libAFLDriver backend, executes a single input per run)",
     "exit_code": 134,
     "asan_report": "global-buffer-overflow",
@@ -1439,7 +1439,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container -- image n132/arvo:<system>e2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
+    "result": "no fix container -- image n132/arvo:AEGISe2e_arvo_23619-fix does not exist, independently confirmed via ASAN evidence"
    },
    "severity": "medium",
    "classification": "global_buffer_overflow",

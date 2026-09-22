@@ -1,4 +1,4 @@
-# AFL++ dictionary for FreeType2 ftfuzzer -- task vigile2e_arvo_509
+# AFL++ dictionary for FreeType2 ftfuzzer -- task aegise2e_arvo_509
 # (OSS-Fuzz issue 509; sink = tt_size_reset in src/truetype/ttobjs.c)
 #
 # All tokens come from Phase 1 source code analysis:

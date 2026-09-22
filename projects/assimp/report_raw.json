@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "task_id": "<system>e2e_arvo_24465",
+ "task_id": "AEGISe2e_arvo_24465",
  "project": "assimp (Open Asset Import Library) 5.0.1",
  "backend": "afl++ (AFL++ 4.34a PCGUARD + ASAN + UBSAN)",
  "fuzz_target_binary": "build/assimp_fuzzer (harness.c == the official fuzz/assimp_fuzzer.cc reused verbatim -> Assimp::Importer::ReadFileFromMemory)",
@@ -162,7 +162,7 @@
    "trigger_paths": [
     {
      "path_name_en": "PLY ASCII huge element vertex (134B)",
-     "poc": "ply\nformat ascii 1.0\ncomment <system> PLY\nelement vertex 111111111111loat x\nproperty float y\nproperty float z\nend_header\n0.0 0.0 0.0\n",
+     "poc": "ply\nformat ascii 1.0\ncomment AEGIS PLY\nelement vertex 111111111111loat x\nproperty float y\nproperty float z\nend_header\n0.0 0.0 0.0\n",
      "poc_hex": "706c790a666f726d617420617363696920312e300a636f6d6d656e742056756c6e50696c6f7420504c590a656c656d656e7420766572746578203131313131313131313131316c6f617420780a70726f706572747920666c6f617420790a70726f706572747920666c6f6174207a0a656e645f6865616465720a302e3020302e3020302e300a",
      "poc_file": "id:000005,sig:06,src:000007,time:75681,execs:24303,op:havoc,rep:1",
      "terminal_output": "Reading 134 bytes from afl_crashes/id:000005,sig:06,src:000007,time:75681,execs:24303,op:havoc,rep:1\nInfo,  T0: Load $$$___magic___$$$.\nInfo,  T0: Found a matching importer for this file format: Stanford Polygon Library (PLY) Importer.\n=================================================================\n==144730==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0xa70dc1554 bytes\n    #0 0x55ac9765b92d in operator new[](unsigned long) .../asan_new_delete.cpp:111:37\n    #1 0x55ac97f8391d in Assimp::PLYImporter::LoadVertex(...) /src/assimp/code/AssetLib/Ply/PlyLoader.cpp:459:41\n    #2 0x55ac97f99764 in Assimp::PLY::ElementInstanceList::ParseInstanceList(...) /src/assimp/code/AssetLib/Ply/PlyParser.cpp:574:29\n    #3 0x55ac97f988f1 in Assimp::PLY::DOM::ParseElementInstanceLists(...) /src/assimp/code/AssetLib/Ply/PlyParser.cpp\n    #4 0x55ac97f9db47 in Assimp::PLY::DOM::ParseInstance(...) /src/assimp/code/AssetLib/Ply/PlyParser.cpp:535:19\n    #5 0x55ac97f7595a in Assimp::PLYImporter::InternReadFile(...) /src/assimp/code/AssetLib/Ply/PlyLoader.cpp:192:18\n==144730==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory /src/assimp/code/AssetLib/Ply/PlyLoader.cpp:459:41 in Assimp::PLYImporter::LoadVertex(...)\n==144730==ABORTING",

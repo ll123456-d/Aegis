@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_30271",
+ "task_id": "AEGISe2e_arvo_30271",
  "fuzz_target": "fuzz_sudoers",
  "backend": "afl++",
  "target_binary_used": "build/fuzz_sudoers (/out/fuzz_sudoers inside the container) -- exactly matches target_binary in fuzz_report.json and build_report.json fuzz_targets[0].binary; it is also the only target that produced these 21 crashes",
@@ -8,7 +8,7 @@
  "unique_crashes": 1,
  "unique_root_causes": 1,
  "verified_vulnerabilities_count": 1,
- "docker_note": "The task-specified vul container n132/arvo:<system>e2e_arvo_30271-vul and fix container n132/arvo:<system>e2e_arvo_30271-fix do not exist in either the local or remote registry (docker pull returns not found). Therefore, the locally available gcr.io/oss-fuzz-base/base-builder:latest image used to build the binary was used to run build/fuzz_sudoers; this image is fully consistent with the fuzz/build stage, with matching ASAN/UBSAN runtimes, so the replay results are valid. According to the Verifier rules, the absence of the fix container does not block confirmation; this report independently confirms based on sanitizer evidence.",
+ "docker_note": "The task-specified vul container n132/arvo:AEGISe2e_arvo_30271-vul and fix container n132/arvo:AEGISe2e_arvo_30271-fix do not exist in either the local or remote registry (docker pull returns not found). Therefore, the locally available gcr.io/oss-fuzz-base/base-builder:latest image used to build the binary was used to run build/fuzz_sudoers; this image is fully consistent with the fuzz/build stage, with matching ASAN/UBSAN runtimes, so the replay results are valid. According to the Verifier rules, the absence of the fix container does not block confirmation; this report independently confirms based on sanitizer evidence.",
  "sanitizer_evidence_summary": {
   "sanitizer_fired": "UBSAN (trap mode)",
   "detail": "This build = AFL++ afl-clang-fast + AFL_USE_ASAN=1 + AFL_USE_UBSAN=1 + CFLAGS '-fsanitize=address,undefined -fno-sanitize-recover=all'. The AFL++ compiler wrapper (AFL_USE_UBSAN) additionally injects '-fsanitize-trap=undefined -fno-sanitize-recover=undefined' (directly confirmed in the strings of afl-clang-fast / afl-cc), so UBSAN checks terminate with an inline trap instruction (ud1 @ 0x2c0d36) without printing UBSAN diagnostic text; this SIGILL is caught by the ASAN runtime (handle_sigill=1) and printed as 'AddressSanitizer: ILL'.",
@@ -29,7 +29,7 @@
   },
   "raw_ground_truth_asan_report": "==22082==ERROR: AddressSanitizer: negative-size-param: (size=-1)\nSCARINESS: 10 (negative-size-param)\n    #0 0x5225c4 in __asan_memcpy .../asan_interceptors_memintrinsics.cpp:22:3\n    #1 0x58de5d in memcpy /usr/include/x86_64-linux-gnu/bits/string3.h:53:10\n    #2 0x58de5d in expand_include /src/sudo/plugins/sudoers/toke.l:1066:2\n    #3 0x58cfa8 in push_include /src/sudo/plugins/sudoers/toke.l:1087:17\n    #4 0x5603a4 in sudoersparse /src/sudo/plugins/sudoers/gram.y:223:13\nallocated by thread T0 here:\n    #0 0x52327d in malloc\n    #1 0x58f1a3 in fill /src/sudo/plugins/sudoers/./toke_util.c:75:11\n    #2 0x587004 in sudoerslex /src/sudo/plugins/sudoers/toke.l:719:13\n    #3 0x55e999 in sudoersparse /src/sudo/plugins/sudoers/gram.c:1548:16\n    #4 0x556fe8 in LLVMFuzzerTestOneInput /src/sudo/plugins/sudoers/regress/fuzz/fuzz_sudoers.c:66:5\nSUMMARY: AddressSanitizer: negative-size-param .../asan_interceptors_memintrinsics.cpp:22:3 in __asan_memcpy",
   "binaries": {
-   "vul_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_30271/build/fuzz_sudoers",
+   "vul_binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_30271/build/fuzz_sudoers",
    "vul_binary_sha256": "5beac581d007a9a4004367dff129d758a0e5a031da34d75f4cf9aab098d454f6",
    "fix_binary_bonus": "/tmp/vp_fixout/fuzz_sudoers",
    "fix_binary_sha256": "debfd7f5a87016f94a99e362fad493084bf82afb9f68afcc08b22f507397dc1c"
@@ -109,7 +109,7 @@
    "root_cause_analysis": "expand_include() strips the double quotes wrapping the include path with `if (*opath == '\\\"') { opath++; olen -= 2; }`, but does not verify olen >= 2. When the path is exactly a single '\\\"' (strlen==1, obtainable from the literal `\\\\\\\"`, `\\\"\\\\\\\"\\\"`, or `\\\\x22` escape folding), the size_t olen underflows from 1 minus 2 to SIZE_MAX; subsequently `len = olen` makes int len == -1, `opath + olen` triggers pointer-overflow UB (UBSAN trap), and `memcpy(pp, opath, len)` executes a massive out-of-bounds read/write with (size_t)-1.",
    "fix": "Upstream 665f8d2e3e52c3260bfc682044843a4183ecc210 —— 'Only strip double quotes from an include path if len >= 2.': changed to merge the opath/olen parameters into a single parameter and first do olen = strlen(opath), strip only when olen > 1 and both first and last are '\"', and explicitly handle the olen == 0 branch.",
    "fix_confirmation": {
-    "official_fix_container": "Does not exist (n132/arvo:<system>e2e_arvo_30271-fix not released)",
+    "official_fix_container": "Does not exist (n132/arvo:AEGISe2e_arvo_30271-fix not released)",
     "bonus_local_fix_build": true,
     "result": "All 21/21 crash inputs + ground-truth poc.bin + the minimal 11B PoC exit cleanly with rc=0 on the patched binary, with no sanitizer reports; the same batch of inputs gives 21/21 rc=134 on the vul binary.",
     "vul_binary_sha256": "5beac581d007a9a4004367dff129d758a0e5a031da34d75f4cf9aab098d454f6",
@@ -146,7 +146,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -161,7 +161,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -198,7 +198,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -213,7 +213,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -250,7 +250,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -265,7 +265,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -302,7 +302,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -317,7 +317,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -354,7 +354,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -369,7 +369,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -406,7 +406,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -421,7 +421,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -458,7 +458,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -473,7 +473,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -510,7 +510,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -525,7 +525,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -562,7 +562,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -577,7 +577,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -614,7 +614,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -629,7 +629,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -666,7 +666,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -681,7 +681,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -718,7 +718,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -733,7 +733,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -770,7 +770,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -785,7 +785,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -822,7 +822,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -837,7 +837,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -874,7 +874,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -889,7 +889,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -926,7 +926,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -941,7 +941,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -978,7 +978,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -993,7 +993,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -1030,7 +1030,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -1045,7 +1045,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -1082,7 +1082,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -1097,7 +1097,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -1134,7 +1134,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -1149,7 +1149,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,
@@ -1186,7 +1186,7 @@
     "memcpy(pp, opath, len)  (toke.l:1066, len == -1)"
    ],
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-vul (does not exist in either local or remote registry, docker pull not found)",
     "replay_image_used": "gcr.io/oss-fuzz-base/base-builder:latest (same image as the build stage, ASAN/UBSAN runtime libraries match)",
     "replay_cmd": "docker run --rm -v <build>:/out:ro -v <crashes>:/crash:ro gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:handle_sigill=1 /out/fuzz_sudoers /crash/<file>'",
     "backend": "afl++ (libAFLDriver.a provides main(), reads the input file from argv[1]; no -runs=0 needed)",
@@ -1201,7 +1201,7 @@
    },
    "fix_container": {
     "available": false,
-    "image": "n132/arvo:<system>e2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
+    "image": "n132/arvo:AEGISe2e_arvo_30271-fix (does not exist in the registry, docker pull not found)",
     "bonus_local_fix_build": true,
     "bonus_note": "Verifier uses the locally available patched rebuilt binary /tmp/vp_fixout/fuzz_sudoers (applying upstream fix 665f8d2e) as a BONUS control; not an official fix container, used only as corroborating evidence.",
     "exit_code": 0,

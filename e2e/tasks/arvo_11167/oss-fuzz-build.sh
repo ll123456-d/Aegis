@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================================
-# oss-fuzz-build.sh  --  libgit2  objects_fuzzer  (ARVO / VIGIL E2E task 11167)
+# oss-fuzz-build.sh  --  libgit2  objects_fuzzer  (ARVO / AEGIS E2E task 11167)
 # ----------------------------------------------------------------------------
 # Fuzz backend : AFL++ 4.34a  (afl-clang-fast / afl-clang-fast++ + libAFLDriver)
 # Sanitizers   : ASAN + UBSAN (-fno-sanitize-recover=all)

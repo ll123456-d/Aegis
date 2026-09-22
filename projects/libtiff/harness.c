@@ -1,4 +1,4 @@
-/* Copyright (c) 2026 <system>
+/* Copyright (c) 2026 AEGIS
  *
  * libtiff comprehensive in-memory fuzz harness (Harness Generation Agent output)
  *

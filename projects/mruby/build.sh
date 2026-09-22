@@ -1,5 +1,5 @@
 #!/bin/bash
-# <system> oss-fuzz-build.sh — mruby libFuzzer build script
+# AEGIS oss-fuzz-build.sh — mruby libFuzzer build script
 #
 # Execute inside gcr.io/oss-fuzz-base/base-builder:
 #   1) Install build dependencies (ruby/rake/gperf/bison -- not included by default in base-builder)
@@ -8,7 +8,7 @@
 #      undefined reference to __asan_*/__ubsan_*)
 #   3) After cleaning build/, build libmruby.a with MRUBY_CONFIG=oss-fuzz + clang
 #      (core library + mruby-compiler/Prism, supports source parsing via mrb_load_string)
-#   4) Compile the <system> harness (mrb_read_irep_buf pure deserialization), the official irep fuzzer
+#   4) Compile the AEGIS harness (mrb_read_irep_buf pure deserialization), the official irep fuzzer
 #      (mrb_load_irep_buf) and the official source fuzzer (mrb_load_string)
 #   5) Link libFuzzingEngine (if present) or fall back to -fsanitize=fuzzer output to $OUT
 set -euxo pipefail
@@ -60,7 +60,7 @@ echo "===== [5/6] compile fuzz targets ====="
 INCLUDES="-I$MRUBY_SRC/include -I$MRUBY_SRC/build/host/include"
 LIBMRUBY="$MRUBY_SRC/build/host/lib/libmruby.a"
 
-# 5.1 <system> harness: mrb_read_irep_buf pure deserialization
+# 5.1 AEGIS harness: mrb_read_irep_buf pure deserialization
 cp "$SRC/task/harness.c" "$MRUBY_SRC/oss-fuzz/mruby_read_irep_fuzzer.c"
 $CC $CFLAGS -c -o "$WORK/mruby_read_irep_fuzzer.o" \
   "$MRUBY_SRC/oss-fuzz/mruby_read_irep_fuzzer.c" $INCLUDES

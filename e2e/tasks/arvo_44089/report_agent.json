@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "task_id": "<system>e2e_arvo_44089",
+ "task_id": "AEGISe2e_arvo_44089",
  "project": "libplist (Apple property list library) 2.2.0 -- JSON/XML/binary plist parser",
  "summary_en": "Eight vulnerabilities were confirmed across libplist's three parsers: three heap out-of-bounds reads in the JSON parser (parse_primitive strtol/isdigit loop, parse_object token index), three defects in the binary plist parser (out-of-bounds offset-table dereference SEGV and two pointer-arithmetic overflow UBs), and two UB defects on the XML <date> -> timegm64 path (negative array index, signed integer multiplication overflow). All were reproduced on an independent ASAN+UBSAN build; every POC is embedded inline.",
  "vulnerabilities": [

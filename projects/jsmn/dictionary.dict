@@ -1,5 +1,5 @@
 #
-# <system> jsmn fuzz dictionary (AFL++ format)
+# AEGIS jsmn fuzz dictionary (AFL++ format)
 #
 # Target: jsmn_parse (jsmn.h:268) -> dump (harness.c:32)
 # Source: tokens extracted from branch-by-branch analysis of the jsmn.h parsing state machine:

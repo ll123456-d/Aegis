@@ -1,13 +1,13 @@
 {
- "task_id": "<system>e2e_arvo_51208",
+ "task_id": "AEGISe2e_arvo_51208",
  "report_language": "zh-CN",
  "agent": "verifier",
  "target_project": "h3 (Uber H3, OSS-Fuzz issue 51208)",
  "fuzz_target": "fuzzerLocalIj",
  "backend": "afl++",
  "replay_environment": {
-  "vul_image": "n132/arvo:<system>e2e_arvo_51208-vul —— this local docker does not have this image, and docker.io also returns not found; cannot pull",
-  "fix_image": "n132/arvo:<system>e2e_arvo_51208-fix —— also does not exist (docker.io not found)",
+  "vul_image": "n132/arvo:AEGISe2e_arvo_51208-vul —— this local docker does not have this image, and docker.io also returns not found; cannot pull",
+  "fix_image": "n132/arvo:AEGISe2e_arvo_51208-fix —— also does not exist (docker.io not found)",
   "actual_replay": "Replay the build artifact of this task, /out/fuzzerLocalIj (AFL++ libAFLDriver entry point, ASAN-instrumented), inside gcr.io/oss-fuzz-base/base-builder:latest (the same OSS-Fuzz base image used during the build)",
   "fix_container_available": false,
   "consequence": "No fix container to compare against (BONUS item missing); all conclusions are independently confirmed based on sanitizer evidence, and are not downgraded or marked unverified because of this"
@@ -49,7 +49,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c000.bin.bin",
     "exit_code": 134,
@@ -62,7 +62,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c000.asan.run1.log",
@@ -118,7 +118,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c001.bin.bin",
     "exit_code": 134,
@@ -131,7 +131,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c001.asan.run1.log",
@@ -187,7 +187,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c002.bin.bin",
     "exit_code": 134,
@@ -200,7 +200,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c002.asan.run1.log",
@@ -256,7 +256,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c003.bin.bin",
     "exit_code": 134,
@@ -269,7 +269,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c003.asan.run1.log",
@@ -325,7 +325,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c004.bin.bin",
     "exit_code": 134,
@@ -338,7 +338,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c004.asan.run1.log",
@@ -394,7 +394,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c005.bin.bin",
     "exit_code": 134,
@@ -407,7 +407,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c005.asan.run1.log",
@@ -466,7 +466,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c006.bin.bin",
     "exit_code": 134,
@@ -479,7 +479,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c006.asan.run1.log",
@@ -535,7 +535,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c007.bin.bin",
     "exit_code": 134,
@@ -548,7 +548,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c007.asan.run1.log",
@@ -604,7 +604,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c008.bin.bin",
     "exit_code": 134,
@@ -617,7 +617,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c008.asan.run1.log",
@@ -673,7 +673,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c009.bin.bin",
     "exit_code": 134,
@@ -686,7 +686,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c009.asan.run1.log",
@@ -742,7 +742,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c010.bin.bin",
     "exit_code": 134,
@@ -755,7 +755,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c010.asan.run1.log",
@@ -811,7 +811,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c011.bin.bin",
     "exit_code": 134,
@@ -824,7 +824,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c011.asan.run1.log",
@@ -880,7 +880,7 @@
     "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
    },
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "image": "n132/arvo:AEGISe2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
     "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
     "command": "/out/fuzzerLocalIj /crash/c012.bin.bin",
     "exit_code": 0,
@@ -893,7 +893,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
    },
    "log_files": {
     "asan_run1": "verify/v3_logs/c012.asan.run1.log",
@@ -982,7 +982,7 @@
  ],
  "conclusion": "14 disk crash files were deduplicated by SHA256 into 13 unique inputs, of which 12 (c000–c011) reproduce stably 2/2 times on the ASAN main target with frame-by-frame identical signatures → merged into 1 unique crash. This crash is a genuine memory-safety vulnerability: ASAN global-buffer-overflow READ of size 4, an out-of-bounds access to the global array baseCellNeighbors[baseCell][7] (baseCells.c:901, where the legal range for the array's second dimension is only 0..6); the root cause is that the res==0 bounds check at localij.c:320 only validates the upper bound, so negative coordinates bypass it and pass INVALID_DIGIT(7) as the index. This is an internal defect in the target library h3lib (all stack frames are inside h3lib; the harness is only the entry point, not a harness/environment-layer issue). On the same input path, 1 additional UB-class vulnerability was confirmed: UBSan signed integer overflow @ coordijk.c:219/220/225/226/231/232 (_ijkNormalize). Both are independently confirmed with sanitizer evidence; the vul/fix container images do not exist either locally or on docker.io, so there is no fix comparison (BONUS missing), but this does not affect the conclusion. c012 is a non-reproducible AFL trap-mode false positive and was discarded.",
  "notes": [
-  "Image availability: neither n132/arvo:<system>e2e_arvo_51208-vul nor -fix can be pulled from docker.io (not found), and neither is present in local docker images; therefore replay switched to gcr.io/oss-fuzz-base/base-builder:latest (same base image as at build time) + this task's build artifact build/fuzzerLocalIj, without running the crash file directly on the host.",
+  "Image availability: neither n132/arvo:AEGISe2e_arvo_51208-vul nor -fix can be pulled from docker.io (not found), and neither is present in local docker images; therefore replay switched to gcr.io/oss-fuzz-base/base-builder:latest (same base image as at build time) + this task's build artifact build/fuzzerLocalIj, without running the crash file directly on the host.",
   "Stability determination: each sample replayed 2 consecutive times, comparing exit code, sanitizer report type, SUMMARY line and normalized stack frames (function name@file:line), all 12 samples consistent.",
   "Cross-check of c012: on the -fsanitize-trap variant (/out/fuzzerLocalIj_ubsan) all 12 real samples have rc=132 (SIGILL, UB trap triggered), whereas c012 has rc=0, further proving it is not a real defect.",
   "Report artifacts: this independent replay log is located at verify/v3_logs/ (containing per-sample asan.run1/run2 and ubtext logs), evidence samples are located at verify/v3_stage/, and the replay script is verify/v3_run.sh."

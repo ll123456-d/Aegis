@@ -1,4 +1,4 @@
-# AFL++ dictionary for sudoers parser (fuzz_sudoers / vigile2e_arvo_30271)
+# AFL++ dictionary for sudoers parser (fuzz_sudoers / aegise2e_arvo_30271)
 # Source: Phase 1 line-by-line analysis of plugins/sudoers/toke.l + gram.y + toke_util.c
 # Format: name="value"   (\xNN is a hex byte, \\ is a single backslash, \" is a double quote)
 

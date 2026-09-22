@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 #
-# <system> OSS-Fuzz build script for YARA (VirusTotal/yara) 4.5.8
+# AEGIS OSS-Fuzz build script for YARA (VirusTotal/yara) 4.5.8
 # Backend: AFL++ 4.34a  (afl-clang-fast + libAFLDriver.a + ASAN + UBSAN)
 #
 # Fuzz target: yr_rules_load_stream  (deserialization entry point for compiled rule files .yrc)

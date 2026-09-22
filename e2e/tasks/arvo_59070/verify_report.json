@@ -1,16 +1,16 @@
 {
- "task_id": "<system>e2e_arvo_59070",
+ "task_id": "AEGISe2e_arvo_59070",
  "fuzz_target": "openexr_exrcorecheck_fuzzer",
  "project": "OpenEXR 3.2.0-dev",
  "backend": "afl++",
  "driver": "libAFLDriver.a (persistent shmem_testcase)",
  "instrumentation": "afl-clang-fast + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all)",
- "vul_container_image": "n132/arvo:<system>e2e_arvo_59070-vul",
- "fix_container_image": "n132/arvo:<system>e2e_arvo_59070-fix",
+ "vul_container_image": "n132/arvo:AEGISe2e_arvo_59070-vul",
+ "fix_container_image": "n132/arvo:AEGISe2e_arvo_59070-fix",
  "container_availability": {
   "vul_image_present": false,
   "fix_image_present": false,
-  "note": "Neither task image is present in the local docker daemon, and `docker pull n132/arvo:<system>e2e_arvo_59070-vul` returns 'not found' (not published to the registry). Therefore reproduction was switched to using the same arvo runtime environment n132/arvo:local-gdb that hosts the target_binary recorded in fuzz_report.json (/root/cge2e/work/arvo_59070/out mounted as /out); the binary used is fully identical to the AFL++/ASAN/UBSAN-instrumented one from the fuzz phase. The missing fix container does not affect confirmation: all conclusions are based on first-hand sanitizer evidence.",
+  "note": "Neither task image is present in the local docker daemon, and `docker pull n132/arvo:AEGISe2e_arvo_59070-vul` returns 'not found' (not published to the registry). Therefore reproduction was switched to using the same arvo runtime environment n132/arvo:local-gdb that hosts the target_binary recorded in fuzz_report.json (/root/cge2e/work/arvo_59070/out mounted as /out); the binary used is fully identical to the AFL++/ASAN/UBSAN-instrumented one from the fuzz phase. The missing fix container does not affect confirmation: all conclusions are based on first-hand sanitizer evidence.",
   "replay_command_used": "AFL_MAP_SIZE=262144 ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=0 docker run --rm -v <out>:/out -v <task>:/task n132/arvo:local-gdb /out/openexr_exrcorecheck_fuzzer <crash_file>   # rank-1, 66 cases; /out/openexr_exrcheck_fuzzer <crash_file>       # C++ path, 16 cases"
  },
  "total_crashes_input": 148,
@@ -200,7 +200,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -209,7 +209,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -237,7 +237,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -246,7 +246,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -274,7 +274,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -283,7 +283,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -311,7 +311,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -320,7 +320,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -348,7 +348,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -357,7 +357,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -385,7 +385,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -394,7 +394,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -422,7 +422,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -431,7 +431,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -459,7 +459,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -468,7 +468,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -496,7 +496,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -505,7 +505,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -533,7 +533,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -542,7 +542,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -570,7 +570,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -579,7 +579,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -607,7 +607,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -616,7 +616,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -644,7 +644,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -653,7 +653,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -681,7 +681,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -690,7 +690,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -718,7 +718,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -727,7 +727,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -755,7 +755,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -764,7 +764,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -792,7 +792,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -801,7 +801,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -829,7 +829,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -838,7 +838,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -866,7 +866,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -875,7 +875,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -903,7 +903,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -912,7 +912,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -940,7 +940,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -949,7 +949,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -971,7 +971,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -980,7 +980,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1008,7 +1008,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1017,7 +1017,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1045,7 +1045,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -1054,7 +1054,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -1076,7 +1076,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1085,7 +1085,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1113,7 +1113,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -1122,7 +1122,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -1144,7 +1144,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1153,7 +1153,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1181,7 +1181,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1190,7 +1190,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1218,7 +1218,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1227,7 +1227,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1255,7 +1255,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1264,7 +1264,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1292,7 +1292,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1301,7 +1301,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1329,7 +1329,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1338,7 +1338,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1366,7 +1366,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1375,7 +1375,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1403,7 +1403,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1412,7 +1412,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1440,7 +1440,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1449,7 +1449,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1477,7 +1477,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1486,7 +1486,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1514,7 +1514,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1523,7 +1523,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1551,7 +1551,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1560,7 +1560,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1588,7 +1588,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1597,7 +1597,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1625,7 +1625,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1634,7 +1634,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1662,7 +1662,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1671,7 +1671,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1699,7 +1699,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1708,7 +1708,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1736,7 +1736,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1745,7 +1745,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1773,7 +1773,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1782,7 +1782,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1810,7 +1810,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1819,7 +1819,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1847,7 +1847,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1856,7 +1856,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1884,7 +1884,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1893,7 +1893,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1921,7 +1921,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1930,7 +1930,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1958,7 +1958,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -1967,7 +1967,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -1995,7 +1995,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2004,7 +2004,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2032,7 +2032,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2041,7 +2041,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2069,7 +2069,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -2078,7 +2078,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -2100,7 +2100,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2109,7 +2109,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2137,7 +2137,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2146,7 +2146,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2174,7 +2174,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2183,7 +2183,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2211,7 +2211,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -2220,7 +2220,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -2242,7 +2242,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -2251,7 +2251,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -2273,7 +2273,7 @@
    "bug_type": "type_mismatch_misaligned_access",
    "location": "src/lib/OpenEXRCore/internal_huf.c:0:46 fasthuf_decode (trap @ fn+0x162C)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Type mismatch in operation",
@@ -2282,7 +2282,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "type_mismatch_misaligned_access",
@@ -2304,7 +2304,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2313,7 +2313,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2341,7 +2341,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2350,7 +2350,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2378,7 +2378,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2387,7 +2387,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2415,7 +2415,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2424,7 +2424,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2452,7 +2452,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2461,7 +2461,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2489,7 +2489,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2498,7 +2498,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2526,7 +2526,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2535,7 +2535,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2563,7 +2563,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -2572,7 +2572,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -2600,7 +2600,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2609,7 +2609,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2631,7 +2631,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2640,7 +2640,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2662,7 +2662,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2671,7 +2671,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2693,7 +2693,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp:993:39 PtrIStream::seekg (trap @ fn+672)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -2702,7 +2702,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "pointer_arithmetic_overflow",
@@ -2724,7 +2724,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2733,7 +2733,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2755,7 +2755,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2764,7 +2764,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2786,7 +2786,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2795,7 +2795,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2817,7 +2817,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2826,7 +2826,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2848,7 +2848,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2857,7 +2857,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2879,7 +2879,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp:993:39 PtrIStream::seekg (trap @ fn+672)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -2888,7 +2888,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "pointer_arithmetic_overflow",
@@ -2910,7 +2910,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2919,7 +2919,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2941,7 +2941,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2950,7 +2950,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -2972,7 +2972,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -2981,7 +2981,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -3003,7 +3003,7 @@
    "bug_type": "undefined_behavior_trap",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp readMultiPart (trap @ fn+0xBC59), inlined readDeepScanLine<DeepScanLineInputPart> (line 402)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "(trap message was not preserved with DWARF; the symbol at the nearby address shows the inlined readDeepScanLine<DeepScanLineInputPart>)",
@@ -3012,7 +3012,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "undefined_behavior_trap",
@@ -3034,7 +3034,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp:993:39 PtrIStream::seekg (trap @ fn+672)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -3043,7 +3043,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "pointer_arithmetic_overflow",
@@ -3065,7 +3065,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRUtil/ImfCheckFile.cpp:993:39 PtrIStream::seekg (trap @ fn+672)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -3074,7 +3074,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "low",
    "classification": "pointer_arithmetic_overflow",
@@ -3096,7 +3096,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3105,7 +3105,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3133,7 +3133,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3142,7 +3142,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3170,7 +3170,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3179,7 +3179,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3207,7 +3207,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3216,7 +3216,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3244,7 +3244,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3253,7 +3253,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3281,7 +3281,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3290,7 +3290,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3318,7 +3318,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3327,7 +3327,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3355,7 +3355,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3364,7 +3364,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3392,7 +3392,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3401,7 +3401,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3429,7 +3429,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3438,7 +3438,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3466,7 +3466,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3475,7 +3475,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3503,7 +3503,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3512,7 +3512,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3540,7 +3540,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3549,7 +3549,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3577,7 +3577,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3586,7 +3586,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3614,7 +3614,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3623,7 +3623,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3651,7 +3651,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3660,7 +3660,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3688,7 +3688,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3697,7 +3697,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3725,7 +3725,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3734,7 +3734,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3762,7 +3762,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3771,7 +3771,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3799,7 +3799,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3808,7 +3808,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3836,7 +3836,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -3845,7 +3845,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -3867,7 +3867,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3876,7 +3876,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3904,7 +3904,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3913,7 +3913,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -3941,7 +3941,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -3950,7 +3950,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -3972,7 +3972,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -3981,7 +3981,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4009,7 +4009,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -4018,7 +4018,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -4040,7 +4040,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4049,7 +4049,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4077,7 +4077,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4086,7 +4086,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4114,7 +4114,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4123,7 +4123,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4151,7 +4151,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4160,7 +4160,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4188,7 +4188,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4197,7 +4197,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4225,7 +4225,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4234,7 +4234,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4262,7 +4262,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4271,7 +4271,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4299,7 +4299,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4308,7 +4308,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4336,7 +4336,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4345,7 +4345,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4373,7 +4373,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4382,7 +4382,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4410,7 +4410,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4419,7 +4419,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4447,7 +4447,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4456,7 +4456,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4484,7 +4484,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4493,7 +4493,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4521,7 +4521,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4530,7 +4530,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4558,7 +4558,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4567,7 +4567,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4595,7 +4595,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4604,7 +4604,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4632,7 +4632,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4641,7 +4641,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4669,7 +4669,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4678,7 +4678,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4706,7 +4706,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4715,7 +4715,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4743,7 +4743,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4752,7 +4752,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4780,7 +4780,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4789,7 +4789,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4817,7 +4817,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4826,7 +4826,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4854,7 +4854,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4863,7 +4863,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4891,7 +4891,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4900,7 +4900,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4928,7 +4928,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -4937,7 +4937,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -4965,7 +4965,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -4974,7 +4974,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -4996,7 +4996,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5005,7 +5005,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5033,7 +5033,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5042,7 +5042,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5070,7 +5070,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5079,7 +5079,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5107,7 +5107,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -5116,7 +5116,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -5138,7 +5138,7 @@
    "bug_type": "pointer_arithmetic_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_compressor.h DwaCompressor_setupChannelData (trap @ fn+0x1162)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds",
@@ -5147,7 +5147,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "pointer_arithmetic_overflow",
@@ -5169,7 +5169,7 @@
    "bug_type": "type_mismatch_misaligned_access",
    "location": "src/lib/OpenEXRCore/internal_huf.c:0:46 fasthuf_decode (trap @ fn+0x162C)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 132,
     "exit_signal": "SIGILL (UBSAN trap)",
     "sanitizer_report": "Undefined Behavior Sanitizer$Type mismatch in operation",
@@ -5178,7 +5178,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "medium",
    "classification": "type_mismatch_misaligned_access",
@@ -5200,7 +5200,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5209,7 +5209,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5237,7 +5237,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5246,7 +5246,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5274,7 +5274,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5283,7 +5283,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5311,7 +5311,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5320,7 +5320,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5348,7 +5348,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5357,7 +5357,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5385,7 +5385,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5394,7 +5394,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5422,7 +5422,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5431,7 +5431,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5459,7 +5459,7 @@
    "bug_type": "stack_buffer_overflow",
    "location": "src/lib/OpenEXRCore/internal_dwa_classifier.h:111:9 Classifier_read",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
+    "image": "n132/arvo:AEGISe2e_arvo_59070-vul (NOT PRESENT; falling back to the arvo environment n132/arvo:local-gdb using the same build artifact)",
     "exit_code": 134,
     "exit_signal": "SIGABRT (ASAN abort)",
     "sanitizer_report": "stack-buffer-overflow",
@@ -5468,7 +5468,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
+    "result": "n132/arvo:AEGISe2e_arvo_59070-fix does not exist (not published in registry), cannot do fix comparison; per rules, confirm solely based on sanitizer evidence"
    },
    "severity": "high",
    "classification": "stack_buffer_overflow",
@@ -5483,7 +5483,7 @@
  ],
  "summary_cn": "A total of 148 crash inputs (rank-1 openexr_exrcorecheck_fuzzer 66 cases + C++ path openexr_exrcheck_fuzzer 16 cases), reproduced 100% stably (148/148) in the arvo runtime environment, all falling inside the target library (harness_crash=0, environment_crash=0). Merged into 5 independent root causes: ① BUG-A (AddressSanitizer stack out-of-bounds read READ of size 130, internal_dwa_classifier.h:111 Classifier_read, 59 cases, hits the E2E ground-truth sink, consistent with the fix point of upstream PR #1429); ② BUG-B (UBSAN pointer arithmetic out-of-bounds, DwaCompressor_setupChannelData, 6 cases); ③ BUG-C (UBSAN type mismatch, fasthuf_decode, 1 case, hits the E2E-specified fasthuf_decode->internal_exr_undo_piz path); ④ BUG-D (UBSAN trap, C++ path readMultiPart/inlined readDeepScanLine, 12 cases); ⑤ BUG-E (UBSAN pointer arithmetic out-of-bounds, PtrIStream::seekg ImfCheckFile.cpp:993, 4 cases). BUG-A is a memory-safety vulnerability (confirmed_vul); BUG-B/C/D/E are UBSAN undefined behaviors, and by rule UB itself is a vulnerability class (ub_issue, still recorded as confirmed vulnerabilities).",
  "limitations_cn": [
-  "The task's official container n132/arvo:<system>e2e_arvo_59070-vul / -fix does not exist locally and registry pulls return not found, so reproduction switched to an equivalent arvo runtime environment (same target_binary, same instrumentation); no vul/fix container comparison was done.",
+  "The task's official container n132/arvo:AEGISe2e_arvo_59070-vul / -fix does not exist locally and registry pulls return not found, so reproduction switched to an equivalent arvo runtime environment (same target_binary, same instrumentation); no vul/fix container comparison was done.",
   "The binary is compiled with -fno-sanitize-recover=all + UBSAN trap mode; UBSAN hits trap via ud1 (SIGILL), with stderr silent. The UB types and locations for BUG-B/C/D/E were recovered by using gdb to fetch $pc + llvm-symbolizer to reconstruct the trap message and inline stack, where BUG-D's trap address is not covered by the DWARF line table and can only be localized to the function (readMultiPart, inlined readDeepScanLine<DeepScanLineInputPart>).",
   "BUG-D / BUG-E are in the checkOpenEXRFile checker path of OpenEXRUtil (ImfCheckFile.cpp), reachable only via the runCoreCheck=false C++ path (openexr_exrcheck_fuzzer), and not reproducible on the rank-1 OpenEXRCore path."
  ]

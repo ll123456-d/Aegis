@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # ============================================================================
-# <system> build script — jsmn (zserge/jsmn) single-header JSON parsing library
+# AEGIS build script — jsmn (zserge/jsmn) single-header JSON parsing library
 #
 # Backend: AFL++ (afl-clang-fast / afl-clang-fast++)
 # Instrumentation: AFL++ classic instrumentation (PCGUARD) + ASAN + UBSAN

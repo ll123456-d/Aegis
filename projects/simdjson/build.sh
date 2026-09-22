@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# oss-fuzz-build.sh — <system> Environment Adaptation Agent (libFuzzer backend)
+# oss-fuzz-build.sh — AEGIS Environment Adaptation Agent (libFuzzer backend)
 # Project: simdjson 4.6.1
 # Target: simdjson::dom::parser::parse_unpadded / parse_into_document_unpadded / parse_many
 # Backend: libFuzzer (built into clang 22) + ASAN + UBSAN

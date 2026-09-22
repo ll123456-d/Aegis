@@ -1,5 +1,5 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//<system>//refine//EN
-X-CALADDR;VALUE=CAL-ADDRESS:mailto:refine@<system>.invalid
+PRODID:-//AEGIS//refine//EN
+X-CALADDR;VALUE=CAL-ADDRESS:mailto:refine@AEGIS.invalid
 END:VCALENDAR

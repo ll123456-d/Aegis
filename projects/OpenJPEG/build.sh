@@ -2,7 +2,7 @@
 set -eu
 
 # ============================================================================
-# <system> OSS-Fuzz build script
+# AEGIS OSS-Fuzz build script
 # Project: OpenJPEG 2.5.2 (local source, unpatched)
 # Target : opj_read_header (CVE-2024-56827, PPM/PPT heap-buffer-overflow)
 # Engine : libFuzzer (clang -fsanitize=fuzzer) + ASAN + UBSAN

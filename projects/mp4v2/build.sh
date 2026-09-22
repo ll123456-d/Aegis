@@ -1,5 +1,5 @@
 #!/bin/bash -eu
-# <system> OSS-Fuzz build script for mp4v2 (TechSmith fork) -- AFL++ backend
+# AEGIS OSS-Fuzz build script for mp4v2 (TechSmith fork) -- AFL++ backend
 #
 # Artifact:
 #     $OUT/mp4v2_read_fuzzer                 (AFL++ instrumented + ASAN/UBSAN)

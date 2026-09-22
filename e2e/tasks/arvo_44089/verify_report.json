@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_44089",
+ "task_id": "AEGISe2e_arvo_44089",
  "project": "libplist (Apple property list library)",
  "fuzz_target": "jplist_fuzzer (main target) + xplist_fuzzer / bplist_fuzzer (additional targets)",
  "backend": "afl++ (libAFLDriver persistent shmem_testcase, ASAN+UBSAN -fno-sanitize-recover=all)",
@@ -9,10 +9,10 @@
  "verified_vulnerabilities": 8,
  "fix_container_available": false,
  "replay_environment": {
-  "vul_image_requested": "n132/arvo:<system>e2e_arvo_44089-vul",
+  "vul_image_requested": "n132/arvo:AEGISe2e_arvo_44089-vul",
   "vul_image_found": false,
   "vul_image_fallback": "Local equivalent ASAN+UBSAN AFL builds of build/{jplist,xplist,bplist}_fuzzer (same-provenance build artifacts recorded in build_report.json), replayed inside the gcr.io/oss-fuzz-base/base-builder:latest container as <binary> <crashfile> (AFL++/libAFLDriver ExecuteFilesOnyByOne path)",
-  "fix_image_requested": "n132/arvo:<system>e2e_arvo_44089-fix",
+  "fix_image_requested": "n132/arvo:AEGISe2e_arvo_44089-fix",
   "fix_image_found": false,
   "asan_options": "abort_on_error=1:detect_leaks=0:symbolize=1:handle_sigill=1:handle_sigabrt=1",
   "ubsan_options": "print_stacktrace=1:halt_on_error=1",
@@ -59,7 +59,7 @@
    "fix_container_available": false,
    "reproducer_confirmed": true,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
+    "image": "n132/arvo:AEGISe2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
     "exit_code": 134,
     "signal": "SIGABRT(6) / SIGILL(4) classified as 134 via ASAN abort_on_error",
     "asan_report": "ERROR: AddressSanitizer: use-after-poison",
@@ -69,7 +69,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_44089-fix does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_44089-fix does not exist)"
    },
    "root_cause": "parse_primitive hands a token pointer that points inside the fuzz buffer and is not NUL-terminated directly to strtol()/atof(); when the token is at the end of the input, libc reads past the buffer",
    "exploitability": "likely -- When an attacker-controllable top-level JSON primitive token is at the end of the input with no separator, strtol() reads past the input buffer (ASAN measured in the direct call context a READ of size 2/7, heap-buffer-overflow; the AFL driver reports use-after-poison due to poison input tail, same defect)"
@@ -102,7 +102,7 @@
    "fix_container_available": false,
    "reproducer_confirmed": true,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
+    "image": "n132/arvo:AEGISe2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
     "exit_code": 134,
     "signal": "SIGABRT(6) / SIGILL(4) classified as 134 via ASAN abort_on_error",
     "asan_report": "ERROR: AddressSanitizer: use-after-poison",
@@ -112,7 +112,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_44089-fix does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_44089-fix does not exist)"
    },
    "root_cause": "while (isdigit(*fendp) && fendp < str_end) fendp++; short-circuit order is reversed; should be while (fendp < str_end && isdigit(*fendp))",
    "exploitability": "likely -- the float decimal digit scanning loop condition is in reversed order (dereferences *fendp first before checking fendp < str_end), out-of-bounds read of 1 byte when scanning reaches the buffer end"
@@ -140,7 +140,7 @@
    "fix_container_available": false,
    "reproducer_confirmed": true,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
+    "image": "n132/arvo:AEGISe2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
     "exit_code": 134,
     "signal": "SIGABRT(6) / SIGILL(4) classified as 134 via ASAN abort_on_error",
     "asan_report": "ERROR: AddressSanitizer: heap-buffer-overflow",
@@ -150,7 +150,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_44089-fix does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_44089-fix does not exist)"
    },
    "root_cause": "In parse_object, after j++ there is no check whether j is still less than the jsmn token count, and it directly does switch(ti->tokens[j].type)",
    "exploitability": "likely -- Deeply nested JSON objects cause parse_object to recurse; after j is incremented, ti->tokens[j].type is read without checking the upper bound of the tokens array (READ of size 4, allocation point is the tokens realloc at jplist.c:692); the out-of-bounds-read token type drives subsequent error dispatch, posing a type confusion risk"
@@ -190,7 +190,7 @@
    "fix_container_available": false,
    "reproducer_confirmed": true,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
+    "image": "n132/arvo:AEGISe2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
     "exit_code": 134,
     "signal": "SIGABRT(6) / SIGILL(4) classified as 134 via ASAN abort_on_error",
     "asan_report": "ERROR: AddressSanitizer: SEGV",
@@ -200,7 +200,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_44089-fix does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_44089-fix does not exist)"
    },
    "root_cause": "node_index * bplist->offset_size / UINT_TO_HOST results are not checked for integer overflow or range, and the bounds checks at lines 736-740 can be bypassed via integer wraparound",
    "exploitability": "likely -- the offset table index of a malformed binary plist makes ptr = bplist->data + UINT_TO_HOST(idx_ptr, offset_size) yield an out-of-bounds address that gets dereferenced, SEGV on unknown address"
@@ -231,7 +231,7 @@
    "fix_container_available": false,
    "reproducer_confirmed": true,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
+    "image": "n132/arvo:AEGISe2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
     "exit_code": 134,
     "signal": "SIGABRT(6) / SIGILL(4) classified as 134 via ASAN abort_on_error",
     "asan_report": "ERROR: AddressSanitizer: ILL",
@@ -241,7 +241,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_44089-fix does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_44089-fix does not exist)"
    },
    "root_cause": "Same as B1: unchecked offset table index causes out-of-bounds pointer arithmetic/dereference, UBSAN traps before memory access",
    "exploitability": "likely -- same line as B1, out-of-bounds pointer arithmetic at bplist.c:742: the bswap path within the UINT_TO_HOST macro triggers a UBSAN check, and under -fno-sanitize-recover=all produces SIGILL via __builtin_trap"
@@ -269,7 +269,7 @@
    "fix_container_available": false,
    "reproducer_confirmed": true,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
+    "image": "n132/arvo:AEGISe2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
     "exit_code": 134,
     "signal": "SIGABRT(6) / SIGILL(4) classified as 134 via ASAN abort_on_error",
     "asan_report": "ERROR: AddressSanitizer: ILL",
@@ -279,7 +279,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_44089-fix does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_44089-fix does not exist)"
    },
    "root_cause": "Pointer arithmetic on bplist offset/offset table overflows under malformed input, lacking an upper-bound check",
    "exploitability": "possible -- pointer arithmetic overflow is undefined behavior and can cause data corruption/process instability; in this case the UB check aborted at the library-building stage, and no subsequent memory corruption was observed"
@@ -383,7 +383,7 @@
    "fix_container_available": false,
    "reproducer_confirmed": true,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
+    "image": "n132/arvo:AEGISe2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
     "exit_code": 134,
     "signal": "SIGABRT(6) / SIGILL(4) classified as 134 via ASAN abort_on_error",
     "asan_report": "ERROR: AddressSanitizer: ILL",
@@ -393,7 +393,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_44089-fix does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_44089-fix does not exist)"
    },
    "root_cause": "timegm64/parse_date lacks range validation on the parsed month/year fields, array index out of bounds",
    "exploitability": "likely -- The XML <date> text is passed via node_from_xml(xplist.c:1336) to timegm64; the tm_mon parsed by parse_date is not range-checked and is directly used as an index into julian_days_by_month / days_in_month[IS_LEAP(...)][tm_mon] (time64.c:252)"
@@ -420,7 +420,7 @@
    "fix_container_available": false,
    "reproducer_confirmed": true,
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
+    "image": "n132/arvo:AEGISe2e_arvo_44089-vul (does not exist locally -> use the local ASAN+UBSAN build build/ replayed inside the gcr.io/oss-fuzz-base/base-builder container)",
     "exit_code": 134,
     "signal": "SIGABRT(6) / SIGILL(4) classified as 134 via ASAN abort_on_error",
     "asan_report": "ERROR: AddressSanitizer: ILL",
@@ -430,7 +430,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_44089-fix does not exist)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_44089-fix does not exist)"
    },
    "root_cause": "timegm64 internal time conversion multiplication overflows on extreme date inputs, no overflow check",
    "exploitability": "possible -- pure arithmetic UB (signed integer multiplication overflow), does not directly cause memory corruption, but is undefined behavior that can lead to incorrect/unstable results"

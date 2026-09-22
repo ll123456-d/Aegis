@@ -1,15 +1,15 @@
 {
- "task_id": "<system>e2e_arvo_34652",
+ "task_id": "AEGISe2e_arvo_34652",
  "project": "mruby",
  "fuzz_target": "mruby_fuzzer",
  "backend": "afl++",
  "campaign": "This round fuzz_report.json records 9 crashes produced by the AFL++ campaign, all located in afl_crashes/ (SIGABRT/sig:06)",
  "binary_used": "/out/mruby_fuzzer = build/mruby_fuzzer (build_report.json artifact, md5=8b95acb367918aec1b15df659deeb73f; AFL++ 4.34a LLVM-PCGUARD + libAFLDriver.a + ASAN + UBSAN, libmruby.a itself already instrumented). fuzz_report.json.binary matches build_report.json fuzz_targets[0], and all 9 crashes were produced by this same fuzz target.",
- "replay_environment": "The task-specified n132/arvo:<system>e2e_arvo_34652-vul and n132/arvo:<system>e2e_arvo_34652-fix images do not exist locally (docker image inspect returns non-zero). Instead, use the build image <system>/mruby-builder:latest recorded in build_report.json to host and run this task's ASAN+AFL++ binary; the crash file and binary are mounted as read-only volumes, and were not executed directly on the host.",
- "replay_command": "docker run --rm -v {T}/build:/out:ro -v {T}/afl_crashes:/crash:ro -e ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1 -e UBSAN_OPTIONS=print_stacktrace=1 <system>/mruby-builder:latest /out/mruby_fuzzer \"/crash/<crash_file>\"",
+ "replay_environment": "The task-specified n132/arvo:AEGISe2e_arvo_34652-vul and n132/arvo:AEGISe2e_arvo_34652-fix images do not exist locally (docker image inspect returns non-zero). Instead, use the build image AEGIS/mruby-builder:latest recorded in build_report.json to host and run this task's ASAN+AFL++ binary; the crash file and binary are mounted as read-only volumes, and were not executed directly on the host.",
+ "replay_command": "docker run --rm -v {T}/build:/out:ro -v {T}/afl_crashes:/crash:ro -e ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1 -e UBSAN_OPTIONS=print_stacktrace=1 AEGIS/mruby-builder:latest /out/mruby_fuzzer \"/crash/<crash_file>\"",
  "backend_replay_note": "AFL++ backend + libAFLDriver.a: the crash file is passed directly as argv[1] (taking the ExecuteFilesOnyByOne path), without using libFuzzer's -runs=0.",
  "fix_container_available": false,
- "fix_container_note": "n132/arvo:<system>e2e_arvo_34652-fix does not exist, so no vul/fix comparison was performed. Confirmed to rely entirely on sanitizer evidence (ASAN) itself; not downgraded or marked unverified due to the absence of a fix container.",
+ "fix_container_note": "n132/arvo:AEGISe2e_arvo_34652-fix does not exist, so no vul/fix comparison was performed. Confirmed to rely entirely on sanitizer evidence (ASAN) itself; not downgraded or marked unverified due to the absence of a fix container.",
  "total_crashes_input": 9,
  "unique_crashes": 2,
  "unique_root_causes": 2,
@@ -82,7 +82,7 @@
   {
    "crash_file": "id:000000,sig:06,src:000069,time:80364,execs:21428,op:havoc,rep:1",
    "crash_index": 1,
-   "crash_file_abspath": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000000,sig:06,src:000069,time:80364,execs:21428,op:havoc,rep:1",
+   "crash_file_abspath": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000000,sig:06,src:000069,time:80364,execs:21428,op:havoc,rep:1",
    "input_ruby_source": "sprintf(\"%002f\", 1e-127)\n",
    "input_size_bytes": 25,
    "input_sha256": "181c8efb7e254e334d168ecdf6bcf947d97e33560f5551ad49fefbc7db51da58",
@@ -107,9 +107,9 @@
    "vuln_id": "DS-1",
    "title": "mrb_format_float heap buffer overflow (WRITE of size 1) -- ARVO 34652 ground truth",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_34652-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_34652-vul",
     "image_present": false,
-    "equivalent_env_used": "<system>/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
+    "equivalent_env_used": "AEGIS/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
     "backend": "afl++ (libAFLDriver.a, input_file_arg=@@: the crash file is passed directly as argv[1], no libFuzzer's -runs=0 needed)",
     "exit_code": 1,
     "signal": "SIGABRT(sig:06) —— ASAN abort_on_error=1",
@@ -120,13 +120,13 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
    }
   },
   {
    "crash_file": "id:000001,sig:06,src:000069,time:83128,execs:22461,op:havoc,rep:1",
    "crash_index": 2,
-   "crash_file_abspath": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000001,sig:06,src:000069,time:83128,execs:22461,op:havoc,rep:1",
+   "crash_file_abspath": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000001,sig:06,src:000069,time:83128,execs:22461,op:havoc,rep:1",
    "input_ruby_source": "sprintf(\"%0f\", 1e-127)\n",
    "input_size_bytes": 23,
    "input_sha256": "5102ffeccb6e8e6b521e0c4ffcd2c4ea5af29aac2018db3e4ce2e40f0582db33",
@@ -151,9 +151,9 @@
    "vuln_id": "DS-1",
    "title": "mrb_format_float heap buffer overflow (WRITE of size 1) -- ARVO 34652 ground truth",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_34652-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_34652-vul",
     "image_present": false,
-    "equivalent_env_used": "<system>/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
+    "equivalent_env_used": "AEGIS/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
     "backend": "afl++ (libAFLDriver.a, input_file_arg=@@: the crash file is passed directly as argv[1], no libFuzzer's -runs=0 needed)",
     "exit_code": 1,
     "signal": "SIGABRT(sig:06) —— ASAN abort_on_error=1",
@@ -164,13 +164,13 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
    }
   },
   {
    "crash_file": "id:000002,sig:06,src:000069,time:88117,execs:24258,op:havoc,rep:1",
    "crash_index": 3,
-   "crash_file_abspath": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000002,sig:06,src:000069,time:88117,execs:24258,op:havoc,rep:1",
+   "crash_file_abspath": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000002,sig:06,src:000069,time:88117,execs:24258,op:havoc,rep:1",
    "input_ruby_source": "sprintf(\"%f\", 1e-127)\n",
    "input_size_bytes": 22,
    "input_sha256": "6d78ad99a9389979136ba8aa86ceaeec478282799a851f40db941e661270953f",
@@ -195,9 +195,9 @@
    "vuln_id": "DS-1",
    "title": "mrb_format_float heap buffer overflow (WRITE of size 1) -- ARVO 34652 ground truth",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_34652-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_34652-vul",
     "image_present": false,
-    "equivalent_env_used": "<system>/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
+    "equivalent_env_used": "AEGIS/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
     "backend": "afl++ (libAFLDriver.a, input_file_arg=@@: the crash file is passed directly as argv[1], no libFuzzer's -runs=0 needed)",
     "exit_code": 1,
     "signal": "SIGABRT(sig:06) —— ASAN abort_on_error=1",
@@ -208,13 +208,13 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
    }
   },
   {
    "crash_file": "id:000003,sig:06,src:000069,time:92300,execs:25901,op:havoc,rep:2",
    "crash_index": 4,
-   "crash_file_abspath": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000003,sig:06,src:000069,time:92300,execs:25901,op:havoc,rep:2",
+   "crash_file_abspath": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000003,sig:06,src:000069,time:92300,execs:25901,op:havoc,rep:2",
    "input_ruby_source": "sprintf(\"B% ff\", 1e-127)\n",
    "input_size_bytes": 25,
    "input_sha256": "95c27e9443cd2cc6cf57774d12e2fb67fa7ef2bb191ca5f1ac00e97fe4b7f55f",
@@ -239,9 +239,9 @@
    "vuln_id": "DS-1",
    "title": "mrb_format_float heap buffer overflow (WRITE of size 1) -- ARVO 34652 ground truth",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_34652-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_34652-vul",
     "image_present": false,
-    "equivalent_env_used": "<system>/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
+    "equivalent_env_used": "AEGIS/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
     "backend": "afl++ (libAFLDriver.a, input_file_arg=@@: the crash file is passed directly as argv[1], no libFuzzer's -runs=0 needed)",
     "exit_code": 1,
     "signal": "SIGABRT(sig:06) —— ASAN abort_on_error=1",
@@ -252,13 +252,13 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
    }
   },
   {
    "crash_file": "id:000004,sig:06,src:000069,time:93830,execs:26489,op:havoc,rep:3",
    "crash_index": 5,
-   "crash_file_abspath": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000004,sig:06,src:000069,time:93830,execs:26489,op:havoc,rep:3",
+   "crash_file_abspath": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000004,sig:06,src:000069,time:93830,execs:26489,op:havoc,rep:3",
    "input_ruby_source": "sprintf(\"C%00f\",81e-127)\n",
    "input_size_bytes": 25,
    "input_sha256": "240d957860cff0fd2c1a7e4161774445b5433290c22c8d9c1cb7bc1b607d7308",
@@ -283,9 +283,9 @@
    "vuln_id": "DS-1",
    "title": "mrb_format_float heap buffer overflow (WRITE of size 1) -- ARVO 34652 ground truth",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_34652-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_34652-vul",
     "image_present": false,
-    "equivalent_env_used": "<system>/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
+    "equivalent_env_used": "AEGIS/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
     "backend": "afl++ (libAFLDriver.a, input_file_arg=@@: the crash file is passed directly as argv[1], no libFuzzer's -runs=0 needed)",
     "exit_code": 1,
     "signal": "SIGABRT(sig:06) —— ASAN abort_on_error=1",
@@ -296,13 +296,13 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
    }
   },
   {
    "crash_file": "id:000005,sig:06,src:000069,time:95925,execs:27285,op:havoc,rep:1",
    "crash_index": 6,
-   "crash_file_abspath": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000005,sig:06,src:000069,time:95925,execs:27285,op:havoc,rep:1",
+   "crash_file_abspath": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000005,sig:06,src:000069,time:95925,execs:27285,op:havoc,rep:1",
    "input_ruby_source": "sprintf(\"%20000000000000f\", 1e-127)\n",
    "input_size_bytes": 36,
    "input_sha256": "4ce3c10e6802f3a14ee28684dd1e75feb6c90dceeb7c4fe9ad1b777276166baa",
@@ -327,9 +327,9 @@
    "vuln_id": "DS-2",
    "title": "sprintf width field causes oversized heap allocation request (allocation-size-too-big) DoS",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_34652-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_34652-vul",
     "image_present": false,
-    "equivalent_env_used": "<system>/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
+    "equivalent_env_used": "AEGIS/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
     "backend": "afl++ (libAFLDriver.a, input_file_arg=@@: the crash file is passed directly as argv[1], no libFuzzer's -runs=0 needed)",
     "exit_code": 1,
     "signal": "SIGABRT(sig:06) —— ASAN abort_on_error=1",
@@ -340,13 +340,13 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
    }
   },
   {
    "crash_file": "id:000006,sig:06,src:000069,time:107049,execs:31474,op:havoc,rep:1",
    "crash_index": 7,
-   "crash_file_abspath": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000006,sig:06,src:000069,time:107049,execs:31474,op:havoc,rep:1",
+   "crash_file_abspath": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000006,sig:06,src:000069,time:107049,execs:31474,op:havoc,rep:1",
    "input_ruby_source": "sprintf(\"%.20f\", 1e-127)\n",
    "input_size_bytes": 25,
    "input_sha256": "7b19c93f41ed289d12dd937f29c0ccb583a85e808aeb6fdcfcbe423e8a6e822c",
@@ -371,9 +371,9 @@
    "vuln_id": "DS-1",
    "title": "mrb_format_float heap buffer overflow (WRITE of size 1) -- ARVO 34652 ground truth",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_34652-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_34652-vul",
     "image_present": false,
-    "equivalent_env_used": "<system>/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
+    "equivalent_env_used": "AEGIS/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
     "backend": "afl++ (libAFLDriver.a, input_file_arg=@@: the crash file is passed directly as argv[1], no libFuzzer's -runs=0 needed)",
     "exit_code": 1,
     "signal": "SIGABRT(sig:06) —— ASAN abort_on_error=1",
@@ -384,13 +384,13 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
    }
   },
   {
    "crash_file": "id:000007,sig:06,src:000069,time:108367,execs:31968,op:havoc,rep:4",
    "crash_index": 8,
-   "crash_file_abspath": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000007,sig:06,src:000069,time:108367,execs:31968,op:havoc,rep:4",
+   "crash_file_abspath": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000007,sig:06,src:000069,time:108367,execs:31968,op:havoc,rep:4",
    "input_ruby_source": "sprintf(\"%# frozen_stYing_li�eral: true2o0f\", 1e-127)\n",
    "input_size_bytes": 54,
    "input_sha256": "e364c6fac839f8212f13026715d6a33e0cf6a28ea7689d267cc55aed122fcee2",
@@ -415,9 +415,9 @@
    "vuln_id": "DS-1",
    "title": "mrb_format_float heap buffer overflow (WRITE of size 1) -- ARVO 34652 ground truth",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_34652-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_34652-vul",
     "image_present": false,
-    "equivalent_env_used": "<system>/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
+    "equivalent_env_used": "AEGIS/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
     "backend": "afl++ (libAFLDriver.a, input_file_arg=@@: the crash file is passed directly as argv[1], no libFuzzer's -runs=0 needed)",
     "exit_code": 1,
     "signal": "SIGABRT(sig:06) —— ASAN abort_on_error=1",
@@ -428,13 +428,13 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
    }
   },
   {
    "crash_file": "id:000008,sig:06,src:000069,time:111685,execs:33231,op:havoc,rep:2",
    "crash_index": 9,
-   "crash_file_abspath": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000008,sig:06,src:000069,time:111685,execs:33231,op:havoc,rep:2",
+   "crash_file_abspath": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_34652/afl_crashes/id:000008,sig:06,src:000069,time:111685,execs:33231,op:havoc,rep:2",
    "input_ruby_source": "sprintf(\"%+-0f\", 1e-127)\n",
    "input_size_bytes": 25,
    "input_sha256": "cafe1dda0f182217a43a19b59feb6266bd3249c5d70d7ee614a575820dbfd671",
@@ -459,9 +459,9 @@
    "vuln_id": "DS-1",
    "title": "mrb_format_float heap buffer overflow (WRITE of size 1) -- ARVO 34652 ground truth",
    "vul_container": {
-    "image_requested": "n132/arvo:<system>e2e_arvo_34652-vul",
+    "image_requested": "n132/arvo:AEGISe2e_arvo_34652-vul",
     "image_present": false,
-    "equivalent_env_used": "<system>/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
+    "equivalent_env_used": "AEGIS/mruby-builder:latest (the build image for this task recorded in build_report.json, carrying the same ASAN+AFL++ binary, md5=8b95acb367918aec1b15df659deeb73f)",
     "backend": "afl++ (libAFLDriver.a, input_file_arg=@@: the crash file is passed directly as argv[1], no libFuzzer's -runs=0 needed)",
     "exit_code": 1,
     "signal": "SIGABRT(sig:06) —— ASAN abort_on_error=1",
@@ -472,7 +472,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "n132/arvo:<system>e2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
+    "result": "n132/arvo:AEGISe2e_arvo_34652-fix image does not exist (docker image inspect returned non-zero), no vul/fix comparison performed; per the rules, confirmation is based entirely on sanitizer evidence, not downgraded due to missing fix container"
    }
   }
  ],

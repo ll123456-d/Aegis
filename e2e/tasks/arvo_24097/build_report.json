@@ -2,7 +2,7 @@
  "build_success": false,
  "backend": "afl++",
  "build_script": "",
- "build_script_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_24097/oss-fuzz-build.sh",
+ "build_script_path": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_24097/oss-fuzz-build.sh",
  "fuzz_targets": [],
  "fixes_applied": [],
  "note": "Build in progress, this file is an initial placeholder, will be updated later."

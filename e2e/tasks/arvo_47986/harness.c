@@ -1,5 +1,5 @@
 /*
- * AEGIS fuzz harness -- task vigile2e_arvo_47986 (libical 3.0.95, ARVO-47986)
+ * AEGIS fuzz harness -- task aegise2e_arvo_47986 (libical 3.0.95, ARVO-47986)
  *
  * E2E authoritative target: fuzz target 'libical_fuzzer' (rank-1)
  * Target function   : icalparser_parse_string(const char *str)   (libical/src/libical/icalparser.c:1336)

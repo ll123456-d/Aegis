@@ -1,5 +1,5 @@
 /*
- * <system> fuzz harness for cJSON 1.7.19
+ * AEGIS fuzz harness for cJSON 1.7.19
  *
  * Targets (from target_functions.json):
  *   rank 1: cJSON_ParseWithLengthOpts   -- core JSON parser, direct buffer

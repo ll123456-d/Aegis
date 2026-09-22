@@ -1,4 +1,4 @@
-/* <system> fuzz harness -- libmdbx (v0.14.3-54-gb29502a1)
+/* AEGIS fuzz harness -- libmdbx (v0.14.3-54-gb29502a1)
  *
  * coverage targets (rank 1 and rank 2 of target_functions.json, both sharing the same harness):
  *   rank 1: int mdbx_env_chk(MDBX_env *env, const MDBX_chk_callbacks_t *cb,

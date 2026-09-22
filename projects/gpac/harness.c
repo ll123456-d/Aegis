@@ -1,5 +1,5 @@
 /*
- * <system>-generated GPAC BIFS/LASeR scene decoding fuzz harness
+ * AEGIS-generated GPAC BIFS/LASeR scene decoding fuzz harness
  *
  * Target function (selected by Target Discovery Agent from target_functions.json):
  *   rank 1: GF_Err gf_bifs_decode_au(GF_BifsDecoder *codec, u16 ESID,

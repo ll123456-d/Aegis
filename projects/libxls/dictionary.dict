@@ -1,5 +1,5 @@
 # ============================================================================
-# <system> AFL++ dictionary — libxls 1.6.3 (git 9adebc9)
+# AEGIS AFL++ dictionary — libxls 1.6.3 (git 9adebc9)
 # Goal: libxls_fuzzer (harness: xls_open_buffer -> xls_summaryInfo ->
 #       xls_getCSS -> xls_parseWorkSheet)
 # Source: Phase 1 deep code analysis (src/ole.c, src/xls.c, src/xlstool.c,

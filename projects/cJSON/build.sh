@@ -1,12 +1,12 @@
 #!/bin/bash -eu
 # ============================================================================
-# OSS-Fuzz build script for cJSON 1.7.19 (<system> Environment Adaptation Agent)
+# OSS-Fuzz build script for cJSON 1.7.19 (AEGIS Environment Adaptation Agent)
 #
 # Compile strategy:
 #   - Directly compile cJSON.c + cJSON_Utils.c into object files, and pack them into a static library with ar
 #     (Avoid cmake overhead; cJSON_Utils defaults to OFF in CMake and must be explicitly compiled)
 #   - Generate two fuzz targets:
-#       * cjson_fuzzer         -> <system> harness (covers rank1-5:
+#       * cjson_fuzzer         -> AEGIS harness (covers rank1-5:
 #                                 ParseWithLengthOpts / Minify / GetPointer /
 #                                 ApplyPatches / MergePatch)
 #       * cjson_read_fuzzer    -> official OSS-Fuzz target (retained, bundled with official corpus)
@@ -89,9 +89,9 @@ $CC $CFLAGS -I"$SRC_CJSON" -c "$SRC_CJSON/cJSON_Utils.c" -o "$WORK/cJSON_Utils.o
 ar rcs "$WORK/libcjson_fuzz.a" "$WORK/cJSON.o" "$WORK/cJSON_Utils.o"
 echo "[*] static lib built: $WORK/libcjson_fuzz.a"
 
-# --- 2. Compile <system> harness -> cjson_fuzzer -------------------------------
+# --- 2. Compile AEGIS harness -> cjson_fuzzer -------------------------------
 # note: harness.c is a pure C file, compile with $CC; link with $CXX (libFuzzingEngine.a is a C++ library)
-echo "[*] building cjson_fuzzer (<system> harness, rank1-5) ..."
+echo "[*] building cjson_fuzzer (AEGIS harness, rank1-5) ..."
 $CC $CFLAGS -I"$SRC_CJSON" -c "$SRC_TASK/harness.c" -o "$WORK/harness.o"
 $CXX $CXXFLAGS "$WORK/harness.o" "$WORK/libcjson_fuzz.a" \
     -o "$OUT/cjson_fuzzer" \

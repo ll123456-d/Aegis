@@ -1,6 +1,6 @@
 /*
  * AEGIS -- Harness Generation Agent
- * Task: vigile2e_arvo_16445            Project: zstd v1.4.3
+ * Task: aegise2e_arvo_16445            Project: zstd v1.4.3
  * Target: simple_decompress            Entry: LLVMFuzzerTestOneInput
  *
  * This harness is a faithful, self-contained reproduction of the authoritative

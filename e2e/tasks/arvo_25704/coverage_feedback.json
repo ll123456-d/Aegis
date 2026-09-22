@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_25704",
+ "task_id": "AEGISe2e_arvo_25704",
  "target": "decompress_fuzzer",
  "backend": "afl++",
  "feedback_iteration": 2,

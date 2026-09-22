@@ -1,4 +1,4 @@
-# AFL++ / libFuzzer dictionary — vigile2e_arvo_42227 (lcms2 CGATS/IT8 parser)
+# AFL++ / libFuzzer dictionary — aegise2e_arvo_42227 (lcms2 CGATS/IT8 parser)
 # Target: cmsIT8LoadFromMem -> IsMyBlock -> ParseIT8 -> InSymbol/InStringSymbol/StringAppend
 # All tokens are taken from the Phase 1 source reading:
 #   - src/cmscgats.c:212  TabKeys[]          parsing keyword table

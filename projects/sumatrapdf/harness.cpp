@@ -1,4 +1,4 @@
-/* <system> fuzz harness for SumatraPDF EngineMupdf
+/* AEGIS fuzz harness for SumatraPDF EngineMupdf
    Task: ffe088819ef243cf
    Target: EngineBase* CreateEngineMupdfFromData(Str data, Str nameHint, PasswordUI* pwdUI)
    File: src/EngineMupdf.cpp:6775

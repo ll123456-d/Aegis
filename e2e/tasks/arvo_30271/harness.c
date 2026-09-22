@@ -1,6 +1,6 @@
 /*
  * AEGIS Harness Generation Agent
- * Task: vigile2e_arvo_30271  /  fuzz target: fuzz_sudoers
+ * Task: aegise2e_arvo_30271  /  fuzz target: fuzz_sudoers
  *
  * This harness directly reuses the official fuzz target bundled with the source:
  *     plugins/sudoers/regress/fuzz/fuzz_sudoers.c

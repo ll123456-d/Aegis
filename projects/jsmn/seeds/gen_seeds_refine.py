@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-<system> jsmn seed refinement generator (feedback_refinement round)
+AEGIS jsmn seed refinement generator (feedback_refinement round)
 task: 3a8df7f8f2874697 -- coverage plateau (246/451 edges, 54.55%)
 
 based on refinement_suggestions from coverage_feedback.json and fuzz_report.json,

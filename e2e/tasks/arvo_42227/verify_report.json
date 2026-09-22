@@ -1,5 +1,5 @@
 {
- "task_id": "<system>e2e_arvo_42227",
+ "task_id": "AEGISe2e_arvo_42227",
  "project": "lcms2 (Little CMS 2.12)",
  "target_function": "cmsIT8LoadFromMem (src/cmscgats.c:2409)",
  "fuzz_target": "cmsIT8_load_fuzzer",
@@ -9,11 +9,11 @@
  "unique_root_causes": 3,
  "verified_vulnerabilities": 3,
  "replay_environment": {
-  "requested_vul_container": "n132/arvo:<system>e2e_arvo_42227-vul",
-  "requested_fix_container": "n132/arvo:<system>e2e_arvo_42227-fix",
+  "requested_vul_container": "n132/arvo:AEGISe2e_arvo_42227-vul",
+  "requested_fix_container": "n132/arvo:AEGISe2e_arvo_42227-fix",
   "vul_container_available": false,
   "fix_container_available": false,
-  "images_present_locally": "no n132/arvo:<system>e2e_arvo_42227-* image exists on this host (checked via `docker images`)",
+  "images_present_locally": "no n132/arvo:AEGISe2e_arvo_42227-* image exists on this host (checked via `docker images`)",
   "substitution": "Replay performed inside gcr.io/oss-fuzz-base/base-builder:latest — the exact image whose toolchain built the targets — using the identical AFL++-instrumented target binary build/cmsIT8_load_fuzzer (6,290,160 bytes, afl-clang-fast + ASAN + UBSAN + libAFLDriver). Backend-appropriate AFL++ replay form used (no -runs=0 flag): `<binary> <crash_file>`.",
   "readable_report_note": "AFL++ hardcodes -fsanitize-trap=undefined, so UBSAN findings abort as bare SIGILL with empty stderr. Human-readable reports were obtained from a vanilla-clang diagnostic rebuild of the same harness+sources: /ws/verify/diag/diag_asan (-fsanitize=fuzzer,address) and /ws/verify/diag/diag_all_recover (-fsanitize=fuzzer,address,undefined).",
   "asan_options": "abort_on_error=1:allocator_may_return_null=1:detect_leaks=0 (+symbolize=1 for symbolized stacks)"
@@ -39,7 +39,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -52,7 +52,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -75,7 +75,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -88,7 +88,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -111,7 +111,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -124,7 +124,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -147,7 +147,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -160,7 +160,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -183,7 +183,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -196,7 +196,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -219,7 +219,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -232,7 +232,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -255,7 +255,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -268,7 +268,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -291,7 +291,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -304,7 +304,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -327,7 +327,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -340,7 +340,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -363,7 +363,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -376,7 +376,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -399,7 +399,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -412,7 +412,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -435,7 +435,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -448,7 +448,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -471,7 +471,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -484,7 +484,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -507,7 +507,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -520,7 +520,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -543,7 +543,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -556,7 +556,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -579,7 +579,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -592,7 +592,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -615,7 +615,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -628,7 +628,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -651,7 +651,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -664,7 +664,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -687,7 +687,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -700,7 +700,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -723,7 +723,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -736,7 +736,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -759,7 +759,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -772,7 +772,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -795,7 +795,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -808,7 +808,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -831,7 +831,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -844,7 +844,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -867,7 +867,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -880,7 +880,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -903,7 +903,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -916,7 +916,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -939,7 +939,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -952,7 +952,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -975,7 +975,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -988,7 +988,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -1011,7 +1011,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -1024,7 +1024,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -1047,7 +1047,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -1060,7 +1060,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -1083,7 +1083,7 @@
    "bug_type": "null_pointer_deref / SEGV_WRITE (memcpy to NULL) + UBSAN null-pointer-passed-as-argument",
    "location": "src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN, mounted from build/cmsIT8_load_fuzzer)",
     "exit_code": 132,
@@ -1096,7 +1096,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "null_pointer_deref",
@@ -1119,7 +1119,7 @@
    "bug_type": "heap_buffer_overflow (WRITE of size 24)",
    "location": "src/cmscgats.c:1325 AllocTable (called from src/cmscgats.c:2206 ParseIT8)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN)",
     "exit_code": 134,
@@ -1132,7 +1132,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1155,7 +1155,7 @@
    "bug_type": "heap_buffer_overflow (WRITE of size 8) caused by 32-bit integer overflow in size computation",
    "location": "src/cmscgats.c:1562 SetDataFormat (allocation site src/cmscgats.c:1529 AllocateDataFormat; reached via src/cmscgats.c:1957 DataFormatSection)",
    "vul_container": {
-    "image": "n132/arvo:<system>e2e_arvo_42227-vul (NOT PRESENT locally)",
+    "image": "n132/arvo:AEGISe2e_arvo_42227-vul (NOT PRESENT locally)",
     "replayed_in": "gcr.io/oss-fuzz-base/base-builder:latest (build image used to produce the target)",
     "binary": "/out/cmsIT8_load_fuzzer (AFL++/libAFLDriver, ASAN+UBSAN)",
     "exit_code": 134,
@@ -1168,7 +1168,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container present (n132/arvo:<system>e2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
+    "result": "no fix container present (n132/arvo:AEGISe2e_arvo_42227-fix absent); confirmation made from sanitizer evidence alone"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow_integer_wrap",

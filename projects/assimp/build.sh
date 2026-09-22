@@ -1,7 +1,7 @@
 #!/bin/bash
 ###############################################################################
 # oss-fuzz-build.sh — assimp 5.0.1
-# E2E benchmark task: <system>e2e_arvo_24465  (oss-fuzz issue 24465)
+# E2E benchmark task: AEGISe2e_arvo_24465  (oss-fuzz issue 24465)
 #
 # Backend: AFL++ (AFL++ 4.34a, /src/aflplusplus)
 #   Compiler : afl-clang-fast / afl-clang-fast++ (symlinked to afl-cc)

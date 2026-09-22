@@ -1,4 +1,4 @@
-# assimp (<system>e2e_arvo_24465) fuzzing dictionary
+# assimp (AEGISe2e_arvo_24465) fuzzing dictionary
 # magic bytes + structural tokens harvested from code/AssetLib/* importer CanRead()
 # and each format's grammar (header structs). 179 entries.
 

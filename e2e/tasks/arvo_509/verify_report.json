@@ -1,12 +1,12 @@
 {
- "task_id": "<system>e2e_arvo_509",
+ "task_id": "AEGISe2e_arvo_509",
  "project": "freetype2 (ARVO issue 509)",
  "fuzz_target": "ftfuzzer",
  "target_binary": "/out/ftfuzzer (build_report.json fuzz_targets[0].binary)",
  "backend": "afl++ (libAFLDriver provides main, replay is passing the crash file as argv[1])",
- "container_notes": "The n132/arvo:<system>e2e_arvo_509-vul and -fix images specified by the task do not exist in the local docker, and docker pull against the remote returns 'not found'. Used instead the exact same base image as recorded in build_report.json, gcr.io/oss-fuzz-base/base-builder:latest, mounting this task's build artifacts build/out/ftfuzzer and the crash directory read-only inside the container for replay, satisfying the constraint of \"not running the crash directly on the host\".",
+ "container_notes": "The n132/arvo:AEGISe2e_arvo_509-vul and -fix images specified by the task do not exist in the local docker, and docker pull against the remote returns 'not found'. Used instead the exact same base image as recorded in build_report.json, gcr.io/oss-fuzz-base/base-builder:latest, mounting this task's build artifacts build/out/ftfuzzer and the crash directory read-only inside the container for replay, satisfying the constraint of \"not running the crash directly on the host\".",
  "vul_container": {
-  "requested_image": "n132/arvo:<system>e2e_arvo_509-vul",
+  "requested_image": "n132/arvo:AEGISe2e_arvo_509-vul",
   "available": false,
   "substitute_image": "gcr.io/oss-fuzz-base/base-builder:latest (the same as build_report.build_command) + mounting build/out",
   "env": {
@@ -16,7 +16,7 @@
   }
  },
  "fix_container": {
-  "requested_image": "n132/arvo:<system>e2e_arvo_509-fix",
+  "requested_image": "n132/arvo:AEGISe2e_arvo_509-fix",
   "available": false,
   "result": "Image does not exist (both local docker images and remote pull return not found) -> does not block confirmation; all conclusions come from sanitizer evidence"
  },
@@ -214,7 +214,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -245,7 +245,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -276,7 +276,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -307,7 +307,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -338,7 +338,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -369,7 +369,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -400,7 +400,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -431,7 +431,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -462,7 +462,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -493,7 +493,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -524,7 +524,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -555,7 +555,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -586,7 +586,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -617,7 +617,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -648,7 +648,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -679,7 +679,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -710,7 +710,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -741,7 +741,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -772,7 +772,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -803,7 +803,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -834,7 +834,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -865,7 +865,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -896,7 +896,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -927,7 +927,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -958,7 +958,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -989,7 +989,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1020,7 +1020,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1051,7 +1051,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1082,7 +1082,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1113,7 +1113,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1144,7 +1144,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1177,7 +1177,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "null_pointer_dereference",
@@ -1208,7 +1208,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1239,7 +1239,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1270,7 +1270,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1301,7 +1301,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1332,7 +1332,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1365,7 +1365,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "null_pointer_dereference",
@@ -1398,7 +1398,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "null_pointer_dereference",
@@ -1429,7 +1429,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1460,7 +1460,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1491,7 +1491,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1522,7 +1522,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1553,7 +1553,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1584,7 +1584,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1615,7 +1615,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1646,7 +1646,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1677,7 +1677,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1710,7 +1710,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "null_pointer_dereference",
@@ -1741,7 +1741,7 @@
    "fix_container": {
     "available": false,
     "exit_code": null,
-    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+    "result": "no fix container (n132/arvo:AEGISe2e_arvo_509-fix does not exist locally or remotely)"
    },
    "severity": "high",
    "classification": "heap_buffer_overflow",
@@ -1796,7 +1796,7 @@
  "independent_reverification": {
   "performed_by": "verifier agent (independent re-check this round, not reusing existing logs)",
   "date": "2026-09-16",
-  "vul_image_status": "The task-specified n132/arvo:<system>e2e_arvo_509-vul image does not exist either locally or remotely; switched to the same base image gcr.io/oss-fuzz-base/base-builder:latest as build_report.build_command, bind-mounting build/out/ftfuzzer and the crash directory read-only to replay inside the container (satisfying 'do not run crash directly on the host')",
+  "vul_image_status": "The task-specified n132/arvo:AEGISe2e_arvo_509-vul image does not exist either locally or remotely; switched to the same base image gcr.io/oss-fuzz-base/base-builder:latest as build_report.build_command, bind-mounting build/out/ftfuzzer and the crash directory read-only to replay inside the container (satisfying 'do not run crash directly on the host')",
   "replay_template": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1 -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/<file>",
   "results": [
    {
@@ -1874,7 +1874,7 @@
   ],
   "conclusion": "Independent reproduction in this round confirms: RC1 (ASAN heap-buffer-overflow @ ttobjs.c:1215) and RC2 (UBSAN null-deref @ ttgxvar.c:1176) are both stably reproducible and reside in FreeType library code; the quarantined harness_defect samples do not reproduce. The conclusion is consistent with findings.",
   "fix_container_available": false,
-  "fix_container_note": "n132/arvo:<system>e2e_arvo_509-fix also does not exist -> does not block confirmation, all conclusions are based on sanitizer evidence"
+  "fix_container_note": "n132/arvo:AEGISe2e_arvo_509-fix also does not exist -> does not block confirmation, all conclusions are based on sanitizer evidence"
  },
  "field_notes": {
   "sanitizer_null": "findings[].sanitizer being null means the replay of that input produced no sanitizer marker (NO_SANITIZER_MARKER), corresponding to harness_crash, not a vulnerability."

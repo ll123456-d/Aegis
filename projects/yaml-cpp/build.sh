@@ -1,5 +1,5 @@
 #!/bin/bash
-# oss-fuzz-build.sh - <system> environment adaptation agent
+# oss-fuzz-build.sh - AEGIS environment adaptation agent
 #
 # Project: yaml-cpp 0.9.0 (gh-c063482ad61551df)
 # Backend: AFL++ (afl-clang-fast / afl-clang-fast++ + libAFLDriver.a + ASAN + UBSAN)
@@ -12,7 +12,7 @@
 #
 # Note:
 #   - Execute inside gcr.io/oss-fuzz-base/base-builder (includes /src/aflplusplus 4.34a).
-#   - harness.cpp has already been placed by <system> at the source root $SRC/harness.cpp.
+#   - harness.cpp has already been placed by AEGIS at the source root $SRC/harness.cpp.
 set -euxo pipefail
 
 # ---------------------------------------------------------------- path conventions
