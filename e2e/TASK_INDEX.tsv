@@ -1,0 +1,31 @@
+task	project	observed_crash_type	match_category	roots	seeds	poc	replay_files
+arvo_11033	harfbuzz 2.0.1 —— OSS-Fuzz issue 11033 (AAT kerx subtable sanitize out-of-bounds read)			1	61	1	0
+arvo_11167	libgit2 0.27.0 - objects_fuzzer (fuzzers/objects_fuzzer.c -> git_object__from_raw, BLOB/TREE/COMMIT/TAG four-way enumeration)			3	77	2	0
+arvo_11945	yara (VirusTotal YARA 3.8.1, libyara dotnet module)			7	59	8	0
+arvo_1237	Wireshark 2.1.1-dev (2016-07-14 snapshot) -- fuzz target fuzzshark_ip_proto-udp			2	79	2	0
+arvo_16445				3	60	6	0
+arvo_17069	FLAC (libFLAC 1.3.3 + libFLAC++ + libogg 1.3.4) - OSS-Fuzz/ARVO arvo_17069, fuzz targets fuzzer_decoder (rank-1) / fuzzer_encoder (rank-2)	SIGILL (sig:04, exit 132) —— UBSAN trap, not an ASan report		4	57	6	5
+arvo_23619	json-c — fuzz target: tokener_parse_ex_fuzzer (entry API json_tokener_parse_ex)			1	65	2	0
+arvo_24097	htslib (fuzz target: hts_open_fuzzer) @ df31e599a3d3778804b6a7fda9bb5fdc683ee34c / 1.10.2-dev			1	46	6	0
+arvo_24465	assimp (Open Asset Import Library) 5.0.1			12	57	12	0
+arvo_25561				0	122	0	0
+arvo_25704	c-blosc2			33	72	74	5
+arvo_28777	hiredis (format_command_fuzzer, OSS-Fuzz / ARVO-28777)			3	60	6	0
+arvo_30271	sudo (sudoers parser) 1.9.5p2 — fuzz target fuzz_sudoers			1	94	1	0
+arvo_34652	mruby (ARVO 34652, mruby 3.0.0)			2	83	3	0
+arvo_37211	libexif 0.6.22.1 (ARVO arvo_37211 / OSS-Fuzz issue 37211) - exif_loader_fuzzer			4	63	4	1
+arvo_40674	libdwarf (OSS-Fuzz fuzz_init_path / dwarf_init_path)			3	89	3	0
+arvo_42108				0	63	0	0
+arvo_42227	Little CMS 2 (lcms2) 2.12 -- fuzz target cmsIT8_load_fuzzer (sink: cmsIT8LoadFromMem, src/cmscgats.c:2409)			3	53	6	0
+arvo_44089	libplist (Apple property list library) 2.2.0 -- JSON/XML/binary plist parser			8	96	3	0
+arvo_44239				0	52	0	0
+arvo_47986	libical 3.0.95 (ARVO-47986 / OSS-Fuzz issue 47986)			2	88	6	0
+arvo_509	FreeType2 2.7.1 (ARVO issue 509 / OSS-Fuzz issue 509) - fuzz target: ftfuzzer			2	69	2	0
+arvo_51102	hunspell			1	75	1	0
+arvo_51208	Uber H3 (h3 4.0.0, OSS-Fuzz issue 51208 / ARVO 51208)			2	68	6	0
+arvo_5494	mupdf 1.12.0 -- pdf_fuzzer (LLVMFuzzerTestOneInput, source/fuzz/pdf_fuzzer.cc)			4	59	3	24
+arvo_55980	libxml2			1	58	6	0
+arvo_56682				0	79	0	0
+arvo_59070	OpenEXR 3.2.0-dev			5	79	5	0
+oss-fuzz_398060138	libxml2 (2.14.0) — HTML fuzz target (fuzz/html.c)			1	115	88	0
+oss-fuzz_410939009	QuickJS (quickjs-ng/quickjs, 2025-04-26)			0	66	0	0

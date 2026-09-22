@@ -1,0 +1,9 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FuzzAgent//refine//EN
+SOURCE:http://example.com/cal.ics
+COLOR:tomato
+NAME:RefinedCorpus
+REFRESH-INTERVAL:P1D
+PROXIMITY:ARRIVE
+END:VCALENDAR

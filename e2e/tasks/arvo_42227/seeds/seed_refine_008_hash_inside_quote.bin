@@ -1,0 +1,11 @@
+CGATS.17
+DESCRIPTOR "# this hash is INSIDE quotes and must not start a comment"
+# this hash is OUTSIDE quotes and must swallow the whole line
+NUMBER_OF_FIELDS 1
+NUMBER_OF_SETS 1
+BEGIN_DATA_FORMAT
+SAMPLE_ID
+END_DATA_FORMAT
+BEGIN_DATA
+1
+END_DATA

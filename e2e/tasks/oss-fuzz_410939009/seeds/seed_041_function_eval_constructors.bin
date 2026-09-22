@@ -1,0 +1,19 @@
+
+const res = {};
+try { const f = new Function('a', 'b', 'return a + b;'); res.fn = f(1, 2); } catch (e) { res.fn = e.name; }
+try { const g = new Function('return typeof this;'); res.thisType = g(); } catch (e) { res.thisType = e.name; }
+try { const af = new Function('...args', 'return args.length;'); res.rest = af(1, 2, 3, 4, 5, 6); } catch (e) { res.rest = e.name; }
+// 超多参数 -> js_function_constructor 内部参数解析/栈
+try { const big = new Function('p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29', 'return p29;'); res.big = big(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 99); } catch (e) { res.big = e.name; }
+// AsyncFunction / GeneratorFunction 构造器 (经 .constructor 取得, 非全局名)
+try { const AF = (async function () {}).constructor; const a = new AF('return 1;'); res.asyncFn = a(); } catch (e) { res.asyncFn = e.name; }
+try { const GF = (function* () {}).constructor; const gfn = new GF('yield 1; yield 2;'); const it = gfn(); res.genFn = [...it].join(','); } catch (e) { res.genFn = e.name; }
+// 间接 eval (全局作用域) 与直接 eval (模块严格模式)
+try { res.indEval = (0, eval)('1 + 2'); } catch (e) { res.indEval = e.name; }
+try { res.dirEval = eval('(function(){ return "ok"; })()'); } catch (e) { res.dirEval = e.name; }
+// eval 编译复杂代码字符串 (触发 JS_Eval 子解析)
+try { res.evalParse = eval('let a = [1,2,3].map(x => x * 2); JSON.stringify(a);'); } catch (e) { res.evalParse = e.name; }
+// 抛错路径
+try { new Function('a', ')bad('); } catch (e) { res.badArg = e.name; }
+try { new Function('return }'); } catch (e) { res.badBody = e.name; }
+export const out = res;

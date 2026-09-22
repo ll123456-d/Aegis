@@ -1,0 +1,12 @@
+begin; sprintf("%b", 255); rescue => e; end
+begin; sprintf("%#B", 255); rescue => e; end
+begin; sprintf("%o", 8); rescue => e; end
+begin; sprintf("%#o", 8); rescue => e; end
+begin; sprintf("%d", -1); rescue => e; end
+begin; sprintf("%u", 7); rescue => e; end
+begin; sprintf("%X", 255); rescue => e; end
+begin; sprintf("%#020x", 255); rescue => e; end
+begin; sprintf("%20.10d", 42); rescue => e; end
+begin; sprintf("%+05d|% d|%-5d|", 5, 5, 5); rescue => e; end
+begin; sprintf("%d", 0x7fffffffffffffff); rescue => e; end
+puts 6

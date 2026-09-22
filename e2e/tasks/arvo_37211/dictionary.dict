@@ -1,0 +1,134 @@
+###
+# AFL++ dictionary -- arvo_37211 / libexif exif_loader_fuzzer
+#
+# Source: Phase-1 source analysis (exif-loader.c / exif-data.c / apple|canon|fuji|olympus|pentax mnote)
+# Purpose: increase the probability of libFuzzer/AFL++ hitting the apple MakerNote recognition and parsing branch
+#
+# Key magic notes:
+#   - Only when SOI(ffd8)/APP1(ffe1) + "Exif\0\0" or bare "Exif\0\0" appear simultaneously can
+#     exif_loader_write enters EL_DATA_FORMAT_EXIF and copies bytes into loader->buf
+#   - MakerNote data must begin with "Apple iOS\0" to pass exif_mnote_data_apple_identify
+#   - d->offset(offset_mnote) is controlled by the 32-bit value offset of the MakerNote entry in the IFD
+###
+
+# ===== EXIF / TIFF container =====
+exif_header="Exif\x00\x00"
+tiff_le_header="II\x2a\x00"
+tiff_be_header="MM\x00\x2a"
+byte_order_intel="II"
+byte_order_motorola="MM"
+
+# ===== JPEG markers (explicitly recognized by exif-loader.c) =====
+jpg_soi="\xff\xd8"
+jpg_app0="\xff\xe0"
+jpg_app1="\xff\xe1"
+jpg_app2="\xff\xe2"
+jpg_app4="\xff\xe4"
+jpg_app5="\xff\xe5"
+jpg_app11="\xff\xeb"
+jpg_app13="\xff\xed"
+jpg_app14="\xff\xee"
+jpg_com="\xff\xfe"
+jpg_dct="\xff\xc0"
+jpg_dht="\xff\xc4"
+jpg_dqt="\xff\xdb"
+jpg_marker_fill="\xff"
+jpg_jfif="JFIF\x00"
+
+# ===== FUJI RAW container =====
+fuji_container="FUJIFILM"
+
+# ===== MakerNote recognition prefixes (interpret_maker_note dispatch order: olympus->canon->fuji->pentax->apple) =====
+mnote_apple="Apple iOS"
+mnote_apple_nul="Apple iOS\x00"
+mnote_olympus_v2="OLYMPUS\x00"
+mnote_olympus_v1="OLYMP"
+mnote_sanyo="SANYO\x00"
+mnote_epson="EPSON\x00"
+mnote_nikon="Nikon\x00"
+mnote_nikon_upper="NIKON"
+mnote_canon="Canon"
+mnote_canon_nul="Canon\x00"
+mnote_fuji="FUJIFILM"
+mnote_pentax_aoc="AOC\x00"
+mnote_pentax_qvc="QVC\x00"
+mnote_pentax_v1="\x00\x1b"
+
+# ===== EXIF tag (16-bit little-endian form) =====
+tag_make="\x0f\x01"
+tag_exif_ifd_pointer="\x69\x87"
+tag_gps_ifd_pointer="\x25\x88"
+tag_interop_ifd_pointer="\x05\xa0"
+tag_maker_note="\x7c\x92"
+tag_jpeg_interchange="\x01\x02"
+tag_jpeg_interchange_len="\x02\x02"
+tag_apple_hdr="\x0a\x00"
+
+# ===== EXIF format enum (16-bit little-endian) =====
+fmt_byte="\x01\x00"
+fmt_ascii="\x02\x00"
+fmt_short="\x03\x00"
+fmt_long="\x04\x00"
+fmt_rational="\x05\x00"
+fmt_undefined="\x07\x00"
+fmt_slong="\x09\x00"
+fmt_srational="\x0a\x00"
+
+# ===== length / count boundaries =====
+app1_len_min="\x00\x02"
+app1_len_64="\x00\x40"
+app1_len_max="\xff\xfe"
+app1_len_overshoot="\xff\xff"
+zero16="\x00\x00"
+ones16="\xff\xff"
+zero32="\x00\x00\x00\x00"
+ones32="\xff\xff\xff\xff"
+one32="\x01\x00\x00\x00"
+dsize_wrap_slong="\x01\x00\x00\x40"
+dsize_wrap_srational="\x01\x00\x00\x20"
+value_offset_far="\xff\xff\x00\x00"
+
+# ===== feedback-refinement additions (round 1) =====
+# Source: coverage refinement round —— newly generated seed_refine_* seeds targeting 0-coverage/low-coverage handler branches
+# Note: this section is purely additive, no existing token above was modified
+
+# --- GPS IFD recursive branch (IFD0 -> 0x8825), all 0 coverage ---
+tag_gps_version_id="\x00\x00"
+tag_gps_lat_ref="\x01\x00"
+tag_gps_latitude="\x02\x00"
+tag_gps_lat_dir="\x03\x00"
+tag_gps_longitude="\x04\x00"
+tag_gps_alt_ref="\x05\x00"
+tag_gps_altitude="\x06\x00"
+
+# --- INTEROP IFD recursive branch (EXIF IFD -> 0xa005), all 0 coverage ---
+tag_interop_index="\x01\x00"
+tag_interop_version="\x02\x00"
+
+# --- IFD1 thumbnail branch (IFD0 next-IFD != 0), 0 coverage ---
+tag_compression="\x03\x01"
+tag_xresolution="\x1a\x01"
+tag_yresolution="\x1b\x01"
+tag_software="\x31\x01"
+tag_datetime="\x32\x01"
+
+# --- format enum matrix supplement (existing lists only 8 kinds, here filling in low-frequency branches) ---
+fmt_sbyte="\x06\x00"
+fmt_sshort="\x08\x00"
+fmt_float="\x0b\x00"
+fmt_double="\x0c\x00"
+
+# --- olympus vendor sub-branch (0 coverage): identify prefix subdivision ---
+mnote_olympus_v1_6b="OLYMP\x00"
+mnote_casio_v1="\x00\x1b"
+
+# --- JPEG skip-segment scan chain supplementary marker payload ---
+jpg_app4_payload="APP4"
+jpg_app5_payload="APP5"
+jpg_icc="ICC_PROFILE\x00"
+jpg_adobe="Adobe\x00d"
+jpeg_eoi="\xff\xd9"
+
+# --- bare EXIF container / length boundary ---
+bare_exif_len_hi="\x00\x40"
+app1_len_bare_min="\x00\x16"

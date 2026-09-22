@@ -1,0 +1,1 @@
+select approx_quantile(x,0.5) from (select 6E844%1 as x, 1 as g) t group by g

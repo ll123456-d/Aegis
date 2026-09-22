@@ -1,0 +1,1 @@
+summarize select cast(6E844%1 as FLOAT)

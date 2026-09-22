@@ -1,0 +1,7 @@
+Defaults:bob passwd_tries=5
+Defaults>root secure_path="/bin"
+Defaults!/bin/ls !authenticate
+Defaults@host1,%group logfile="/var/log/x"
+Defaults:ALL,!root env_keep+="HOME"
+Defaults env_keep-="PATH"
+Defaults%bad

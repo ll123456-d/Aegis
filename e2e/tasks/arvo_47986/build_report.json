@@ -1,0 +1,101 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "4.34a",
+ "afl_version_note": "The artifact is instrumented by AFL++ 4.34a; the Fuzz Agent must use the version-matched /src/aflplusplus/afl-fuzz driver, not the system /usr/bin/afl-fuzz.",
+ "compiler": "afl-clang-fast / afl-clang-fast++ (clang version 22.0.0git)",
+ "instrumentation": "afl-clang-fast (AFL++ 4.34a, PCGUARD) + libAFLDriver.a + ASAN + UBSAN",
+ "sanitizers": [
+  "address",
+  "undefined"
+ ],
+ "sanitizer_note": "The main target's UBSAN is built in trap mode (-fno-sanitize-recover=all); UBSAN hits manifest as SIGILL (afl filename sig:04) with no stderr diagnostic text.",
+ "fuzzing_engine": "/src/aflplusplus/libAFLDriver.a",
+ "build_script_path": "oss-fuzz-build.sh",
+ "build_script": "#!/bin/bash -eu\n# ============================================================================\n# oss-fuzz-build.sh  --  AFL++ (afl-clang-fast) build script for libical\n#\n# Task      : <system>e2e_arvo_47986  (ARVO-47986, libical 3.0.95)\n# Backend   : afl++ 4.34a  ( /src/aflplusplus )\n# Engine    : libAFLDriver.a  (provides main() for LLVMFuzzerTestOneInput)\n# Sanitizer : ASAN + UBSAN  (AFL_USE_ASAN=1 / AFL_USE_UBSAN=1)\n#\n# Fuzz targets produced:\n#   $OUT/libical_fuzzer       PRIMARY -- ASAN+UBSAN, exactly as required.\n#                             UBSAN is built in trap mode\n#                             (-fno-sanitize-recover=all), so a UBSAN finding\n#                             shows up as SIGILL (sig:04) with NO stderr report.\n#   $OUT/libical_fuzzer_asan  ASAN-only variant (no UBSAN instrumentation).\n#                             libical contains a lot of pre-existing UB, which\n#                             floods the primary target with sig:04 UBSAN traps.\n#                             Use this variant to see the real memory-safety\n#                             signal (the ARVO-47986 stack-buffer-overflow).\n#\n#   entry API : icalparser_parse_string(const char *)   (libical/src/libical/icalparser.c)\n#   crash path: icalparser_parse_string -> icalparser_parse -> icalparser_add_line\n#               -> icalvalue_new_from_string(ICAL_GEO_VALUE) -> simple_str_to_doublestr\n#               -> stack-buffer-overflow (struct icalgeotype.lat/lon are char[16])\n#\n# IMPORTANT: the binaries produced here are instrumented by AFL++ 4.34a.\n#            The fuzz stage MUST use the version-matched driver:\n#                /src/aflplusplus/afl-fuzz\n# ============================================================================\n\n# ---------------------------------------------------------------------------\n# 0. Toolchain / environment\n# ---------------------------------------------------------------------------\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\n\n# NOTE: double quotes on purpose -- \"$CFLAGS\" must be expanded (base-builder\n#       preset flags: -O1 -fno-omit-frame-pointer -gline-tables-only ...).\nBASE_CFLAGS=\"$CFLAGS\"\nBASE_CXXFLAGS=\"$CXXFLAGS\"\n\nexport CFLAGS=\"$BASE_CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION\"\nexport CXXFLAGS=\"$BASE_CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION\"\n\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\n\n# AFL++ fuzzing engine: libAFLDriver.a supplies main() and drives\n# LLVMFuzzerTestOneInput (also supports AFL persistent mode).\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\necho \"==============================================================\"\necho \"[*] AFL++ build for libical (ARVO-47986)\"\necho \"[*] CC  = $CC\"\necho \"[*] CXX = $CXX\"\necho \"[*] ENGINE = $LIB_FUZZING_ENGINE\"\n\"$CC\" --version | head -1\n\"$CXX\" --version | head -1\necho \"==============================================================\"\n\n# ---------------------------------------------------------------------------\n# helpers\n# ---------------------------------------------------------------------------\nbuild_libical() {\n    # $1 = cmake build dir, $2 = install prefix\n    local bdir=\"$1\" idir=\"$2\"\n    cmake -S \"$SRC/libical\" -B \"$bdir\" \\\n        -DCMAKE_BUILD_TYPE=RelWithDebInfo \\\n        -DCMAKE_INSTALL_PREFIX=\"$idir\" \\\n        -DSTATIC_ONLY=ON \\\n        -DICAL_GLIB=False \\\n        -DWITH_CXX_BINDINGS=False \\\n        -DLIBICAL_BUILD_TESTING=False \\\n        -DICAL_BUILD_DOCS=False \\\n        -DGOBJECT_INTROSPECTION=False \\\n        -DCMAKE_POSITION_INDEPENDENT_CODE=ON \\\n        -DCMAKE_C_COMPILER=\"$CC\" \\\n        -DCMAKE_CXX_COMPILER=\"$CXX\" \\\n        -DCMAKE_C_FLAGS=\"$CFLAGS\" \\\n        -DCMAKE_CXX_FLAGS=\"$CXXFLAGS\"\n    cmake --build \"$bdir\" -j\"$(nproc)\"\n    cmake --install \"$bdir\"\n}\n\ncompile_harness() {\n    # $1 = output object, $2 = install prefix (for headers)\n    \"$CC\" $CFLAGS \\\n        -I\"$2/include\" \\\n        -I\"$SRC/libical/src\" \\\n        -I\"$SRC/libical/src/libical\" \\\n        -c \"$SRC/harness.c\" -o \"$1\"\n}\n\nlink_target() {\n    # $1 = harness object, $2 = libical.a, $3 = output binary\n    \"$CXX\" $CXXFLAGS \"$1\" \\\n        \"$2\" \\\n        \"$LIB_FUZZING_ENGINE\" \\\n        -no-pie -lpthread -lm \\\n        -o \"$3\"\n}\n\nmkdir -p \"$OUT\"\n\n# ===========================================================================\n# PART A -- PRIMARY target: libical + harness, ASAN+UBSAN, AFL++ instrumented\n# ===========================================================================\n# NOTE: the source tree ships a stale in-source CMakeCache.txt, which makes\n#       \"cmake <srcdir>\" silently fall back to an *in-source* build.  Always\n#       pass -S/-B explicitly so the build lands in $WORK.\nBUILD_DIR=\"$WORK/libical-build\"\nINSTALL_DIR=\"$WORK/libical-install\"\n\nrm -rf \"$BUILD_DIR\" \"$INSTALL_DIR\"\nbuild_libical \"$BUILD_DIR\" \"$INSTALL_DIR\"\n\necho \"[*] libical (asan+ubsan) static lib:\"\nls -la \"$INSTALL_DIR/lib/libical.a\"\n\ncompile_harness \"$WORK/libical_fuzzer.o\" \"$INSTALL_DIR\"\nlink_target \"$WORK/libical_fuzzer.o\" \"$INSTALL_DIR/lib/libical.a\" \"$OUT/libical_fuzzer\"\n\n# ===========================================================================\n# PART B -- ASAN-only variant: same harness, UBSAN instrumentation dropped.\n#           Reason: libical trips UBSAN constantly and every such finding\n#           aborts via SIGILL, drowning the memory-safety signal.  This\n#           variant keeps the ARVO-47986 stack-buffer-overflow visible.\n# ===========================================================================\nunset AFL_USE_UBSAN || true\nexport CFLAGS=\"$BASE_CFLAGS -fsanitize=address -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION\"\nexport CXXFLAGS=\"$BASE_CXXFLAGS -fsanitize=address -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION\"\n\nBUILD_DIR_ASAN=\"$WORK/libical-build-asan\"\nINSTALL_DIR_ASAN=\"$WORK/libical-install-asan\"\n\nrm -rf \"$BUILD_DIR_ASAN\" \"$INSTALL_DIR_ASAN\"\nbuild_libical \"$BUILD_DIR_ASAN\" \"$INSTALL_DIR_ASAN\"\n\necho \"[*] libical (asan only) static lib:\"\nls -la \"$INSTALL_DIR_ASAN/lib/libical.a\"\n\ncompile_harness \"$WORK/libical_fuzzer_asan.o\" \"$INSTALL_DIR_ASAN\"\nlink_target \"$WORK/libical_fuzzer_asan.o\" \"$INSTALL_DIR_ASAN/lib/libical.a\" \"$OUT/libical_fuzzer_asan\"\n\necho \"[*] fuzz targets built:\"\nls -la \"$OUT/\"\n\n# ---------------------------------------------------------------------------\n# 5. Seed corpus (all .ics files shipped in the tree)\n# ---------------------------------------------------------------------------\ncd \"$SRC/libical\"\nfind . -name '*.ics' -print | zip -q \"$OUT/libical_fuzzer_seed_corpus.zip\" -@ || true\nls -la \"$OUT/libical_fuzzer_seed_corpus.zip\" || true\n\necho \"==============================================================\"\necho \"[+] BUILD DONE -- backend=afl++ driver=/src/aflplusplus/afl-fuzz\"\necho \"==============================================================\"\n",
+ "build_command": "docker run --rm -v /root/cge2e/work/arvo_47986/src/libical:/src/libical -v /root/cge2e/work/arvo_47986/src/harness.c:/src/harness.c -v /root/cge2e/work/arvo_47986/src/oss-fuzz-build.sh:/src/oss-fuzz-build.sh -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_47986/build:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/oss-fuzz-build.sh",
+ "build_command_note": "Source code is mounted at subpaths (/src/libical etc.); do not mount the entire source directory to /src -- that would shadow the image's bundled /src/aflplusplus toolchain.",
+ "fuzz_targets": [
+  {
+   "name": "libical_fuzzer",
+   "binary": "build/libical_fuzzer",
+   "container_path": "/out/libical_fuzzer",
+   "harness_entry": "LLVMFuzzerTestOneInput",
+   "entry_api": "icalparser_parse_string",
+   "source_api": "libical/src/libical/icalparser.c:1336",
+   "harness_source": "harness.c",
+   "sanitizers": "ASAN+UBSAN",
+   "role": "PRIMARY (the ASAN+UBSAN target specified by the task)",
+   "sha256": "99a8a9e87559d0e8e39460cd6061129e19ee624fa2f9f351ae69257b939d9eda",
+   "verified": "afl-showmap 339 tuples; valid ICS exits normally; GEO PoC triggers stack-buffer-overflow"
+  },
+  {
+   "name": "libical_fuzzer_asan",
+   "binary": "build/libical_fuzzer_asan",
+   "container_path": "/out/libical_fuzzer_asan",
+   "harness_entry": "LLVMFuzzerTestOneInput",
+   "entry_api": "icalparser_parse_string",
+   "source_api": "libical/src/libical/icalparser.c:1336",
+   "harness_source": "harness.c",
+   "sanitizers": "ASAN",
+   "role": "No-UBSAN noise variant (recommended for locating the ARVO-47986 memory-safety vulnerability)",
+   "sha256": "11e499f28770701749ea62bb22f76a87c271c3d19d008c6e1553907b19e7a306",
+   "verified": "afl-showmap 187 tuples; GEO PoC triggers stack-buffer-overflow; 20s afl-fuzz no false crash"
+  }
+ ],
+ "seed_corpus": "build/libical_fuzzer_seed_corpus.zip (429 KB, from all *.ics in the source tree)",
+ "known_poc": "seeds/libical_geo_overflow_poc.ics",
+ "build_errors_encountered": 2,
+ "fixes_applied": [
+  {
+   "error": "cmake silently falls back to an in-source build: when running `cmake $SRC/libical` in a fresh build directory, the leftover CMakeCache.txt in the source tree causes the build directory to be resolved as /src/libical, resulting in `make: *** No targets specified and no makefile found` and no artifacts under $WORK",
+   "fix": "Switch to an explicit `cmake -S $SRC/libical -B $WORK/libical-build` (and explain the reason in script comments), while disabling LIBICAL_BUILD_TESTING to speed up the build.",
+   "stage": "build",
+   "attempt": 1
+  },
+  {
+   "error": "afl-fuzz aborts immediately on startup: 'Custom ASAN_OPTIONS set without symbolize=0 - please fix!' (AFL++ enforces symbolize=0 when custom ASAN_OPTIONS is set)",
+   "fix": "Append symbolize=0 to runtime ASAN_OPTIONS, i.e. ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=0; already written into fuzz_agent_instructions",
+   "stage": "fuzz-driver-smoke-test",
+   "attempt": 2
+  }
+ ],
+ "dependencies": [
+  "libical ($SRC/libical in the source tree, compiled as a static library with STATIC_ONLY=ON)",
+  "pthread",
+  "libm",
+  "zip (generate seed corpus)"
+ ],
+ "dependency_notes": "No external dependency downloads needed: no third-party library requirements such as zlib/libpng; ICU/BerkeleyDB/glib are all optional and were correctly disabled at build time (ICAL_GLIB=False, WITH_CXX_BINDINGS=False).",
+ "fuzz_agent_instructions": [
+  "Must use a version-matched driver: /src/aflplusplus/afl-fuzz (AFL++ 4.34a); the artifacts were instrumented by that version's afl-clang-fast.",
+  "Before running, export PATH=/src/aflplusplus:$PATH, and set ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=0 (without symbolize=0, afl-fuzz will refuse to start).",
+  "Also need to set AFL_SKIP_CPUFREQ=1, AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1; ASAN targets require -m none.",
+  "Recommended command: afl-fuzz -i seeds/ -o out/ -m none -- /out/libical_fuzzer_asan @@",
+  "The target vulnerability (ARVO-47986) is an ASAN stack-buffer-overflow: icalparser_parse_string -> icalparser_parse -> icalparser_add_line -> icalvalue_new_from_string(ICAL_GEO_VALUE) -> simple_str_to_doublestr, writing out of bounds into struct icalgeotype.lat/lon (char[16]); ARVO stack frame #6 is exactly harness.c:67.",
+  "Do not determine crashes using bare execution without an AFL runtime: libical triggers UBSAN extensively on any parsing path. How to distinguish — sig:04 (SIGILL) = UBSAN trap noise; ASAN stack-buffer-overflow always carries the text 'ERROR: AddressSanitizer' with sig:06/abort.",
+  "The known PoC is at seeds/libical_geo_overflow_poc.ics (GEO:123456789012345678901234567890;98765432109876543210)."
+ ],
+ "verification": {
+  "instrumented": true,
+  "afl_showmap_tuples": {
+   "libical_fuzzer": 339,
+   "libical_fuzzer_asan": 187
+  },
+  "ground_truth_reproduced": true,
+  "ground_truth_stack": [
+   "simple_str_to_doublestr  libical/src/libical/icalvalue.c:409",
+   "icalvalue_new_from_string_with_error  icalvalue.c:606",
+   "icalvalue_new_from_string  icalvalue.c:764",
+   "icalparser_add_line  icalparser.c:1153",
+   "icalparser_parse  icalparser.c:638",
+   "icalparser_parse_string  icalparser.c:1355",
+   "LLVMFuzzerTestOneInput  harness.c:67",
+   "ExecuteFilesOnyByOne  aflpp_driver.c:267"
+  ],
+  "smoke_fuzz_primary": "25s / 305,884 execs / 12,226 exec/s / 726 corpus / 19 saved_crashes -- all are UBSAN sig:04 trap, 0 ASAN",
+  "smoke_fuzz_asan": "20s / 70,222 execs / 3,504 exec/s / 382 corpus / 0 saved_crashes (confirms the source of UBSAN noise, ASAN-only has no false crashes)"
+ },
+ "notes": "The build completed inside the gcr.io/oss-fuzz-base/base-builder:latest container, with the source tree unmodified (only two build/driver files added: oss-fuzz-build.sh and harness.c); build artifacts landed in $WORK and the mounted /out. The ASAN+UBSAN main target has been produced as required; an extra ASAN-only variant is used to avoid the flood of UBSAN traps caused by libical's own UB."
+}

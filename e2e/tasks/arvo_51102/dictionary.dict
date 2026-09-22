@@ -1,0 +1,178 @@
+# AFL++ dictionary —— hunspell affdicfuzzer targeted dictionary
+#
+# Target: src/tools/affdicfuzzer.cxx:33  LLVMFuzzerTestOneInput
+# Corpus: single buffer segmented as [wordlen][word][.aff first half][.dic second half]
+#       (harness.c:68-99). Dictionary entries are the keywords from the two text segments .aff/.dic,
+#       Structural tokens and the invalid UTF-8 leading bytes that trigger the ground-truth.
+#
+# Coverage source:
+#   AffixMgr::parse_file   affixmgr.cxx:245   (.aff directive dispatch tree)
+#   HashMgr::load_config   hashmgr.cxx:894    (FLAG/AF/AM/SET/IGNORE etc.)
+#   HashMgr::load_tables   hashmgr.cxx:553    (.dic parsing)
+#
+# Generated on: 2026-09-10
+
+# ---- AffixMgr::parse_file directive keywords (affixmgr.cxx:282-696) ----
+aff_set="SET "
+aff_key="KEY "
+aff_try="TRY "
+aff_lang="LANG "
+aff_version="VERSION "
+aff_syllablenum="SYLLABLENUM "
+aff_wordchars="WORDCHARS "
+aff_ignore="IGNORE "
+aff_complexprefixes="COMPLEXPREFIXES"
+
+# ---- Compound word directives (affixmgr.cxx:319-506) ----
+aff_compoundflag="COMPOUNDFLAG "
+aff_compoundbegin="COMPOUNDBEGIN "
+aff_compoundmiddle="COMPOUNDMIDDLE "
+aff_compoundend="COMPOUNDEND "
+aff_compoundroot="COMPOUNDROOT "
+aff_compoundpermitflag="COMPOUNDPERMITFLAG "
+aff_compoundforbidflag="COMPOUNDFORBIDFLAG "
+aff_compoundwordmax="COMPOUNDWORDMAX "
+aff_compoundmin="COMPOUNDMIN "
+aff_compoundsyllable="COMPOUNDSYLLABLE "
+aff_compoundmoresuffixes="COMPOUNDMORESUFFIXES"
+aff_checkcompounddup="CHECKCOMPOUNDDUP"
+aff_checkcompoundrep="CHECKCOMPOUNDREP"
+aff_checkcompoundtriple="CHECKCOMPOUNDTRIPLE"
+aff_checkcompoundcase="CHECKCOMPOUNDCASE"
+aff_simplifiedtriple="SIMPLIFIEDTRIPLE"
+aff_checkcompoundpattern="CHECKCOMPOUNDPATTERN "
+aff_compoundrule="COMPOUNDRULE "
+
+# ---- Flag-type directives (parse_flag, affixmgr.cxx:3707) ----
+aff_nosuggest="NOSUGGEST "
+aff_nongramsuggest="NONGRAMSUGGEST "
+aff_forbiddenword="FORBIDDENWORD "
+aff_lemma_present="LEMMA_PRESENT "
+aff_circumfix="CIRCUMFIX "
+aff_onlyincompound="ONLYINCOMPOUND "
+aff_pseudoroot="PSEUDOROOT "
+aff_needaffix="NEEDAFFIX "
+aff_keepcase="KEEPCASE "
+aff_forceucase="FORCEUCASE "
+aff_warn="WARN "
+aff_substandard="SUBSTANDARD "
+
+# ---- No-argument boolean switches (affixmgr.cxx:396-678) ----
+aff_checknum="CHECKNUM"
+aff_onlymaxdiff="ONLYMAXDIFF"
+aff_nosplitsugs="NOSPLITSUGS"
+aff_fullstrip="FULLSTRIP"
+aff_sugswithdots="SUGSWITHDOTS"
+aff_forbidwarn="FORBIDWARN"
+aff_checksharps="CHECKSHARPS"
+
+# ---- Numeric instruction (parse_num, affixmgr.cxx:3723) ----
+aff_maxngramsugs="MAXNGRAMSUGS "
+aff_maxdiff="MAXDIFF "
+aff_maxcpdsugs="MAXCPDSUGS "
+
+# ---- Table directives (affixmgr.cxx:3784-4340) ----
+aff_iconv="ICONV "
+aff_oconv="OCONV "
+aff_rep="REP "
+aff_map="MAP "
+aff_break="BREAK "
+aff_phone="PHONE "
+aff_pfx="PFX "
+aff_sfx="SFX "
+
+# ---- HashMgr::load_config directives (hashmgr.cxx:894-1000) ----
+cfg_flag="FLAG "
+cfg_af="AF "
+cfg_am="AM "
+cfg_forbiddenword="FORBIDDENWORD "
+
+# ---- FLAG mode values (decode_flags, hashmgr.cxx:699) ----
+flag_long="long"
+flag_num="num"
+flag_utf8="FLAG UTF-8"
+
+# ---- encoding value (SET line) ----
+enc_utf8="UTF-8"
+enc_utf8_lower="utf-8"
+enc_iso88591="ISO8859-1"
+enc_koi8r="KOI8-R"
+enc_utf8_bom="\xef\xbb\xbf"
+
+# ---- binary markers / structural tokens ----
+tok_cross_yes="Y"
+tok_cross_no="N"
+tok_zero="0"
+tok_dot="."
+tok_space="\x20"
+tok_tab="\x09"
+tok_newline="\x0a"
+tok_crlf="\x0d\x0a"
+tok_slash="\x2f"
+tok_backslash="\x5c"
+tok_escaped_slash="\\/"
+tok_star="*"
+tok_question="?"
+tok_paren_open="("
+tok_paren_close=")"
+tok_bracket_open="["
+tok_bracket_close="]"
+tok_caret="^"
+tok_dollar="$"
+tok_dash="-"
+tok_underscore="_"
+tok_arrow="->"
+
+# ---- morph field prefix (around csutil.hxx:113) ----
+morph_phon="ph:"
+morph_stem="st:"
+morph_alias="al:"
+morph_allomorph="al:"
+
+# ---- illegal UTF-8 leading byte that triggers ground-truth ----
+# u8_u16 (csutil.cxx:253 default branch) upon encountering a leading byte 0xF0-0xFF
+# *write sentinel + resize(number written) + return -1*; caller
+# suggestmgr.cxx:122/131 are not validated, causing ckeyl/ctryl to become SIZE_MAX.
+bad_utf8_f0="\xf0"
+bad_utf8_f4="\xf4"
+bad_utf8_f8="\xf8"
+bad_utf8_fc="\xfc"
+bad_utf8_fe="\xfe"
+bad_utf8_ff="\xff"
+# Valid 3-byte leading sequence + truncation (takes the else branch of case 0xe0, only warns without returning -1)
+bad_utf8_e0_trunc="\xe0\x80"
+bad_utf8_c2_trunc="\xc2"
+# isolated continuation byte (takes the case 0x80-0xb0 branch, warning only)
+bad_utf8_cont="\x80\x80"
+
+# ---- Size table on the first line of the .dic (small value, to avoid OOM caused by atoi having no upper bound) ----
+dic_size_1="1\x0a"
+dic_size_2="2\x0a"
+dic_size_8="8\x0a"
+
+# ---- [feedback refinement round 2] zero-coverage .aff directives and their execution-path tokens ----
+# Basis: coverage_feedback is missing, replaced by fuzz_report.json refinement_suggestions +
+#       derived from the set difference of the full aff instruction set in seeds/: NOSUGGEST/FORBIDDENWORD/KEEPCASE/FORCEUCASE/
+#       LEMMA_PRESENT/NEEDAFFIX/CIRCUMFIX/ONLYINCOMPOUND/PSEUDOROOT/SUBSTANDARD/WARN
+#       a total of 11 parse_file branches with zero coverage; BREAK value form / CHECKCOMPOUNDPATTERN replacement form /
+#       The UTF-8 branch of COMPOUNDSYLLABLE also has no seed coverage whatsoever.
+round2_nosuggest_flag="NOSUGGEST N"
+round2_forbiddenword_flag="FORBIDDENWORD F"
+round2_keepcase_flag="KEEPCASE K"
+round2_forceucase_flag="FORCEUCASE U"
+round2_lemma_present_flag="LEMMA_PRESENT L"
+round2_needaffix_flag="NEEDAFFIX A"
+round2_circumfix_flag="CIRCUMFIX C"
+round2_onlyincompound_flag="ONLYINCOMPOUND O"
+round2_pseudoroot_flag="PSEUDOROOT R"
+round2_substandard_flag="SUBSTANDARD T"
+round2_warn_flag="WARN W"
+round2_compoundsyllable_utf8="COMPOUNDSYLLABLE 4 aeiouäöü"
+round2_syllablenum_value="SYLLABLENUM AB"
+round2_break_dash="BREAK -"
+round2_break_dashdash="BREAK --"
+round2_break_caret="BREAK ^-"
+round2_cpdpat_replace_nonempty="CHECKCOMPOUNDPATTERN oo bar X"
+round2_cpdpat_replace_utf8="CHECKCOMPOUNDPATTERN ny é"
+round2_needaffix_pfx="PFX P 0 pre ."
+round2_circumfix_sfx="SFX S 0 suf ."

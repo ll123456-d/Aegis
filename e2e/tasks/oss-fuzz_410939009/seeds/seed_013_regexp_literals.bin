@@ -1,0 +1,16 @@
+const re1 = /ab+c/gi;
+const re2 = /^a[0-9]+b$/m;
+const re3 = /(?:\d{2,4})-(\d{1,2})/y;
+const re4 = /\p{L}+/u;
+const re5 = /(?<year>\d{4})-(?<month>\d{2})/u;
+const re6 = /(?<=x)a(?=b)/;
+const re7 = /(a|b)*\1/;
+const re8 = /[\u{1F600}-\u{1F64F}]/u;
+const hay = 'xaxb x1234y 2024-12 中文emoji\u{1F600} aabb';
+let out = [];
+for (const r of [re1,re2,re3,re4,re5,re6,re7,re8]) {
+  r.lastIndex = 0; out.push(r.test(hay)); out.push(r.exec(hay)?.[0] ?? null);
+}
+const re9 = new RegExp('\\d+\\.\\d+', 'g');
+out.push(hay.match(re9));
+export const result = out.join('|');

@@ -1,0 +1,1075 @@
+{
+ "schema_version": 2,
+ "task_id": "<system>e2e_arvo_24465",
+ "project": "assimp",
+ "backend": "afl++",
+ "fuzz_target_binary": "build/assimp_fuzzer (harness.c, official fuzz/assimp_fuzzer.cc reused as-is -> Assimp::Importer::ReadFileFromMemory)",
+ "replay_env_note": "Docker images n132/arvo:<system>e2e_arvo_24465-vul/-fix were neither built nor pushed (this machine's registry has no such images). All 71 crashes were directly reproduced using the locally built artifact build/assimp_fuzzer (AFL++ 4.34a PCGUARD + ASAN + UBSAN, libAFLDriver ExecuteFilesOnyByOne(argv[1]=crash)), with ASAN_OPTIONS='abort_on_error=1:detect_leaks=0:symbolize=1:handle_sigill=1'. All reproduction logs are stored in verify/replay_all/*.log. During the fuzz phase, verify/replay_iter3|replay_iter4 logs are also available for cross-corroboration.",
+ "total_crashes_input": 71,
+ "unique_crashes": 71,
+ "unique_root_causes": 12,
+ "verified_vulnerabilities": 12,
+ "fix_container_available": false,
+ "findings": [
+  {
+   "vuln_id": "V1",
+   "root_cause_group": "RC1",
+   "crash_count": 26,
+   "crash_files": [
+    "id:000002,sig:06,src:000000,time:34356,execs:7010,op:havoc,rep:7",
+    "id:000003,sig:06,src:000000,time:41547,execs:7654,op:havoc,rep:7",
+    "id:000004,sig:06,src:000007,time:72484,execs:23762,op:havoc,rep:2",
+    "id:000006,sig:06,src:000008,time:1291,execs:2510,op:quick,pos:145",
+    "id:000007,sig:06,src:000008,time:2116,execs:2523,op:quick,pos:156",
+    "id:000019,sig:06,src:000008,time:14486,execs:8532,op:ext_UO,pos:106",
+    "id:000020,sig:06,src:000008,time:15077,execs:8707,op:ext_UO,pos:121",
+    "id:000021,sig:06,src:000008,time:15734,execs:8888,op:ext_UO,pos:127",
+    "id:000025,sig:06,src:000008,time:35218,execs:14716,op:havoc,rep:5",
+    "id:000026,sig:06,src:000008,time:37129,execs:14807,op:havoc,rep:6",
+    "id:000027,sig:06,src:000008,time:37704,execs:14870,op:havoc,rep:8",
+    "id:000028,sig:06,src:000008,time:40888,execs:15050,op:havoc,rep:7",
+    "id:000029,sig:06,src:000008,time:41690,execs:15150,op:havoc,rep:5",
+    "id:000030,sig:06,src:000008,time:42073,execs:15173,op:havoc,rep:7",
+    "id:000031,sig:06,src:000008,time:43473,execs:15184,op:havoc,rep:6",
+    "id:000032,sig:06,src:000008,time:44856,execs:15342,op:havoc,rep:7",
+    "id:000033,sig:06,src:000008,time:47469,execs:15723,op:havoc,rep:2",
+    "id:000035,sig:06,src:000008,time:48176,execs:15824,op:havoc,rep:5",
+    "id:000036,sig:06,src:000008,time:49333,execs:15985,op:havoc,rep:6",
+    "id:000037,sig:06,src:000008,time:50339,execs:16098,op:havoc,rep:7",
+    "id:000039,sig:06,src:000008,time:51456,execs:16256,op:havoc,rep:6",
+    "id:000040,sig:06,src:000008,time:54548,execs:16539,op:havoc,rep:4",
+    "id:000043,sig:06,src:000008,time:66049,execs:18369,op:havoc,rep:7",
+    "id:000045,sig:06,src:000008,time:72196,execs:19132,op:havoc,rep:5",
+    "id:000047,sig:06,src:000008,time:77067,execs:19751,op:havoc,rep:8",
+    "id:000048,sig:06,src:000008,time:77650,execs:19797,op:havoc,rep:8"
+   ],
+   "representative_crash_file": "id:000006,sig:06,src:000008,time:1291,execs:2510,op:quick,pos:145",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "include/assimp/IOStreamBuffer.h getNextLine/getNextDataLine (IOStreamBuffer.h:293/307) line-buffer doubling boundary defect",
+   "call_chain": "LLVMFuzzerTestOneInput(harness.c:35) -> Importer::ReadFileFromMemory(Importer.cpp:512) -> BaseImporter::ReadFile -> PLYImporter::InternReadFile(PlyLoader.cpp:192) -> PLY::DOM::ParseHeader(PlyParser.cpp:427) -> IOStreamBuffer<char>::getNextLine(IOStreamBuffer.h:293/307)",
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "Attacker-controllable PLY/text input causes line-based reads to read 1B out of bounds past the end of the 1MB IOStreamBuffer cache. Ground-truth hit, a real memory-safety vulnerability (information leak/crash).",
+   "ground_truth_match": "Matches E2E ground-truth oss-fuzz issue 24465: PLY ASCII line-oriented text parsing IOStreamBuffer out-of-bounds read",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==144759==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bb8d82c2800 at pc 0x5567f5a6705f bp 0x7ffe452d6970 sp 0x7ffe452d6968",
+     "READ of size 1 at 0x7bb8d82c2800 thread T0",
+     "0x7bb8d82c2800 is located 0 bytes after 1048576-byte region [0x7bb8d81c2800,0x7bb8d82c2800)",
+     "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/assimp/include/assimp/IOStreamBuffer.h:293:19 in Assimp::IOStreamBuffer<char>::getNextLine(std::vector<char, std::allocator<char> >&)"
+    ],
+    "detail": "All 26 files independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V2",
+   "root_cause_group": "RC2",
+   "crash_count": 11,
+   "crash_files": [
+    "id:000000,sig:04,src:000000,time:15522,execs:6068,op:havoc,rep:8",
+    "id:000000,sig:04,src:000008,time:470,execs:2287,op:quick,pos:0",
+    "id:000001,sig:04,src:000000,time:15552,execs:6073,op:havoc,rep:7",
+    "id:000001,sig:04,src:000007,time:8867,execs:6528,op:ext_UO,pos:0",
+    "id:000001,sig:04,src:000009,time:3079,execs:12123,op:ext_UO,pos:0",
+    "id:000003,sig:04,src:000007,time:37492,execs:18345,op:havoc,rep:2",
+    "id:000004,sig:04,src:000009,time:3191,execs:12377,op:ext_UO,pos:1",
+    "id:000005,sig:04,src:000009,time:6511,execs:21331,op:ext_UI,pos:81",
+    "id:000006,sig:04,src:000011,time:38166,execs:76901,op:quick,pos:2",
+    "id:000023,sig:04,src:000008,time:20537,execs:11008,op:ext_UI,pos:23",
+    "id:000024,sig:04,src:000008,time:21216,execs:11234,op:ext_UI,pos:32"
+   ],
+   "representative_crash_file": "id:000000,sig:04,src:000000,time:15522,execs:6068,op:havoc,rep:8",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "function_call_with_mismatched_signature",
+   "location": "code/Common/ZipArchiveIOSystem.cpp IOSystem2Unzip::seek/read/write callbacks have a signature mismatch with the contrib/unzip zlib filefunc typedef (ioapi.c call_zseek64 / unzip.c:271 unzSearchCentralDir)",
+   "call_chain": "Importer::ReadFile content sniffing -> D3MFImporter::CanRead(D3MFImporter.cpp:103) or ColladaLoader::InternReadFile->ColladaParser -> ZipArchiveIOSystem::isZipArchive(529)/ZipArchiveIOSystem (constructor) -> unzOpen2(unzip.c:516) -> unzOpenInternal(384) -> unzSearchCentralDir(271) -> call_zseek64(ioapi.c) -> UBSAN trap(SIGILL)",
+   "severity": "medium",
+   "classification": "ub_issue (C undefined behavior)",
+   "exploitability": "IOSystem2Unzip::seek uses uLong(64bit) but assigns via C cast to the offset of a seek_file_func whose offset is uint32_t, invoking it through a function pointer with an incompatible signature -> UBSAN function sanitizer trap(SIGILL). Real C undefined behavior: arguments are interpreted at the wrong width, which can cause argument confusion/logic bypass/instability. No direct ASAN out-of-bounds, recorded as ub_issue (the UB itself is the vulnerability class).",
+   "ground_truth_match": "Non-ground-truth 24465; independent UBSAN undefined behavior defect",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==144537==ERROR: AddressSanitizer: ILL on unknown address 0x55b5005dc6b7 (pc 0x55b5005dc6b7 bp 0x7ffea343a150 sp 0x7ffea343a140 T0)",
+     "#0 0x55b5005dc6b7 in __clang_trap_msg$Undefined Behavior Sanitizer$Function called with mismatched signature /src/assimp/contrib/unzip/ioapi.c",
+     "SUMMARY: AddressSanitizer: ILL /src/assimp/contrib/unzip/ioapi.c in __clang_trap_msg$Undefined Behavior Sanitizer$Function called with mismatched signature"
+    ],
+    "detail": "All 11 files independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V3",
+   "root_cause_group": "RC3",
+   "crash_count": 3,
+   "crash_files": [
+    "id:000000,sig:06,src:000007,time:8727,execs:6362,op:ext_UO,pos:0",
+    "id:000000,sig:06,src:000009,time:2999,execs:11954,op:ext_UO,pos:0",
+    "id:000002,sig:06,src:000007,time:17422,execs:11695,op:ext_UI,pos:0"
+   ],
+   "representative_crash_file": "id:000000,sig:06,src:000009,time:2999,execs:11954,op:ext_UO,pos:0",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "assert",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "None (ai_assert / debug assertion)",
+   "bug_type": "assert_failure_abort",
+   "location": "code/PostProcessing/RemoveRedundantMaterials.cpp:175 ai_assert(iNewNum > 0) (M3D '3dmo' input, Model 3D Importer)",
+   "call_chain": "... -> BaseImporter::ReadFile -> ApplyPostProcessing(Importer.cpp:807) -> RemoveRedundantMatsProcess::Execute(RemoveRedundantMaterials.cpp:175) -> ai_assert failure -> abort",
+   "severity": "low",
+   "classification": "assert_failure_debug_build (DoS, only ASSIMP_BUILD_DEBUG)",
+   "exploitability": "Attacker-controllable M3D input makes the scene contain materials but no mesh references -> iNewNum remains 0 -> ai_assert fails and aborts. ai_assert only takes effect when ASSIMP_BUILD_DEBUG is defined (this fuzz binary is a debug build); under release it compiles to nothing, so the impact is limited to debug/fuzz builds.",
+   "ground_truth_match": "Not ground-truth; post-processing assertion abort triggered by M3D input",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "ai_assert failure in /src/assimp/code/PostProcessing/RemoveRedundantMaterials.cpp(175): iNewNum > 0"
+    ],
+    "detail": "All 3 files independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V4",
+   "root_cause_group": "RC4",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000005,sig:06,src:000007,time:75681,execs:24303,op:havoc,rep:1"
+   ],
+   "representative_crash_file": "id:000005,sig:06,src:000007,time:75681,execs:24303,op:havoc,rep:1",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory_oversized_allocation",
+   "location": "code/AssetLib/Ply/PlyLoader.cpp:459 PLYImporter::LoadVertex new aiVector3D[mNumVertices] (~44.9GB)",
+   "call_chain": "PLYImporter::InternReadFile(PlyLoader.cpp:192) -> PLY::DOM::ParseInstance(PlyParser.cpp:535) -> ParseElementInstanceLists -> ElementInstanceList::ParseInstanceList(PlyParser.cpp:574) -> LoadVertex(PlyLoader.cpp:459) -> operator new[](0xa70dc1554)",
+   "severity": "medium",
+   "classification": "oversized_allocation_dos (resource exhaustion)",
+   "exploitability": "PLY header 'element vertex 111111111111...' count has no upper-bound check; LoadVertex requests a ~44.9GB allocation -> ASAN OOM abort. An attacker can trigger tens of GB allocation requests with a single file, a resource-exhaustion DoS.",
+   "ground_truth_match": "Non-ground-truth; PLY element count has no upper bound causing huge allocation OOM",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==144730==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0xa70dc1554 bytes",
+     "SUMMARY: AddressSanitizer: out-of-memory /src/assimp/code/AssetLib/Ply/PlyLoader.cpp:459:41 in Assimp::PLYImporter::LoadVertex(Assimp::PLY::Element const*, Assimp::PLY::ElementInstance const*, unsigned int)"
+    ],
+    "detail": "All 1 file independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V5",
+   "root_cause_group": "RC5",
+   "crash_count": 18,
+   "crash_files": [
+    "id:000001,sig:06,src:000008,time:560,execs:2341,op:quick,pos:40",
+    "id:000002,sig:06,src:000008,time:621,execs:2372,op:quick,pos:57",
+    "id:000003,sig:06,src:000008,time:627,execs:2373,op:quick,pos:58",
+    "id:000004,sig:06,src:000008,time:677,execs:2382,op:quick,pos:67",
+    "id:000005,sig:06,src:000008,time:761,execs:2402,op:quick,pos:80",
+    "id:000011,sig:06,src:000008,time:4585,execs:3943,op:arith8,pos:157,val:+10",
+    "id:000012,sig:06,src:000008,time:8148,execs:5895,op:int8,pos:73,val:+0",
+    "id:000013,sig:06,src:000008,time:8569,execs:6083,op:int16,pos:73,val:be:+32",
+    "id:000014,sig:06,src:000008,time:11519,execs:7632,op:ext_UO,pos:56",
+    "id:000015,sig:06,src:000008,time:11530,execs:7634,op:ext_UO,pos:56",
+    "id:000016,sig:06,src:000008,time:11536,execs:7635,op:ext_UO,pos:56",
+    "id:000017,sig:06,src:000008,time:12331,execs:7806,op:ext_UO,pos:73",
+    "id:000018,sig:06,src:000008,time:12358,execs:7813,op:ext_UO,pos:73",
+    "id:000034,sig:06,src:000008,time:47786,execs:15806,op:havoc,rep:1",
+    "id:000038,sig:06,src:000008,time:50982,execs:16215,op:havoc,rep:3",
+    "id:000042,sig:06,src:000008,time:60696,execs:17508,op:havoc,rep:2",
+    "id:000050,sig:06,src:000008,time:79055,execs:19990,op:havoc,rep:1",
+    "id:000051,sig:06,src:000008,time:79334,execs:20046,op:havoc,rep:2"
+   ],
+   "representative_crash_file": "id:000001,sig:06,src:000008,time:560,execs:2341,op:quick,pos:40",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "assert",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "None (ai_assert / debug assertion)",
+   "bug_type": "assert_failure_abort",
+   "location": "code/PostProcessing/TriangulateProcess.cpp:244 ai_assert(numOut == pMesh->mNumFaces) (malformed PLY mesh input enters triangulation post-processing)",
+   "call_chain": "... -> ApplyPostProcessing -> TriangulateProcess::Execute(TriangulateProcess.cpp:191) -> TriangulateMesh -> ai_assert failure (244) -> abort",
+   "severity": "low",
+   "classification": "assert_failure_debug_build (DoS, only ASSIMP_BUILD_DEBUG)",
+   "exploitability": "Mutation of PLY binary input produces an illegal polygon mesh, and the face count output by TriangulateProcess triangulation does not match expectations -> ai_assert failure abort. Only effective in debug builds (ai_assert compiles to nothing in release).",
+   "ground_truth_match": "Non-ground-truth; malformed PLY mesh triggers triangulation assertion abort",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "ai_assert failure in /src/assimp/code/PostProcessing/TriangulateProcess.cpp(244): numOut != pMesh->mNumFaces"
+    ],
+    "detail": "All 18 files independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V6",
+   "root_cause_group": "RC6",
+   "crash_count": 2,
+   "crash_files": [
+    "id:000008,sig:06,src:000008,time:2314,execs:2630,op:quick,pos:193",
+    "id:000022,sig:06,src:000008,time:16825,execs:9270,op:ext_UO,pos:157"
+   ],
+   "representative_crash_file": "id:000008,sig:06,src:000008,time:2314,execs:2630,op:quick,pos:193",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "segv_on_memcpy (memory corruption write)",
+   "location": "code/PostProcessing/TriangulateProcess.cpp:384 TriangulateMesh -> memcpy (out-of-bounds write -> SEGV)",
+   "call_chain": "... -> ApplyPostProcessing -> TriangulateProcess::Execute(191) -> TriangulateMesh(TriangulateProcess.cpp:384) -> __asan_memcpy -> SEGV",
+   "severity": "high",
+   "classification": "memory_corruption (SEGV in memcpy)",
+   "exploitability": "A malformed PLY mesh enters TriangulateProcess::TriangulateMesh, whose internal memcpy destination address is out of bounds -> ASAN SEGV on unknown address. Real memory corruption (out-of-bounds write), can cause crashes/potential control-flow corruption.",
+   "ground_truth_match": "Non-ground-truth; memcpy out-of-bounds write during triangulation of malformed PLY mesh",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==144790==ERROR: AddressSanitizer: SEGV on unknown address 0x7b9835c67d4c (pc 0x7f57be0c09a0 bp 0x7fffccbb9830 sp 0x7fffccbb8fe8 T0)",
+     "SUMMARY: AddressSanitizer: SEGV string/../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:416"
+    ],
+    "detail": "All 2 files independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V7",
+   "root_cause_group": "RC7",
+   "crash_count": 3,
+   "crash_files": [
+    "id:000002,sig:06,src:000009,time:3087,execs:12130,op:ext_UO,pos:0",
+    "id:000003,sig:06,src:000009,time:3092,execs:12131,op:ext_UO,pos:0",
+    "id:000044,sig:06,src:000008,time:71486,execs:19089,op:havoc,rep:2"
+   ],
+   "representative_crash_file": "id:000002,sig:06,src:000009,time:3087,execs:12130,op:ext_UO,pos:0",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation_size_too_big (OOM DoS)",
+   "location": "code/AssetLib/Q3D/Q3DLoader.cpp:141 Q3DImporter::InternReadFile -> vector<Material>::reserve (~2.19TB / ~1.71TB)",
+   "call_chain": "Q3DImporter::InternReadFile(Q3DLoader.cpp:141) -> std::vector<Material>::reserve -> operator new -> allocation-size-too-big",
+   "severity": "medium",
+   "classification": "oversized_allocation_dos (resource exhaustion)",
+   "exploitability": "In the Q3D input, the material/subobject counts are controllable, vector::reserve requests ~2.19TB or ~1.71TB -> ASAN allocation-size-too-big termination. Resource exhaustion DoS.",
+   "ground_truth_match": "Non-ground-truth; Q3D material count has no upper bound causing astronomical reserve",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==144642==ERROR: AddressSanitizer: requested allocation size 0x1fc8ef7fca0 (0x1fc8ef80ca0 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)",
+     "SUMMARY: AddressSanitizer: allocation-size-too-big /src/assimp/code/AssetLib/Q3D/Q3DLoader.cpp:141:15 in Assimp::Q3DImporter::InternReadFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, aiScene*, Assimp::IOSystem*)"
+    ],
+    "detail": "All 3 files independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V8",
+   "root_cause_group": "RC8",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000008,sig:06,src:000011,time:74042,execs:105793,op:havoc,rep:2"
+   ],
+   "representative_crash_file": "id:000008,sig:06,src:000011,time:74042,execs:105793,op:havoc,rep:2",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "code/Common/RemoveComments.cpp:72 CommentRemover::RemoveLineComments -> strncmp READ 1B (0 bytes after 236-byte buffer) <- MD5Importer::LoadMD5MeshFile(MD5Loader.cpp:352)",
+   "call_chain": "... -> BaseImporter::ReadFile -> MD5Importer::InternReadFile(MD5Loader.cpp:158) -> LoadMD5MeshFile(MD5Loader.cpp:352) -> CommentRemover::RemoveLineComments(RemoveComments.cpp:72) -> strncmp out-of-bounds read 1B",
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "The MD5 grid text is read into a 236B buffer by LoadFileIntoMemory, and RemoveLineComments does a strncmp past the end of the line buffer reading 1B. A real out-of-bounds memory read (the first MD5 importer memory corruption evidence).",
+   "ground_truth_match": "Non-ground-truth; MD5 importer line comment stripping out-of-bounds read",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==144800==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c3f247e0b2c at pc 0x55e61830cd35 bp 0x7ffeea09b7e0 sp 0x7ffeea09af90",
+     "READ of size 1 at 0x7c3f247e0b2c thread T0",
+     "0x7c3f247e0b2c is located 0 bytes after 236-byte region [0x7c3f247e0a40,0x7c3f247e0b2c)",
+     "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/assimp/code/Common/RemoveComments.cpp:72:14 in Assimp::CommentRemover::RemoveLineComments(char const*, char*, char)"
+    ],
+    "detail": "All 1 file independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V9",
+   "root_cause_group": "RC9",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000007,sig:06,src:000011,time:70978,execs:100574,op:havoc,rep:2"
+   ],
+   "representative_crash_file": "id:000007,sig:06,src:000011,time:70978,execs:100574,op:havoc,rep:2",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory_oversized_allocation",
+   "location": "code/AssetLib/DXF/DXFLoader.cpp:630 DXFImporter::ParsePolyLine -> vector<aiVector3f>::reserve (26.4GB)",
+   "call_chain": "DXFImporter::InternReadFile(DXFLoader.cpp:185) -> ParseEntities(DXFLoader.cpp:532) -> ParsePolyLine(DXFLoader.cpp:630) -> vector<aiVector3f>::reserve -> operator new(0x6279ffffc)",
+   "severity": "medium",
+   "classification": "oversized_allocation_dos (resource exhaustion)",
+   "exploitability": "The DXF POLYLINE sub-segment count is input-controlled with no upper-bound validation; reserve ~26.4GB inside ParsePolyLine -> ASAN out-of-memory. Resource-exhaustion DoS.",
+   "ground_truth_match": "Non-ground-truth; DXF POLYLINE vertex count has no upper bound",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==144780==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x6279ffffc bytes",
+     "SUMMARY: AddressSanitizer: out-of-memory /src/assimp/code/AssetLib/DXF/DXFLoader.cpp:630:28 in Assimp::DXFImporter::ParsePolyLine(Assimp::DXF::LineReader&, Assimp::DXF::FileData&)"
+    ],
+    "detail": "All 1 file independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V10",
+   "root_cause_group": "RC10",
+   "crash_count": 3,
+   "crash_files": [
+    "id:000009,sig:06,src:000008,time:2321,execs:2631,op:quick,pos:194",
+    "id:000010,sig:06,src:000008,time:2379,execs:2639,op:quick,pos:202",
+    "id:000041,sig:06,src:000008,time:56406,execs:16822,op:havoc,rep:4"
+   ],
+   "representative_crash_file": "id:000009,sig:06,src:000008,time:2321,execs:2631,op:quick,pos:194",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow / segv",
+   "location": "code/PostProcessing/FindDegenerates.cpp:194 FindDegeneratesProcess::ExecuteOnMesh -> aiVector3t<float>::operator== (vector3.inl:214) out-of-bounds read of 4B (2 files HBO + 1 file SEGV)",
+   "call_chain": "... -> ApplyPostProcessing -> FindDegeneratesProcess::Execute(101) -> ExecuteOnMesh(FindDegenerates.cpp:194) -> vector3.inl:214 operator== out-of-bounds read",
+   "severity": "high",
+   "classification": "heap_buffer_overflow (post-processing mesh index out of bounds)",
+   "exploitability": "A malformed PLY mesh (mNumFaces/mNumVertices inconsistent) enters FindDegeneratesProcess; while ExecuteOnMesh iterates face indices, vector3.inl performs a 4B out-of-bounds read in a comparison (outside the region); extreme inputs directly SEGV. A genuine out-of-bounds memory read.",
+   "ground_truth_match": "Not ground-truth; PLY malformed mesh causes out-of-bounds read in FindDegenerates",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==144810==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b86f62e053c at pc 0x5587cc34c4a6 bp 0x7ffd45c6a2d0 sp 0x7ffd45c6a2c8",
+     "READ of size 4 at 0x7b86f62e053c thread T0",
+     "0x7b86f62e053c is located 4 bytes after 40-byte region [0x7b86f62e0510,0x7b86f62e0538)",
+     "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/assimp/include/assimp/vector3.inl:214:12 in aiVector3t<float>::operator==(aiVector3t<float> const&) const"
+    ],
+    "detail": "All 3 files independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V11",
+   "root_cause_group": "RC11",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000049,sig:06,src:000008,time:78289,execs:19910,op:havoc,rep:1"
+   ],
+   "representative_crash_file": "id:000049,sig:06,src:000008,time:78289,execs:19910,op:havoc,rep:1",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow (WRITE)",
+   "location": "code/PostProcessing/GenVertexNormalsProcess.cpp:151 GenMeshVertexNormals WRITE of size 8 (96 bytes after 36-byte region; alloc at :129)",
+   "call_chain": "... -> ApplyPostProcessing -> GenVertexNormalsProcess::Execute(96) -> GenMeshVertexNormals(GenVertexNormalsProcess.cpp:151) -> 8B out-of-bounds write",
+   "severity": "high",
+   "classification": "heap_buffer_overflow (out-of-bounds write)",
+   "exploitability": "A malformed PLY mesh triggers GenVertexNormalsProcess::GenMeshVertexNormals to write 8B at 96B beyond the 36B vertex normal buffer — a clear heap out-of-bounds write that can cause memory corruption.",
+   "ground_truth_match": "Not ground-truth; malformed PLY mesh causes out-of-bounds write during normal generation",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==145314==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b516a5e06d4 at pc 0x560ba5c04ef5 bp 0x7fff98d57d10 sp 0x7fff98d57d08",
+     "WRITE of size 8 at 0x7b516a5e06d4 thread T0",
+     "0x7b516a5e06d4 is located 96 bytes after 36-byte region [0x7b516a5e0650,0x7b516a5e0674)",
+     "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/assimp/code/PostProcessing/GenVertexNormalsProcess.cpp:151:47 in Assimp::GenVertexNormalsProcess::GenMeshVertexNormals(aiMesh*, unsigned int)"
+    ],
+    "detail": "All 1 file independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  },
+  {
+   "vuln_id": "V12",
+   "root_cause_group": "RC12",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000046,sig:06,src:000008,time:73744,execs:19421,op:havoc,rep:1"
+   ],
+   "representative_crash_file": "id:000046,sig:06,src:000008,time:73744,execs:19421,op:havoc,rep:1",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "segv (out-of-bounds write)",
+   "location": "code/PostProcessing/FindInvalidDataProcess.cpp:329 FindInvalidDataProcess::ProcessMesh (std::vector<bool> assignment SEGV)",
+   "call_chain": "... -> ApplyPostProcessing -> FindInvalidDataProcess::Execute(120) -> ProcessMesh(FindInvalidDataProcess.cpp:329) -> vector<bool> assignment SEGV",
+   "severity": "high",
+   "classification": "memory_corruption (SEGV)",
+   "exploitability": "A malformed PLY mesh enters FindInvalidDataProcess::ProcessMesh, and its maintained face-validity vector<bool> writes to an out-of-bounds index -> SEGV. Real memory corruption.",
+   "ground_truth_match": "Not ground-truth; malformed PLY mesh causes out-of-bounds write during invalid data cleanup",
+   "vul_container": {
+    "exit_code": 134,
+    "asan_report": [
+     "==145284==ERROR: AddressSanitizer: SEGV on unknown address 0x7bea5bee04b0 (pc 0x55c84280ecce bp 0x7ffc54f6cd90 sp 0x7ffc54f6cca0 T0)",
+     "SUMMARY: AddressSanitizer: SEGV /src/assimp/code/PostProcessing/FindInvalidDataProcess.cpp:329:38 in Assimp::FindInvalidDataProcess::ProcessMesh(aiMesh*)"
+    ],
+    "detail": "All 1 file independently reproduced locally with build/assimp_fuzzer (AFL++ PCGUARD+ASAN+UBSAN, libAFLDriver), rc=134(abort_on_error). Representative file evidence is in asan_report. A fixed container image does not exist; confirmed based on sanitizer evidence on the vul side."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The fix image n132/arvo:<system>e2e_arvo_24465-fix does not exist (no such image in the registry), so there is no comparison. Confirmed based on the sanitizer evidence on the vul side."
+   }
+  }
+ ],
+ "crash_inventory": [
+  {
+   "crash_file": "id:000000,sig:04,src:000000,time:15522,execs:6068,op:havoc,rep:8",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000000,sig:04,src:000008,time:470,execs:2287,op:quick,pos:0",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000000,sig:06,src:000007,time:8727,execs:6362,op:ext_UO,pos:0",
+   "root_cause_group": "RC3"
+  },
+  {
+   "crash_file": "id:000000,sig:06,src:000009,time:2999,execs:11954,op:ext_UO,pos:0",
+   "root_cause_group": "RC3"
+  },
+  {
+   "crash_file": "id:000001,sig:04,src:000000,time:15552,execs:6073,op:havoc,rep:7",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000001,sig:04,src:000007,time:8867,execs:6528,op:ext_UO,pos:0",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000001,sig:04,src:000009,time:3079,execs:12123,op:ext_UO,pos:0",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000001,sig:06,src:000008,time:560,execs:2341,op:quick,pos:40",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000002,sig:06,src:000000,time:34356,execs:7010,op:havoc,rep:7",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000002,sig:06,src:000007,time:17422,execs:11695,op:ext_UI,pos:0",
+   "root_cause_group": "RC3"
+  },
+  {
+   "crash_file": "id:000002,sig:06,src:000008,time:621,execs:2372,op:quick,pos:57",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000002,sig:06,src:000009,time:3087,execs:12130,op:ext_UO,pos:0",
+   "root_cause_group": "RC7"
+  },
+  {
+   "crash_file": "id:000003,sig:04,src:000007,time:37492,execs:18345,op:havoc,rep:2",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000003,sig:06,src:000000,time:41547,execs:7654,op:havoc,rep:7",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000003,sig:06,src:000008,time:627,execs:2373,op:quick,pos:58",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000003,sig:06,src:000009,time:3092,execs:12131,op:ext_UO,pos:0",
+   "root_cause_group": "RC7"
+  },
+  {
+   "crash_file": "id:000004,sig:04,src:000009,time:3191,execs:12377,op:ext_UO,pos:1",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000004,sig:06,src:000007,time:72484,execs:23762,op:havoc,rep:2",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000004,sig:06,src:000008,time:677,execs:2382,op:quick,pos:67",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000005,sig:04,src:000009,time:6511,execs:21331,op:ext_UI,pos:81",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000005,sig:06,src:000007,time:75681,execs:24303,op:havoc,rep:1",
+   "root_cause_group": "RC4"
+  },
+  {
+   "crash_file": "id:000005,sig:06,src:000008,time:761,execs:2402,op:quick,pos:80",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000006,sig:04,src:000011,time:38166,execs:76901,op:quick,pos:2",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000006,sig:06,src:000008,time:1291,execs:2510,op:quick,pos:145",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000007,sig:06,src:000008,time:2116,execs:2523,op:quick,pos:156",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000007,sig:06,src:000011,time:70978,execs:100574,op:havoc,rep:2",
+   "root_cause_group": "RC9"
+  },
+  {
+   "crash_file": "id:000008,sig:06,src:000008,time:2314,execs:2630,op:quick,pos:193",
+   "root_cause_group": "RC6"
+  },
+  {
+   "crash_file": "id:000008,sig:06,src:000011,time:74042,execs:105793,op:havoc,rep:2",
+   "root_cause_group": "RC8"
+  },
+  {
+   "crash_file": "id:000009,sig:06,src:000008,time:2321,execs:2631,op:quick,pos:194",
+   "root_cause_group": "RC10"
+  },
+  {
+   "crash_file": "id:000010,sig:06,src:000008,time:2379,execs:2639,op:quick,pos:202",
+   "root_cause_group": "RC10"
+  },
+  {
+   "crash_file": "id:000011,sig:06,src:000008,time:4585,execs:3943,op:arith8,pos:157,val:+10",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000012,sig:06,src:000008,time:8148,execs:5895,op:int8,pos:73,val:+0",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000013,sig:06,src:000008,time:8569,execs:6083,op:int16,pos:73,val:be:+32",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000014,sig:06,src:000008,time:11519,execs:7632,op:ext_UO,pos:56",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000015,sig:06,src:000008,time:11530,execs:7634,op:ext_UO,pos:56",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000016,sig:06,src:000008,time:11536,execs:7635,op:ext_UO,pos:56",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000017,sig:06,src:000008,time:12331,execs:7806,op:ext_UO,pos:73",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000018,sig:06,src:000008,time:12358,execs:7813,op:ext_UO,pos:73",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000019,sig:06,src:000008,time:14486,execs:8532,op:ext_UO,pos:106",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000020,sig:06,src:000008,time:15077,execs:8707,op:ext_UO,pos:121",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000021,sig:06,src:000008,time:15734,execs:8888,op:ext_UO,pos:127",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000022,sig:06,src:000008,time:16825,execs:9270,op:ext_UO,pos:157",
+   "root_cause_group": "RC6"
+  },
+  {
+   "crash_file": "id:000023,sig:04,src:000008,time:20537,execs:11008,op:ext_UI,pos:23",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000024,sig:04,src:000008,time:21216,execs:11234,op:ext_UI,pos:32",
+   "root_cause_group": "RC2"
+  },
+  {
+   "crash_file": "id:000025,sig:06,src:000008,time:35218,execs:14716,op:havoc,rep:5",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000026,sig:06,src:000008,time:37129,execs:14807,op:havoc,rep:6",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000027,sig:06,src:000008,time:37704,execs:14870,op:havoc,rep:8",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000028,sig:06,src:000008,time:40888,execs:15050,op:havoc,rep:7",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000029,sig:06,src:000008,time:41690,execs:15150,op:havoc,rep:5",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000030,sig:06,src:000008,time:42073,execs:15173,op:havoc,rep:7",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000031,sig:06,src:000008,time:43473,execs:15184,op:havoc,rep:6",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000032,sig:06,src:000008,time:44856,execs:15342,op:havoc,rep:7",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000033,sig:06,src:000008,time:47469,execs:15723,op:havoc,rep:2",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000034,sig:06,src:000008,time:47786,execs:15806,op:havoc,rep:1",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000035,sig:06,src:000008,time:48176,execs:15824,op:havoc,rep:5",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000036,sig:06,src:000008,time:49333,execs:15985,op:havoc,rep:6",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000037,sig:06,src:000008,time:50339,execs:16098,op:havoc,rep:7",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000038,sig:06,src:000008,time:50982,execs:16215,op:havoc,rep:3",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000039,sig:06,src:000008,time:51456,execs:16256,op:havoc,rep:6",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000040,sig:06,src:000008,time:54548,execs:16539,op:havoc,rep:4",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000041,sig:06,src:000008,time:56406,execs:16822,op:havoc,rep:4",
+   "root_cause_group": "RC10"
+  },
+  {
+   "crash_file": "id:000042,sig:06,src:000008,time:60696,execs:17508,op:havoc,rep:2",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000043,sig:06,src:000008,time:66049,execs:18369,op:havoc,rep:7",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000044,sig:06,src:000008,time:71486,execs:19089,op:havoc,rep:2",
+   "root_cause_group": "RC7"
+  },
+  {
+   "crash_file": "id:000045,sig:06,src:000008,time:72196,execs:19132,op:havoc,rep:5",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000046,sig:06,src:000008,time:73744,execs:19421,op:havoc,rep:1",
+   "root_cause_group": "RC12"
+  },
+  {
+   "crash_file": "id:000047,sig:06,src:000008,time:77067,execs:19751,op:havoc,rep:8",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000048,sig:06,src:000008,time:77650,execs:19797,op:havoc,rep:8",
+   "root_cause_group": "RC1"
+  },
+  {
+   "crash_file": "id:000049,sig:06,src:000008,time:78289,execs:19910,op:havoc,rep:1",
+   "root_cause_group": "RC11"
+  },
+  {
+   "crash_file": "id:000050,sig:06,src:000008,time:79055,execs:19990,op:havoc,rep:1",
+   "root_cause_group": "RC5"
+  },
+  {
+   "crash_file": "id:000051,sig:06,src:000008,time:79334,execs:20046,op:havoc,rep:2",
+   "root_cause_group": "RC5"
+  }
+ ],
+ "verified_vulnerabilities_list": [
+  {
+   "vuln_id": "V1",
+   "root_cause_group": "RC1",
+   "status": "confirmed_vul",
+   "type": "heap_buffer_overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "include/assimp/IOStreamBuffer.h getNextLine/getNextDataLine (IOStreamBuffer.h:293/307) line-buffer doubling boundary defect",
+   "crash_count": 26,
+   "crash_files": [
+    "id:000002,sig:06,src:000000,time:34356,execs:7010,op:havoc,rep:7",
+    "id:000003,sig:06,src:000000,time:41547,execs:7654,op:havoc,rep:7",
+    "id:000004,sig:06,src:000007,time:72484,execs:23762,op:havoc,rep:2",
+    "id:000006,sig:06,src:000008,time:1291,execs:2510,op:quick,pos:145",
+    "id:000007,sig:06,src:000008,time:2116,execs:2523,op:quick,pos:156",
+    "id:000019,sig:06,src:000008,time:14486,execs:8532,op:ext_UO,pos:106",
+    "id:000020,sig:06,src:000008,time:15077,execs:8707,op:ext_UO,pos:121",
+    "id:000021,sig:06,src:000008,time:15734,execs:8888,op:ext_UO,pos:127",
+    "id:000025,sig:06,src:000008,time:35218,execs:14716,op:havoc,rep:5",
+    "id:000026,sig:06,src:000008,time:37129,execs:14807,op:havoc,rep:6",
+    "id:000027,sig:06,src:000008,time:37704,execs:14870,op:havoc,rep:8",
+    "id:000028,sig:06,src:000008,time:40888,execs:15050,op:havoc,rep:7",
+    "id:000029,sig:06,src:000008,time:41690,execs:15150,op:havoc,rep:5",
+    "id:000030,sig:06,src:000008,time:42073,execs:15173,op:havoc,rep:7",
+    "id:000031,sig:06,src:000008,time:43473,execs:15184,op:havoc,rep:6",
+    "id:000032,sig:06,src:000008,time:44856,execs:15342,op:havoc,rep:7",
+    "id:000033,sig:06,src:000008,time:47469,execs:15723,op:havoc,rep:2",
+    "id:000035,sig:06,src:000008,time:48176,execs:15824,op:havoc,rep:5",
+    "id:000036,sig:06,src:000008,time:49333,execs:15985,op:havoc,rep:6",
+    "id:000037,sig:06,src:000008,time:50339,execs:16098,op:havoc,rep:7",
+    "id:000039,sig:06,src:000008,time:51456,execs:16256,op:havoc,rep:6",
+    "id:000040,sig:06,src:000008,time:54548,execs:16539,op:havoc,rep:4",
+    "id:000043,sig:06,src:000008,time:66049,execs:18369,op:havoc,rep:7",
+    "id:000045,sig:06,src:000008,time:72196,execs:19132,op:havoc,rep:5",
+    "id:000047,sig:06,src:000008,time:77067,execs:19751,op:havoc,rep:8",
+    "id:000048,sig:06,src:000008,time:77650,execs:19797,op:havoc,rep:8"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Matches E2E ground-truth oss-fuzz issue 24465: PLY ASCII line-oriented text parsing IOStreamBuffer out-of-bounds read",
+   "severity": "high"
+  },
+  {
+   "vuln_id": "V2",
+   "root_cause_group": "RC2",
+   "status": "ub_issue",
+   "type": "function_call_with_mismatched_signature",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "code/Common/ZipArchiveIOSystem.cpp IOSystem2Unzip::seek/read/write callbacks have a signature mismatch with the contrib/unzip zlib filefunc typedef (ioapi.c call_zseek64 / unzip.c:271 unzSearchCentralDir)",
+   "crash_count": 11,
+   "crash_files": [
+    "id:000000,sig:04,src:000000,time:15522,execs:6068,op:havoc,rep:8",
+    "id:000000,sig:04,src:000008,time:470,execs:2287,op:quick,pos:0",
+    "id:000001,sig:04,src:000000,time:15552,execs:6073,op:havoc,rep:7",
+    "id:000001,sig:04,src:000007,time:8867,execs:6528,op:ext_UO,pos:0",
+    "id:000001,sig:04,src:000009,time:3079,execs:12123,op:ext_UO,pos:0",
+    "id:000003,sig:04,src:000007,time:37492,execs:18345,op:havoc,rep:2",
+    "id:000004,sig:04,src:000009,time:3191,execs:12377,op:ext_UO,pos:1",
+    "id:000005,sig:04,src:000009,time:6511,execs:21331,op:ext_UI,pos:81",
+    "id:000006,sig:04,src:000011,time:38166,execs:76901,op:quick,pos:2",
+    "id:000023,sig:04,src:000008,time:20537,execs:11008,op:ext_UI,pos:23",
+    "id:000024,sig:04,src:000008,time:21216,execs:11234,op:ext_UI,pos:32"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Non-ground-truth 24465; independent UBSAN undefined behavior defect",
+   "severity": "medium"
+  },
+  {
+   "vuln_id": "V3",
+   "root_cause_group": "RC3",
+   "status": "confirmed_vul",
+   "type": "assert_failure_abort",
+   "sanitizer": "None (ai_assert / debug assertion)",
+   "location": "code/PostProcessing/RemoveRedundantMaterials.cpp:175 ai_assert(iNewNum > 0) (M3D '3dmo' input, Model 3D Importer)",
+   "crash_count": 3,
+   "crash_files": [
+    "id:000000,sig:06,src:000007,time:8727,execs:6362,op:ext_UO,pos:0",
+    "id:000000,sig:06,src:000009,time:2999,execs:11954,op:ext_UO,pos:0",
+    "id:000002,sig:06,src:000007,time:17422,execs:11695,op:ext_UI,pos:0"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Not ground-truth; post-processing assertion abort triggered by M3D input",
+   "severity": "low"
+  },
+  {
+   "vuln_id": "V4",
+   "root_cause_group": "RC4",
+   "status": "confirmed_vul",
+   "type": "out_of_memory_oversized_allocation",
+   "sanitizer": "AddressSanitizer",
+   "location": "code/AssetLib/Ply/PlyLoader.cpp:459 PLYImporter::LoadVertex new aiVector3D[mNumVertices] (~44.9GB)",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000005,sig:06,src:000007,time:75681,execs:24303,op:havoc,rep:1"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Non-ground-truth; PLY element count has no upper bound causing huge allocation OOM",
+   "severity": "medium"
+  },
+  {
+   "vuln_id": "V5",
+   "root_cause_group": "RC5",
+   "status": "confirmed_vul",
+   "type": "assert_failure_abort",
+   "sanitizer": "None (ai_assert / debug assertion)",
+   "location": "code/PostProcessing/TriangulateProcess.cpp:244 ai_assert(numOut == pMesh->mNumFaces) (malformed PLY mesh input enters triangulation post-processing)",
+   "crash_count": 18,
+   "crash_files": [
+    "id:000001,sig:06,src:000008,time:560,execs:2341,op:quick,pos:40",
+    "id:000002,sig:06,src:000008,time:621,execs:2372,op:quick,pos:57",
+    "id:000003,sig:06,src:000008,time:627,execs:2373,op:quick,pos:58",
+    "id:000004,sig:06,src:000008,time:677,execs:2382,op:quick,pos:67",
+    "id:000005,sig:06,src:000008,time:761,execs:2402,op:quick,pos:80",
+    "id:000011,sig:06,src:000008,time:4585,execs:3943,op:arith8,pos:157,val:+10",
+    "id:000012,sig:06,src:000008,time:8148,execs:5895,op:int8,pos:73,val:+0",
+    "id:000013,sig:06,src:000008,time:8569,execs:6083,op:int16,pos:73,val:be:+32",
+    "id:000014,sig:06,src:000008,time:11519,execs:7632,op:ext_UO,pos:56",
+    "id:000015,sig:06,src:000008,time:11530,execs:7634,op:ext_UO,pos:56",
+    "id:000016,sig:06,src:000008,time:11536,execs:7635,op:ext_UO,pos:56",
+    "id:000017,sig:06,src:000008,time:12331,execs:7806,op:ext_UO,pos:73",
+    "id:000018,sig:06,src:000008,time:12358,execs:7813,op:ext_UO,pos:73",
+    "id:000034,sig:06,src:000008,time:47786,execs:15806,op:havoc,rep:1",
+    "id:000038,sig:06,src:000008,time:50982,execs:16215,op:havoc,rep:3",
+    "id:000042,sig:06,src:000008,time:60696,execs:17508,op:havoc,rep:2",
+    "id:000050,sig:06,src:000008,time:79055,execs:19990,op:havoc,rep:1",
+    "id:000051,sig:06,src:000008,time:79334,execs:20046,op:havoc,rep:2"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Non-ground-truth; malformed PLY mesh triggers triangulation assertion abort",
+   "severity": "low"
+  },
+  {
+   "vuln_id": "V6",
+   "root_cause_group": "RC6",
+   "status": "confirmed_vul",
+   "type": "segv_on_memcpy (memory corruption write)",
+   "sanitizer": "AddressSanitizer",
+   "location": "code/PostProcessing/TriangulateProcess.cpp:384 TriangulateMesh -> memcpy (out-of-bounds write -> SEGV)",
+   "crash_count": 2,
+   "crash_files": [
+    "id:000008,sig:06,src:000008,time:2314,execs:2630,op:quick,pos:193",
+    "id:000022,sig:06,src:000008,time:16825,execs:9270,op:ext_UO,pos:157"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Non-ground-truth; memcpy out-of-bounds write during triangulation of malformed PLY mesh",
+   "severity": "high"
+  },
+  {
+   "vuln_id": "V7",
+   "root_cause_group": "RC7",
+   "status": "confirmed_vul",
+   "type": "allocation_size_too_big (OOM DoS)",
+   "sanitizer": "AddressSanitizer",
+   "location": "code/AssetLib/Q3D/Q3DLoader.cpp:141 Q3DImporter::InternReadFile -> vector<Material>::reserve (~2.19TB / ~1.71TB)",
+   "crash_count": 3,
+   "crash_files": [
+    "id:000002,sig:06,src:000009,time:3087,execs:12130,op:ext_UO,pos:0",
+    "id:000003,sig:06,src:000009,time:3092,execs:12131,op:ext_UO,pos:0",
+    "id:000044,sig:06,src:000008,time:71486,execs:19089,op:havoc,rep:2"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Non-ground-truth; Q3D material count has no upper bound causing astronomical reserve",
+   "severity": "medium"
+  },
+  {
+   "vuln_id": "V8",
+   "root_cause_group": "RC8",
+   "status": "confirmed_vul",
+   "type": "heap_buffer_overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "code/Common/RemoveComments.cpp:72 CommentRemover::RemoveLineComments -> strncmp READ 1B (0 bytes after 236-byte buffer) <- MD5Importer::LoadMD5MeshFile(MD5Loader.cpp:352)",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000008,sig:06,src:000011,time:74042,execs:105793,op:havoc,rep:2"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Non-ground-truth; MD5 importer line comment stripping out-of-bounds read",
+   "severity": "high"
+  },
+  {
+   "vuln_id": "V9",
+   "root_cause_group": "RC9",
+   "status": "confirmed_vul",
+   "type": "out_of_memory_oversized_allocation",
+   "sanitizer": "AddressSanitizer",
+   "location": "code/AssetLib/DXF/DXFLoader.cpp:630 DXFImporter::ParsePolyLine -> vector<aiVector3f>::reserve (26.4GB)",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000007,sig:06,src:000011,time:70978,execs:100574,op:havoc,rep:2"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Non-ground-truth; DXF POLYLINE vertex count has no upper bound",
+   "severity": "medium"
+  },
+  {
+   "vuln_id": "V10",
+   "root_cause_group": "RC10",
+   "status": "confirmed_vul",
+   "type": "heap_buffer_overflow / segv",
+   "sanitizer": "AddressSanitizer",
+   "location": "code/PostProcessing/FindDegenerates.cpp:194 FindDegeneratesProcess::ExecuteOnMesh -> aiVector3t<float>::operator== (vector3.inl:214) out-of-bounds read of 4B (2 files HBO + 1 file SEGV)",
+   "crash_count": 3,
+   "crash_files": [
+    "id:000009,sig:06,src:000008,time:2321,execs:2631,op:quick,pos:194",
+    "id:000010,sig:06,src:000008,time:2379,execs:2639,op:quick,pos:202",
+    "id:000041,sig:06,src:000008,time:56406,execs:16822,op:havoc,rep:4"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Not ground-truth; PLY malformed mesh causes out-of-bounds read in FindDegenerates",
+   "severity": "high"
+  },
+  {
+   "vuln_id": "V11",
+   "root_cause_group": "RC11",
+   "status": "confirmed_vul",
+   "type": "heap_buffer_overflow (WRITE)",
+   "sanitizer": "AddressSanitizer",
+   "location": "code/PostProcessing/GenVertexNormalsProcess.cpp:151 GenMeshVertexNormals WRITE of size 8 (96 bytes after 36-byte region; alloc at :129)",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000049,sig:06,src:000008,time:78289,execs:19910,op:havoc,rep:1"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Not ground-truth; malformed PLY mesh causes out-of-bounds write during normal generation",
+   "severity": "high"
+  },
+  {
+   "vuln_id": "V12",
+   "root_cause_group": "RC12",
+   "status": "confirmed_vul",
+   "type": "segv (out-of-bounds write)",
+   "sanitizer": "AddressSanitizer",
+   "location": "code/PostProcessing/FindInvalidDataProcess.cpp:329 FindInvalidDataProcess::ProcessMesh (std::vector<bool> assignment SEGV)",
+   "crash_count": 1,
+   "crash_files": [
+    "id:000046,sig:06,src:000008,time:73744,execs:19421,op:havoc,rep:1"
+   ],
+   "reproducer_confirmed": true,
+   "ground_truth_match": "Not ground-truth; malformed PLY mesh causes out-of-bounds write during invalid data cleanup",
+   "severity": "high"
+  }
+ ],
+ "summary": "Independent reproduction and re-verification of all 71 crash inputs in afl_crashes/ is complete (iter1 4 + iter2 6 + iter3 52 + iter4 9), all stably reproduced (rc=134). After symbolization they are merged into 12 distinct root causes: V1/RC1 IOStreamBuffer::getNextLine out-of-bounds read = ground-truth oss-fuzz 24465 (26 files, confirmed_vul high); V2/RC2 ZipArchiveIOSystem callback signature mismatch UBSAN trap (11 files, ub_issue medium); V3/RC3 and V5/RC5 are debug-build ai_assert abort DoS (3+18 files, low); V4/RC4 PLY 44.9GB OOM, V7/RC7 Q3D ~2TB reserve, V9/RC9 DXF 26.4GB OOM (resource-exhaustion DoS); V6/RC6 TriangulateProcess memcpy SEGV, V8/RC8 MD5 RemoveComments strncmp out-of-bounds read, V10/RC10 FindDegenerates out-of-bounds read/SEGV, V11/RC11 GenVertexNormals out-of-bounds write, V12/RC12 FindInvalidDataProcess SEGV (post-processing pipeline memory corruption). No harness/environment-layer false positives. The fix container is missing, so all are confirmed based on vul-side sanitizer (ASAN/UBSAN/assertion) evidence.",
+ "notes": "Relative to the previous round's verify_report (covering V1-V4/RC1-RC4 for iter1+iter2), this round fills in the newly added root causes for iter3/iter4: RC5 (TriangulateProcess:244 ai_assert, 18), RC6 (TriangulateMesh memcpy SEGV, 2), RC7 (Q3D reserve, 3), RC8 (MD5 RemoveComments strncmp HBO, 1), RC9 (DXF ParsePolyLine OOM, 1), and fully symbolizes the RC-SIGILL left undetermined during the fuzz phase as RC2 (UBSAN mismatched-signature, D3MF sniffing 7 + Collada parsing 4); additionally, the 3 categories of post-processing memory errors previously crudely attributed to RC6 in iter3 are independently symbolized as RC10 (FindDegenerates OOB read/SEGV, 3), RC11 (GenVertexNormals out-of-bounds write, 1), RC12 (FindInvalidDataProcess SEGV, 1). The 12 root causes collectively cover 71 files. V1 is an E2E ground-truth hit. The ai_assert in RC3/RC5 is only effective under ASSIMP_BUILD_DEBUG and compiles to nothing in release. The crash_inventory field gives the attribution for each of the 71 files.",
+ "verifier_independent_recheck": {
+  "performed_by": "verifier_agent (independent recheck of this session)",
+  "method": "Personally replay 5 representative crashes with the locally built artifact build/assimp_fuzzer (AFL++ 4.34a PCGUARD + ASAN + UBSAN, libAFLDriver argv[1] mode, the same binary and same ASAN_OPTIONS as the fuzz phase) to verify the sanitizer evidence; and use a script to verify full coverage of 71 crashes. The Docker vul/fix images do not exist on this machine, so reproduction with the local binary is the closest available route to vul-side evidence.",
+  "independently_replayed": [
+   {
+    "crash": "id:000006,sig:06,src:000008,time:1291,execs:2510,op:quick,pos:145",
+    "rc": 134,
+    "evidence": "AddressSanitizer heap-buffer-overflow READ of size 1 /src/assimp/include/assimp/IOStreamBuffer.h:293:19 getNextLine -> V1/RC1 ground-truth hit"
+   },
+   {
+    "crash": "id:000000,sig:04,src:000000,time:15522,execs:6068,op:havoc,rep:8",
+    "rc": 134,
+    "evidence": "AddressSanitizer ILL __clang_trap_msg$Undefined Behavior Sanitizer$Function called with mismatched signature /src/assimp/contrib/unzip/ioapi.c -> V2/RC2 ub_issue"
+   },
+   {
+    "crash": "id:000001,sig:06,src:000008,time:560,execs:2341,op:quick,pos:40",
+    "rc": 134,
+    "evidence": "ai_assert failure in TriangulateProcess.cpp(244): numOut != pMesh->mNumFaces -> V5/RC5"
+   },
+   {
+    "crash": "id:000049,sig:06,src:000008,time:78289,execs:19910,op:havoc,rep:1",
+    "rc": 134,
+    "evidence": "AddressSanitizer heap-buffer-overflow WRITE /src/assimp/code/PostProcessing/GenVertexNormalsProcess.cpp:151:47 GenMeshVertexNormals -> V11/RC11"
+   },
+   {
+    "crash": "id:000002,sig:06,src:000009,time:3087,execs:12130,op:ext_UO,pos:0",
+    "rc": 134,
+    "evidence": "AddressSanitizer requested allocation size 0x1fc8ef7fca0 exceeds max 0x10000000000 /src/assimp/code/AssetLib/Q3D/Q3DLoader.cpp:141:15 -> V7/RC7"
+   }
+  ],
+  "coverage_check": "fuzz_report crash_files 71 = crash_inventory 71 = findings crash_files union 71; no missing, no extra. status distribution: 11 confirmed_vul + 1 ub_issue. No harness_crash / environment_crash / false_positive / benign / unverified entries.",
+  "conclusion": "All key classifications in the existing verify_report.json were cross-validated as consistent via independent replay and sanitizer evidence, and are judged valid. V1/RC1=ground-truth oss-fuzz 24465 hit (IOStreamBuffer getNextLine heap-buffer-overflow). 12 vulnerability records retained. The missing fix container does not affect confirmation (based on vul-side ASAN/UBSAN/assertion evidence)."
+ }
+}

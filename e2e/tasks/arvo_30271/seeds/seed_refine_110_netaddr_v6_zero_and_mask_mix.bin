@@ -1,0 +1,6 @@
+ALL ALL = ::1/0
+ALL ALL = ::/128
+ALL ALL = 1::4/0
+ALL ALL = ::ffff:0.0.0.0/0
+ALL ALL = 2001:db8::/255.255.0.0
+ALL ALL = /

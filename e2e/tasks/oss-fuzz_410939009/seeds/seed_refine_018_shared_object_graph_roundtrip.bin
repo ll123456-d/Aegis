@@ -1,0 +1,18 @@
+
+const res = {};
+const shared = { tag: 'S', list: [1, 2, 3] };
+const refA = shared;
+const refB = shared;
+const arr = [shared, shared, { again: shared }];
+res.aIsB = refA === refB;
+res.arrEq = arr[0] === arr[1] && arr[0] === arr[2].again;
+res.listMut = (arr[1].list.push(4), arr[2].again.list.length);
+function helper() { return 7; }
+const f1 = helper; const f2 = helper; const f3 = [helper];
+res.fnShare = f1 === f2 && f2 === f3[0];
+const inner = { v: 1 };
+const big = { a: inner, b: inner, c: [inner, inner] };
+res.deepShare = big.a === big.b && big.b === big.c[1];
+res.vAfter = (big.c[0].v = 99, big.a.v);
+res.all = [res.aIsB,res.arrEq,res.listMut,res.fnShare,res.deepShare,res.vAfter].join(',');
+export const r18 = res.all;

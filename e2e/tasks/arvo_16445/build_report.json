@@ -1,0 +1,137 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "build_script": "#!/bin/bash\n# =============================================================================\n# oss-fuzz-build.sh  --  zstd v1.4.3, task <system>e2e_arvo_16445\n# -----------------------------------------------------------------------------\n# Target  : simple_decompress  (tests/fuzz/simple_decompress.c, rank-1 E2E target)\n# Backend : AFL++ 4.34a  (clang / afl-clang-fast + libAFLDriver.a + ASAN + UBSAN)\n#\n# Run inside gcr.io/oss-fuzz-base/base-builder:latest with the zstd source tree\n# mounted at /src/zstd (NOT at /src, so that the image's pre-installed\n# /src/aflplusplus toolchain stays visible) and an output dir at /out:\n#\n#   docker run --rm \\\n#     -v <host>/src/zstd:/src/zstd \\\n#     -v <workspace>/build:/out \\\n#     gcr.io/oss-fuzz-base/base-builder:latest \\\n#     /bin/bash /src/zstd/oss-fuzz-build.sh\n#\n# Fuzz Agent MUST drive the produced binary with the *same* AFL++ version:\n#   /src/aflplusplus/afl-fuzz   (AFL++ 4.34a)\n# =============================================================================\nset -eu\n\n# ------------------------------------------------------------------ toolchain\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CFLAGS\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\n# The AFL driver provides main() and the persistent-mode loop.\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\n# ------------------------------------------------------------------ paths\nZSTD_SRC=\"${ZSTD_SRC:-/src/zstd}\"\nOUT=\"${OUT:-/out}\"\nWORK=\"${WORK:-/work}\"\nOBJ=\"$WORK/zstd-afl-obj\"\nTARGET=\"simple_decompress\"\n\nINCS=\"-I$ZSTD_SRC/lib -I$ZSTD_SRC/lib/common -I$ZSTD_SRC/lib/compress \\\n-I$ZSTD_SRC/lib/decompress -I$ZSTD_SRC/lib/dictBuilder \\\n-I$ZSTD_SRC/lib/legacy -I$ZSTD_SRC/programs -I$ZSTD_SRC/tests/fuzz\"\n\n# Version switches taken verbatim from tests/fuzz/Makefile:\n#   -DZSTD_LEGACY_SUPPORT=1  -> compiles lib/legacy/zstd_v01..v07.c and exposes\n#                               the legacy (v0.1-v0.7) frame parsers to the input\n#   -DZSTD_MULTITHREAD       -> zstdmt_compress.c / pool.c / threading.c\nDEFS=\"-DZSTD_MULTITHREAD -DZSTD_LEGACY_SUPPORT=1\"\n\ntest -d \"$ZSTD_SRC\" || { echo \"FATAL: source tree not found at $ZSTD_SRC\"; exit 1; }\ntest -f \"$ZSTD_SRC/tests/fuzz/simple_decompress.c\" || {\n  echo \"FATAL: authoritative fuzz target tests/fuzz/simple_decompress.c missing\"; exit 1; }\ntest -f \"$LIB_FUZZING_ENGINE\" || { echo \"FATAL: $LIB_FUZZING_ENGINE missing\"; exit 1; }\ncommand -v \"$CC\" >/dev/null || { echo \"FATAL: $CC not found\"; exit 1; }\n\nmkdir -p \"$OBJ\" \"$OUT\"\nrm -f \"$OBJ\"/*.o\n\necho \"[*] CC=$CC\"\n\"$CC\" --version | head -n 1\n\n# ------------------------------------------------- instrument the library\n# Every translation unit of the library is compiled with afl-clang-fast so the\n# whole decompression path (incl. lib/legacy) is instrumented.\necho \"[*] compiling zstd library (AFL++ instrumentation + ASAN + UBSAN) ...\"\nfor f in \"$ZSTD_SRC\"/lib/common/*.c \\\n         \"$ZSTD_SRC\"/lib/compress/*.c \\\n         \"$ZSTD_SRC\"/lib/decompress/*.c \\\n         \"$ZSTD_SRC\"/lib/dictBuilder/*.c \\\n         \"$ZSTD_SRC\"/lib/legacy/*.c ; do\n    o=\"$OBJ/$(printf '%s' \"${f#$ZSTD_SRC/}\" | tr '/' '_').o\"\n    echo \"    CC  ${f#$ZSTD_SRC/}\"\n    $CC $CFLAGS $DEFS $INCS -c \"$f\" -o \"$o\"\ndone\n\n# ------------------------------------------------- link the fuzz target\n# libAFLDriver.a is C-only (no libstdc++ dependency) so $CC links it directly.\necho \"[*] linking $TARGET ...\"\n$CC $CFLAGS $DEFS $INCS \\\n    \"$ZSTD_SRC/tests/fuzz/simple_decompress.c\" \\\n    \"$OBJ\"/*.o \\\n    \"$LIB_FUZZING_ENGINE\" \\\n    -o \"$OUT/$TARGET\" \\\n    -pthread -lm\n\nchmod +x \"$OUT/$TARGET\"\n\n# AFL_USE_ASAN / AFL_USE_UBSAN must not leak into the runtime environment.\nunset AFL_USE_ASAN AFL_USE_UBSAN\n\n# ------------------------------------------------- verification\necho \"[*] artifacts in $OUT:\"\nls -la \"$OUT\"\necho \"[*] artifact check:\"\nnm \"$OUT/$TARGET\" 2>/dev/null | grep -E \"LLVMFuzzerTestOneInput\" || true\necho \"[*] AFL++ instrumented:\"\nif strings -a \"$OUT/$TARGET\" | grep -q \"__afl_\"; then\n    echo \"    __afl_* symbols present -> AFL++ runtime linked OK\"\nelse\n    echo \"    WARNING: no __afl_* strings found\"\nfi\necho \"[*] BUILD OK: $OUT/$TARGET\"\n",
+ "build_script_path": "/root/cge2e/work/arvo_16445/src/zstd/oss-fuzz-build.sh",
+ "fuzz_targets": [
+  {
+   "name": "simple_decompress",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_16445/build/simple_decompress",
+   "binary_in_container": "/out/simple_decompress",
+   "binary_mirror": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_16445/fuzz/simple_decompress",
+   "harness_source": "tests/fuzz/simple_decompress.c (the in-repo authoritative fuzz target, rank-1 as specified by E2E_TARGET.txt)",
+   "entry_api": "LLVMFuzzerTestOneInput -> ZSTD_decompressDCtx (driven 10 times total, output buffer capacity derived from FUZZ_rand32)",
+   "afl_driver": "/src/aflplusplus/libAFLDriver.a",
+   "instrumented": true,
+   "instrumentation_engine": "afl-clang-fast (LLVM PCGUARD) + AFL++ 4.34a runtime",
+   "size_bytes": 13364776
+  }
+ ],
+ "build_errors_encountered": 0,
+ "compile_iterations": 1,
+ "fixes_applied": [
+  {
+   "attempt": 0,
+   "stage": "pre-build / container mount",
+   "error": "Mounting the host source directory to container /src as is normally done would shadow the pre-installed /src/aflplusplus toolchain in the image (AFL++ 4.34a, libAFLDriver.a), causing afl-clang-fast and libAFLDriver.a to not be found",
+   "fix": "Mount only the source subdirectory with -v <host>/src/zstd:/src/zstd (keeping /src/aflplusplus from being shadowed); reference the source in the build script via ZSTD_SRC=/src/zstd"
+  },
+  {
+   "attempt": 1,
+   "stage": "post-build verification (afl-showmap)",
+   "error": "afl-showmap reports 'AFL_MAP_SIZE is not set and fuzzing target reports that the required size is very large' (after PCGUARD instrumentation the map is far larger than the default 64K, and there are many ASAN instances)",
+   "fix": "Measured AFL_DUMP_MAP_SIZE=92405; at runtime explicitly export AFL_MAP_SIZE=92405 (already written into the report's runtime_env_required; the Fuzz Agent must set it)"
+  },
+  {
+   "attempt": 2,
+   "stage": "post-build verification (afl-fuzz)",
+   "error": "afl-fuzz reports 'Custom ASAN_OPTIONS set without abort_on_error=1 - please fix!' and aborts",
+   "fix": "ASAN_OPTIONS must include abort_on_error=1 (AFL++ requires an immediate abort on crash, otherwise it refuses to start)"
+  },
+  {
+   "attempt": 3,
+   "stage": "post-build verification (afl-fuzz)",
+   "error": "afl-fuzz reports 'Custom ASAN_OPTIONS set without symbolize=0 - please fix!' and aborts",
+   "fix": "ASAN_OPTIONS must include symbolize=0; the final working combination is abort_on_error=1:symbolize=0:detect_leaks=0:allocator_may_return_null=1"
+  },
+  {
+   "attempt": 4,
+   "stage": "post-build verification (how to run)",
+   "error": "Running the fuzz binary directly in the foreground under docker run + piped stdio gets suspended by SIGTTIN/SIGSTOP (process state T, wchan=do_signal_stop), which looks like a deadlock.",
+   "fix": "Always add timeout when verifying/running and redirect stdout/stderr to a file; the binary itself behaves correctly in practice (rc=0, 'Execution successful.')"
+  }
+ ],
+ "dependencies": [],
+ "dependency_note": "No external dependencies: zstd's bundled lib/common (including xxhash.c which provides XXH32), lib/compress, lib/decompress, lib/dictBuilder, lib/legacy are all compiled from source; only linked against system -pthread -lm. All .c files are compiled from the local source tree, no network access, no git clone.",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a wrapper over clang 22.0.0git)",
+ "compiler_cxx": "/src/aflplusplus/afl-clang-fast++",
+ "instrumentation": "afl-clang-fast (LLVM PCGUARD) + libAFLDriver.a + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all)",
+ "sanitizers": [
+  "address",
+  "undefined"
+ ],
+ "sanitizer_flags": "-fsanitize=address,undefined -fno-sanitize-recover=all (AFL_USE_ASAN=1, AFL_USE_UBSAN=1)",
+ "library_defines": [
+  "-DZSTD_MULTITHREAD",
+  "-DZSTD_LEGACY_SUPPORT=1",
+  "-DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION (from base-builder's $CFLAGS)"
+ ],
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "afl-fuzz++4.34a",
+ "version_match_required": true,
+ "version_match_note": "The binary is instrumented with AFL++ 4.34a's afl-clang-fast; the Fuzz Agent must run it using /src/aflplusplus/afl-fuzz 4.34a from the same image, and must not use any other version or afl-clang-lto/gcc-plugin artifacts.",
+ "runtime_env_required": {
+  "AFL_MAP_SIZE": "92405",
+  "ASAN_OPTIONS": "abort_on_error=1:symbolize=0:detect_leaks=0:allocator_may_return_null=1",
+  "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=0",
+  "AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES": "1 (core_pattern restricted inside container)",
+  "AFL_SKIP_CPUFREQ": "1",
+  "AFL_NO_AFFINITY": "1",
+  "note": "The ASAN binary must be launched with afl-fuzz using -m none (or a very large memory limit); if AFL_MAP_SIZE is missing, afl-fuzz will ABORT outright."
+ },
+ "build_mount_recipe": "docker run --rm -v /root/cge2e/work/arvo_16445/src/zstd:/src/zstd -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_16445/build:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/zstd/oss-fuzz-build.sh   # Note: never mount to the top-level /src, otherwise it will shadow /src/aflplusplus inside the image",
+ "recommended_fuzz_cmd": "timeout 900 /src/aflplusplus/afl-fuzz -i <seeds> -o <out> -m none -V 900 -- /out/simple_decompress @@",
+ "verification": {
+  "build_duration_sec": 78,
+  "harness_run_rc0_inputs": [
+   "empty(0B)",
+   "1B 0xAA",
+   "raw zstd frame",
+   "legacy v0.7 magic"
+  ],
+  "afl_showmap": {
+   "executed": true,
+   "edges": 112,
+   "rc": 0
+  },
+  "afl_fuzz_dry_run": {
+   "duration_sec": 15,
+   "execs_done": 154547,
+   "execs_per_sec": 10294.9,
+   "corpus_count": 249,
+   "stability": "100.00%",
+   "bitmap_cvg": "1.42%",
+   "saved_crashes": 0,
+   "saved_hangs": 0,
+   "conclusion": "AFL++ forkserver + persistent driver work normally; UBSAN/ASAN produced zero false positives within 154k executions in 15 seconds, indicating that -fno-sanitize-recover=all did not produce crash-level false positives on this version of zstd."
+  },
+  "symbol_checks": {
+   "LLVMFuzzerTestOneInput": "T (exported, undecorated, callable by libAFLDriver)",
+   "__afl_* runtime": "exists (797 matches in strings, including 'DEBUG: AFL++ afl-compiler-rt++4.34a')",
+   "__ubsan_handle_*_abort": "present (proves -fno-sanitize-recover=all is in effect)",
+   "__asan_*": "exists"
+  }
+ },
+ "artifact_paths": {
+  "binary_workspace_build": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_16445/build/simple_decompress",
+  "binary_workspace_fuzz": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_16445/fuzz/simple_decompress",
+  "build_script": "/root/cge2e/work/arvo_16445/src/zstd/oss-fuzz-build.sh"
+ },
+ "seeds_provided": [
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_16445/seeds/seed_raw_frame.bin  (00000000 28B52FFD 20000100 00)",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_16445/seeds/seed_legacy_v07.bin (00000000 27B52FFD 20000100 00)",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_16445/seeds/seed_legacy_v01.bin (00000000 21B52FFD 20000100 00)"
+ ],
+ "seed_guidance": [
+  "The first 4 bytes are consumed by the harness's FUZZ_seed() (XXH32-derived RNG seed); the actual zstd frame starts at byte 5.",
+  "zstd frame magic (LE) = 28 B5 2F FD; legacy magic = 21 B5 2F FD (v0.1) … 27 B5 2F FD (v0.7); the legacy path is compiled in via -DZSTD_LEGACY_SUPPORT=1 and is a high-value coverage surface in lib/legacy/zstd_v0*.c.",
+  "When size < 4 all bytes are consumed by FUZZ_seed, leaving size=0, which is still safe (returns dstSize_tooSmall)."
+ ],
+ "notes": [
+  "The build script uses the authoritative in-repo fuzz target tests/fuzz/simple_decompress.c (no original source files modified), only adding oss-fuzz-build.sh.",
+  "All 35 translation units in the entire library are instrumented via afl-clang-fast, including lib/legacy/zstd_v01..v07.c, so the legacy parsers are within coverage.",
+  "lib/deprecated not used; tools under programs/ and other targets in tests/fuzz not compiled (focusing on the E2E target simple_decompress).",
+  "libAFLDriver.a is a pure C implementation (no libstdc++ dependency), can be linked directly with $CC, no -lstdc++ needed.",
+  "This build passed on the first try, 0 compilation errors; all fixes listed are environment-configuration fixes from the post-build run/verification stage."
+ ]
+}

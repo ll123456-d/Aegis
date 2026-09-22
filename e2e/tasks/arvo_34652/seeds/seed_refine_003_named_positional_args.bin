@@ -1,0 +1,7 @@
+begin; sprintf("%<foo>f", foo: 1e-127); rescue => e; end
+begin; sprintf("%{bar}", bar: 1e-127); rescue => e; end
+begin; sprintf("%<a>s/%<a>d", a: 1); rescue => e; end
+begin; sprintf("%1$f", 1e-127); rescue => e; end
+begin; sprintf("%2$s %1$s", "a", "b"); rescue => e; end
+begin; "%<v>f" % {v: 1e-127}; rescue => e; end
+puts 3

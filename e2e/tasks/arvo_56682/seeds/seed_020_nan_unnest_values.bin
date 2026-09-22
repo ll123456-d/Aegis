@@ -1,0 +1,1 @@
+summarize select unnest([6E844%1, 1.0])

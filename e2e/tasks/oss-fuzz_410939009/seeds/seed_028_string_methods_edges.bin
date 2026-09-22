@@ -1,0 +1,14 @@
+let s = '';
+for (let i = 0; i < 2000; i++) s += 'abcdefghij';
+s = s.repeat(50);
+const t = s.slice(0, -1).substring(100, 999999) + s.substr(5, 10);
+const parts = s.split('abc').join('---');
+const idx = [s.indexOf('xyz'), s.lastIndexOf('def'), s.includes('abc'), s.startsWith('abc'), s.endsWith('hij')];
+const cc = String.fromCharCode(0x41, 0x00, 0x10ffff, 0xd800);
+const cp = Array.from('\u{1F600}\u{1F601}', c => c.codePointAt(0));
+const pad = 'x'.padStart(100, 'ab').padEnd(120, 'z');
+const tr = '  \t\n abc \u00a0 '.trim() + '  x  '.trimStart() + ' y '.trimEnd();
+const re = 'a1b2c3'.replace(/\d/g, m => String(+m * 2));
+const lc = '\u0130\u00df'.toLowerCase() + 'İß'.toUpperCase();
+const nf = 'café'.normalize('NFD').normalize('NFC');
+export const r = [t.length, parts.length, idx.join(','), cc.length, cp.join(','), pad.length, tr, re, lc, nf].join('|');

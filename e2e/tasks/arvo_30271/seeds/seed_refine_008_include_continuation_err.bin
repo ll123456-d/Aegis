@@ -1,0 +1,6 @@
+@include /tmp/a \
+/tmp/b
+#include /tmp/c \
+@Include /tmp/d
+@includedir
+@include	/tmp/e

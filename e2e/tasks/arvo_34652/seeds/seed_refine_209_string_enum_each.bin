@@ -1,0 +1,15 @@
+s = "line1\nline2\nline3"
+p s.each_line.to_a.length
+p s.each_char.to_a.length
+p s.each_byte.to_a.length
+p s.each_codepoint.to_a.length
+p "a1b2c3".scan(/\d/).length
+p "hello world".split.length
+p "x-y-z".split("-", 2)
+p [1, 2, 3].each_with_index.map { |x, i| x * i }
+p "abc".chars.length
+p "abc".bytes.length
+p "Hello".each_char.to_a.join("-")
+p [1, 2, 3, 4].each_slice(2).to_a.length
+p [1, 2, 3, 4].each_cons(2).to_a.length
+p "a,b,,c".split(",").length

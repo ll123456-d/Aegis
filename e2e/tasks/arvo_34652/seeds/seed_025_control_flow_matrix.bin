@@ -1,0 +1,20 @@
+case 1
+when 0 then nil
+when 1 then nil
+else nil
+end
+i = 0
+while i < 3
+  i += 1
+  next if i == 2
+  break if i > 2
+end
+until false
+  break
+end
+for j in 0..5
+  next if j == 1
+end
+x = 1 if true
+y = 1 unless false
+z = true ? 1 : 2

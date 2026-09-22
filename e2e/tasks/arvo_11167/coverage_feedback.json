@@ -1,0 +1,94 @@
+{
+ "plateau_detected": true,
+ "backend": "afl++",
+ "fuzz_target": "objects_fuzzer",
+ "campaign": "r3_feedback_refinement_iter3",
+ "current_cov_edges": 11526,
+ "total_edges": 284841,
+ "current_cov_percent": 4.05,
+ "current_corpus": 722,
+ "pending_total": 0,
+ "total_execs": 1642429,
+ "elapsed_seconds": 480,
+ "reason": "edges_found stays constant at 11526 for 3 consecutive checkpoints (zero growth); pending_total decreases from 123 to 0 and stays at 0 for two consecutive checkpoints, the AFL queue is completely exhausted; new_units decreases 491 -> 73 -> 35 -> 25 -> 26 -> 4. Determined to be a coverage-saturation PLATEAU, with zero marginal benefit from continuing to fuzz.",
+ "plateau_evidence": {
+  "edges_found_per_checkpoint": [
+   11524,
+   11525,
+   11526,
+   11526,
+   11526,
+   11526
+  ],
+  "new_units_per_checkpoint": [
+   491,
+   73,
+   35,
+   25,
+   26,
+   4
+  ],
+  "pending_total_per_checkpoint": [
+   123,
+   6,
+   2,
+   3,
+   0,
+   0
+  ],
+  "corpus_count_per_checkpoint": [
+   559,
+   632,
+   667,
+   692,
+   718,
+   722
+  ],
+  "crashes_per_checkpoint": [
+   42,
+   48,
+   56,
+   62,
+   62,
+   66
+  ],
+  "note": "The corpus and crash count are still growing, indicating that mutations are still hitting the same batch of known defects (D1/D3/D4), but there are no new coverage edges, which is typical coverage saturation."
+ },
+ "coverage_saturation_analysis": {
+  "saturated": true,
+  "saturation_value": 11526,
+  "round1_final_edges": 11489,
+  "round2_final_edges": 11489,
+  "round3_final_edges": 11526,
+  "interpretation": "In round 3, reran from scratch with the latest seed set from iteration 2, pushing the saturation value from 11489 to 11526 (+37 edges), proving that targeted seeds still yield increments; however, the subsequent 3 checkpoints showed zero growth, indicating that the region covered by the new seeds has also been fully explored.",
+  "remaining_gap_root_cause": "The main cause of the coverage gap is not seed quality but a build-layer sha1dc UBSAN trap: any input >=117 bytes triggers SIGILL at git_odb_hash, making the deep paths of git_commit__parse_raw (gpgsig multi-line signatures, mergetag nested tags, multi-parent merge commits) and the project's own large-size corpus (tree 1177B / commit 799B / tag 140B / blob 13470B) all unreachable. The seed layer cannot work around this."
+ },
+ "suggestion": "[Next single effective action] Fix the build-layer sha1dc UBSAN trap (disable UBSAN separately for src/hash/sha1dc/*.c, or change -fno-sanitize-recover=all to -fsanitize-recover=all, or build with only -fsanitize=address), then lift the -G 116 length limit and fuzz again. Before that, any new seeds merely spin around the already-saturated 11526 edges. After fixing, the project's bundled corpus and the mergetag/gpgsig deep-path seeds should be put into mutation.",
+ "refinement_suggestions": [
+  "[Highest priority - coverage unlock] Fix the sha1dc UBSAN trap at the build layer. Currently >=117B triggers SIGILL, making deep paths of git_commit__parse_raw (gpgsig long signatures, mergetag nested tags, multi-parent merge commits) and the project's own large-size corpus all unreachable, with coverage locked at 4.05%.",
+  "[This round's effective gain verified] The targeted seeding strategy in iteration 2 worked again: the new seeds pushed covered edges to 11526 (37 more than the two-round saturation value of 11489), and D4 (signature timezone out-of-bounds) was stably reproduced by seed_refine_016/017 and the 5 crashes this round, showing that 'reverse-engineering the field truncation form from the crash stack' remains the most effective path for targeted seed generation under the <117B constraint.",
+  "[Coverage saturated] edges_found stayed constant at 11526 across 3 consecutive checkpoints, pending_total went 123 -> 6 -> 2 -> 3 -> 0 -> 0 and finally reached zero, the queue is completely exhausted; all new crashes are equivalent inputs of known root causes (D1/D3/D4) and no longer constitute new attack surface. The marginal benefit of continuing to fuzz is zero.",
+  "[tag parser conclusion] tag_parse (tag.c:68) had zero crashes across three cumulative rounds (two prior rounds plus this round), and its branches are already included in the covered edges. Every field in tag.c has an explicit length check (e.g., tag.c:80 buffer+5>=buffer_end), in contrast to the unbounded prefixcmp in commit.c; recommend formally registering it as 'verified defect-free'.",
+  "[Suggested direction for next round] If the build layer cannot be fixed immediately, consider switching to an AFL_USE_ASAN-only build (removing the UBSAN trap), which lifts the 117B limit and lets the corpus and deep-path seeds actually take effect; otherwise any newly added seeds are just spinning on already-saturated edges."
+ ],
+ "crashes_summary": {
+  "collected_crash_files": 41,
+  "unique_by_content": 41,
+  "this_campaign_crash_count": 66,
+  "all_replay_verified": true,
+  "replay_pass": "41/41 (exit=134 / AddressSanitizer)",
+  "false_positives": 0,
+  "unique_root_causes": 3,
+  "crash_by_root_cause": {
+   "D1_parse_mode": 19,
+   "D3_prefixcmp": 17,
+   "D4_signature_tz": 5
+  }
+ },
+ "hard_constraint": {
+  "id": "sha1dc UBSAN trap (unfixed)",
+  "detail": "The UBSAN trap in the build layer at src/hash/sha1dc/sha1.c:382 is still present: any input >= 117 bytes triggers SIGILL (exit=132) already at the git_odb_hash stage, independent of the object parsing logic. Measured this round: 116B -> exit 0, 117B/118B -> SIGILL.",
+  "mitigation": "This round uniformly restricts the maximum input length with -G 116, completely eliminating this false crash from polluting the crash directory; this also means the 8 seeds >=117B in the seed set (seed_010/013/014/015/020/021/022/023, including the project's own corpus) are excluded this round, as they are unreachable paths on the current binary.",
+  "impact": "The true coverage ceiling is locked at 11526 edges (4.05%); lifting this constraint requires a build-layer fix (disable UBSAN for src/hash/sha1dc/*.c or switch to -fsanitize-recover=all)."
+ }
+}

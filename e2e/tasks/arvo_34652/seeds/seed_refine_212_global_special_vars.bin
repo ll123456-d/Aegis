@@ -1,0 +1,15 @@
+$g = 1
+$h = $g + 1
+p $h
+p $0
+p $:.is_a?(Array)
+p $:.length >= 1
+p $".is_a?(Array)
+p $stdout.class.to_s.length > 0
+p $stdin.class.to_s.length > 0
+$g += 1
+p $g
+p $$.is_a?(Integer)
+__END__
+data section: this text must never be parsed as ruby code
+# end of seed

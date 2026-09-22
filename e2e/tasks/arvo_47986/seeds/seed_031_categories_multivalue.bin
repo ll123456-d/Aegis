@@ -1,0 +1,4 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CATEGORIES:one,two,three,"quoted,four",five
+END:VCALENDAR

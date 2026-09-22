@@ -1,0 +1,1 @@
+SELECT a,b,count(*) FROM (VALUES (1,2)) t(a,b) GROUP BY GROUPING SETS ((a),(b),())

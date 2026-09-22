@@ -1,0 +1,3 @@
+Defaults@sha256:TWFuIGlzIGRpc3Rpbmd1aXNoZWQ=
+Defaults@sha512:TWFuIGlzIGRpc3Rpbmd1aXNoZWRmcm9tIGFub3RoZXI+QW5kIHlldCBhbm90aGVy
+ALL ALL = sha256:TWFuIGlzIGRpc3Rpbmd1aXNoZWQ= /bin/ls

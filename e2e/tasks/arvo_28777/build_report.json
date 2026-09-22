@@ -1,0 +1,110 @@
+{
+ "task_id": "<system>e2e_arvo_28777",
+ "project": "hiredis",
+ "build_success": true,
+ "backend": "afl++",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a, underlying clang 22.0.0git)",
+ "instrumentation": "AFL++ 4.34a PCGUARD instrumentation (afl-clang-fast) + libAFLDriver.a (aflpp_driver) + ASAN + UBSAN (-fno-sanitize-recover=all)",
+ "link_engine": "/src/aflplusplus/libAFLDriver.a",
+ "version_match": {
+  "required": true,
+  "instrumented_by": "AFL++ 4.34a (/src/aflplusplus/afl-clang-fast)",
+  "fuzz_driver_the_fuzz_agent_MUST_use": "/src/aflplusplus/afl-fuzz",
+  "driver_version_string": "afl-fuzz++4.34a",
+  "warning": "The binary is instrumented by AFL++ 4.34a; the Fuzz Agent must use the same /src/aflplusplus/afl-fuzz to drive it. Mixing other versions of afl-fuzz/afl-showmap will cause coverage map and persistent protocol mismatches.",
+  "container_path": "The base-builder image already has /src/aflplusplus preinstalled (AFL++ 4.34a); do not mount source with -v <src>:/src, as that would shadow the aflplusplus inside the image"
+ },
+ "build_script_path": "/root/cge2e/work/arvo_28777/src/hiredis/oss-fuzz-build.sh",
+ "build_script": "#!/bin/bash\n# =============================================================================\n# OSS-Fuzz build script — hiredis, AFL++ backend\n# E2E task: <system>e2e_arvo_28777   target: format_command_fuzzer\n# =============================================================================\n# Instrumentation toolchain: AFL++ 4.34a  (afl-clang-fast / afl-clang-fast++)\n# Link engine:   /src/aflplusplus/libAFLDriver.a  (provides main())\n# Sanitizers:     ASAN + UBSAN (-fno-sanitize-recover=all)\n#\n# !!! VERSION MATCH (CRITICAL) !!!\n#   This binary is instrumented by AFL++ 4.34a. The Fuzz Agent must use the same\n#   /src/aflplusplus/afl-fuzz (afl-fuzz++4.34a) to drive it, and must not mix in\n#   afl-fuzz / afl-showmap of other versions, otherwise the coverage mapping and\n#   persistent protocol will not match.\n#\n# How to run (Fuzz Agent):\n#   /src/aflplusplus/afl-fuzz -m none -i <seeds> -o <out> -- \\\n#       /out/format_command_fuzzer @@\n#   (ASAN requires -m none; recommended ASAN_OPTIONS=abort_on_error=1:detect_leaks=0)\n# =============================================================================\nset -euxo pipefail\n\nexport AFL_PATH=/src/aflplusplus\nexport PATH=$AFL_PATH:$PATH\nexport CC=$AFL_PATH/afl-clang-fast\nexport CXX=$AFL_PATH/afl-clang-fast++\nexport LIB_FUZZING_ENGINE=$AFL_PATH/libAFLDriver.a\n\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"${CXXFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\n# NOTE: never set AFL_NOOPT — as long as this variable exists (even if its value is \"0\"), afl-cc will take\n# the noopt branch and drop the AFL runtime linking, causing symbols such as\n# __afl_manual_init/__afl_area_ptr to report undefined reference when linking libAFLDriver.a.\n\n: \"${SRC:=/src}\"\n: \"${OUT:=/out}\"\n: \"${WORK:=/work}\"\nmkdir -p \"$OUT\" \"$WORK\"\n\nSRC_HIREDIS=$SRC/hiredis\nBUILD=$WORK/hiredis-afbuild\n\n# ---------------------------------------------------------------- self-check\n$CC --version\nls -l \"$LIB_FUZZING_ENGINE\"\n\n# ---------------------------------------------------------------- clean copy\n# The source tree may contain leftover .o/.a files compiled by clang-14. After copying\n# to $WORK, run make clean to avoid timestamps causing make to skip re-instrumented compilation.\nrm -rf \"$BUILD\"\nmkdir -p \"$BUILD\"\ncp -a \"$SRC_HIREDIS\"/. \"$BUILD\"/\ncd \"$BUILD\"\nmake clean >/dev/null 2>&1 || true\n\n# ---------------------------------------------------------------- 1) libhiredis.a\n# USE_SSL=0 -> pure C, no external dependencies (does not pull in OpenSSL)\nmake USE_SSL=0 CC=\"$CC\" CXX=\"$CXX\" AR=ar -j\"$(nproc)\" libhiredis.a\n\n# ---------------------------------------------------------------- 2) harness\n# Reuse the upstream OSS-Fuzz target verbatim, without any modifications\n# (char *cmd is left uninitialized and the return value is not checked — this is precisely the trigger condition for the target vulnerability)\nHARNESS=$SRC_HIREDIS/fuzzing/format_command_fuzzer.c\ntest -f \"$HARNESS\"\n$CC $CFLAGS -I\"$BUILD\" -std=c99 -pedantic -c \"$HARNESS\" -o \"$WORK/format_command_fuzzer.o\"\n\n# ---------------------------------------------------------------- 3) link\n# libAFLDriver.a provides main(), and must be placed after the object files\n$CC $CFLAGS -o \"$OUT/format_command_fuzzer\" \\\n    \"$WORK/format_command_fuzzer.o\" \\\n    \"$BUILD/libhiredis.a\" \\\n    \"$LIB_FUZZING_ENGINE\"\n\n# ---------------------------------------------------------------- 4) verify\nls -l \"$OUT\"\nnm \"$OUT/format_command_fuzzer\" | grep -E '__afl_area_ptr|__afl_manual_init|LLVMFuzzerTestOneInput'\n\nif [ -d /fuzz ]; then\n    cp -f \"$OUT/format_command_fuzzer\" /fuzz/\nfi\n\necho \"BUILD_OK: $OUT/format_command_fuzzer\"\n",
+ "build_command": "docker run --rm -v /root/cge2e/work/arvo_28777/src/hiredis:/src/hiredis -v <ws>/build:/out -v <ws>/fuzz:/fuzz gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/hiredis/oss-fuzz-build.sh",
+ "fuzz_targets": [
+  {
+   "name": "format_command_fuzzer",
+   "binary": "OUT/format_command_fuzzer",
+   "binary_abs_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_28777/build/format_command_fuzzer",
+   "shadow_copy": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_28777/fuzz/format_command_fuzzer",
+   "entry_api": "LLVMFuzzerTestOneInput -> redisFormatCommand -> redisvFormatCommand",
+   "harness_source": "/root/cge2e/work/arvo_28777/src/hiredis/fuzzing/format_command_fuzzer.c",
+   "harness_modified": false,
+   "size_bytes": 3848584,
+   "verified": true,
+   "verification": "After building with AFL_USE_ASAN=1, nm confirms that LLVMFuzzerTestOneInput / __afl_area_ptr / __afl_manual_init are all linked in; afl-fuzz actually ran 90s / 185406 execs / 2061 execs-per-sec / 29 crashes"
+  }
+ ],
+ "seed_corpus": {
+  "dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_28777/seeds",
+  "files": {
+   "seed_ping": "PING\\r\\n",
+   "seed_pct_nl": "0a250a7e  ('\\n%\\n~' -> format_err path)",
+   "seed_fmt": "SET %s %b",
+   "seed_d": "%d%u%c",
+   "poc_140384255b00": "Exact PoC (6 bytes) used to reproduce under libFuzzer during the profile stage"
+  }
+ },
+ "recommended_fuzz_invocation": {
+  "cmd": "/src/aflplusplus/afl-fuzz -m none -i /seeds -o /fuzz-out -- /out/format_command_fuzzer @@",
+  "env": {
+   "AFL_SKIP_CPUFREQ": "1",
+   "AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES": "1",
+   "ASAN_OPTIONS": "abort_on_error=1:detect_leaks=0"
+  },
+  "notes": "ASAN must use -m none; measured to produce the first crash within 101 execs"
+ },
+ "build_errors_encountered": 3,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "Link-time undefined reference to __afl_manual_init / __afl_fuzz_ptr / __afl_persistent_loop / __afl_area_ptr (all from libAFLDriver.a(aflpp_driver.o))",
+   "root_cause": "The script sets AFL_NOOPT=0. afl-cc uses getenv() to decide; as long as the variable exists (even if its value is \"0\") it takes the noopt branch, and as a result does not add /src/aflplusplus/afl-compiler-rt.o to the link command, leaving the entire AFL runtime missing.",
+   "fix": "Removed export AFL_NOOPT=0 (a warning comment has been added in the script). After the fix, nm confirms both __afl_manual_init / __afl_area_ptr are linked in.",
+   "verified": true
+  },
+  {
+   "attempt": 1,
+   "error": "If docker run -v <source_dir>:/src is used for mounting, the container's /src top level is shadowed by the host directory, and the pre-installed /src/aflplusplus and /src/libfuzzer in the image all disappear, making afl-clang-fast / afl-fuzz / libAFLDriver.a unavailable.",
+   "root_cause": "A bind mount to /src will overwrite all contents of that directory in the image",
+   "fix": "Change to mounting at a subpath -v <source dir>:/src/hiredis, preserving the image's complete /src top level (containing /src/aflplusplus AFL++ 4.34a)",
+   "verified": true
+  },
+  {
+   "attempt": 1,
+   "error": "Leftover .o/.a files compiled by clang-14 from a previous round remain in the source tree (alloc.o, hiredis.o, libhiredis.a ...), and make may skip AFL re-instrumentation compilation because the timestamps are judged as up-to-date",
+   "root_cause": "Source directory polluted by a previous profiling-stage build",
+   "fix": "Before building, cp -a the source to $WORK/hiredis-afbuild, then make clean, ensuring all object files are regenerated by afl-clang-fast and the original source tree is not polluted",
+   "verified": true
+  }
+ ],
+ "dependencies": [
+  "hiredis (bundled, single-layer flat layout)",
+  "AFL++ 4.34a (in-image /src/aflplusplus)",
+  "libAFLDriver.a (in-image)",
+  "ASAN/UBSAN runtime (bundled with clang 22)"
+ ],
+ "external_libs": "None. USE_SSL=0 builds a pure C libhiredis.a, no dependency on OpenSSL / other third-party libraries",
+ "ground_truth_reproducibility": {
+  "summary": "Severe warning —— the ground-truth vulnerability cannot be reliably reproduced under the current AFL++ backend, but similar UB crashes are very easy to trigger",
+  "ground_truth_bug": "The harness's char *cmd is uninitialized; the failure paths of redisFormatCommand/redisvFormatCommand (format_err/memory_err/cleanup) never write *target, and the harness does not check the return value, so hi_free receives an uninitialized stack pointer (during the profile stage under clang-14 + libFuzzer it was identified as SEGV/double-free, with top of stack hi_free alloc.h:79 <- format_command_fuzzer.c:54)",
+  "measured_evidence": [
+   "The precise PoC 0x140384255b00 provided by the profile, replayed on the current build artifact: both consecutive runs exit=0 / 'Execution successful.', no crash",
+   "Compilation optimization level sweep (libhiredis.a at -O0/-O1/-O2/-O3 x harness at -O0/-O1/-O2/-O3, 16 combinations total), each replayed with the exact PoC: 16/16 all do not crash",
+   "-O1 harness-version afl-fuzz actual run: 326880 execs / 34 crash, all of the second type (va_arg UB for '%s'/'%b'), none are invalid-free",
+   "-O0 harness version afl-fuzz actual run: 315173 execs / 31 crash, all of the second category, none being invalid-free",
+   "Disassembly confirms the hi_free call path is still present (test %rdi,%rdi / callq <hi_free> / callq __interceptor_free), i.e. the crashing branch was not optimized away; it is just that the cmd value obtained at runtime is always 0",
+   "Root cause: This bug depends on residual values in uninitialized stack/registers. In libAFLDriver's call chain (main -> LLVMFuzzerRunDriver -> ExecuteFilesOnyByOne -> LLVMFuzzerTestOneInput), the corresponding slot is a kernel zero-filled page on first stack touch, and that slot is never written during the persistent loop either, so cmd is always 0 and if (cmd != NULL) is always false; clang 22's instantiation of undef also tends to take 0. Only clang-14 + libFuzzer, with its different stack/register layout, leaves a garbage value in that slot."
+  ],
+  "observed_reachable_crashes": [
+   "heap-buffer-overflow in sdscatlen (sds.c:386) <- redisvFormatCommand (hiredis.c:375) -- the format string contains %s but the harness does not pass the corresponding argument",
+   "SEGV in strlen <- va_arg(char*) returns a random pointer",
+   "use-after-poison in redisvFormatCommand (hiredis.c:367)",
+   "allocation-size-too-big in hi_malloc (alloc.h:59) — format string contains %b, va_arg(size_t) retrieves a random length",
+   "UBSAN trap (SIGILL, sig:04) several"
+  ],
+  "handover_to_fuzz_agent": "This build satisfies all task requirements for the backend/instrumentation/driver; the fuzz target is usable and produces a crash within 101 execs. However, if downstream E2E validation requires precisely hitting the ground truth of 'free of uninitialized pointer in hi_free', AFL++ mutation alone cannot achieve this — the trigger condition for that branch is not in the input space, but in the initialized value of an uninitialized stack slot. Feasible remediation directions (in order of preference): (1) if switching backends is allowed, going back to libFuzzer (-fsanitize=fuzzer,address) can reproduce the profile-stage result; (2) if we must stay on AFL++, a deterministic uninitialized value must be introduced at harness compile time (e.g. -ftrivial-auto-var-init=pattern, which turns cmd into 0xAA..AA so that hi_free is guaranteed to crash) — but this amounts to artificially manufacturing a crash and would change the nature of the vulnerability, so this Agent did not adopt it unilaterally; (3) or on the Fuzz Agent side, replay a fixed PoC instead of relying on mutation."
+ },
+ "notes": [
+  "harness byte-for-byte reuses upstream fuzzing/format_command_fuzzer.c with no modifications whatsoever (char *cmd remains uninitialized / return values are not checked, which is the vulnerability precondition)",
+  "The clang-14 build leftovers in the source tree were left untouched; all AFL compilation is performed in a copy under $WORK",
+  "/out is already mapped to workspace/build, and an extra copy is made to workspace/fuzz for downstream consumption",
+  "Inside the base-builder image, clang 22.0.0git's linker prints 'DWARF error: invalid or unhandled FORM value: 0x25' warning (binutils cannot read DWARF5), it is harmless noise, does not affect the artifact"
+ ]
+}

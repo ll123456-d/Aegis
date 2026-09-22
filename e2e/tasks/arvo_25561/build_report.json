@@ -1,0 +1,100 @@
+{
+ "build_success": true,
+ "project": "libsndfile",
+ "version": "1.0.31",
+ "backend": "afl++",
+ "compiler": "afl-clang-fast / afl-clang-fast++ (AFL++ 4.34a, /src/aflplusplus, underlying clang 22.0.0git)",
+ "instrumentation": "AFL++ SanitizerCoverage PCGUARD (-fpass-plugin=/src/aflplusplus/SanitizerCoveragePCGUARD.so) + ASAN + UBSAN (AFL_USE_ASAN=1, AFL_USE_UBSAN=1, CFLAGS appends -fsanitize=address,undefined -fno-sanitize-recover=all)",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_fuzz_version": "afl-fuzz++4.34a (must use a driver of the same version as the instrumentation)",
+ "afl_driver": "/src/aflplusplus/libAFLDriver.a (provides main() + persistent loop)",
+ "build_script": "#!/bin/bash -eux\n# =============================================================================\n# oss-fuzz-build.sh  --  libsndfile 1.0.31  (ARVO / <system>-E2E arvo_25561)\n#\n#   Backend   : AFL++ 4.34a   (afl-clang-fast / afl-clang-fast++)\n#   Sanitizer : ASAN + UBSAN  (AFL_USE_ASAN=1, AFL_USE_UBSAN=1)\n#   Fuzzer    : $OUT/sndfile_fuzzer   (linked against libAFLDriver.a -> provides main())\n#\n#   IMPORTANT (mount layout)\n#     The source tree is mounted at /src/libsndfile -- NOT at /src -- so that the\n#     image-bundled AFL++ toolchain at /src/aflplusplus stays visible\n#     (mounting the project over /src would shadow it).\n#     The workspace (this script + harness.c) is mounted at /workspace.\n# =============================================================================\n\nexport SRCROOT=/src/libsndfile\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\n\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\n\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"${CXXFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\n\n# AFL++ driver (provides main() + persistent-mode loop for LLVMFuzzerTestOneInput)\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\nmkdir -p \"$OUT\" \"$WORK\"\n\n# -----------------------------------------------------------------------------\n# 0. Toolchain preflight: base-builder ships clang/cmake/make but no autotools.\n#    libsndfile needs autoconf+automake+libtool+pkg-config AND GNU autogen\n#    (autogen.sh hard-requires 'autogen --version').\n#    NOTE: these are apt *package* names -- 'autoreconf' is a binary shipped by\n#    the autoconf package and is NOT a valid package name.\n# -----------------------------------------------------------------------------\nmissing=\"\"\ncommand -v autoconf   >/dev/null 2>&1 || missing=\"$missing autoconf\"\ncommand -v autoreconf >/dev/null 2>&1 || missing=\"$missing autoconf\"\ncommand -v automake   >/dev/null 2>&1 || missing=\"$missing automake\"\ncommand -v libtoolize >/dev/null 2>&1 || missing=\"$missing libtool\"\ncommand -v pkg-config >/dev/null 2>&1 || missing=\"$missing pkg-config\"\ncommand -v m4         >/dev/null 2>&1 || missing=\"$missing m4\"\ncommand -v autogen    >/dev/null 2>&1 || missing=\"$missing autogen\"\nmissing=\"$(echo $missing | tr ' ' '\\n' | sort -u | tr '\\n' ' ')\"\n\nif [ -n \"${missing// /}\" ]; then\n  echo \"== installing missing build tools:$missing\"\n  apt-get update -qq\n  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $missing\nfi\n\n# autogen.sh probes for a 'python' binary (not only python3).\nif ! command -v python >/dev/null 2>&1; then\n  ln -sf \"$(command -v python3)\" /usr/local/bin/python || true\nfi\n\n# -----------------------------------------------------------------------------\n# 1. Generate configure (the tree ships configure.ac only) and build the static\n#    library with AFL++ instrumentation + ASAN/UBSAN.\n# -----------------------------------------------------------------------------\ncd \"$SRCROOT\"\n./autogen.sh\n./configure --disable-shared --enable-ossfuzzers --disable-full-suite\nmake -j\"$(nproc)\" V=1\n\n# -----------------------------------------------------------------------------\n# 2. Locate the produced static library (libtool nests it under .libs).\n# -----------------------------------------------------------------------------\nLIBSNDFILE_A=\"\"\nfor c in src/.libs/libsndfile.a src/libsndfile.a .libs/libsndfile.a; do\n  if [ -f \"$SRCROOT/$c\" ]; then LIBSNDFILE_A=\"$SRCROOT/$c\"; break; fi\ndone\nif [ -z \"$LIBSNDFILE_A\" ]; then\n  echo \"FATAL: libsndfile.a not found after make\" >&2\n  find \"$SRCROOT\" \\( -name 'libsndfile*.a' -o -name 'libsndfile*.la' \\) 2>/dev/null | head -20 >&2\n  exit 1\nfi\necho \"== static lib: $LIBSNDFILE_A\"\n\n# Internal archives that libtool normally folds into libsndfile.a.\nEXTRA_LIBS=\"\"\nfor c in src/.libs/libcommon.a src/GSM610/.libs/libgsm.a src/G72x/.libs/libg72x.a src/ALAC/.libs/libalac.a; do\n  [ -f \"$SRCROOT/$c\" ] && EXTRA_LIBS=\"$EXTRA_LIBS $SRCROOT/$c\"\ndone\necho \"== extra static libs:$EXTRA_LIBS\"\n\n# -----------------------------------------------------------------------------\n# 3. Compile the (hardened) fuzz harness and link it against the AFL++ driver.\n#    $CC is afl-clang-fast, so the harness is instrumented as well.\n# -----------------------------------------------------------------------------\nHARNESS=/workspace/harness.c\nif [ ! -f \"$HARNESS\" ]; then\n  echo \"== /workspace/harness.c not found; falling back to upstream ossfuzz/sndfile_fuzzer.cc\"\n  HARNESS=\"$SRCROOT/ossfuzz/sndfile_fuzzer.cc\"\nfi\n\n$CC $CFLAGS \\\n    -I\"$SRCROOT/include\" -I\"$SRCROOT/src\" \\\n    \"$HARNESS\" \\\n    -Wl,--start-group \"$LIBSNDFILE_A\" $EXTRA_LIBS \"$LIB_FUZZING_ENGINE\" -Wl,--end-group \\\n    -lm -lpthread -ldl \\\n    -o \"$OUT/sndfile_fuzzer\"\n\n# -----------------------------------------------------------------------------\n# 4. Report\n# -----------------------------------------------------------------------------\necho \"== BUILD OK ==\"\nls -la \"$OUT\"\nfile \"$OUT/sndfile_fuzzer\" || true\n",
+ "build_script_path": "oss-fuzz-build.sh",
+ "build_invocation": "docker run --rm -v <SRC>/libsndfile:/src/libsndfile -v <WORKSPACE>:/workspace -v <WORKSPACE>/build:/out gcr.io/oss-fuzz-base/base-builder:latest bash /workspace/oss-fuzz-build.sh",
+ "mount_note": "The source must be mounted at /src/libsndfile rather than /src, otherwise it will shadow the image's preinstalled /src/aflplusplus toolchain (a historically verified pitfall).",
+ "fuzz_targets": [
+  {
+   "name": "sndfile_fuzzer",
+   "binary": "/out/sndfile_fuzzer",
+   "workspace_copy": "build/sndfile_fuzzer",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "harness_file": "harness.c (reused and hardened from ossfuzz/sndfile_fuzzer.cc:97)",
+   "call_chain": [
+    "sf_open_virtual",
+    "sf_readf_float",
+    "sf_close"
+   ],
+   "instrumented": true,
+   "linked_with": "/src/aflplusplus/libAFLDriver.a",
+   "size_bytes": 7485344
+  }
+ ],
+ "dependencies": [],
+ "dependency_note": "Equivalent effect of using --disable-external-libs: the libogg/libvorbis/libflac/libopus dev packages are not installed in the image, so configure automatically disables the external codecs; the project's built-in GSM610 / G72x / ALAC are all statically linked into libsndfile.a. No additional third-party dependencies.",
+ "build_errors_encountered": 4,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "autogen.sh: 'You must have GNU autogen installed to compile libsndfile.' —— the base-builder image has none of autoconf/automake/libtool/pkg-config/autogen",
+   "fix": "Add preflight to the build script: apt-get install autoconf automake libtool pkg-config m4 autogen; additionally autogen.sh probes for 'python' rather than python3, so add ln -sf $(command -v python3) /usr/local/bin/python"
+  },
+  {
+   "attempt": 2,
+   "error": "E: Unable to locate package autoreconf —— I mistakenly put the binary name autoreconf as an apt package name into the install list, causing the entire apt-get install to fail and not a single autotools package to be installed",
+   "fix": "preflight changed to 'detect binary -> map to real package name', autoreconf grouped under autoconf package, and package name list deduplicated"
+  },
+  {
+   "attempt": 3,
+   "error": "Mounting -v <src>:/src into the container overlays the host directory on top of /src, shadowing the image's preinstalled /src/aflplusplus (afl-clang-fast, afl-fuzz, libAFLDriver.a all disappear)",
+   "fix": "Source mounted at /src/libsndfile, workspace mounted at /workspace, $OUT mounted at the host build/ directory to persist artifacts"
+  },
+  {
+   "attempt": 4,
+   "error": "afl-fuzz aborts on startup: PROGRAM ABORT: 'Custom ASAN_OPTIONS set without symbolize=0 - please fix!'",
+   "fix": "When running afl-fuzz, ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0 is mandatory (enforced by AFL++ 4.34a); already documented in run_requirements"
+  }
+ ],
+ "run_requirements": {
+  "driver": "/src/aflplusplus/afl-fuzz",
+  "driver_version": "afl-fuzz++4.34a",
+  "why": "The binary is instrumented by AFL++ 4.34a's afl-clang-fast (SanitizerCoveragePCGUARD); the same version of afl-fuzz must be used, otherwise the shared-memory fuzzing protocol may not be recognized",
+  "env": {
+   "AFL_SKIP_CPUFREQ": "1",
+   "AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES": "1",
+   "AFL_NO_AFFINITY": "1",
+   "ASAN_OPTIONS": "abort_on_error=1:symbolize=0:detect_leaks=0",
+   "UBSAN_OPTIONS": "print_stacktrace=0:halt_on_error=0"
+  },
+  "sample_cmd": "afl-fuzz -i seeds -o out -m none -- /out/sndfile_fuzzer",
+  "standalone_repro": "/out/sndfile_fuzzer <file>  # libAFLDriver's ExecuteFilesOnyByOne mode, can directly reproduce a single input"
+ },
+ "verification": {
+  "instrumentation_symbols": 54,
+  "sanitizer_symbols": {
+   "asan": 320,
+   "ubsan": 52
+  },
+  "afl_showmap_edges_on_seed_min_wav": 531,
+  "seed_smoke_test": "seeds/min.wav, seeds/rf64_ok.bin, seeds/manychan.wav, seeds/rand64.bin all exit=0, with no ASAN/UBSAN errors",
+  "afl_fuzz_smoke": "45 seconds: 290073 execs (6444 exec/s), stability 99.77%, corpus 611, 24 crashes (all sig:04)",
+  "triage_of_crashes": "Resolving the trap address with llvm-symbolizer: __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed, landing in psf_log_printf in src/common.c (called by wav_open / wavlike_read_fmt_chunk / rf64_open)"
+ },
+ "known_issues_for_fuzz_agent": [
+  {
+   "severity": "high",
+   "issue": "AFL++ forcibly appends -fsanitize-trap=undefined after user arguments (confirmed with AFL_DEBUG=1 reading the actual clang command line: ... -fsanitize=undefined -fno-sanitize-trap=undefined <file> -o <out> -fsanitize-trap=undefined ...), so beyond -fno-sanitize-recover=all, every UBSAN UB becomes a ud2 trap -> SIGILL, with no diagnostic text",
+   "consequence": "The 24 crashes from 45 seconds of fuzzing are all the same UBSAN noise, not memory vulnerabilities; looking only at the crash count would be a severe misjudgment"
+  },
+  {
+   "severity": "high",
+   "issue": "Root cause of the noise has been localized: the psf_log_printf '%d' branch at src/common.c:178, `d = -d ;`, has integer negation overflow when d == INT_MIN (0x80000000). The trigger is a wav/rf64 file header field (e.g., a 44-byte WAV with fmt chunk size = 0x80000000), which reaches psf_log_printf via wav_open / wavlike_read_fmt_chunk / rf64_open to print that value",
+   "consequence": "This is UB inherent to upstream libsndfile 1.0.31 (common.c is not in the timestamp clue file list of project_profile); it is environmental noise rather than the ground-truth vulnerability injected by this task"
+  },
+  {
+   "severity": "medium",
+   "issue": "To cut through the UBSAN noise in search of memory vulnerabilities, you can use verify_recover.sh in this directory to build a plain-clang triage binary (no instrumentation, continues executing after UB is printed), and feed it the crash inputs produced by the trap build for classification",
+   "consequence": "This triage binary cannot be used for afl-fuzz (no instrumentation), only for reproduction and classification"
+  }
+ ],
+ "status": "build_ok_verified"
+}

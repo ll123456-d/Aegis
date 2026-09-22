@@ -1,0 +1,8 @@
+def f
+  return <<~ONE + <<~TWO
+    aaa
+  ONE
+    bbb
+  TWO
+end
+f

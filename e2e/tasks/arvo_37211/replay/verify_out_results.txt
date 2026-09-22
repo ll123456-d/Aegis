@@ -1,0 +1,1410 @@
+@@@FILE r1_id:000000,sig:04,src:000030,time:25307,execs:155734,op:inf,rep:1
+@@@RC 1
+==12==ERROR: AddressSanitizer: ILL on unknown address 0x55b3f9fa821c (pc 0x55b3f9fa821c bp 0x7ffd4b9d8df0 sp 0x7ffd4b9d8d00 T0)
+    #0 0x55b3f9fa821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b3f9fa821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000001,sig:04,src:000030,time:25379,execs:156002,op:quick,pos:266
+@@@RC 1
+==25==ERROR: AddressSanitizer: ILL on unknown address 0x563d91c9421c (pc 0x563d91c9421c bp 0x7ffcf8650310 sp 0x7ffcf8650220 T0)
+    #0 0x563d91c9421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x563d91c9421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000002,sig:04,src:000030,time:27357,execs:164784,op:havoc,rep:2
+@@@RC 1
+==38==ERROR: AddressSanitizer: ILL on unknown address 0x5624359c021c (pc 0x5624359c021c bp 0x7fff20c6b2f0 sp 0x7fff20c6b200 T0)
+    #0 0x5624359c021c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5624359c021c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000003,sig:04,src:000030,time:27370,execs:164840,op:havoc,rep:3
+@@@RC 1
+==51==ERROR: AddressSanitizer: ILL on unknown address 0x560d163a621c (pc 0x560d163a621c bp 0x7fffc518f250 sp 0x7fffc518f160 T0)
+    #0 0x560d163a621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x560d163a621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000004,sig:04,src:000030,time:27381,execs:164887,op:havoc,rep:2
+@@@RC 1
+==64==ERROR: AddressSanitizer: ILL on unknown address 0x561a15e4121c (pc 0x561a15e4121c bp 0x7ffdd91fa310 sp 0x7ffdd91fa220 T0)
+    #0 0x561a15e4121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x561a15e4121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000005,sig:04,src:000030,time:27414,execs:165024,op:havoc,rep:4
+@@@RC 1
+==77==ERROR: AddressSanitizer: ILL on unknown address 0x55753092e21c (pc 0x55753092e21c bp 0x7ffdd960ac30 sp 0x7ffdd960ab40 T0)
+    #0 0x55753092e21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55753092e21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000006,sig:04,src:000030,time:27418,execs:165032,op:havoc,rep:4
+@@@RC 1
+==90==ERROR: AddressSanitizer: ILL on unknown address 0x55d3122a421c (pc 0x55d3122a421c bp 0x7ffc5e02ccb0 sp 0x7ffc5e02cbc0 T0)
+    #0 0x55d3122a421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55d3122a421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000007,sig:04,src:000030,time:27550,execs:165709,op:havoc,rep:4
+@@@RC 1
+==103==ERROR: AddressSanitizer: ILL on unknown address 0x56246fd3f21c (pc 0x56246fd3f21c bp 0x7ffe90f8d950 sp 0x7ffe90f8d860 T0)
+    #0 0x56246fd3f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56246fd3f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000008,sig:04,src:000030,time:27666,execs:166244,op:havoc,rep:3
+@@@RC 1
+==116==ERROR: AddressSanitizer: ILL on unknown address 0x55c9d446e21c (pc 0x55c9d446e21c bp 0x7fff85b336f0 sp 0x7fff85b33600 T0)
+    #0 0x55c9d446e21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55c9d446e21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000009,sig:04,src:000030,time:27708,execs:166416,op:havoc,rep:4
+@@@RC 1
+==129==ERROR: AddressSanitizer: ILL on unknown address 0x55fee84d521c (pc 0x55fee84d521c bp 0x7ffcb8610990 sp 0x7ffcb86108a0 T0)
+    #0 0x55fee84d521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55fee84d521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000010,sig:04,src:000030,time:27807,execs:166936,op:havoc,rep:4
+@@@RC 1
+==142==ERROR: AddressSanitizer: ILL on unknown address 0x55d49ac7421c (pc 0x55d49ac7421c bp 0x7fff9f94f370 sp 0x7fff9f94f280 T0)
+    #0 0x55d49ac7421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55d49ac7421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000011,sig:04,src:000030,time:27823,execs:166988,op:havoc,rep:3
+@@@RC 1
+==155==ERROR: AddressSanitizer: ILL on unknown address 0x5558fe67c21c (pc 0x5558fe67c21c bp 0x7ffc1f0a3390 sp 0x7ffc1f0a32a0 T0)
+    #0 0x5558fe67c21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5558fe67c21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000012,sig:04,src:000030,time:27842,execs:167059,op:havoc,rep:3
+@@@RC 1
+==168==ERROR: AddressSanitizer: ILL on unknown address 0x55c01492921c (pc 0x55c01492921c bp 0x7fff76e46390 sp 0x7fff76e462a0 T0)
+    #0 0x55c01492921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55c01492921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000013,sig:04,src:000030,time:27943,execs:167479,op:havoc,rep:3
+@@@RC 1
+==181==ERROR: AddressSanitizer: ILL on unknown address 0x555ef020021c (pc 0x555ef020021c bp 0x7fff413ac3f0 sp 0x7fff413ac300 T0)
+    #0 0x555ef020021c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x555ef020021c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000014,sig:04,src:000030,time:28059,execs:167983,op:havoc,rep:4
+@@@RC 1
+==194==ERROR: AddressSanitizer: ILL on unknown address 0x55ddb896821c (pc 0x55ddb896821c bp 0x7fff53e65190 sp 0x7fff53e650a0 T0)
+    #0 0x55ddb896821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55ddb896821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000015,sig:04,src:000030,time:28128,execs:168249,op:havoc,rep:3
+@@@RC 1
+==207==ERROR: AddressSanitizer: ILL on unknown address 0x55c4b4ae358a (pc 0x55c4b4ae358a bp 0x7ffd06cd5d50 sp 0x7ffd06cd5d00 T0)
+    #0 0x55c4b4ae358a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x55c4b4ae358a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r1_id:000016,sig:04,src:000030,time:28175,execs:168467,op:havoc,rep:4
+@@@RC 1
+==220==ERROR: AddressSanitizer: ILL on unknown address 0x55e9b571d21c (pc 0x55e9b571d21c bp 0x7ffc0bc8f450 sp 0x7ffc0bc8f360 T0)
+    #0 0x55e9b571d21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55e9b571d21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000017,sig:04,src:000030,time:28204,execs:168582,op:havoc,rep:4
+@@@RC 1
+==233==ERROR: AddressSanitizer: ILL on unknown address 0x55ed714b421c (pc 0x55ed714b421c bp 0x7ffe808b1e30 sp 0x7ffe808b1d40 T0)
+    #0 0x55ed714b421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55ed714b421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000018,sig:04,src:000030,time:28211,execs:168601,op:havoc,rep:3
+@@@RC 1
+==246==ERROR: AddressSanitizer: ILL on unknown address 0x562e6679921c (pc 0x562e6679921c bp 0x7ffe6aef6310 sp 0x7ffe6aef6220 T0)
+    #0 0x562e6679921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x562e6679921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000019,sig:04,src:000030,time:28272,execs:168859,op:havoc,rep:3
+@@@RC 1
+==259==ERROR: AddressSanitizer: ILL on unknown address 0x559d2ac3c21c (pc 0x559d2ac3c21c bp 0x7ffe10fb73b0 sp 0x7ffe10fb72c0 T0)
+    #0 0x559d2ac3c21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x559d2ac3c21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000020,sig:04,src:000030,time:28385,execs:169459,op:havoc,rep:4
+@@@RC 1
+==272==ERROR: AddressSanitizer: ILL on unknown address 0x55ba6de6221c (pc 0x55ba6de6221c bp 0x7fff45dfe390 sp 0x7fff45dfe2a0 T0)
+    #0 0x55ba6de6221c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55ba6de6221c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000021,sig:04,src:000030,time:28863,execs:171357,op:havoc,rep:3
+@@@RC 1
+==285==ERROR: AddressSanitizer: ILL on unknown address 0x555ff59ab21c (pc 0x555ff59ab21c bp 0x7ffc93e9dad0 sp 0x7ffc93e9d9e0 T0)
+    #0 0x555ff59ab21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x555ff59ab21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000022,sig:04,src:000030,time:28952,execs:171717,op:havoc,rep:1
+@@@RC 1
+==298==ERROR: AddressSanitizer: ILL on unknown address 0x5595dc28e21c (pc 0x5595dc28e21c bp 0x7ffc501f48f0 sp 0x7ffc501f4800 T0)
+    #0 0x5595dc28e21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5595dc28e21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000023,sig:04,src:000030,time:29030,execs:172076,op:havoc,rep:4
+@@@RC 1
+==311==ERROR: AddressSanitizer: ILL on unknown address 0x556acd3ab21c (pc 0x556acd3ab21c bp 0x7ffceaf09870 sp 0x7ffceaf09780 T0)
+    #0 0x556acd3ab21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x556acd3ab21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000024,sig:04,src:000030,time:29040,execs:172098,op:havoc,rep:3
+@@@RC 1
+==324==ERROR: AddressSanitizer: ILL on unknown address 0x557ddfc3121c (pc 0x557ddfc3121c bp 0x7ffcfca95330 sp 0x7ffcfca95240 T0)
+    #0 0x557ddfc3121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x557ddfc3121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000025,sig:04,src:000030,time:29251,execs:172967,op:havoc,rep:4
+@@@RC 1
+==337==ERROR: AddressSanitizer: ILL on unknown address 0x55d7eb3cb21c (pc 0x55d7eb3cb21c bp 0x7ffc60a7f110 sp 0x7ffc60a7f020 T0)
+    #0 0x55d7eb3cb21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55d7eb3cb21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000026,sig:04,src:000030,time:29335,execs:173325,op:havoc,rep:4
+@@@RC 1
+==350==ERROR: AddressSanitizer: ILL on unknown address 0x55f76158821c (pc 0x55f76158821c bp 0x7fff9b508830 sp 0x7fff9b508740 T0)
+    #0 0x55f76158821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f76158821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000027,sig:04,src:000030,time:29589,execs:174314,op:havoc,rep:3
+@@@RC 1
+==363==ERROR: AddressSanitizer: ILL on unknown address 0x55b5a175521c (pc 0x55b5a175521c bp 0x7fff3c8907f0 sp 0x7fff3c890700 T0)
+    #0 0x55b5a175521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b5a175521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000028,sig:04,src:000030,time:31216,execs:179928,op:havoc,rep:2
+@@@RC 1
+==376==ERROR: AddressSanitizer: ILL on unknown address 0x561659eea21c (pc 0x561659eea21c bp 0x7ffe73e97ff0 sp 0x7ffe73e97f00 T0)
+    #0 0x561659eea21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x561659eea21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000029,sig:04,src:000030,time:31311,execs:180207,op:havoc,rep:4
+@@@RC 1
+==389==ERROR: AddressSanitizer: ILL on unknown address 0x55b7a748f21c (pc 0x55b7a748f21c bp 0x7ffdefe54570 sp 0x7ffdefe54480 T0)
+    #0 0x55b7a748f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b7a748f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000030,sig:04,src:000030,time:32510,execs:183569,op:havoc,rep:4
+@@@RC 1
+==402==ERROR: AddressSanitizer: ILL on unknown address 0x561c064e521c (pc 0x561c064e521c bp 0x7fffe8208fb0 sp 0x7fffe8208ec0 T0)
+    #0 0x561c064e521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x561c064e521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000031,sig:04,src:000030,time:32910,execs:185025,op:havoc,rep:3
+@@@RC 1
+==415==ERROR: AddressSanitizer: ILL on unknown address 0x55fc17bd121c (pc 0x55fc17bd121c bp 0x7fff0e455190 sp 0x7fff0e4550a0 T0)
+    #0 0x55fc17bd121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55fc17bd121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000032,sig:04,src:000030,time:34754,execs:192861,op:havoc,rep:4
+@@@RC 1
+==428==ERROR: AddressSanitizer: ILL on unknown address 0x55d9c83d158a (pc 0x55d9c83d158a bp 0x7ffc6cd66110 sp 0x7ffc6cd660c0 T0)
+    #0 0x55d9c83d158a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x55d9c83d158a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r1_id:000033,sig:04,src:000030,time:35088,execs:194227,op:havoc,rep:4
+@@@RC 1
+==441==ERROR: AddressSanitizer: ILL on unknown address 0x56068e71d21c (pc 0x56068e71d21c bp 0x7ffd4b4acdf0 sp 0x7ffd4b4acd00 T0)
+    #0 0x56068e71d21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56068e71d21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000034,sig:04,src:000030,time:35385,execs:195450,op:havoc,rep:2
+@@@RC 1
+==454==ERROR: AddressSanitizer: ILL on unknown address 0x562b2dd8458a (pc 0x562b2dd8458a bp 0x7ffcb8541a70 sp 0x7ffcb8541a20 T0)
+    #0 0x562b2dd8458a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x562b2dd8458a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r1_id:000035,sig:04,src:000030,time:35771,execs:197035,op:havoc,rep:2
+@@@RC 1
+==467==ERROR: AddressSanitizer: ILL on unknown address 0x559b47bf121c (pc 0x559b47bf121c bp 0x7ffddcf90ed0 sp 0x7ffddcf90de0 T0)
+    #0 0x559b47bf121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x559b47bf121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000036,sig:04,src:000030,time:36896,execs:201755,op:havoc,rep:4
+@@@RC 1
+==480==ERROR: AddressSanitizer: ILL on unknown address 0x5606f67d721c (pc 0x5606f67d721c bp 0x7ffd7bc5cbf0 sp 0x7ffd7bc5cb00 T0)
+    #0 0x5606f67d721c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5606f67d721c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000037,sig:04,src:000030,time:37880,execs:204883,op:havoc,rep:2
+@@@RC 1
+==493==ERROR: AddressSanitizer: ILL on unknown address 0x563ea7cbe21c (pc 0x563ea7cbe21c bp 0x7ffc47ac7db0 sp 0x7ffc47ac7cc0 T0)
+    #0 0x563ea7cbe21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x563ea7cbe21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000038,sig:04,src:000030,time:38278,execs:205909,op:havoc,rep:3
+@@@RC 1
+==506==ERROR: AddressSanitizer: ILL on unknown address 0x5601c01fe21c (pc 0x5601c01fe21c bp 0x7ffc294d25b0 sp 0x7ffc294d24c0 T0)
+    #0 0x5601c01fe21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5601c01fe21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000039,sig:04,src:000030,time:40026,execs:212397,op:havoc,rep:4
+@@@RC 1
+==519==ERROR: AddressSanitizer: ILL on unknown address 0x55d3ea96f21c (pc 0x55d3ea96f21c bp 0x7ffca0a76b70 sp 0x7ffca0a76a80 T0)
+    #0 0x55d3ea96f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55d3ea96f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000040,sig:04,src:000055,time:41650,execs:220091,op:havoc,rep:14
+@@@RC 1
+==532==ERROR: AddressSanitizer: ILL on unknown address 0x564131e8c21c (pc 0x564131e8c21c bp 0x7fff529c00f0 sp 0x7fff529c0000 T0)
+    #0 0x564131e8c21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x564131e8c21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000041,sig:04,src:000086,time:50381,execs:270316,op:havoc,rep:1
+@@@RC 1
+==545==ERROR: AddressSanitizer: ILL on unknown address 0x5638fe69421c (pc 0x5638fe69421c bp 0x7ffc089da9b0 sp 0x7ffc089da8c0 T0)
+    #0 0x5638fe69421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5638fe69421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r1_id:000042,sig:04,src:000086,time:53328,execs:283881,op:havoc,rep:1
+@@@RC 1
+==558==ERROR: AddressSanitizer: ILL on unknown address 0x5624e7e54962 (pc 0x5624e7e54962 bp 0x7ffed71ada70 sp 0x7ffed71ada00 T0)
+    #0 0x5624e7e54962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x5624e7e54962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r1_id:000043,sig:06,src:000102,time:62212,execs:336769,op:quick,pos:88
+@@@RC 1
+==571==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bc4fe6e0080 at pc 0x562b858f093b bp 0x7fffb8d5e760 sp 0x7fffb8d5df20
+READ of size 700 at 0x7bc4fe6e0080 thread T0
+    #0 0x562b858f093a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3
+    #1 0x562b859722dc in exif_mnote_data_apple_load /work/src-copy/libexif/libexif/apple/exif-mnote-data-apple.c:126:9
+SUMMARY: AddressSanitizer: heap-buffer-overflow /work/src-copy/libexif/libexif/apple/exif-mnote-data-apple.c:126:9 in exif_mnote_data_apple_load
+@@@FILE r1_id:000044,sig:06,src:000102,time:62244,execs:336811,op:flip1,pos:82
+@@@RC 1
+==584==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bdb3b5e0080 at pc 0x563a94cbfb70 bp 0x7ffd0af19850 sp 0x7ffd0af19848
+READ of size 1 at 0x7bdb3b5e0080 thread T0
+    #0 0x563a94cbfb6f in exif_get_slong /work/src-copy/libexif/libexif/exif-utils.c:137:61
+    #1 0x563a94cbfb6f in exif_get_long /work/src-copy/libexif/libexif/exif-utils.c:167:17
+SUMMARY: AddressSanitizer: heap-buffer-overflow /work/src-copy/libexif/libexif/exif-utils.c:137:61 in exif_get_slong
+@@@FILE r2_cp10_id:000151,sig:04,src:001744,time:739694,execs:3487664,op:havoc,rep:1
+@@@RC 1
+==597==ERROR: AddressSanitizer: ILL on unknown address 0x55d6bfb5f9f6 (pc 0x55d6bfb5f9f6 bp 0x7ffcc6623bd0 sp 0x7ffcc6623b00 T0)
+    #0 0x55d6bfb5f9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55d6bfb5f9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp10_id:000152,sig:04,src:001752,time:755725,execs:3582153,op:havoc,rep:15
+@@@RC 1
+==610==ERROR: AddressSanitizer: ILL on unknown address 0x55e693b219f6 (pc 0x55e693b219f6 bp 0x7ffd2cbce8d0 sp 0x7ffd2cbce800 T0)
+    #0 0x55e693b219f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55e693b219f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp10_id:000153,sig:04,src:000685,time:780773,execs:3728801,op:havoc,rep:2
+@@@RC 1
+==623==ERROR: AddressSanitizer: ILL on unknown address 0x56159224e58a (pc 0x56159224e58a bp 0x7ffda1607150 sp 0x7ffda1607100 T0)
+    #0 0x56159224e58a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x56159224e58a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp10_id:000154,sig:04,src:001761,time:790088,execs:3783894,op:havoc,rep:2
+@@@RC 1
+==636==ERROR: AddressSanitizer: ILL on unknown address 0x563476a8c9f6 (pc 0x563476a8c9f6 bp 0x7ffc8aa2ae50 sp 0x7ffc8aa2ad80 T0)
+    #0 0x563476a8c9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x563476a8c9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp1_id:000000,sig:04,src:000055,time:11076,execs:76211,op:inf,rep:16
+@@@RC 1
+==649==ERROR: AddressSanitizer: ILL on unknown address 0x55b71d7db21c (pc 0x55b71d7db21c bp 0x7fffcd4d4b50 sp 0x7fffcd4d4a60 T0)
+    #0 0x55b71d7db21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b71d7db21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000001,sig:04,src:000055,time:11117,execs:76412,op:quick,pos:140,val:+16
+@@@RC 1
+==662==ERROR: AddressSanitizer: ILL on unknown address 0x55b7a5cad21c (pc 0x55b7a5cad21c bp 0x7fff9e54fcd0 sp 0x7fff9e54fbe0 T0)
+    #0 0x55b7a5cad21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b7a5cad21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000002,sig:04,src:000055,time:11376,execs:77661,op:havoc,rep:2
+@@@RC 1
+==675==ERROR: AddressSanitizer: ILL on unknown address 0x560fac86a21c (pc 0x560fac86a21c bp 0x7ffd3fbd3f10 sp 0x7ffd3fbd3e20 T0)
+    #0 0x560fac86a21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x560fac86a21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000003,sig:04,src:000748,time:13372,execs:96185,op:havoc,rep:16
+@@@RC 1
+==688==ERROR: AddressSanitizer: ILL on unknown address 0x55b7a497121c (pc 0x55b7a497121c bp 0x7ffdf87dd9b0 sp 0x7ffdf87dd8c0 T0)
+    #0 0x55b7a497121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b7a497121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000004,sig:04,src:000748,time:13380,execs:96206,op:havoc,rep:9
+@@@RC 1
+==701==ERROR: AddressSanitizer: ILL on unknown address 0x55db6362321c (pc 0x55db6362321c bp 0x7fff736befb0 sp 0x7fff736beec0 T0)
+    #0 0x55db6362321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55db6362321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000005,sig:04,src:000748,time:13386,execs:96231,op:havoc,rep:7
+@@@RC 1
+==714==ERROR: AddressSanitizer: ILL on unknown address 0x563de029721c (pc 0x563de029721c bp 0x7fff2f176cb0 sp 0x7fff2f176bc0 T0)
+    #0 0x563de029721c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x563de029721c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000006,sig:04,src:000748,time:13391,execs:96243,op:havoc,rep:10
+@@@RC 1
+==727==ERROR: AddressSanitizer: ILL on unknown address 0x562f626a421c (pc 0x562f626a421c bp 0x7ffe91c6ed50 sp 0x7ffe91c6ec60 T0)
+    #0 0x562f626a421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x562f626a421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000007,sig:04,src:000748,time:13394,execs:96252,op:havoc,rep:11
+@@@RC 1
+==740==ERROR: AddressSanitizer: ILL on unknown address 0x558fd45ad21c (pc 0x558fd45ad21c bp 0x7ffcd3621a70 sp 0x7ffcd3621980 T0)
+    #0 0x558fd45ad21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x558fd45ad21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000008,sig:04,src:000748,time:13398,execs:96261,op:havoc,rep:13
+@@@RC 1
+==753==ERROR: AddressSanitizer: ILL on unknown address 0x55f8bb86a21c (pc 0x55f8bb86a21c bp 0x7fff099d69f0 sp 0x7fff099d6900 T0)
+    #0 0x55f8bb86a21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f8bb86a21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000009,sig:04,src:000768,time:13456,execs:96556,op:havoc,rep:1
+@@@RC 1
+==766==ERROR: AddressSanitizer: ILL on unknown address 0x55bbe889521c (pc 0x55bbe889521c bp 0x7ffc7b01f9f0 sp 0x7ffc7b01f900 T0)
+    #0 0x55bbe889521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55bbe889521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000010,sig:04,src:000682,time:14425,execs:104424,op:havoc,rep:7
+@@@RC 1
+==779==ERROR: AddressSanitizer: ILL on unknown address 0x56223760d21c (pc 0x56223760d21c bp 0x7ffd41c0ce70 sp 0x7ffd41c0cd80 T0)
+    #0 0x56223760d21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56223760d21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000011,sig:04,src:000682,time:14442,execs:104491,op:havoc,rep:8
+@@@RC 1
+==792==ERROR: AddressSanitizer: ILL on unknown address 0x556403c0321c (pc 0x556403c0321c bp 0x7ffd99f3af50 sp 0x7ffd99f3ae60 T0)
+    #0 0x556403c0321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x556403c0321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000012,sig:04,src:000747,time:15231,execs:109798,op:havoc,rep:16
+@@@RC 1
+==805==ERROR: AddressSanitizer: ILL on unknown address 0x55ee30e7a21c (pc 0x55ee30e7a21c bp 0x7fffc12731f0 sp 0x7fffc1273100 T0)
+    #0 0x55ee30e7a21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55ee30e7a21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000013,sig:04,src:000747,time:15248,execs:109844,op:havoc,rep:14
+@@@RC 1
+==818==ERROR: AddressSanitizer: ILL on unknown address 0x55df42c6d21c (pc 0x55df42c6d21c bp 0x7ffc6adb9630 sp 0x7ffc6adb9540 T0)
+    #0 0x55df42c6d21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55df42c6d21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000014,sig:04,src:000747,time:15268,execs:109941,op:havoc,rep:12
+@@@RC 1
+==831==ERROR: AddressSanitizer: ILL on unknown address 0x561b948d821c (pc 0x561b948d821c bp 0x7ffdfab0bcb0 sp 0x7ffdfab0bbc0 T0)
+    #0 0x561b948d821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x561b948d821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000015,sig:06,src:000953,time:15547,execs:111960,op:quick,pos:88,val:+13
+@@@RC 1
+==844==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c4a4a3e0080 at pc 0x56090e41693b bp 0x7ffd0690cb20 sp 0x7ffd0690c2e0
+READ of size 856 at 0x7c4a4a3e0080 thread T0
+    #0 0x56090e41693a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3
+    #1 0x56090e4982dc in exif_mnote_data_apple_load /work/src-copy/libexif/libexif/apple/exif-mnote-data-apple.c:126:9
+SUMMARY: AddressSanitizer: heap-buffer-overflow /work/src-copy/libexif/libexif/apple/exif-mnote-data-apple.c:126:9 in exif_mnote_data_apple_load
+@@@FILE r2_cp1_id:000016,sig:04,src:000761,time:18200,execs:130139,op:havoc,rep:1
+@@@RC 1
+==857==ERROR: AddressSanitizer: ILL on unknown address 0x5617ddfa321c (pc 0x5617ddfa321c bp 0x7fff6bda8910 sp 0x7fff6bda8820 T0)
+    #0 0x5617ddfa321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5617ddfa321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000017,sig:04,src:001075,time:18677,execs:133503,op:havoc,rep:1
+@@@RC 1
+==870==ERROR: AddressSanitizer: ILL on unknown address 0x563a64daf21c (pc 0x563a64daf21c bp 0x7fff2e4510b0 sp 0x7fff2e450fc0 T0)
+    #0 0x563a64daf21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x563a64daf21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000018,sig:04,src:000829,time:20606,execs:144613,op:havoc,rep:16
+@@@RC 1
+==883==ERROR: AddressSanitizer: ILL on unknown address 0x5592b4a959f6 (pc 0x5592b4a959f6 bp 0x7ffe002bca90 sp 0x7ffe002bc9c0 T0)
+    #0 0x5592b4a959f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x5592b4a959f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp1_id:000019,sig:04,src:000700,time:21615,execs:150042,op:havoc,rep:10
+@@@RC 1
+==896==ERROR: AddressSanitizer: ILL on unknown address 0x564ffd83221c (pc 0x564ffd83221c bp 0x7ffe90530ed0 sp 0x7ffe90530de0 T0)
+    #0 0x564ffd83221c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x564ffd83221c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000020,sig:04,src:000700,time:21634,execs:150124,op:havoc,rep:10
+@@@RC 1
+==909==ERROR: AddressSanitizer: ILL on unknown address 0x5623a710621c (pc 0x5623a710621c bp 0x7fff02a6d690 sp 0x7fff02a6d5a0 T0)
+    #0 0x5623a710621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5623a710621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000021,sig:04,src:000700,time:21641,execs:150149,op:havoc,rep:15
+@@@RC 1
+==922==ERROR: AddressSanitizer: ILL on unknown address 0x5578f1ac621c (pc 0x5578f1ac621c bp 0x7fff1cb5fb50 sp 0x7fff1cb5fa60 T0)
+    #0 0x5578f1ac621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5578f1ac621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000022,sig:04,src:000738,time:23000,execs:156387,op:havoc,rep:1
+@@@RC 1
+==935==ERROR: AddressSanitizer: ILL on unknown address 0x55f67a1bf21c (pc 0x55f67a1bf21c bp 0x7fff7d891ab0 sp 0x7fff7d8919c0 T0)
+    #0 0x55f67a1bf21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f67a1bf21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000023,sig:04,src:000773,time:23618,execs:157916,op:havoc,rep:2
+@@@RC 1
+==948==ERROR: AddressSanitizer: ILL on unknown address 0x555d58d3821c (pc 0x555d58d3821c bp 0x7fffa8e2c670 sp 0x7fffa8e2c580 T0)
+    #0 0x555d58d3821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x555d58d3821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000024,sig:04,src:001053,time:23957,execs:159485,op:havoc,rep:1
+@@@RC 1
+==961==ERROR: AddressSanitizer: ILL on unknown address 0x5589c811d21c (pc 0x5589c811d21c bp 0x7ffdb74c9f90 sp 0x7ffdb74c9ea0 T0)
+    #0 0x5589c811d21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5589c811d21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000025,sig:04,src:000749,time:24144,execs:160518,op:havoc,rep:5
+@@@RC 1
+==974==ERROR: AddressSanitizer: ILL on unknown address 0x557aa35e921c (pc 0x557aa35e921c bp 0x7fff9c1f70d0 sp 0x7fff9c1f6fe0 T0)
+    #0 0x557aa35e921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x557aa35e921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000026,sig:04,src:000760,time:25702,execs:169108,op:havoc,rep:13
+@@@RC 1
+==987==ERROR: AddressSanitizer: ILL on unknown address 0x55e0239e121c (pc 0x55e0239e121c bp 0x7ffc3fc22bf0 sp 0x7ffc3fc22b00 T0)
+    #0 0x55e0239e121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55e0239e121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000027,sig:04,src:000718,time:25895,execs:170072,op:havoc,rep:6
+@@@RC 1
+==1000==ERROR: AddressSanitizer: ILL on unknown address 0x560e73df821c (pc 0x560e73df821c bp 0x7ffda2782e50 sp 0x7ffda2782d60 T0)
+    #0 0x560e73df821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x560e73df821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000028,sig:04,src:000764,time:26096,execs:171027,op:havoc,rep:13
+@@@RC 1
+==1013==ERROR: AddressSanitizer: ILL on unknown address 0x55eb2ae4b21c (pc 0x55eb2ae4b21c bp 0x7ffd9134bed0 sp 0x7ffd9134bde0 T0)
+    #0 0x55eb2ae4b21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55eb2ae4b21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000029,sig:04,src:000652,time:26953,execs:176939,op:havoc,rep:14
+@@@RC 1
+==1026==ERROR: AddressSanitizer: ILL on unknown address 0x559c02d3e9f6 (pc 0x559c02d3e9f6 bp 0x7fffba765870 sp 0x7fffba7657a0 T0)
+    #0 0x559c02d3e9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x559c02d3e9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp1_id:000030,sig:04,src:000778,time:27026,execs:177472,op:havoc,rep:1
+@@@RC 1
+==1039==ERROR: AddressSanitizer: ILL on unknown address 0x560b6a98f21c (pc 0x560b6a98f21c bp 0x7ffe80664950 sp 0x7ffe80664860 T0)
+    #0 0x560b6a98f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x560b6a98f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000031,sig:04,src:000935,time:28164,execs:184230,op:havoc,rep:1
+@@@RC 1
+==1052==ERROR: AddressSanitizer: ILL on unknown address 0x560864530b59 (pc 0x560864530b59 bp 0x7ffddf386290 sp 0x7ffddf386200 T0)
+    #0 0x560864530b59 in __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x560864530b59 in exif_entry_format_value /work/src-copy/libexif/libexif/exif-entry.c:575:32
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed
+@@@FILE r2_cp1_id:000032,sig:04,src:000659,time:28740,execs:188347,op:havoc,rep:4
+@@@RC 1
+==1065==ERROR: AddressSanitizer: ILL on unknown address 0x560cd767a9f6 (pc 0x560cd767a9f6 bp 0x7fff48b84530 sp 0x7fff48b84460 T0)
+    #0 0x560cd767a9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x560cd767a9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp1_id:000033,sig:04,src:001144,time:29489,execs:191056,op:havoc,rep:4
+@@@RC 1
+==1078==ERROR: AddressSanitizer: ILL on unknown address 0x55c2b746821c (pc 0x55c2b746821c bp 0x7ffcb4bb2d30 sp 0x7ffcb4bb2c40 T0)
+    #0 0x55c2b746821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55c2b746821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000034,sig:04,src:001144,time:30371,execs:192987,op:havoc,rep:7
+@@@RC 1
+==1091==ERROR: AddressSanitizer: ILL on unknown address 0x5637e57b021c (pc 0x5637e57b021c bp 0x7ffcdc22b470 sp 0x7ffcdc22b380 T0)
+    #0 0x5637e57b021c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5637e57b021c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000035,sig:04,src:001144,time:31074,execs:195230,op:havoc,rep:3
+@@@RC 1
+==1104==ERROR: AddressSanitizer: ILL on unknown address 0x565113e8521c (pc 0x565113e8521c bp 0x7ffc3d1344b0 sp 0x7ffc3d1343c0 T0)
+    #0 0x565113e8521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x565113e8521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000036,sig:04,src:001144,time:31300,execs:196025,op:havoc,rep:8
+@@@RC 1
+==1117==ERROR: AddressSanitizer: ILL on unknown address 0x561e97ffe21c (pc 0x561e97ffe21c bp 0x7ffc3383eaf0 sp 0x7ffc3383ea00 T0)
+    #0 0x561e97ffe21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x561e97ffe21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000037,sig:04,src:001144,time:32834,execs:201547,op:havoc,rep:6
+@@@RC 1
+==1130==ERROR: AddressSanitizer: ILL on unknown address 0x55f6accf958a (pc 0x55f6accf958a bp 0x7ffeb2336830 sp 0x7ffeb23367e0 T0)
+    #0 0x55f6accf958a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x55f6accf958a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp1_id:000038,sig:04,src:001172,time:38624,execs:226408,op:havoc,rep:6
+@@@RC 1
+==1143==ERROR: AddressSanitizer: ILL on unknown address 0x55f7430519f6 (pc 0x55f7430519f6 bp 0x7fff8db7a910 sp 0x7fff8db7a840 T0)
+    #0 0x55f7430519f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55f7430519f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp1_id:000039,sig:04,src:000629,time:41787,execs:247015,op:havoc,rep:12
+@@@RC 1
+==1156==ERROR: AddressSanitizer: ILL on unknown address 0x556e58fc79f6 (pc 0x556e58fc79f6 bp 0x7ffd631a2630 sp 0x7ffd631a2560 T0)
+    #0 0x556e58fc79f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x556e58fc79f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp1_id:000040,sig:04,src:000744,time:47996,execs:281925,op:havoc,rep:1
+@@@RC 1
+==1169==ERROR: AddressSanitizer: ILL on unknown address 0x561b9d53558a (pc 0x561b9d53558a bp 0x7fff08390d10 sp 0x7fff08390cc0 T0)
+    #0 0x561b9d53558a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x561b9d53558a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp1_id:000041,sig:04,src:000741,time:48158,execs:282741,op:havoc,rep:2
+@@@RC 1
+==1182==ERROR: AddressSanitizer: ILL on unknown address 0x55b41af4721c (pc 0x55b41af4721c bp 0x7ffc8035e890 sp 0x7ffc8035e7a0 T0)
+    #0 0x55b41af4721c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b41af4721c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000042,sig:04,src:000768,time:49457,execs:290068,op:havoc,rep:4
+@@@RC 1
+==1195==ERROR: AddressSanitizer: ILL on unknown address 0x55832c0f421c (pc 0x55832c0f421c bp 0x7ffd17eb2250 sp 0x7ffd17eb2160 T0)
+    #0 0x55832c0f421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55832c0f421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000043,sig:04,src:000637,time:53031,execs:309359,op:havoc,rep:2
+@@@RC 1
+==1208==ERROR: AddressSanitizer: ILL on unknown address 0x558a5827e9f6 (pc 0x558a5827e9f6 bp 0x7ffe2786d990 sp 0x7ffe2786d8c0 T0)
+    #0 0x558a5827e9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x558a5827e9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp1_id:000044,sig:04,src:001053,time:62211,execs:363471,op:havoc,rep:3
+@@@RC 1
+==1221==ERROR: AddressSanitizer: ILL on unknown address 0x560d50b5621c (pc 0x560d50b5621c bp 0x7fffd037c7d0 sp 0x7fffd037c6e0 T0)
+    #0 0x560d50b5621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x560d50b5621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000045,sig:04,src:000739,time:62487,execs:364869,op:havoc,rep:9
+@@@RC 1
+==1234==ERROR: AddressSanitizer: ILL on unknown address 0x563dbe0f821c (pc 0x563dbe0f821c bp 0x7ffeba047550 sp 0x7ffeba047460 T0)
+    #0 0x563dbe0f821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x563dbe0f821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000046,sig:04,src:000675,time:66570,execs:386969,op:havoc,rep:7
+@@@RC 1
+==1247==ERROR: AddressSanitizer: ILL on unknown address 0x5626d75dc21c (pc 0x5626d75dc21c bp 0x7ffda4ffd310 sp 0x7ffda4ffd220 T0)
+    #0 0x5626d75dc21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5626d75dc21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp1_id:000047,sig:04,src:000708,time:66627,execs:387224,op:havoc,rep:6
+@@@RC 1
+==1260==ERROR: AddressSanitizer: ILL on unknown address 0x556d4f0b921c (pc 0x556d4f0b921c bp 0x7fffc542e9b0 sp 0x7fffc542e8c0 T0)
+    #0 0x556d4f0b921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x556d4f0b921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000048,sig:04,src:000742,time:84924,execs:487858,op:havoc,rep:2
+@@@RC 1
+==1273==ERROR: AddressSanitizer: ILL on unknown address 0x55bac800621c (pc 0x55bac800621c bp 0x7ffcd7ebc8d0 sp 0x7ffcd7ebc7e0 T0)
+    #0 0x55bac800621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55bac800621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000049,sig:04,src:000757,time:85324,execs:490230,op:inf,rep:2
+@@@RC 1
+==1286==ERROR: AddressSanitizer: ILL on unknown address 0x565305d5521c (pc 0x565305d5521c bp 0x7ffee03d4950 sp 0x7ffee03d4860 T0)
+    #0 0x565305d5521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x565305d5521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000050,sig:04,src:000757,time:85360,execs:490406,op:quick,pos:159,val:+2
+@@@RC 1
+==1299==ERROR: AddressSanitizer: ILL on unknown address 0x55afd9de321c (pc 0x55afd9de321c bp 0x7ffd7a8c3e90 sp 0x7ffd7a8c3da0 T0)
+    #0 0x55afd9de321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55afd9de321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000051,sig:04,src:000757,time:85538,execs:491343,op:havoc,rep:6
+@@@RC 1
+==1312==ERROR: AddressSanitizer: ILL on unknown address 0x55b563a4721c (pc 0x55b563a4721c bp 0x7ffd0afcdd70 sp 0x7ffd0afcdc80 T0)
+    #0 0x55b563a4721c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b563a4721c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000052,sig:04,src:000757,time:85548,execs:491390,op:havoc,rep:3
+@@@RC 1
+==1325==ERROR: AddressSanitizer: ILL on unknown address 0x558ed3b4121c (pc 0x558ed3b4121c bp 0x7ffe25e084b0 sp 0x7ffe25e083c0 T0)
+    #0 0x558ed3b4121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x558ed3b4121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000053,sig:04,src:000757,time:85555,execs:491409,op:havoc,rep:8
+@@@RC 1
+==1338==ERROR: AddressSanitizer: ILL on unknown address 0x55f1e8abc21c (pc 0x55f1e8abc21c bp 0x7fff9f140f90 sp 0x7fff9f140ea0 T0)
+    #0 0x55f1e8abc21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f1e8abc21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000054,sig:04,src:000757,time:85569,execs:491448,op:havoc,rep:8
+@@@RC 1
+==1351==ERROR: AddressSanitizer: ILL on unknown address 0x55e6412ef21c (pc 0x55e6412ef21c bp 0x7ffd71a3dcf0 sp 0x7ffd71a3dc00 T0)
+    #0 0x55e6412ef21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55e6412ef21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000055,sig:04,src:001132,time:85697,execs:492109,op:havoc,rep:3
+@@@RC 1
+==1364==ERROR: AddressSanitizer: ILL on unknown address 0x55dc4de4321c (pc 0x55dc4de4321c bp 0x7ffd3b4997f0 sp 0x7ffd3b499700 T0)
+    #0 0x55dc4de4321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55dc4de4321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000056,sig:04,src:001132,time:85713,execs:492168,op:havoc,rep:2
+@@@RC 1
+==1377==ERROR: AddressSanitizer: ILL on unknown address 0x55599d98521c (pc 0x55599d98521c bp 0x7ffe9f6507b0 sp 0x7ffe9f6506c0 T0)
+    #0 0x55599d98521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55599d98521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000057,sig:04,src:001132,time:85716,execs:492171,op:havoc,rep:2
+@@@RC 1
+==1390==ERROR: AddressSanitizer: ILL on unknown address 0x5619768d121c (pc 0x5619768d121c bp 0x7ffd0a641c70 sp 0x7ffd0a641b80 T0)
+    #0 0x5619768d121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5619768d121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000058,sig:04,src:001139,time:85875,execs:493059,op:havoc,rep:4
+@@@RC 1
+==1403==ERROR: AddressSanitizer: ILL on unknown address 0x565403e7e21c (pc 0x565403e7e21c bp 0x7ffd7a06c6d0 sp 0x7ffd7a06c5e0 T0)
+    #0 0x565403e7e21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x565403e7e21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000059,sig:04,src:001139,time:85893,execs:493116,op:havoc,rep:4
+@@@RC 1
+==1416==ERROR: AddressSanitizer: ILL on unknown address 0x56448f97d21c (pc 0x56448f97d21c bp 0x7ffffb3ff1d0 sp 0x7ffffb3ff0e0 T0)
+    #0 0x56448f97d21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56448f97d21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000060,sig:04,src:001124,time:86017,execs:493716,op:havoc,rep:6
+@@@RC 1
+==1429==ERROR: AddressSanitizer: ILL on unknown address 0x56414fd7021c (pc 0x56414fd7021c bp 0x7ffc0d52f7d0 sp 0x7ffc0d52f6e0 T0)
+    #0 0x56414fd7021c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56414fd7021c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000061,sig:04,src:001143,time:86137,execs:494352,op:havoc,rep:2
+@@@RC 1
+==1442==ERROR: AddressSanitizer: ILL on unknown address 0x5588cea3e21c (pc 0x5588cea3e21c bp 0x7ffd1e1d55d0 sp 0x7ffd1e1d54e0 T0)
+    #0 0x5588cea3e21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5588cea3e21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000062,sig:04,src:000762,time:86170,execs:494496,op:havoc,rep:2
+@@@RC 1
+==1455==ERROR: AddressSanitizer: ILL on unknown address 0x55be263cd21c (pc 0x55be263cd21c bp 0x7ffd40da4b90 sp 0x7ffd40da4aa0 T0)
+    #0 0x55be263cd21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55be263cd21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000063,sig:04,src:000762,time:86182,execs:494524,op:havoc,rep:13
+@@@RC 1
+==1468==ERROR: AddressSanitizer: ILL on unknown address 0x55a4afb5221c (pc 0x55a4afb5221c bp 0x7ffca20737d0 sp 0x7ffca20736e0 T0)
+    #0 0x55a4afb5221c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55a4afb5221c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000064,sig:04,src:000762,time:86187,execs:494545,op:havoc,rep:14
+@@@RC 1
+==1481==ERROR: AddressSanitizer: ILL on unknown address 0x5617d7a6321c (pc 0x5617d7a6321c bp 0x7ffd14120d50 sp 0x7ffd14120c60 T0)
+    #0 0x5617d7a6321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5617d7a6321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000065,sig:04,src:001231,time:86437,execs:496097,op:havoc,rep:3
+@@@RC 1
+==1494==ERROR: AddressSanitizer: ILL on unknown address 0x55a4d687721c (pc 0x55a4d687721c bp 0x7fff6ec95570 sp 0x7fff6ec95480 T0)
+    #0 0x55a4d687721c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55a4d687721c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000066,sig:06,src:000096,time:95603,execs:509465,op:quick,pos:88,val:+4
+@@@RC 1
+==1507==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b91896e0080 at pc 0x56046d07693b bp 0x7ffd12ec4980 sp 0x7ffd12ec4140
+READ of size 364 at 0x7b91896e0080 thread T0
+    #0 0x56046d07693a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3
+    #1 0x56046d0f82dc in exif_mnote_data_apple_load /work/src-copy/libexif/libexif/apple/exif-mnote-data-apple.c:126:9
+SUMMARY: AddressSanitizer: heap-buffer-overflow /work/src-copy/libexif/libexif/apple/exif-mnote-data-apple.c:126:9 in exif_mnote_data_apple_load
+@@@FILE r2_cp2_id:000067,sig:04,src:001121,time:95920,execs:511255,op:havoc,rep:3
+@@@RC 1
+==1520==ERROR: AddressSanitizer: ILL on unknown address 0x555ba529a58a (pc 0x555ba529a58a bp 0x7ffdf71d03f0 sp 0x7ffdf71d03a0 T0)
+    #0 0x555ba529a58a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x555ba529a58a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp2_id:000068,sig:04,src:000718,time:96066,execs:512278,op:havoc,rep:2
+@@@RC 1
+==1533==ERROR: AddressSanitizer: ILL on unknown address 0x5605712dc58a (pc 0x5605712dc58a bp 0x7ffc5d393c30 sp 0x7ffc5d393be0 T0)
+    #0 0x5605712dc58a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x5605712dc58a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp2_id:000069,sig:04,src:000712,time:96177,execs:512695,op:havoc,rep:1
+@@@RC 1
+==1546==ERROR: AddressSanitizer: ILL on unknown address 0x5646f0f2221c (pc 0x5646f0f2221c bp 0x7ffeb751d970 sp 0x7ffeb751d880 T0)
+    #0 0x5646f0f2221c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5646f0f2221c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000070,sig:04,src:001126,time:97803,execs:518443,op:havoc,rep:6
+@@@RC 1
+==1559==ERROR: AddressSanitizer: ILL on unknown address 0x55576b89521c (pc 0x55576b89521c bp 0x7ffdd24bcf10 sp 0x7ffdd24bce20 T0)
+    #0 0x55576b89521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55576b89521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000071,sig:04,src:001144,time:97891,execs:518836,op:havoc,rep:2
+@@@RC 1
+==1572==ERROR: AddressSanitizer: ILL on unknown address 0x55f622a1c21c (pc 0x55f622a1c21c bp 0x7ffd4a0bc150 sp 0x7ffd4a0bc060 T0)
+    #0 0x55f622a1c21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f622a1c21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000072,sig:04,src:000799,time:98318,execs:521946,op:havoc,rep:3
+@@@RC 1
+==1585==ERROR: AddressSanitizer: ILL on unknown address 0x5576a6d329f6 (pc 0x5576a6d329f6 bp 0x7ffe2acccf90 sp 0x7ffe2acccec0 T0)
+    #0 0x5576a6d329f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x5576a6d329f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp2_id:000073,sig:04,src:000732,time:98545,execs:523489,op:havoc,rep:1
+@@@RC 1
+==1598==ERROR: AddressSanitizer: ILL on unknown address 0x55b100c7021c (pc 0x55b100c7021c bp 0x7fff1e1d8e10 sp 0x7fff1e1d8d20 T0)
+    #0 0x55b100c7021c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b100c7021c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000074,sig:04,src:001147,time:99029,execs:526405,op:inf,rep:1
+@@@RC 1
+==1611==ERROR: AddressSanitizer: ILL on unknown address 0x55edce02921c (pc 0x55edce02921c bp 0x7ffff3b72830 sp 0x7ffff3b72740 T0)
+    #0 0x55edce02921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55edce02921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000075,sig:04,src:001147,time:99258,execs:527553,op:havoc,rep:4
+@@@RC 1
+==1624==ERROR: AddressSanitizer: ILL on unknown address 0x55760eafe58a (pc 0x55760eafe58a bp 0x7ffec7053270 sp 0x7ffec7053220 T0)
+    #0 0x55760eafe58a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x55760eafe58a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp2_id:000076,sig:04,src:001293,time:102130,execs:542527,op:havoc,rep:11
+@@@RC 1
+==1637==ERROR: AddressSanitizer: ILL on unknown address 0x55d6114be21c (pc 0x55d6114be21c bp 0x7ffe34697450 sp 0x7ffe34697360 T0)
+    #0 0x55d6114be21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55d6114be21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000077,sig:04,src:001293,time:102163,execs:542629,op:havoc,rep:7
+@@@RC 1
+==1650==ERROR: AddressSanitizer: ILL on unknown address 0x55750615421c (pc 0x55750615421c bp 0x7ffc062bef10 sp 0x7ffc062bee20 T0)
+    #0 0x55750615421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55750615421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000078,sig:04,src:000905,time:102372,execs:543503,op:havoc,rep:2
+@@@RC 1
+==1663==ERROR: AddressSanitizer: ILL on unknown address 0x55f09e178962 (pc 0x55f09e178962 bp 0x7fffa6b96a90 sp 0x7fffa6b96a20 T0)
+    #0 0x55f09e178962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x55f09e178962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp2_id:000079,sig:04,src:000676,time:102640,execs:544981,op:havoc,rep:7
+@@@RC 1
+==1676==ERROR: AddressSanitizer: ILL on unknown address 0x559af31f321c (pc 0x559af31f321c bp 0x7fffc41d02b0 sp 0x7fffc41d01c0 T0)
+    #0 0x559af31f321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x559af31f321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000080,sig:04,src:000772,time:103080,execs:548002,op:havoc,rep:15
+@@@RC 1
+==1689==ERROR: AddressSanitizer: ILL on unknown address 0x55f93fc1521c (pc 0x55f93fc1521c bp 0x7ffe65eeae90 sp 0x7ffe65eeada0 T0)
+    #0 0x55f93fc1521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f93fc1521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000081,sig:04,src:000744,time:103831,execs:550362,op:havoc,rep:2
+@@@RC 1
+==1702==ERROR: AddressSanitizer: ILL on unknown address 0x5650afb7158a (pc 0x5650afb7158a bp 0x7ffdd20089d0 sp 0x7ffdd2008980 T0)
+    #0 0x5650afb7158a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x5650afb7158a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp2_id:000082,sig:04,src:000742,time:105613,execs:560353,op:havoc,rep:14
+@@@RC 1
+==1715==ERROR: AddressSanitizer: ILL on unknown address 0x55f44464d21c (pc 0x55f44464d21c bp 0x7ffd5a749cb0 sp 0x7ffd5a749bc0 T0)
+    #0 0x55f44464d21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f44464d21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000083,sig:04,src:000725,time:108023,execs:580845,op:havoc,rep:1
+@@@RC 1
+==1728==ERROR: AddressSanitizer: ILL on unknown address 0x55b90bf9d21c (pc 0x55b90bf9d21c bp 0x7fffee1689b0 sp 0x7fffee1688c0 T0)
+    #0 0x55b90bf9d21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b90bf9d21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000084,sig:04,src:001253,time:108423,execs:583201,op:havoc,rep:7
+@@@RC 1
+==1741==ERROR: AddressSanitizer: ILL on unknown address 0x55f233c5cb59 (pc 0x55f233c5cb59 bp 0x7ffce7529e70 sp 0x7ffce7529de0 T0)
+    #0 0x55f233c5cb59 in __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f233c5cb59 in exif_entry_format_value /work/src-copy/libexif/libexif/exif-entry.c:575:32
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed
+@@@FILE r2_cp2_id:000085,sig:04,src:001253,time:108440,execs:583245,op:havoc,rep:16
+@@@RC 1
+==1754==ERROR: AddressSanitizer: ILL on unknown address 0x56366d5d3b59 (pc 0x56366d5d3b59 bp 0x7fff57911ff0 sp 0x7fff57911f60 T0)
+    #0 0x56366d5d3b59 in __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56366d5d3b59 in exif_entry_format_value /work/src-copy/libexif/libexif/exif-entry.c:575:32
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed
+@@@FILE r2_cp2_id:000086,sig:04,src:001124,time:109222,execs:588603,op:havoc,rep:8
+@@@RC 1
+==1767==ERROR: AddressSanitizer: ILL on unknown address 0x5623629d021c (pc 0x5623629d021c bp 0x7fff07ede4b0 sp 0x7fff07ede3c0 T0)
+    #0 0x5623629d021c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5623629d021c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000087,sig:04,src:001047,time:110982,execs:595482,op:havoc,rep:2
+@@@RC 1
+==1780==ERROR: AddressSanitizer: ILL on unknown address 0x555737b1921c (pc 0x555737b1921c bp 0x7ffeb50aa570 sp 0x7ffeb50aa480 T0)
+    #0 0x555737b1921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x555737b1921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000088,sig:04,src:001141,time:111420,execs:596604,op:havoc,rep:1
+@@@RC 1
+==1793==ERROR: AddressSanitizer: ILL on unknown address 0x558be02b621c (pc 0x558be02b621c bp 0x7ffda77def90 sp 0x7ffda77deea0 T0)
+    #0 0x558be02b621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x558be02b621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000089,sig:04,src:001069,time:114516,execs:613900,op:havoc,rep:6
+@@@RC 1
+==1806==ERROR: AddressSanitizer: ILL on unknown address 0x56453030621c (pc 0x56453030621c bp 0x7ffe6a4664b0 sp 0x7ffe6a4663c0 T0)
+    #0 0x56453030621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56453030621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000090,sig:04,src:000693,time:118069,execs:629135,op:havoc,rep:2
+@@@RC 1
+==1819==ERROR: AddressSanitizer: ILL on unknown address 0x5593370b558a (pc 0x5593370b558a bp 0x7ffeb2308d90 sp 0x7ffeb2308d40 T0)
+    #0 0x5593370b558a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x5593370b558a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp2_id:000091,sig:04,src:001300,time:125040,execs:675694,op:havoc,rep:7
+@@@RC 1
+==1832==ERROR: AddressSanitizer: ILL on unknown address 0x558e6a1f021c (pc 0x558e6a1f021c bp 0x7ffc4b5bcb70 sp 0x7ffc4b5bca80 T0)
+    #0 0x558e6a1f021c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x558e6a1f021c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000092,sig:04,src:000717,time:127016,execs:694348,op:havoc,rep:15
+@@@RC 1
+==1845==ERROR: AddressSanitizer: ILL on unknown address 0x5555e24e621c (pc 0x5555e24e621c bp 0x7ffd39cad8d0 sp 0x7ffd39cad7e0 T0)
+    #0 0x5555e24e621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5555e24e621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000093,sig:04,src:001141,time:151321,execs:771936,op:havoc,rep:15
+@@@RC 1
+==1858==ERROR: AddressSanitizer: ILL on unknown address 0x56110e13021c (pc 0x56110e13021c bp 0x7fff6d869530 sp 0x7fff6d869440 T0)
+    #0 0x56110e13021c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56110e13021c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000094,sig:04,src:000764,time:153299,execs:783995,op:havoc,rep:3
+@@@RC 1
+==1871==ERROR: AddressSanitizer: ILL on unknown address 0x5565486c821c (pc 0x5565486c821c bp 0x7fff329b2eb0 sp 0x7fff329b2dc0 T0)
+    #0 0x5565486c821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5565486c821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000095,sig:04,src:000764,time:153323,execs:784095,op:havoc,rep:10
+@@@RC 1
+==1884==ERROR: AddressSanitizer: ILL on unknown address 0x5583d2c6321c (pc 0x5583d2c6321c bp 0x7ffef103c710 sp 0x7ffef103c620 T0)
+    #0 0x5583d2c6321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5583d2c6321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000096,sig:04,src:001138,time:153593,execs:786247,op:havoc,rep:12
+@@@RC 1
+==1897==ERROR: AddressSanitizer: ILL on unknown address 0x562fd81fa21c (pc 0x562fd81fa21c bp 0x7fffdfb75190 sp 0x7fffdfb750a0 T0)
+    #0 0x562fd81fa21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x562fd81fa21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp2_id:000097,sig:04,src:000799,time:155345,execs:797220,op:havoc,rep:4
+@@@RC 1
+==1910==ERROR: AddressSanitizer: ILL on unknown address 0x562277ad59f6 (pc 0x562277ad59f6 bp 0x7ffe4c4afa50 sp 0x7ffe4c4af980 T0)
+    #0 0x562277ad59f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x562277ad59f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000098,sig:04,src:000770,time:162015,execs:833004,op:havoc,rep:7
+@@@RC 1
+==1923==ERROR: AddressSanitizer: ILL on unknown address 0x5609e4b9b58a (pc 0x5609e4b9b58a bp 0x7ffd75ea4030 sp 0x7ffd75ea3fe0 T0)
+    #0 0x5609e4b9b58a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x5609e4b9b58a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000099,sig:04,src:001378,time:166991,execs:857665,op:havoc,rep:4
+@@@RC 1
+==1936==ERROR: AddressSanitizer: ILL on unknown address 0x557d7179921c (pc 0x557d7179921c bp 0x7ffd74607890 sp 0x7ffd746077a0 T0)
+    #0 0x557d7179921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x557d7179921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp3_id:000100,sig:04,src:000905,time:167257,execs:859595,op:havoc,rep:15
+@@@RC 1
+==1949==ERROR: AddressSanitizer: ILL on unknown address 0x560753b0c962 (pc 0x560753b0c962 bp 0x7ffd51856070 sp 0x7ffd51856000 T0)
+    #0 0x560753b0c962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x560753b0c962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000101,sig:04,src:001152,time:168088,execs:864178,op:havoc,rep:2
+@@@RC 1
+==1962==ERROR: AddressSanitizer: ILL on unknown address 0x55dc8313a58a (pc 0x55dc8313a58a bp 0x7ffc96569f90 sp 0x7ffc96569f40 T0)
+    #0 0x55dc8313a58a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x55dc8313a58a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000102,sig:04,src:001420,time:173611,execs:888311,op:havoc,rep:3
+@@@RC 1
+==1975==ERROR: AddressSanitizer: ILL on unknown address 0x5562d21c1962 (pc 0x5562d21c1962 bp 0x7ffe4d30cb70 sp 0x7ffe4d30cb00 T0)
+    #0 0x5562d21c1962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x5562d21c1962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000103,sig:04,src:001427,time:177667,execs:907498,op:havoc,rep:8
+@@@RC 1
+==1988==ERROR: AddressSanitizer: ILL on unknown address 0x55bd6c83f962 (pc 0x55bd6c83f962 bp 0x7ffdfa45fff0 sp 0x7ffdfa45ff80 T0)
+    #0 0x55bd6c83f962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x55bd6c83f962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000104,sig:04,src:000754,time:177990,execs:909002,op:havoc,rep:4
+@@@RC 1
+==2001==ERROR: AddressSanitizer: ILL on unknown address 0x557df989e21c (pc 0x557df989e21c bp 0x7ffde578e710 sp 0x7ffde578e620 T0)
+    #0 0x557df989e21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x557df989e21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp3_id:000105,sig:04,src:000771,time:178166,execs:909803,op:havoc,rep:10
+@@@RC 1
+==2014==ERROR: AddressSanitizer: ILL on unknown address 0x5648be6b921c (pc 0x5648be6b921c bp 0x7fffc8761c70 sp 0x7fffc8761b80 T0)
+    #0 0x5648be6b921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5648be6b921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp3_id:000106,sig:04,src:000678,time:202461,execs:1027565,op:havoc,rep:8
+@@@RC 1
+==2027==ERROR: AddressSanitizer: ILL on unknown address 0x56351329921c (pc 0x56351329921c bp 0x7ffd25ad8a50 sp 0x7ffd25ad8960 T0)
+    #0 0x56351329921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56351329921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp3_id:000107,sig:04,src:001429,time:205872,execs:1042921,op:havoc,rep:7
+@@@RC 1
+==2040==ERROR: AddressSanitizer: ILL on unknown address 0x55efd486321c (pc 0x55efd486321c bp 0x7fff88fc8270 sp 0x7fff88fc8180 T0)
+    #0 0x55efd486321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55efd486321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp3_id:000108,sig:04,src:000904,time:206985,execs:1049168,op:havoc,rep:1
+@@@RC 1
+==2053==ERROR: AddressSanitizer: ILL on unknown address 0x5570a6a6e962 (pc 0x5570a6a6e962 bp 0x7ffe86570390 sp 0x7ffe86570320 T0)
+    #0 0x5570a6a6e962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x5570a6a6e962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000109,sig:04,src:001424,time:207544,execs:1051599,op:havoc,rep:6
+@@@RC 1
+==2066==ERROR: AddressSanitizer: ILL on unknown address 0x5652806c8962 (pc 0x5652806c8962 bp 0x7ffdd201aa30 sp 0x7ffdd201a9c0 T0)
+    #0 0x5652806c8962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x5652806c8962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000110,sig:04,src:000702,time:212203,execs:1071840,op:havoc,rep:16
+@@@RC 1
+==2079==ERROR: AddressSanitizer: ILL on unknown address 0x55cda804721c (pc 0x55cda804721c bp 0x7ffc1c4f62f0 sp 0x7ffc1c4f6200 T0)
+    #0 0x55cda804721c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55cda804721c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp3_id:000111,sig:04,src:001460,time:213726,execs:1079675,op:havoc,rep:2
+@@@RC 1
+==2092==ERROR: AddressSanitizer: ILL on unknown address 0x5583bec2f962 (pc 0x5583bec2f962 bp 0x7ffe8fbffdd0 sp 0x7ffe8fbffd60 T0)
+    #0 0x5583bec2f962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x5583bec2f962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000112,sig:04,src:001436,time:214770,execs:1084403,op:havoc,rep:5
+@@@RC 1
+==2105==ERROR: AddressSanitizer: ILL on unknown address 0x5648eeea39f6 (pc 0x5648eeea39f6 bp 0x7ffd0703fed0 sp 0x7ffd0703fe00 T0)
+    #0 0x5648eeea39f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x5648eeea39f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000113,sig:04,src:000691,time:214820,execs:1084501,op:havoc,rep:14
+@@@RC 1
+==2118==ERROR: AddressSanitizer: ILL on unknown address 0x5608725db21c (pc 0x5608725db21c bp 0x7fffe49876b0 sp 0x7fffe49875c0 T0)
+    #0 0x5608725db21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5608725db21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp3_id:000114,sig:04,src:001448,time:222706,execs:1120981,op:havoc,rep:1
+@@@RC 1
+==2131==ERROR: AddressSanitizer: ILL on unknown address 0x55a2f32fe9f6 (pc 0x55a2f32fe9f6 bp 0x7fffd36cb330 sp 0x7fffd36cb260 T0)
+    #0 0x55a2f32fe9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55a2f32fe9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000115,sig:04,src:001460,time:223181,execs:1122337,op:havoc,rep:15
+@@@RC 1
+==2144==ERROR: AddressSanitizer: ILL on unknown address 0x55d35c6cb962 (pc 0x55d35c6cb962 bp 0x7ffe6ec40d50 sp 0x7ffe6ec40ce0 T0)
+    #0 0x55d35c6cb962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x55d35c6cb962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp3_id:000116,sig:04,src:000741,time:236162,execs:1184286,op:havoc,rep:7
+@@@RC 1
+==2157==ERROR: AddressSanitizer: ILL on unknown address 0x563c9e5fd21c (pc 0x563c9e5fd21c bp 0x7ffc3fa03a30 sp 0x7ffc3fa03940 T0)
+    #0 0x563c9e5fd21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x563c9e5fd21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp4_id:000117,sig:04,src:000771,time:246028,execs:1215677,op:havoc,rep:3
+@@@RC 1
+==2170==ERROR: AddressSanitizer: ILL on unknown address 0x55ecd047621c (pc 0x55ecd047621c bp 0x7ffd2b0f3610 sp 0x7ffd2b0f3520 T0)
+    #0 0x55ecd047621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55ecd047621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp4_id:000118,sig:04,src:001418,time:250495,execs:1234442,op:havoc,rep:6
+@@@RC 1
+==2183==ERROR: AddressSanitizer: ILL on unknown address 0x55c394ab69f6 (pc 0x55c394ab69f6 bp 0x7fff8a9f4430 sp 0x7fff8a9f4360 T0)
+    #0 0x55c394ab69f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55c394ab69f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp4_id:000119,sig:04,src:000663,time:252641,execs:1241833,op:havoc,rep:3
+@@@RC 1
+==2196==ERROR: AddressSanitizer: ILL on unknown address 0x5644b4b549f6 (pc 0x5644b4b549f6 bp 0x7ffd886c7270 sp 0x7ffd886c71a0 T0)
+    #0 0x5644b4b549f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x5644b4b549f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp4_id:000120,sig:04,src:001292,time:261961,execs:1287537,op:havoc,rep:11
+@@@RC 1
+==2209==ERROR: AddressSanitizer: ILL on unknown address 0x559f8a48f21c (pc 0x559f8a48f21c bp 0x7ffd7eceb630 sp 0x7ffd7eceb540 T0)
+    #0 0x559f8a48f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x559f8a48f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp4_id:000121,sig:04,src:001144,time:262777,execs:1291932,op:havoc,rep:13
+@@@RC 1
+==2222==ERROR: AddressSanitizer: ILL on unknown address 0x56020d8e621c (pc 0x56020d8e621c bp 0x7ffe5efa7f70 sp 0x7ffe5efa7e80 T0)
+    #0 0x56020d8e621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56020d8e621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp4_id:000122,sig:04,src:001488,time:282077,execs:1386159,op:havoc,rep:7
+@@@RC 1
+==2235==ERROR: AddressSanitizer: ILL on unknown address 0x55ecd7982962 (pc 0x55ecd7982962 bp 0x7ffd87e8eff0 sp 0x7ffd87e8ef80 T0)
+    #0 0x55ecd7982962 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+    #1 0x55ecd7982962 in mnote_pentax_entry_get_value /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/pentax/mnote-pentax-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp4_id:000123,sig:04,src:001268,time:284825,execs:1403344,op:havoc,rep:7
+@@@RC 1
+==2248==ERROR: AddressSanitizer: ILL on unknown address 0x5606b30a99f6 (pc 0x5606b30a99f6 bp 0x7fffddd862b0 sp 0x7fffddd861e0 T0)
+    #0 0x5606b30a99f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x5606b30a99f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp4_id:000124,sig:04,src:001510,time:290755,execs:1433581,op:havoc,rep:1
+@@@RC 1
+==2261==ERROR: AddressSanitizer: ILL on unknown address 0x55c5bd60b9f6 (pc 0x55c5bd60b9f6 bp 0x7ffe81ebbc30 sp 0x7ffe81ebbb60 T0)
+    #0 0x55c5bd60b9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55c5bd60b9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp4_id:000125,sig:04,src:000622,time:299943,execs:1474825,op:havoc,rep:5
+@@@RC 1
+==2274==ERROR: AddressSanitizer: ILL on unknown address 0x55e6c322c9f6 (pc 0x55e6c322c9f6 bp 0x7ffcef0c8370 sp 0x7ffcef0c82a0 T0)
+    #0 0x55e6c322c9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55e6c322c9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp5_id:000126,sig:04,src:001542,time:369111,execs:1796038,op:havoc,rep:4
+@@@RC 1
+==2287==ERROR: AddressSanitizer: ILL on unknown address 0x560075bcb58a (pc 0x560075bcb58a bp 0x7ffca6205330 sp 0x7ffca62052e0 T0)
+    #0 0x560075bcb58a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x560075bcb58a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp6_id:000127,sig:04,src:001569,time:405538,execs:1930472,op:havoc,rep:8
+@@@RC 1
+==2300==ERROR: AddressSanitizer: ILL on unknown address 0x565261b9621c (pc 0x565261b9621c bp 0x7ffc99ce5c50 sp 0x7ffc99ce5b60 T0)
+    #0 0x565261b9621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x565261b9621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp6_id:000128,sig:04,src:001006,time:408617,execs:1943847,op:havoc,rep:16
+@@@RC 1
+==2313==ERROR: AddressSanitizer: ILL on unknown address 0x55d8dfff59f6 (pc 0x55d8dfff59f6 bp 0x7ffe68c84490 sp 0x7ffe68c843c0 T0)
+    #0 0x55d8dfff59f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55d8dfff59f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp6_id:000129,sig:04,src:001588,time:417090,execs:2003806,op:havoc,rep:1
+@@@RC 1
+==2326==ERROR: AddressSanitizer: ILL on unknown address 0x55568ba2821c (pc 0x55568ba2821c bp 0x7ffe1f61bb70 sp 0x7ffe1f61ba80 T0)
+    #0 0x55568ba2821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55568ba2821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp6_id:000130,sig:04,src:001582,time:431930,execs:2078036,op:havoc,rep:7
+@@@RC 1
+==2339==ERROR: AddressSanitizer: ILL on unknown address 0x555c30f8221c (pc 0x555c30f8221c bp 0x7ffda4c33dd0 sp 0x7ffda4c33ce0 T0)
+    #0 0x555c30f8221c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x555c30f8221c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp6_id:000131,sig:04,src:001106,time:432433,execs:2080323,op:havoc,rep:2
+@@@RC 1
+==2352==ERROR: AddressSanitizer: ILL on unknown address 0x55fc78c429f6 (pc 0x55fc78c429f6 bp 0x7ffcf84b5730 sp 0x7ffcf84b5660 T0)
+    #0 0x55fc78c429f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55fc78c429f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp6_id:000132,sig:04,src:001623,time:458180,execs:2188435,op:havoc,rep:13
+@@@RC 1
+==2365==ERROR: AddressSanitizer: ILL on unknown address 0x56015dbc421c (pc 0x56015dbc421c bp 0x7ffe5ca50230 sp 0x7ffe5ca50140 T0)
+    #0 0x56015dbc421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56015dbc421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp6_id:000133,sig:04,src:001579,time:470308,execs:2248821,op:havoc,rep:2
+@@@RC 1
+==2378==ERROR: AddressSanitizer: ILL on unknown address 0x5579103ea21c (pc 0x5579103ea21c bp 0x7ffc9a883f30 sp 0x7ffc9a883e40 T0)
+    #0 0x5579103ea21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5579103ea21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp7_id:000134,sig:04,src:001545,time:500213,execs:2374859,op:havoc,rep:3
+@@@RC 1
+==2391==ERROR: AddressSanitizer: ILL on unknown address 0x55b6f778a21c (pc 0x55b6f778a21c bp 0x7ffe2324f790 sp 0x7ffe2324f6a0 T0)
+    #0 0x55b6f778a21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b6f778a21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp7_id:000135,sig:04,src:000768,time:522509,execs:2460332,op:havoc,rep:6
+@@@RC 1
+==2404==ERROR: AddressSanitizer: ILL on unknown address 0x55e277bd621c (pc 0x55e277bd621c bp 0x7ffd52762090 sp 0x7ffd52761fa0 T0)
+    #0 0x55e277bd621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55e277bd621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp7_id:000136,sig:04,src:001095,time:528355,execs:2511193,op:havoc,rep:2
+@@@RC 1
+==2417==ERROR: AddressSanitizer: ILL on unknown address 0x557360bae9f6 (pc 0x557360bae9f6 bp 0x7ffc83338990 sp 0x7ffc833388c0 T0)
+    #0 0x557360bae9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x557360bae9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp7_id:000137,sig:04,src:000716,time:530496,execs:2523331,op:havoc,rep:6
+@@@RC 1
+==2430==ERROR: AddressSanitizer: ILL on unknown address 0x55f13613a21c (pc 0x55f13613a21c bp 0x7fff070844b0 sp 0x7fff070843c0 T0)
+    #0 0x55f13613a21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f13613a21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp7_id:000138,sig:04,src:000716,time:530508,execs:2523357,op:havoc,rep:12
+@@@RC 1
+==2443==ERROR: AddressSanitizer: ILL on unknown address 0x55e45057121c (pc 0x55e45057121c bp 0x7ffde00d1790 sp 0x7ffde00d16a0 T0)
+    #0 0x55e45057121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55e45057121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp7_id:000139,sig:04,src:000714,time:535293,execs:2546584,op:havoc,rep:11
+@@@RC 1
+==2456==ERROR: AddressSanitizer: ILL on unknown address 0x55bc8026521c (pc 0x55bc8026521c bp 0x7fffd0b551b0 sp 0x7fffd0b550c0 T0)
+    #0 0x55bc8026521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55bc8026521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp7_id:000140,sig:04,src:001008,time:537714,execs:2556709,op:havoc,rep:7
+@@@RC 1
+==2469==ERROR: AddressSanitizer: ILL on unknown address 0x564db49f09f6 (pc 0x564db49f09f6 bp 0x7ffe9859e450 sp 0x7ffe9859e380 T0)
+    #0 0x564db49f09f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x564db49f09f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp7_id:000141,sig:04,src:001333,time:538399,execs:2560031,op:havoc,rep:15
+@@@RC 1
+==2482==ERROR: AddressSanitizer: ILL on unknown address 0x556bdcf059f6 (pc 0x556bdcf059f6 bp 0x7ffdf2fbdf70 sp 0x7ffdf2fbdea0 T0)
+    #0 0x556bdcf059f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x556bdcf059f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp7_id:000142,sig:04,src:001686,time:547598,execs:2601725,op:havoc,rep:3
+@@@RC 1
+==2495==ERROR: AddressSanitizer: ILL on unknown address 0x564d56b4c21c (pc 0x564d56b4c21c bp 0x7ffd90411150 sp 0x7ffd90411060 T0)
+    #0 0x564d56b4c21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x564d56b4c21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp8_id:000143,sig:04,src:000762,time:576923,execs:2709266,op:havoc,rep:13
+@@@RC 1
+==2508==ERROR: AddressSanitizer: ILL on unknown address 0x5617d080621c (pc 0x5617d080621c bp 0x7ffd8197fa50 sp 0x7ffd8197f960 T0)
+    #0 0x5617d080621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5617d080621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp8_id:000144,sig:04,src:000732,time:585308,execs:2736640,op:havoc,rep:3
+@@@RC 1
+==2521==ERROR: AddressSanitizer: ILL on unknown address 0x5637d072358a (pc 0x5637d072358a bp 0x7ffe4be39870 sp 0x7ffe4be39820 T0)
+    #0 0x5637d072358a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x5637d072358a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp8_id:000145,sig:04,src:001600,time:597489,execs:2754561,op:havoc,rep:1
+@@@RC 1
+==2534==ERROR: AddressSanitizer: ILL on unknown address 0x55775018e21c (pc 0x55775018e21c bp 0x7ffe115d31d0 sp 0x7ffe115d30e0 T0)
+    #0 0x55775018e21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55775018e21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp8_id:000146,sig:04,src:001701,time:604077,execs:2787613,op:havoc,rep:2
+@@@RC 1
+==2547==ERROR: AddressSanitizer: ILL on unknown address 0x56093e5cc21c (pc 0x56093e5cc21c bp 0x7ffceaf2ead0 sp 0x7ffceaf2e9e0 T0)
+    #0 0x56093e5cc21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56093e5cc21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp8_id:000147,sig:04,src:001138,time:604511,execs:2790053,op:havoc,rep:16
+@@@RC 1
+==2560==ERROR: AddressSanitizer: ILL on unknown address 0x559d383b221c (pc 0x559d383b221c bp 0x7fff09b10bd0 sp 0x7fff09b10ae0 T0)
+    #0 0x559d383b221c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x559d383b221c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp8_id:000148,sig:04,src:000652,time:634261,execs:2910695,op:havoc,rep:2
+@@@RC 1
+==2573==ERROR: AddressSanitizer: ILL on unknown address 0x55739701a9f6 (pc 0x55739701a9f6 bp 0x7ffd95007410 sp 0x7ffd95007340 T0)
+    #0 0x55739701a9f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x55739701a9f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r2_cp9_id:000149,sig:04,src:001702,time:643729,execs:2945929,op:havoc,rep:2
+@@@RC 1
+==2586==ERROR: AddressSanitizer: ILL on unknown address 0x55f7ab66521c (pc 0x55f7ab66521c bp 0x7ffeddf3ec90 sp 0x7ffeddf3eba0 T0)
+    #0 0x55f7ab66521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f7ab66521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r2_cp9_id:000150,sig:04,src:001469,time:702616,execs:3266522,op:havoc,rep:11
+@@@RC 1
+==2599==ERROR: AddressSanitizer: ILL on unknown address 0x5563ea6b59f6 (pc 0x5563ea6b59f6 bp 0x7ffdc2116010 sp 0x7ffdc2115f40 T0)
+    #0 0x5563ea6b59f6 in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+    #1 0x5563ea6b59f6 in mnote_olympus_entry_get_value /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/olympus/mnote-olympus-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r3_id:000000,sig:04,src:001430,time:3012,execs:12521,op:inf,rep:1
+@@@RC 1
+==2612==ERROR: AddressSanitizer: ILL on unknown address 0x5598a93df21c (pc 0x5598a93df21c bp 0x7ffede0db710 sp 0x7ffede0db620 T0)
+    #0 0x5598a93df21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5598a93df21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000001,sig:04,src:001430,time:3081,execs:12741,op:quick,pos:266
+@@@RC 1
+==2625==ERROR: AddressSanitizer: ILL on unknown address 0x556b0e52821c (pc 0x556b0e52821c bp 0x7ffd55ce4db0 sp 0x7ffd55ce4cc0 T0)
+    #0 0x556b0e52821c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x556b0e52821c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000002,sig:04,src:001430,time:3288,execs:13395,op:havoc,rep:8
+@@@RC 1
+==2638==ERROR: AddressSanitizer: ILL on unknown address 0x55869e68f21c (pc 0x55869e68f21c bp 0x7fff6017d810 sp 0x7fff6017d720 T0)
+    #0 0x55869e68f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55869e68f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000003,sig:04,src:001430,time:3312,execs:13433,op:havoc,rep:4
+@@@RC 1
+==2651==ERROR: AddressSanitizer: ILL on unknown address 0x555de874e21c (pc 0x555de874e21c bp 0x7ffe14c8e390 sp 0x7ffe14c8e2a0 T0)
+    #0 0x555de874e21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x555de874e21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000004,sig:04,src:001683,time:6003,execs:27699,op:inf,rep:2
+@@@RC 1
+==2664==ERROR: AddressSanitizer: ILL on unknown address 0x56465f9f121c (pc 0x56465f9f121c bp 0x7fff5dae2c90 sp 0x7fff5dae2ba0 T0)
+    #0 0x56465f9f121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56465f9f121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000005,sig:04,src:001683,time:6046,execs:27918,op:quick,pos:266
+@@@RC 1
+==2677==ERROR: AddressSanitizer: ILL on unknown address 0x561ddb34b21c (pc 0x561ddb34b21c bp 0x7ffccd3221f0 sp 0x7ffccd322100 T0)
+    #0 0x561ddb34b21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x561ddb34b21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000006,sig:04,src:001683,time:6209,execs:28769,op:havoc,rep:7
+@@@RC 1
+==2690==ERROR: AddressSanitizer: ILL on unknown address 0x561f69dc121c (pc 0x561f69dc121c bp 0x7ffd70720e70 sp 0x7ffd70720d80 T0)
+    #0 0x561f69dc121c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x561f69dc121c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000007,sig:04,src:001683,time:6214,execs:28781,op:havoc,rep:9
+@@@RC 1
+==2703==ERROR: AddressSanitizer: ILL on unknown address 0x55da0c0e621c (pc 0x55da0c0e621c bp 0x7ffdf2e20e90 sp 0x7ffdf2e20da0 T0)
+    #0 0x55da0c0e621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55da0c0e621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000008,sig:04,src:001683,time:6222,execs:28815,op:havoc,rep:11
+@@@RC 1
+==2716==ERROR: AddressSanitizer: ILL on unknown address 0x55ebfd2c421c (pc 0x55ebfd2c421c bp 0x7ffe24ce3c90 sp 0x7ffe24ce3ba0 T0)
+    #0 0x55ebfd2c421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55ebfd2c421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000009,sig:04,src:001683,time:6226,execs:28820,op:havoc,rep:11
+@@@RC 1
+==2729==ERROR: AddressSanitizer: ILL on unknown address 0x5603aa4dd21c (pc 0x5603aa4dd21c bp 0x7fffb34781f0 sp 0x7fffb3478100 T0)
+    #0 0x5603aa4dd21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5603aa4dd21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000010,sig:04,src:001683,time:6234,execs:28854,op:havoc,rep:7
+@@@RC 1
+==2742==ERROR: AddressSanitizer: ILL on unknown address 0x5569c5dc521c (pc 0x5569c5dc521c bp 0x7ffe01ecd570 sp 0x7ffe01ecd480 T0)
+    #0 0x5569c5dc521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5569c5dc521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000011,sig:04,src:000758,time:13302,execs:64788,op:havoc,rep:14
+@@@RC 1
+==2755==ERROR: AddressSanitizer: ILL on unknown address 0x5573300fd21c (pc 0x5573300fd21c bp 0x7ffdd33b9410 sp 0x7ffdd33b9320 T0)
+    #0 0x5573300fd21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5573300fd21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000012,sig:04,src:000758,time:13306,execs:64790,op:havoc,rep:8
+@@@RC 1
+==2768==ERROR: AddressSanitizer: ILL on unknown address 0x5556d42c421c (pc 0x5556d42c421c bp 0x7ffeb9293690 sp 0x7ffeb92935a0 T0)
+    #0 0x5556d42c421c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5556d42c421c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000013,sig:04,src:000758,time:13313,execs:64817,op:havoc,rep:6
+@@@RC 1
+==2781==ERROR: AddressSanitizer: ILL on unknown address 0x55a79d16921c (pc 0x55a79d16921c bp 0x7ffc732c2230 sp 0x7ffc732c2140 T0)
+    #0 0x55a79d16921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55a79d16921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000014,sig:04,src:001686,time:14011,execs:69486,op:havoc,rep:2
+@@@RC 1
+==2794==ERROR: AddressSanitizer: ILL on unknown address 0x55b50f78f21c (pc 0x55b50f78f21c bp 0x7ffc042efbd0 sp 0x7ffc042efae0 T0)
+    #0 0x55b50f78f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b50f78f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000015,sig:04,src:001686,time:14018,execs:69502,op:havoc,rep:1
+@@@RC 1
+==2807==ERROR: AddressSanitizer: ILL on unknown address 0x558dbea3f21c (pc 0x558dbea3f21c bp 0x7ffe3c515990 sp 0x7ffe3c5158a0 T0)
+    #0 0x558dbea3f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x558dbea3f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000016,sig:04,src:001141,time:15820,execs:83964,op:havoc,rep:8
+@@@RC 1
+==2820==ERROR: AddressSanitizer: ILL on unknown address 0x55d7e6cb721c (pc 0x55d7e6cb721c bp 0x7fff3dc9fc50 sp 0x7fff3dc9fb60 T0)
+    #0 0x55d7e6cb721c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55d7e6cb721c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000017,sig:04,src:000711,time:18761,execs:97031,op:havoc,rep:8
+@@@RC 1
+==2833==ERROR: AddressSanitizer: ILL on unknown address 0x55d13d49f21c (pc 0x55d13d49f21c bp 0x7ffd29b9b910 sp 0x7ffd29b9b820 T0)
+    #0 0x55d13d49f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55d13d49f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000018,sig:04,src:000742,time:20351,execs:109124,op:havoc,rep:9
+@@@RC 1
+==2846==ERROR: AddressSanitizer: ILL on unknown address 0x55c8b92a321c (pc 0x55c8b92a321c bp 0x7ffe7d592cf0 sp 0x7ffe7d592c00 T0)
+    #0 0x55c8b92a321c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55c8b92a321c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000019,sig:04,src:000742,time:20361,execs:109140,op:havoc,rep:2
+@@@RC 1
+==2859==ERROR: AddressSanitizer: ILL on unknown address 0x5621515df21c (pc 0x5621515df21c bp 0x7ffd71f7f550 sp 0x7ffd71f7f460 T0)
+    #0 0x5621515df21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5621515df21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000020,sig:04,src:001748,time:20535,execs:109855,op:havoc,rep:5
+@@@RC 1
+==2872==ERROR: AddressSanitizer: ILL on unknown address 0x55f88f5ba21c (pc 0x55f88f5ba21c bp 0x7ffdacbc4c30 sp 0x7ffdacbc4b40 T0)
+    #0 0x55f88f5ba21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55f88f5ba21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000021,sig:04,src:000736,time:24483,execs:128582,op:havoc,rep:1
+@@@RC 1
+==2885==ERROR: AddressSanitizer: ILL on unknown address 0x55b81a69021c (pc 0x55b81a69021c bp 0x7fffb7a361d0 sp 0x7fffb7a360e0 T0)
+    #0 0x55b81a69021c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55b81a69021c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000022,sig:04,src:000712,time:32112,execs:177181,op:havoc,rep:16
+@@@RC 1
+==2898==ERROR: AddressSanitizer: ILL on unknown address 0x558d7aecc58a (pc 0x558d7aecc58a bp 0x7ffd05b1f4d0 sp 0x7ffd05b1f480 T0)
+    #0 0x558d7aecc58a in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+    #1 0x558d7aecc58a in mnote_fuji_entry_get_value /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/fuji/mnote-fuji-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Passing null pointer as an argument which is declared to never be null
+@@@FILE r3_id:000023,sig:04,src:000732,time:33941,execs:189490,op:havoc,rep:5
+@@@RC 1
+==2911==ERROR: AddressSanitizer: ILL on unknown address 0x56506401b21c (pc 0x56506401b21c bp 0x7ffdee07a9f0 sp 0x7ffdee07a900 T0)
+    #0 0x56506401b21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56506401b21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000024,sig:04,src:001147,time:34610,execs:193118,op:havoc,rep:3
+@@@RC 1
+==2924==ERROR: AddressSanitizer: ILL on unknown address 0x56359582f21c (pc 0x56359582f21c bp 0x7ffefc515c10 sp 0x7ffefc515b20 T0)
+    #0 0x56359582f21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56359582f21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000025,sig:04,src:001580,time:34684,execs:193748,op:havoc,rep:2
+@@@RC 1
+==2937==ERROR: AddressSanitizer: ILL on unknown address 0x559574cca21c (pc 0x559574cca21c bp 0x7ffef5368610 sp 0x7ffef5368520 T0)
+    #0 0x559574cca21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x559574cca21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000026,sig:04,src:000755,time:35256,execs:197043,op:havoc,rep:1
+@@@RC 1
+==2950==ERROR: AddressSanitizer: ILL on unknown address 0x56440d7e621c (pc 0x56440d7e621c bp 0x7ffd42672730 sp 0x7ffd42672640 T0)
+    #0 0x56440d7e621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x56440d7e621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000027,sig:04,src:001809,time:42383,execs:233933,op:havoc,rep:4
+@@@RC 1
+==2963==ERROR: AddressSanitizer: ILL on unknown address 0x5630128e221c (pc 0x5630128e221c bp 0x7ffede604fd0 sp 0x7ffede604ee0 T0)
+    #0 0x5630128e221c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x5630128e221c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000028,sig:06,src:000947,time:42755,execs:237291,op:quick,pos:88
+@@@RC 1
+==2976==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7be5756e0080 at pc 0x55c39049793b bp 0x7fff4d32c140 sp 0x7fff4d32b900
+READ of size 688 at 0x7be5756e0080 thread T0
+    #0 0x55c39049793a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3
+    #1 0x55c3905192dc in exif_mnote_data_apple_load /work/src-copy/libexif/libexif/apple/exif-mnote-data-apple.c:126:9
+SUMMARY: AddressSanitizer: heap-buffer-overflow /work/src-copy/libexif/libexif/apple/exif-mnote-data-apple.c:126:9 in exif_mnote_data_apple_load
+@@@FILE r3_id:000029,sig:04,src:001641,time:61664,execs:345071,op:havoc,rep:7
+@@@RC 1
+==2989==ERROR: AddressSanitizer: ILL on unknown address 0x564e9638521c (pc 0x564e9638521c bp 0x7ffc8f954370 sp 0x7ffc8f954280 T0)
+    #0 0x564e9638521c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x564e9638521c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000030,sig:04,src:001702,time:75721,execs:424328,op:havoc,rep:4
+@@@RC 1
+==3002==ERROR: AddressSanitizer: ILL on unknown address 0x558d8135a21c (pc 0x558d8135a21c bp 0x7fffdda75d70 sp 0x7fffdda75c80 T0)
+    #0 0x558d8135a21c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x558d8135a21c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000031,sig:04,src:001140,time:79376,execs:443570,op:havoc,rep:4
+@@@RC 1
+==3015==ERROR: AddressSanitizer: ILL on unknown address 0x55e7966d621c (pc 0x55e7966d621c bp 0x7ffe1f01e110 sp 0x7ffe1f01e020 T0)
+    #0 0x55e7966d621c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55e7966d621c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000032,sig:04,src:001140,time:79388,execs:443599,op:havoc,rep:1
+@@@RC 1
+==3028==ERROR: AddressSanitizer: ILL on unknown address 0x564c2791921c (pc 0x564c2791921c bp 0x7ffc3a56a710 sp 0x7ffc3a56a620 T0)
+    #0 0x564c2791921c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x564c2791921c in exif_entry_get_value /work/src-copy/libexif/libexif/exif-entry.c
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed bounds
+@@@FILE r3_id:000034,sig:04,src:001254,time:175594,execs:917244,op:havoc,rep:3
+@@@RC 1
+==3041==ERROR: AddressSanitizer: ILL on unknown address 0x55689f884b59 (pc 0x55689f884b59 bp 0x7ffe5b9df030 sp 0x7ffe5b9defa0 T0)
+    #0 0x55689f884b59 in __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed /work/src-copy/libexif/libexif/exif-entry.c
+    #1 0x55689f884b59 in exif_entry_format_value /work/src-copy/libexif/libexif/exif-entry.c:575:32
+SUMMARY: AddressSanitizer: ILL /work/src-copy/libexif/libexif/exif-entry.c in __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed
+@@@DONE total=234

@@ -1,0 +1,77 @@
+Running LLVMFuzzerInitialize ...
+continue...
+error: truncated xref stream
+warning: trying to repair broken xref
+warning: repairing PDF document
+error: exception stack overflow!
+warning: cannot load object (1 0 R) into cache
+error: exception stack overflow!
+warning: cannot load object (1 0 R) into cache
+warning: cannot seek backwards
+warning: ... repeated 3 times ...
+error: exception stack overflow!
+warning: cannot load object (1 0 R) into cache
+warning: cannot seek backwards
+=================================================================
+==7==ERROR: AddressSanitizer: heap-use-after-free on address 0x7b87bcee0120 at pc 0x5598ed72de59 bp 0x7ffcb20856f0 sp 0x7ffcb20856e8
+READ of size 4 at 0x7b87bcee0120 thread T0
+    #0 0x5598ed72de58 in fz_drop_imp /src/mupdf/source/fitz/fitz-imp.h:191:7
+    #1 0x5598ed72de58 in fz_drop_stream /src/mupdf/source/fitz/stream-open.c:70:6
+    #2 0x5598ed5ce9b1 in LLVMFuzzerTestOneInput /src/vp/harness.c:141:3
+    #3 0x5598ed5cf249 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7
+    #4 0x5598ed5cf049 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c
+    #5 0x5598ed5cebeb in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10
+    #6 0x7f07bda28082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)
+    #7 0x5598ed4e6f8d in _start (/work/fuzz/pdf_fuzzer+0x144f8d)
+
+0x7b87bcee0120 is located 0 bytes inside of 88-byte region [0x7b87bcee0120,0x7b87bcee0178)
+freed by thread T0 here:
+    #0 0x5598ed58a476 in free /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
+    #1 0x5598ed6db23e in fz_free /src/mupdf/source/fitz/memory.c:201:2
+    #2 0x5598ed770041 in pdf_drop_document_imp /src/mupdf/source/pdf/pdf-xref.c:1487:2
+    #3 0x5598ed5fc49d in fz_drop_document /src/mupdf/source/fitz/document.c:192:4
+    #4 0x5598ed5ce95c in LLVMFuzzerTestOneInput /src/vp/harness.c:139:3
+    #5 0x5598ed5cf249 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7
+
+previously allocated by thread T0 here:
+    #0 0x5598ed58a714 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3
+    #1 0x5598ed6d982c in do_scavenging_malloc /src/mupdf/source/fitz/memory.c:22:7
+    #2 0x5598ed6da89c in fz_calloc /src/mupdf/source/fitz/memory.c:124:6
+    #3 0x5598ed72d7cc in fz_new_stream /src/mupdf/source/fitz/stream-open.c:34:9
+    #4 0x5598ed72e43a in fz_open_memory /src/mupdf/source/fitz/stream-open.c:235:8
+    #5 0x5598ed5ce799 in LLVMFuzzerTestOneInput /src/vp/harness.c:110:12
+    #6 0x5598ed5cf249 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7
+
+SUMMARY: AddressSanitizer: heap-use-after-free /src/mupdf/source/fitz/fitz-imp.h:191:7 in fz_drop_imp
+Shadow bytes around the buggy address:
+  0x7b87bcedfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b87bcedff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b87bcedff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b87bcee0000: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fd fa
+  0x7b87bcee0080: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 fa
+=>0x7b87bcee0100: fa fa fa fa[fd]fd fd fd fd fd fd fd fd fd fd fa
+  0x7b87bcee0180: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fd fa
+  0x7b87bcee0200: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fd fa
+  0x7b87bcee0280: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fd fa
+  0x7b87bcee0300: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fd fa
+  0x7b87bcee0380: fa fa fa fa fd fd fd fd fd fd fd fd fd fd fd fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==7==ABORTING

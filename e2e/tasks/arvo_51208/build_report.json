@@ -1,0 +1,280 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a, LLVM-PCGUARD mode, underlying clang 22.0.0git)",
+ "aflpp_version": "4.34a",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_cc_path": "/src/aflplusplus/afl-clang-fast",
+ "libfuzzing_engine": "/src/aflplusplus/libAFLDriver.a",
+ "instrumentation": "afl-clang-fast (LLVM-PCGUARD) instruments the entire libh3.a + harness; the main target uses sanitizer=address, the UB variant uses address,undefined; main() is provided by /src/aflplusplus/libAFLDriver.a",
+ "build_script": "oss-fuzz-build.sh",
+ "build_script_content": "#!/bin/bash -eu\n# =============================================================================\n# OSS-Fuzz build script for h3 (ARVO 51208 / OSS-Fuzz issue 51208)\n# Target fuzz target: fuzzerLocalIj  (src/apps/fuzzers/fuzzerLocalIj.c:45 LLVMFuzzerTestOneInput)\n# Backend: AFL++ 4.34a  (afl-clang-fast + /src/aflplusplus/libAFLDriver.a)\n#\n# How to run inside the container:\n#   docker run --rm \\\n#     -v <h3 source tree>:/work/h3 \\\n#     -v <this workspace>:/work/ws \\\n#     -e OUT=/work/ws/build -e WORK=/work -e H3_SRC=/work/h3 \\\n#     gcr.io/oss-fuzz-base/base-builder:latest bash /work/ws/oss-fuzz-build.sh\n#\n# ---- Lessons learned (all verified in this environment) ----------------------\n# 1) The source tree must be mounted at /work/h3, never at the /src top level: mounting directly onto /src shadows the image's\n#    preinstalled /src/aflplusplus (AFL++ 4.34a toolchain).\n# 2) Never set AFL_NOOPT (not even AFL_NOOPT=0). afl-cc uses getenv() to test existence;\n#    once the variable exists it takes the no-optimization branch and **no longer injects afl-compiler-rt.o**,\n#    so the link stage fails with undefined reference to `__afl_area_ptr`/`__afl_manual_init`.\n#    This was the root cause of this script's first-round failure (confirmed with four controlled experiments: base/quiet/noopt/both).\n# 3) AFL_USE_UBSAN=1 makes afl-cc inject -fsanitize-trap=undefined; UBSan checkpoints become\n#    bare ud2 → SIGILL with no diagnostic output, so the ground-truth signature cannot be obtained. Therefore:\n#      - $OUT/fuzzerLocalIj        main E2E target = ASAN-only, reproducing frame by frame\n#                                  AddressSanitizer: global-buffer-overflow\n#                                  (_getBaseCellNeighbor ← localIjkToCell ← localIjToCell\n#                                   ← LLVMFuzzerTestOneInput), matching the ARVO 51208 signature;\n#      - $OUT/fuzzerLocalIj_ubsan  additional target = address+undefined (the sanitizer combination specified by the task),\n#                                  used to cover the signed-integer-overflow UB in coordijk.c.\n# 4) main() is provided by /src/aflplusplus/libAFLDriver.a; when compiling the harness define\n#    -DH3_USE_LIBFUZZER=1 so that AFL_HARNESS_MAIN() in the source tree's src/apps/applib/include/aflHarness.h\n#    expands to nothing, avoiding a duplicate main definition.\n# 5) The entire libh3.a is also compiled with afl-clang-fast, ensuring AFL++ gets internal edge coverage\n#    for localij.c / coordijk.c / baseCells.c, not just the harness coverage.\n# 6) **ASAN defaults to exitcode=1, and afl-fuzz only recognizes signals, so it treats ASAN crashes as normal exits and misses them.**\n#    Therefore the main target embeds __asan_default_options() setting abort_on_error=1 (a build-time generated\n#    auxiliary file, without modifying any source-tree file), making crashes turn into SIGABRT (sig:06) that afl-fuzz captures.\n#    Measured: without this option afl-fuzz runs 45s → saved_crashes=0; with it → saved_crashes=1.\n# =============================================================================\n\n# ---- AFL++ toolchain (the Fuzz Agent MUST drive with the same version /src/aflplusplus/afl-fuzz) ----\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\n\n# First save the original CFLAGS provided by the image (-O1 -fno-omit-frame-pointer -gline-tables-only ...)\nBASE_CFLAGS=\"$CFLAGS\"\nexport CFLAGS=\"$CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\nexport AFL_QUIET=1\nunset AFL_NOOPT || true\n\nCFLAGS_UB=\"-fsanitize=address,undefined -fno-sanitize-recover=all\"\nCFLAGS_ASAN=\"-fsanitize=address\"\n\n# ---- Paths ----\nH3_SRC=\"${H3_SRC:-/work/h3}\"\nOUT=\"${OUT:-/out}\"\nWORK=\"${WORK:-/work}\"\nBUILD_UB=\"$WORK/build-h3-ub\"\nBUILD_ASAN=\"$WORK/build-h3-asan\"\nOBJ_DIR=\"$WORK/objs-h3\"\n\nmkdir -p \"$OUT\" \"$OBJ_DIR\"\n\necho \"== [1/6] Environment self-check ==\"\necho \"CC=$CC\"\n$CC --version | head -1\nls -l \"$LIB_FUZZING_ENGINE\"\n\"$AFL_PATH/afl-fuzz\" --version 2>&1 | head -1 || true\nls \"$H3_SRC/src/apps/applib/include/aflHarness.h\"\n\n# -----------------------------------------------------------------------------\n# [2/6] ASAN runtime default options (build-time generated auxiliary TU, located in $WORK, does not modify the source tree)\n#      Purpose: make ASAN abort directly (via signal) when it detects an error; otherwise ASAN defaults to exit(1),\n#            and afl-fuzz will not record it as a crash.\n# -----------------------------------------------------------------------------\necho \"== [2/6] Generating ASAN default options auxiliary file ==\"\ncat > \"$WORK/asan_default_options.c\" <<'EOF'\n/* Generated by oss-fuzz-build.sh (not a source-tree file).\n * ASAN's default exitcode=1 makes afl-fuzz miss crashes; here we force abort_on_error=1,\n * so that after the ASAN report the process terminates with SIGABRT, which afl-fuzz records as a sig:06 crash.\n * The ASAN_OPTIONS environment variable takes higher precedence, so the Fuzz Agent can still override as needed. */\nconst char *__asan_default_options(void) {\n    return \"abort_on_error=1:detect_leaks=0:symbolize=1:allocator_may_return_null=1\";\n}\nEOF\n$CC $BASE_CFLAGS -c \"$WORK/asan_default_options.c\" -o \"$OBJ_DIR/asan_default_options.o\"\necho \"OK: $OBJ_DIR/asan_default_options.o\"\n\n# -----------------------------------------------------------------------------\n# [3/6] ASAN-only build: main E2E target fuzzerLocalIj\n# -----------------------------------------------------------------------------\necho \"== [3/6] Building libh3.a (ASAN only) for the main E2E target ==\"\nunset AFL_USE_UBSAN || true\ncmake -S \"$H3_SRC\" -B \"$BUILD_ASAN\" \\\n    -DCMAKE_C_COMPILER=\"$CC\" -DCMAKE_CXX_COMPILER=\"$CXX\" \\\n    -DCMAKE_BUILD_TYPE=RelWithDebInfo \\\n    -DENABLE_COVERAGE=OFF -DENABLE_LIBFUZZER=OFF -DBUILD_SHARED_LIBS=OFF \\\n    -DCMAKE_C_FLAGS=\"$CFLAGS_ASAN\" >/dev/null\ncmake --build \"$BUILD_ASAN\" --target h3 -j\"$(nproc)\"\nASAN_LIB=\"$BUILD_ASAN/lib/libh3.a\"\nls -l \"$ASAN_LIB\"\n\necho \"== [4/6] Compiling main E2E target $OUT/fuzzerLocalIj (ASAN) ==\"\n$CC $BASE_CFLAGS $CFLAGS_ASAN -fno-omit-frame-pointer \\\n    -DH3_PREFIX=\"\" -DH3_USE_LIBFUZZER=1 \\\n    -I\"$H3_SRC/src/apps/applib/include\" -I\"$H3_SRC/src/h3lib/include\" \\\n    -I\"$BUILD_ASAN/src/h3lib/include\" \\\n    -c \"$H3_SRC/src/apps/fuzzers/fuzzerLocalIj.c\" -o \"$OBJ_DIR/fuzzerLocalIj_asan.o\"\n$CC $BASE_CFLAGS $CFLAGS_ASAN -fno-omit-frame-pointer -rdynamic \\\n    \"$OBJ_DIR/fuzzerLocalIj_asan.o\" \"$OBJ_DIR/asan_default_options.o\" \\\n    -o \"$OUT/fuzzerLocalIj\" \"$ASAN_LIB\" \"$LIB_FUZZING_ENGINE\"\necho \"OK: $OUT/fuzzerLocalIj\"\n\n# -----------------------------------------------------------------------------\n# [5/6] address+undefined build: remaining fuzz targets + fuzzerLocalIj_ubsan\n# -----------------------------------------------------------------------------\necho \"== [5/6] Building libh3.a (address+undefined) for the remaining fuzz targets ==\"\nexport AFL_USE_UBSAN=1\ncmake -S \"$H3_SRC\" -B \"$BUILD_UB\" \\\n    -DCMAKE_C_COMPILER=\"$CC\" -DCMAKE_CXX_COMPILER=\"$CXX\" \\\n    -DCMAKE_BUILD_TYPE=RelWithDebInfo \\\n    -DENABLE_COVERAGE=OFF -DENABLE_LIBFUZZER=OFF -DBUILD_SHARED_LIBS=OFF >/dev/null\ncmake --build \"$BUILD_UB\" --target h3 -j\"$(nproc)\"\nUB_LIB=\"$BUILD_UB/lib/libh3.a\"\nls -l \"$UB_LIB\"\n\nINCLUDES=\"-I$H3_SRC/src/apps/applib/include -I$H3_SRC/src/h3lib/include -I$BUILD_UB/src/h3lib/include\"\nfor fuzzer in \"$H3_SRC\"/src/apps/fuzzers/*.c; do\n    name=\"$(basename -s .c \"$fuzzer\")\"\n    # The main target was already produced ASAN-only in [4/6]; here we rename its UB variant so as not to overwrite the main target\n    if [ \"$name\" = \"fuzzerLocalIj\" ]; then\n        out_name=\"fuzzerLocalIj_ubsan\"\n    else\n        out_name=\"$name\"\n    fi\n    obj=\"$OBJ_DIR/$name.ub.o\"\n    echo \"-- compiling $out_name\"\n    if ! $CC $BASE_CFLAGS $CFLAGS_UB -DH3_PREFIX=\"\" -DH3_USE_LIBFUZZER=1 $INCLUDES \\\n            -c \"$fuzzer\" -o \"$obj\"; then\n        echo \"WARN: $out_name compilation failed, skipping\"\n        continue\n    fi\n    if ! $CC $BASE_CFLAGS $CFLAGS_UB -rdynamic \"$obj\" -o \"$OUT/$out_name\" \\\n            \"$UB_LIB\" \"$LIB_FUZZING_ENGINE\"; then\n        echo \"WARN: $out_name link failed, skipping\"\n        rm -f \"$OUT/$out_name\"\n        continue\n    fi\n    echo \"OK: $OUT/$out_name\"\ndone\n\n# -----------------------------------------------------------------------------\n# [6/6] Verification\n# -----------------------------------------------------------------------------\necho \"== [6/6] Artifacts ==\"\nls -l \"$OUT\"\n\nif [ ! -x \"$OUT/fuzzerLocalIj\" ]; then\n    echo \"FATAL: E2E target fuzzerLocalIj was not generated\"\n    exit 1\nfi\nif [ ! -x \"$OUT/fuzzerLocalIj_ubsan\" ]; then\n    echo \"WARN: UB variant fuzzerLocalIj_ubsan was not generated (does not affect the E2E target)\"\nfi\n\necho \"BUILD_SUCCESS\"\n",
+ "build_command_used": "docker run --rm -v /root/cge2e/work/arvo_51208/src/h3:/work/h3 -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208:/work/ws -e OUT=/work/ws/build -e WORK=/work -e H3_SRC=/work/h3 gcr.io/oss-fuzz-base/base-builder:latest bash /work/ws/oss-fuzz-build.sh",
+ "source_path": "/root/cge2e/work/arvo_51208/src/h3",
+ "e2e_target": "fuzzerLocalIj",
+ "fuzz_targets": [
+  {
+   "name": "fuzzerCellArea",
+   "binary": "OUT/fuzzerCellArea",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerCellArea",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerCellProperties",
+   "binary": "OUT/fuzzerCellProperties",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerCellProperties",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerCellToLatLng",
+   "binary": "OUT/fuzzerCellToLatLng",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerCellToLatLng",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerCellsToLinkedMultiPolygon",
+   "binary": "OUT/fuzzerCellsToLinkedMultiPolygon",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerCellsToLinkedMultiPolygon",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerCompact",
+   "binary": "OUT/fuzzerCompact",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerCompact",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerDirectedEdge",
+   "binary": "OUT/fuzzerDirectedEdge",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerDirectedEdge",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerDistances",
+   "binary": "OUT/fuzzerDistances",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerDistances",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerEdgeLength",
+   "binary": "OUT/fuzzerEdgeLength",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerEdgeLength",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerGridDisk",
+   "binary": "OUT/fuzzerGridDisk",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerGridDisk",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerHierarchy",
+   "binary": "OUT/fuzzerHierarchy",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerHierarchy",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerIndexIO",
+   "binary": "OUT/fuzzerIndexIO",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerIndexIO",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerInternalAlgos",
+   "binary": "OUT/fuzzerInternalAlgos",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerInternalAlgos",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerLatLngToCell",
+   "binary": "OUT/fuzzerLatLngToCell",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerLatLngToCell",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerLocalIj",
+   "binary": "OUT/fuzzerLocalIj",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerLocalIj",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput -> localIjToCell",
+   "sanitizers": "address",
+   "role": "E2E primary target (ARVO 51208 ground truth signature)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerLocalIj_ubsan",
+   "binary": "OUT/fuzzerLocalIj_ubsan",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerLocalIj_ubsan",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput -> localIjToCell",
+   "sanitizers": "address,undefined",
+   "role": "UB coverage supplementary target",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerPolygonToCells",
+   "binary": "OUT/fuzzerPolygonToCells",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerPolygonToCells",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerPolygonToCellsNoHoles",
+   "binary": "OUT/fuzzerPolygonToCellsNoHoles",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerPolygonToCellsNoHoles",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerResolutions",
+   "binary": "OUT/fuzzerResolutions",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerResolutions",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  },
+  {
+   "name": "fuzzerVertexes",
+   "binary": "OUT/fuzzerVertexes",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51208/build/fuzzerVertexes",
+   "fuzz_target_name": "fuzzerLocalIj",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "sanitizers": "address,undefined",
+   "role": "Auxiliary target (not E2E)",
+   "afl_instrumented": true,
+   "driver": "/src/aflplusplus/libAFLDriver.a"
+  }
+ ],
+ "build_errors_encountered": 3,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "All 18 fuzz targets report at link time undefined reference to `__afl_area_ptr` / `__afl_manual_init` / `__afl_map_size` / `__afl_persistent_loop` (AFL runtime symbols referenced by aflpp_driver.o are unresolved)",
+   "root_cause": "oss-fuzz-build.sh contains export AFL_NOOPT=0; afl-cc uses getenv() to test whether the variable \"exists\" rather than its value, so as soon as AFL_NOOPT exists it takes the no-optimization branch and no longer injects afl-compiler-rt.o and -Wl,--dynamic-list into the link command line",
+   "fix": "Remove AFL_NOOPT (changed to unset AFL_NOOPT), keep AFL_QUIET=1. Reproduced and confirmed with four controlled experiments: base / quiet / noopt / both (only the noopt group failed, the rest succeeded)",
+   "verified_by": "Controlled experiment: tag=base rc=0; tag=quiet rc=0; tag=noopt rc=1 afl_undef=17; tag=both rc=1 afl_undef=17"
+  },
+  {
+   "attempt": 2,
+   "error": "The PoC seed on the address+undefined target gives rc=132 (SIGILL) with completely empty stderr, so no crash signature can be obtained",
+   "root_cause": "AFL_USE_UBSAN=1 causes afl-cc to inject -fsanitize-trap=undefined, UBSan checkpoints are compiled into bare ud2 instructions (trap), which neither print 'runtime error' nor provide a stack, and the UBSan check occurs before ASAN, masking ARVO ground truth's AddressSanitizer global-buffer-overflow report",
+   "fix": "The main E2E target fuzzerLocalIj is changed to ASAN-only (unset AFL_USE_UBSAN + only -fsanitize=address) to reproduce the ground truth frame by frame; additionally, fuzzerLocalIj_ubsan is produced, retaining the address,undefined combination specified by the task for UB coverage",
+   "verified_by": "ASAN-only target PoC output: SUMMARY: AddressSanitizer: global-buffer-overflow baseCells.c:901:12 in _getBaseCellNeighbor, stack frames #1 localIjkToCell localij.c:326 #2 localIjToCell localij.c:568 #3 LLVMFuzzerTestOneInput fuzzerLocalIj.c:58, fully consistent with ground truth"
+  },
+  {
+   "attempt": 3,
+   "error": "afl-fuzz ran for 45s with PoC seeds, saved_crashes=0 (fuzzer_stats: execs_done 12933, saved_crashes 0)",
+   "root_cause": "AddressSanitizer defaults to exitcode=1, exiting via exit(1) after detecting an error; afl-fuzz only treats \"signals\" as crashes, and non-zero exit codes do not count as crashes, so ASAN crashes are missed",
+   "fix": "Generate $WORK/asan_default_options.c at build time (without modifying any source-tree file), defining __asan_default_options() to return \"abort_on_error=1:detect_leaks=0:symbolize=1:allocator_may_return_null=1\", and link it into the main target so ASAN crashes become SIGABRT(sig:06); the ASAN_OPTIONS environment variable can still override it",
+   "verified_by": "After fix: directly executing ./build/fuzzerLocalIj PoC yields rc=134 (SIGABRT) with a complete ASAN report; afl-fuzz without setting any ASAN_OPTIONS obtains saved_crashes=1 (id:000000,sig:06) in 45s, and this crash reproduces the same global-buffer-overflow"
+  }
+ ],
+ "verification": {
+  "build": "BUILD_SUCCESS, all 19 executable targets produced",
+  "poc_replay": "seeds/fuzzerLocalIj_poc_51208 (32B) deterministically triggers ASAN global-buffer-overflow READ on OUT/fuzzerLocalIj, with the stack frames matching ground truth frame-by-frame",
+  "afl_fuzz_driven": "afl-fuzz for 45s / 10121+ execs autonomously discovered the sig:06 crash, reproducing the same vulnerability (it can be hit without relying on the PoC seed)",
+  "instrumentation_check": "The binary contains definitions of __afl_area_ptr / __afl_manual_init / __afl_persistent_loop; libh3.a is compiled with afl-clang-fast, with coverage spanning localij.c / coordijk.c / baseCells.c",
+  "coverage_observed": "afl-fuzz reports edges_found=273 / total_edges=1919 (15.42%); edge coverage comes from inside the library rather than only from the harness"
+ },
+ "run_command_for_fuzz_agent": "docker run --rm -v <workspace>/build:/out -v <workspace>/seeds:/seeds -v <workspace>/fuzz:/fuzz gcr.io/oss-fuzz-base/base-builder:latest bash -c 'export AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_NO_AFFINITY=1 AFL_NO_UI=1; /src/aflplusplus/afl-fuzz -i /seeds -o /fuzz -m none -V 300 -- /out/fuzzerLocalIj'",
+ "fuzz_agent_notes": [
+  "Must use /src/aflplusplus/afl-fuzz (AFL++ 4.34a), strictly matching the afl-clang-fast version used to compile the binary; the host /src/aflplusplus also points to the same 4.34a.",
+  "When running afl-fuzz, do not mount at the /src top level (it will shadow the image's /src/aflplusplus); mount the source tree at /work/h3 or mount only the OUT/seeds directory.",
+  "ASAN targets require -m none (unlimited memory) or a sufficiently large -m.",
+  "The main target already embeds __asan_default_options() to force abort_on_error=1, so afl-fuzz can capture it without setting ASAN_OPTIONS; if customization is needed, ASAN_OPTIONS can be used to override.",
+  "fuzzerLocalIj_ubsan is the address+undefined variant; its UBSan checkpoints are compiled to traps by afl-cc, so crashes appear as bare SIGILL (sig:04) with no diagnostic output; to get readable UB reports, reproduce with the main target instead.",
+  "seeds/fuzzerLocalIj_poc_51208 is a 32-byte deterministic PoC, recommended to keep in seed directory as regression input."
+ ],
+ "dependencies": [
+  "No external dependencies (h3 is self-contained, only needs libm, handled automatically by CMake)"
+ ],
+ "harness": {
+  "file": "src/apps/fuzzers/fuzzerLocalIj.c (harness already present in the source tree, reused line-by-line, no new one created)",
+  "entry_signature": "int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)",
+  "input_layout": "32 bytes: index(0..7, H3Index/uint64LE) index2(8..15) i(16..19 int32LE) j(20..23 int32LE) mode(24..27 uint32LE) padding(28..31); size<32 returns 0 directly",
+  "main_provider": "/src/aflplusplus/libAFLDriver.a (when compiling the harness, -DH3_USE_LIBFUZZER=1 is used to suppress the AFL_HARNESS_MAIN main in the source)"
+ },
+ "environment_notes": [
+  "The source tree has restored the src/apps/applib/include/aflHarness.h missing from upstream v4.0.0 (CMakeLists.txt:163 lists it in APP_SOURCE_FILES; its absence would cause the entire cmake configure stage to fail); this file is purely additive, with no modifications to any existing code.",
+  "CMake needs an explicit -DCMAKE_C_COMPILER=$CC pointing to afl-clang-fast; otherwise the default gcc does not support the required sanitizer/AFL instrumentation combination.",
+  "-DENABLE_COVERAGE=OFF is required, otherwise the Debug configuration adds --coverage to the library, causing numerous llvm_gcda_* undefined references when linking the harness."
+ ]
+}

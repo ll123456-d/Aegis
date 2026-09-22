@@ -1,0 +1,22 @@
+
+const res = {};
+res.num = Number(123456789012345678901234567890n);
+res.str = String(2n ** 128n);
+res.bool = Boolean(0n);
+res.bool2 = Boolean(1n);
+res.plus = (function(){ try { return + 1n; } catch (e) { return 'TypeError'; } })();
+res.mix = (function(){ try { return 1n + 1; } catch (e) { return 'TypeError'; } })();
+res.mix2 = (function(){ try { return 1 + 1n; } catch (e) { return 'TypeError'; } })();
+res.eqLoose = 1n == 1;
+res.eqStrict = 1n === 1;
+res.cmp = 2n > 1;
+res.asInt = BigInt.asIntN(8, 255n);
+res.asUint = BigInt.asUintN(8, 255n);
+res.negAsInt = BigInt.asIntN(8, 128n);
+res.hex = (0x10n).toString(16);
+res.toNumBig = Number(1n << 2000n);
+res.divZero = (function(){ try { return 1n / 0n; } catch (e) { return 'RangeError'; } })();
+res.json = (function(){ try { return JSON.stringify(1n); } catch (e) { return 'TypeError'; } })();
+res.exp = (2n ** 64n).toString();
+res.all = [res.num,res.str.length,res.bool,res.bool2,res.plus,res.mix,res.mix2,res.eqLoose,res.eqStrict,res.cmp,res.asInt,res.asUint,res.negAsInt,res.hex,res.divZero,res.json,res.toNumBig>0].join('|');
+export const r16 = res.all;

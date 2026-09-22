@@ -1,0 +1,5 @@
+User_Alias W1 = "0abc"
+User_Alias W2 = ".hidden"
+User_Alias W3 = "-dash"
+User_Alias W4 = " "
+W1 ALL = /bin/ls

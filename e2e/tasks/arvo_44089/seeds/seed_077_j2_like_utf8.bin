@@ -1,0 +1,1 @@
+{"Some ASCII string":"Test ASCII String","Some UTF8 strings":["àéè"],"Boolean":false,"Another Boolean":true,"Some Int":32434543632,"Some String with Unicode entity":"Yeah check this: \u1234 !!!"}

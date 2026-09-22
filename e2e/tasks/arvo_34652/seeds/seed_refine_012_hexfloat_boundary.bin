@@ -1,0 +1,7 @@
+begin; sprintf("%a", 1e-127); rescue => e; end
+begin; sprintf("%119a", 1e-127); rescue => e; end
+begin; sprintf("%120a", 1e-127); rescue => e; end
+begin; sprintf("%.99a", 1e-127); rescue => e; end
+begin; sprintf("%.100a", 1e-127); rescue => e; end
+begin; sprintf("%#.0a", 5e-324); rescue => e; end
+puts 12

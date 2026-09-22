@@ -1,0 +1,11 @@
+export const a = 0n;
+export const b = 1n;
+export const c = 0x0n;
+export const d = 0b1n;
+export const e = 0o7n;
+export const f = 1_000_000n;
+export const g = 9007199254740993n;
+export const h = 0xffffffffffffffffffffn;
+export const s = (2n ** 64n) ** 3n;
+export const t = (s * 99999999999999999999n) / 7n;
+export const u = -(2n ** 255n);

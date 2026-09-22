@@ -1,0 +1,5 @@
+def render(v)
+  w = v * 2
+  sprintf("%f", w)
+end
+render(5e-128)

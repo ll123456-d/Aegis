@@ -1,0 +1,145 @@
+{
+ "build_success": true,
+ "build_script_path": "/root/cge2e/work/arvo_11945/src/yara/oss-fuzz-build.sh",
+ "build_script": "#!/bin/bash\n# =============================================================================\n# oss-fuzz-build.sh -- YARA 3.8.1 / dotnet_fuzzer  (backend: AFL++)\n#\n# Goal: E2E arvo_11945 -- dotnet module .NET metadata parsing (#~ / #US / #GUID / #Strings)\n# Call chain: LLVMFuzzerTestOneInput -> yr_rules_scan_mem -> dotnet module_load\n#         -> dotnet_parse_com -> dotnet_parse_tilde_2 / dotnet_parse_us / dotnet_parse_guid\n#\n# Backend: AFL++ 4.34a (preinstalled in base-builder image at /src/aflplusplus)\n#       CC  = afl-clang-fast   (LLVM-PCGUARD instrumentation)\n#       link = /src/aflplusplus/libAFLDriver.a (provides main(), drives LLVMFuzzerTestOneInput)\n#\n# IMPORTANT: This script does not mount the host directory at the top level of /src, to avoid\n#       shadowing the preinstalled /src/aflplusplus inside the image.\n#       When run inside the container the source lives at $SRC/yara (i.e. /src/yara), and $SRC/aflplusplus remains visible.\n#\n# Build method: manually compile the libyara static library (no autotools).\n#       Reason: the base-builder image has no autoreconf/automake/bison/flex,\n#       but the libyara source tree ships pre-generated lexer.c/grammar.c etc., and the sources do not #include config.h,\n#       so compiling manually with -DDOTNET_MODULE -DUSE_LINUX_PROC fully reproduces the configure output.\n# =============================================================================\n\nset -eux\n\n# ---------------------------------------------------------------------------\n# 1. AFL++ toolchain (version pinned: AFL++ 4.34a, same version as the afl-fuzz used by the Fuzz Agent)\n# ---------------------------------------------------------------------------\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\n\nexport AFL_USE_ASAN=1\n\n# --- Critical adaptation (determined after diagnosis) ---------------------------------------------------\n# AFL++'s afl-cc, whenever it sees the substring \"-fsanitize=undefined\" on the command line, will **unconditionally**\n# inject the compile-time trap `-fsanitize-trap=undefined` (see src/afl-cc.c:2005), turning any\n# UBSan violation directly into SIGILL(ud2), and it is appended after the user arguments, so it cannot be overridden\n# by a later `-fsanitize-recover=all`.\n#\n# yara 3.8.1 has a lot of inherent UB on **fixed paths unrelated to the fuzz input**:\n#   - parser.c:796 / arena.c:481 / arena.c:881 : insufficiently aligned pointer accesses\n#       (YR_INIT_RULE_ARGS requires 8-byte alignment, the arena allocator only guarantees smaller alignment)\n#   - exefiles.c:102 : NULL dereference in yr_pe_rva_to_offset / yr_get_entry_point_offset\n#   - exec.c:959 / hash.c:225 : function pointer type mismatches\n# These UBs are inevitably triggered during rule compilation and on every scan, regardless of the fuzz input. If the trap is kept,\n# the fuzzer will 100% SIGILL / abort during the LLVMFuzzerInitialize stage, making it completely unusable.\n#\n# Solution: do not use the \"-fsanitize=undefined\" group name (so afl-cc will not inject the trap),\n# instead explicitly list the required UBSan sub-checks, and drop the checks corresponding to yara's inherent noise:\n#   alignment / function / builtin / null / nonnull-attribute / object-size\n# All other checks are kept, and the task-required `-fno-sanitize-recover=all` semantics are restored --\n# real UB (integer overflow / out-of-bounds / shift, etc.) will still abort immediately and be recorded by AFL as a crash.\n# The target vulnerability (heap-buffer-overflow) is detected by ASAN and is unaffected by this adaptation.\nexport UBSAN_CHECKS=\"signed-integer-overflow,shift,bounds,array-bounds,integer-divide-by-zero,float-cast-overflow,pointer-overflow,vla-bound,bool,enum,returns-nonnull-attribute,unreachable\"\n\n# Replace OSS-Fuzz's default libFuzzingEngine with AFL++'s libFuzzer-compatible driver,\n# which provides main() and calls LLVMFuzzerInitialize / LLVMFuzzerTestOneInput.\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\n# ---------------------------------------------------------------------------\n# 2. Sanitizer / optimization flags  (ASAN + UBSAN, see the adaptation note for UBSAN_CHECKS above)\n# ---------------------------------------------------------------------------\nexport CFLAGS=\"$CFLAGS -fsanitize=address,$UBSAN_CHECKS -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CXXFLAGS -fsanitize=address,$UBSAN_CHECKS -fno-sanitize-recover=all\"\n\n# ---------------------------------------------------------------------------\n# 3. Paths\n# ---------------------------------------------------------------------------\nSRC=${SRC:-/src}\nOUT=${OUT:-/out}\nWORK=${WORK:-/work}\nPROJ=\"$SRC/yara\"\n\n# If the source is not at $SRC/yara (e.g. some callers mount the source elsewhere), auto-detect.\nif [ ! -d \"$PROJ/libyara\" ]; then\n  if [ -d \"$SRC/libyara\" ]; then\n    PROJ=\"$SRC\"\n  else\n    echo \"FATAL: cannot locate yara source tree (looked at $SRC/yara and $SRC)\" >&2\n    exit 1\n  fi\nfi\n\nmkdir -p \"$OUT\" \"$WORK/obj\"\n\n# ---------------------------------------------------------------------------\n# 4. YARA compile options\n#    -DDOTNET_MODULE  : enable the dotnet module (equivalent of configure --enable-dotnet)\n#    -DUSE_LINUX_PROC : implementation switch for proc/linux.c (macro set by configure on linux)\n# ---------------------------------------------------------------------------\nYARA_INC=\"-I$PROJ/libyara/include -I$PROJ/libyara\"\nYARA_DEF=\"-DDOTNET_MODULE -DUSE_LINUX_PROC\"\nYARA_FLAGS=\"$YARA_INC $YARA_DEF -std=gnu99 -Wno-deprecated-declarations\"\n\n# TUs in the libyara root directory (matching libyara_la_SOURCES in libyara/Makefile.am)\nYARA_CORE_SRCS=\"\n  ahocorasick.c\n  arena.c\n  atoms.c\n  bitmask.c\n  compiler.c\n  endian.c\n  exec.c\n  exefiles.c\n  filemap.c\n  grammar.c\n  hash.c\n  hex_grammar.c\n  hex_lexer.c\n  lexer.c\n  libyara.c\n  mem.c\n  modules.c\n  object.c\n  parser.c\n  proc.c\n  re.c\n  re_grammar.c\n  re_lexer.c\n  rules.c\n  scan.c\n  scanner.c\n  sizedstr.c\n  stack.c\n  stopwatch.c\n  strutils.c\n  stream.c\n  threading.c\n\"\n\n# Unconditionally compiled modules (the MODULES baseline from Makefile.am) + the dotnet module\nYARA_MODULE_SRCS=\"\n  modules/tests.c\n  modules/pe.c\n  modules/pe_utils.c\n  modules/elf.c\n  modules/math.c\n  modules/time.c\n  modules/dotnet.c\n\"\n\n# linux process memory scanning implementation\nYARA_PROC_SRCS=\"proc/linux.c\"\n\nOBJS=\"\"\n\necho \"=== [1/3] building libyara.a with $CC (AFL++ instrumentation) ===\"\ncd \"$PROJ/libyara\"\n\nfor src in $YARA_CORE_SRCS $YARA_MODULE_SRCS $YARA_PROC_SRCS; do\n  obj=\"$WORK/obj/$(echo \"$src\" | tr '/' '_').o\"\n  $CC $CFLAGS $YARA_FLAGS -c \"$src\" -o \"$obj\"\n  OBJS=\"$OBJS $obj\"\ndone\n\nrm -f \"$WORK/libyara.a\"\nar rcs \"$WORK/libyara.a\" $OBJS\necho \"libyara.a -> $WORK/libyara.a\"\n\n# ---------------------------------------------------------------------------\n# 5. Compile the fuzz target\n#    harness.c is the C equivalent of the repo's tests/oss-fuzz/dotnet_fuzzer.cc,\n#    with semantics (rules / scan flags / callbacks) identical to upstream.\n#    libAFLDriver.a needs the __afl_* runtime symbols, so linking must use afl-clang-fast.\n# ---------------------------------------------------------------------------\necho \"=== [2/3] linking fuzz target dotnet_fuzzer ===\"\nHARNESS=\"$PROJ/tests/oss-fuzz/harness.c\"\n\n$CC $CFLAGS $YARA_INC $YARA_DEF \\\n    \"$HARNESS\" \\\n    \"$WORK/libyara.a\" \\\n    \"$LIB_FUZZING_ENGINE\" \\\n    -lpthread -lm \\\n    -o \"$OUT/dotnet_fuzzer\"\n\necho \"=== [3/3] packaging seed corpus ===\"\nif [ -d \"$PROJ/tests/oss-fuzz/dotnet_fuzzer_corpus\" ]; then\n  ( cd \"$PROJ/tests/oss-fuzz\" && zip -q -r \"$OUT/dotnet_fuzzer_seed_corpus.zip\" dotnet_fuzzer_corpus )\nfi\n# Also drop a copy of the raw corpus directory, for easy direct specification with -i\nrm -rf \"$OUT/dotnet_fuzzer_seed_corpus\"\ncp -r \"$PROJ/tests/oss-fuzz/dotnet_fuzzer_corpus\" \"$OUT/dotnet_fuzzer_seed_corpus\"\n\necho \"=== build OK ===\"\nls -la \"$OUT\"\nfile \"$OUT/dotnet_fuzzer\" || true\n",
+ "backend": "afl++",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "aflpp_version": "4.34a",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a wrapper, underlying clang 22.0.0git, LLVM-PCGUARD instrumentation)",
+ "instrumentation": "afl-clang-fast (PCGUARD) + /src/aflplusplus/libAFLDriver.a + ASAN + UBSAN (built inside the base-builder container)",
+ "sanitizers": "address + undefined (explicit sub-check list, removing alignment/function/builtin/null/nonnull-attribute/object-size) -fno-sanitize-recover=all",
+ "fuzz_targets": [
+  {
+   "name": "dotnet_fuzzer",
+   "binary": "OUT/dotnet_fuzzer",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "init_api": "LLVMFuzzerInitialize",
+   "harness_source": "tests/oss-fuzz/harness.c (equivalent to repository tests/oss-fuzz/dotnet_fuzzer.cc)",
+   "scan_call": "yr_rules_scan_mem(rules, data, size, SCAN_FLAGS_NO_TRYCATCH, callback, NULL, 0)",
+   "target_functions": [
+    "LLVMFuzzerTestOneInput",
+    "yr_rules_scan_mem",
+    "dotnet module_load / dotnet__load",
+    "dotnet_parse_com",
+    "dotnet_parse_tilde_2",
+    "dotnet_parse_us"
+   ],
+   "link_flags": "$CC $CFLAGS -I<proj>/libyara/include -I<proj>/libyara -DDOTNET_MODULE -DUSE_LINUX_PROC harness.c /work/libyara.a /src/aflplusplus/libAFLDriver.a -lpthread -lm -o $OUT/dotnet_fuzzer"
+  }
+ ],
+ "dependencies": [
+  "AFL++ 4.34a (/src/aflplusplus, pre-installed in image: afl-clang-fast, afl-fuzz, libAFLDriver.a)",
+  "clang 22.0.0git",
+  "libyara 3.8.1 static library (hand-compiled, 41 TUs, -DDOTNET_MODULE -DUSE_LINUX_PROC)",
+  "pthread, libm"
+ ],
+ "build_errors_encountered": 2,
+ "fixes_applied": [
+  {
+   "attempt": 0,
+   "error": "The base-builder image does not contain autoreconf/automake/libtool/bison/flex; the project's bundled build.sh (./bootstrap.sh; ./configure; make) cannot execute; and when bison/flex are missing, automake attempts to regenerate the already-pre-generated lexer.c/grammar.c and fails",
+   "fix": "Bypassing autotools, manually compile all 41 TUs listed in libyara/Makefile.am's libyara_la_SOURCES into a static library /work/libyara.a. Feasibility basis: (a) grep 'config.h' in the libyara source tree yields 0 hits, so it does not depend on a configure-generated config.h; (b) configure.ac on linux only sets -DUSE_LINUX_PROC, and --enable-dotnet only sets -DDOTNET_MODULE, both of which can be reproduced manually with -D; (c) lexer.c/hex_lexer.c/re_lexer.c/grammar.c/hex_grammar.c/re_grammar.c are all pre-generated and provided with the source.",
+   "result": "Success"
+  },
+  {
+   "attempt": 1,
+   "error": "The first build artifact dotnet_fuzzer 100% SIGILL (exit 132) during the LLVMFuzzerInitialize phase, with output limited to 'Running LLVMFuzzerInitialize ...'; fuzzing is completely unusable. gdb + llvm-symbolizer localization: 0x... is located in yr_parser_reduce_rule_declaration_phase_1 (parser.c:796), trap message '__clang_trap_msg$Undefined Behavior Sanitizer$Type mismatch in operation'. Root cause: AFL++'s afl-cc unconditionally injects the compile-time trap -fsanitize-trap=undefined whenever it detects the substring '-fsanitize=undefined' on the command line (see /src/aflplusplus/src/afl-cc.c:2005, non-AFL_UBSAN_VERBOSE branch), and this argument is appended after the user arguments, so it cannot be overridden by a later -fsanitize-recover=all; meanwhile yara 3.8.1 has a large amount of inherent UB on fixed paths that is unrelated to the fuzz input.",
+   "fix": "(a) Through a diagnostic build with plain clang + -fsanitize-recover=all, enumerate the exact sources of yara's inherent UB: parser.c:796/arena.c:481/arena.c:881 accesses to under-aligned pointers (YR_INIT_RULE_ARGS requires 8-byte alignment, while the arena allocator only guarantees smaller alignment), exefiles.c:102 NULL dereference, exec.c:959/hash.c:225 function pointer type mismatch. Through bisection, the leaf check that triggers the NULL report is -fsanitize=object-size. (b) The build script was changed to use an explicit list of UBSan sub-checks, UBSAN_CHECKS, instead of the '-fsanitize=undefined' group name, removing six noisy checks: alignment/function/builtin/null/nonnull-attribute/object-size, while retaining signed-integer-overflow/shift/bounds/array-bounds/integer-divide-by-zero/float-cast-overflow/pointer-overflow/vla-bound/bool/enum/returns-nonnull-attribute/unreachable. (c) Because the command line no longer contains the '-fsanitize=undefined' substring, afl-cc no longer injects trap, thereby preserving the -fno-sanitize-recover=all semantics required by the task (genuine UB still aborts immediately and is recorded by AFL as a crash).",
+   "result": "Success -- clean seeds EXIT=0 and UBSan report count is 0; fuzzer runs normally"
+  }
+ ],
+ "build_environment": {
+  "image": "gcr.io/oss-fuzz-base/base-builder:latest",
+  "mount_strategy": "The source tree is mounted to /src/yara (rather than the top level /src), to avoid shadowing the pre-installed /src/aflplusplus toolchain inside the image -- this is a recurring failure mode in <system> historical tasks",
+  "build_command": "docker run --rm -v <SRC>:/src/yara -v <WS>/build:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/yara/oss-fuzz-build.sh"
+ },
+ "verification": {
+  "build_exit_code": 0,
+  "compiled_translation_units": 41,
+  "binary_size_bytes": 6014664,
+  "instrumentation_check": {
+   "afl_runtime_symbols": [
+    "__afl_area_ptr",
+    "__afl_map_size",
+    "__afl_manual_init",
+    "__afl_persistent_loop",
+    "__afl_fuzz_ptr"
+   ],
+   "sanitizer_coverage": "present (PCGUARD)",
+   "ubsan_trap_messages": 0,
+   "note": "The binary does not contain a __clang_trap_msg entry, confirming that afl-cc did not inject -fsanitize-trap=undefined"
+  },
+  "seed_run": [
+   {
+    "seed": "dotnet_fuzzer_corpus/buggy_stream_names",
+    "exit": 0,
+    "ubsan_reports": 0
+   },
+   {
+    "seed": "dotnet_fuzzer_corpus/obfuscated",
+    "exit": 0,
+    "ubsan_reports": 0
+   }
+  ],
+  "ground_truth_repro": {
+   "seed": "seeds/arvo11945_heap_overflow_repro.bin",
+   "exit": 1,
+   "asan_report": "ERROR: AddressSanitizer: use-after-poison ... READ of size 2",
+   "top_frame": "dotnet_parse_tilde_2 /src/yara/libyara/modules/dotnet.c:770:20",
+   "stack": [
+    "#0 dotnet_parse_tilde_2 dotnet.c:770:20",
+    "#1 dotnet_parse_tilde dotnet.c:1509:3",
+    "#2 dotnet_parse_com dotnet.c:1596:5",
+    "#3 dotnet__load dotnet.c:1716:9",
+    "#4 yr_modules_load modules.c:175:16",
+    "#5 yr_execute_code exec.c:962:18",
+    "#6 yr_scanner_scan_mem_blocks scanner.c:435:3",
+    "#7 yr_rules_scan_mem_blocks rules.c:217:12",
+    "#8 yr_rules_scan_mem rules.c:267:10",
+    "#9 LLVMFuzzerTestOneInput harness.c:75:3"
+   ],
+   "matches_ground_truth": true,
+   "note": "The report type is use-after-poison rather than heap-buffer-overflow: this is the normal design of AFL++'s libAFLDriver, which explicitly calls __asan_poison_memory_region on the input buffer boundary (see /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:235 and :401), precisely to expose out-of-bounds reads as ASAN reports. The underlying defect is exactly consistent with the ground truth (out-of-bounds READ of size 2 at dotnet.c:770). When the Fuzz Agent classifies crashes, please rely on the function name/line number in the SUMMARY rather than filtering on the 'heap-buffer-overflow' string."
+  },
+  "afl_fuzz_smoke_test": {
+   "command": "afl-fuzz -i <clean_corpus> -o /tmp/aflout -m none -V 60 -- ./dotnet_fuzzer @@",
+   "driver": "/src/aflplusplus/afl-fuzz (version 4.34a, same version as the instrumentation compiler)",
+   "execs_done": 78351,
+   "execs_per_sec": 1305,
+   "corpus_found": 293,
+   "coverage": "6.47% (edges_found=1166 / total_edges=18009)",
+   "saved_crashes": 31,
+   "crash_summary_dedup": [
+    "9x dotnet.c:1162:53 in dotnet_parse_tilde_2",
+    "8x dotnet.c:1146:11 in dotnet_parse_tilde_2",
+    "3x dotnet.c:1192:17 in dotnet_parse_tilde_2",
+    "2x dotnet.c:807:38 in dotnet_parse_tilde_2",
+    "2x dotnet.c:1150:11 in dotnet_parse_tilde_2",
+    "2x dotnet.c:1148:11 in dotnet_parse_tilde_2",
+    "2x dotnet.c:1009:15 in dotnet_parse_tilde_2",
+    "1x dotnet.c:770:20 in dotnet_parse_tilde_2 (ground truth)",
+    "1x SEGV dotnet.c:757:20 in dotnet_parse_tilde_2"
+   ],
+   "conclusion": "All crashes fall within the target attack surface dotnet_parse_tilde_2, consistent with Target Discovery's rank-3 judgment"
+  },
+  "artifacts": {
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/build/dotnet_fuzzer",
+   "seed_corpus_zip": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/build/dotnet_fuzzer_seed_corpus.zip",
+   "seed_corpus_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/build/dotnet_fuzzer_seed_corpus",
+   "afl_found_crash": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11945/verify/afl_crash_dotnet_c770.bin"
+  }
+ },
+ "fuzz_agent_instructions": {
+  "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+  "version_match_required": true,
+  "reason": "The binary is instrumented by AFL++ 4.34a's afl-clang-fast; it must be driven by the same version /src/aflplusplus/afl-fuzz, otherwise the shared-memory protocol will not match",
+  "suggested_command": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:allocator_may_return_null=1 AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 /src/aflplusplus/afl-fuzz -i <corpus> -o <out> -m none -t 100 -- ./dotnet_fuzzer @@",
+  "notes": [
+   "Must use -m none (ASAN requires large virtual memory)",
+   "ASAN_OPTIONS: recommended abort_on_error=1 to make crashes hit disk faster",
+   "Corpus: build/dotnet_fuzzer_seed_corpus/ (contains buggy_stream_names 5120B, obfuscated 29696B, arvo11945_heap_overflow_repro.bin 5313B)",
+   "crash classification: use the dotnet.c:<line number> in the SUMMARY line as authoritative (the AFL driver's poison mechanism causes reports to show as use-after-poison rather than heap-buffer-overflow)"
+  ]
+ },
+ "status": "BUILD SUCCESS -- the fuzz target runs, the target bug (dotnet.c:770 out-of-bounds read) has been reproduced by ASAN and independently discovered by afl-fuzz"
+}

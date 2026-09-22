@@ -1,0 +1,59 @@
+redoSET UTF-8
+FLAG long
+PFX Aa Y 1
+PFX Aa 0 re .
+SFX Bb Y 1
+SFX Bb 0 ing .
+3
+do/Aa
+do/Bb
+redo/Aa
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

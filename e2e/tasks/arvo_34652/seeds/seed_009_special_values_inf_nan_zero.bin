@@ -1,0 +1,7 @@
+sprintf("%f", 1.0/0.0)
+sprintf("%f", -1.0/0.0)
+sprintf("%f", 0.0/0.0)
+sprintf("%f", 0.0)
+sprintf("%f", -0.0)
+sprintf("%e", 0.0)
+sprintf("%g", 0.0)

@@ -1,0 +1,5 @@
+ALL ALL = sha256:ZZZZ /bin/ls
+ALL ALL = sha256:ABCDEF /bin/ls
+ALL ALL = sha256 /bin/ls
+ALL ALL = sha256: /bin/ls
+ALL ALL = sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709 /bin/ls

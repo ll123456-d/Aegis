@@ -1,0 +1,1 @@
+summarize select x from (select 6E844%1 as x) t where x > 0.5

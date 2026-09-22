@@ -1,0 +1,3 @@
+user8 ALL = /bin/ls \
+@include /etc/sudoers.d/x
+user9 ALL = /bin/true

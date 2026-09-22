@@ -1,0 +1,27 @@
+{
+ "task_id": "<system>e2e_arvo_5494",
+ "project": "mupdf 1.12.0",
+ "backend": "afl++",
+ "build_success": false,
+ "build_script": "oss-fuzz-build.sh",
+ "build_script_full": "(Build in progress; full text will be filled in after success)",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "4.34a",
+ "fuzz_engine_driver": "/src/aflplusplus/libAFLDriver.a",
+ "compiler": "/src/aflplusplus/afl-clang-fast / afl-clang-fast++ (AFL++ 4.34a, clang 22.0.0git backend)",
+ "instrumentation": "AFL++ instrumentation + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all)",
+ "fuzz_targets": [],
+ "build_errors_encountered": 2,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "make libs fails to link /work/scripts/namedump.exe: undefined reference to `__asan_report_store1' / `__ubsan_handle_*_abort' -- mupdf's build=debug branch only appends -g to LDFLAGS and does not include the sanitizer",
+   "fix": "Explicitly export LDFLAGS=\"-fsanitize=address,undefined -fno-sanitize-recover=all\" in the script so that build-time tool linking pulls in the sanitizer runtime"
+  },
+  {
+   "attempt": 2,
+   "error": "GEN generated/pdf-cmap-cjk.c reports 'Illegal instruction' (make Error 132 / SIGILL) —— the build-time host tool cmapdump.exe shares $(CFLAGS) with the library, and was turned into ud2 by the -fno-sanitize-recover=all UBSAN trap",
+   "fix": "Switch to a two-phase build: (1b) first bootstrap the build generator and all generated/*.c, name-table.h with a sanitizer-free clang; then delete all library objects and .a files, keeping the sanitizer-free generator under $WORK/scripts/; (2) recompile libmupdf.a / libmupdfthird.a with AFL++ + ASAN/UBSAN"
+  }
+ ]
+}

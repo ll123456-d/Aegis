@@ -1,0 +1,11 @@
+{
+ "build_success": false,
+ "backend": "afl++",
+ "build_script": "(build in progress, full oss-fuzz-build.sh contents will be filled in after completion)",
+ "fuzz_targets": [],
+ "fixes_applied": [],
+ "instrumentation": "afl-clang-fast / afl-clang-fast++ + libAFLDriver.a + ASAN + UBSAN",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "4.34a",
+ "status": "in_progress"
+}

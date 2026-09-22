@@ -1,0 +1,7 @@
+# Defaults assignment matrix
+Defaults env_editor
+Defaults !authenticate
+Defaults timestamp_timeout=5
+Defaults env_keep += "LC_* LANG"
+Defaults env_delete -= "IFS CDPATH"
+Defaults passwd_tries=3, logfile="/var/log/x"

@@ -1,0 +1,11 @@
+[1, 2, 3].each { |x| x * 2 }
+f = ->(x, y) { x + y }
+g = proc { |z| z }
+h = lambda { |*a| a.size }
+def foo(&b)
+  b.call(1)
+end
+foo { |n| n }
+[1, 2].map(&:to_s)
+f.(1, 2)
+g[3]

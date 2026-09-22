@@ -1,0 +1,17 @@
+h = { a: 1, b: { c: 2, d: [3, 4] }, "s" => 5, 6 => :six }
+p h.dig(:b, :c)
+p h.dig("s")
+p h.fetch(:a)
+p h.fetch(:zz, :default)
+p h.each_with_object([]) { |kv, acc| acc << kv[0] }.length
+p h.select { |k, v| k.is_a?(Symbol) }.keys.length
+p h.reject { |k, v| v.is_a?(Integer) && v > 4 }.keys.length
+p h.merge({ e: 9 }).keys.length
+p h.invert.length
+p h.key?(:a)
+p h.to_a.length
+g = Hash.new { |hash, key| hash[key] = key.to_s }
+p g[:new_key]
+p h.inject(0) { |acc, kv| acc + (kv[1].is_a?(Integer) ? kv[1] : 0) }
+p h.values.length
+p h.each_pair { |k, v| k }

@@ -1,0 +1,4 @@
+sprintf("%f", 5E-324)
+sprintf("%f", 1e-310)
+sprintf("%f", 1e-320)
+sprintf("%f", 2.3e-308)

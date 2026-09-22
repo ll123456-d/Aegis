@@ -1,0 +1,9 @@
+function tag(strs, ...vals) { return strs.raw.join('|') + vals.join(','); }
+const x = 1, y = 2;
+const t1 = `a${x}b${y}c`;
+const t2 = `outer ${ `inner ${ `deep ${x+y}` } !` } end`;
+const t3 = `line1\nline2\ttab\u0041\x42`;
+const t4 = tag`raw ${x} mid ${y}`;
+const t5 = String.raw`no\nescape`;
+const t6 = tag`${`${`${x}`}`}`;
+export const r = [t1,t2,t3,t4,t5,t6].join('|');

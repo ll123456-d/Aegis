@@ -1,0 +1,1 @@
+SELECT current_date, current_timestamp, current_user, a, GROUPING(a) FROM (VALUES (1)) t(a) GROUP BY GROUPING SETS ((a),())

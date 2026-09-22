@@ -1,0 +1,119 @@
+{
+ "task_id": "<system>e2e_arvo_51102",
+ "project": "hunspell",
+ "target_version": "1.7.1",
+ "build_success": true,
+ "backend": "afl++",
+ "compiler": "afl-clang-fast / afl-clang-fast++ (AFL++ 4.34a, /src/aflplusplus)",
+ "instrumentation": "AFL++ PCGUARD (afl-clang-fast++) + ASAN + UBSAN (-fno-sanitize-recover=all) + laf-intel(AFL_LLVM_LAF_ALL=1)",
+ "build_script": "#!/usr/bin/env bash\n###############################################################################\n# oss-fuzz-build.sh  —  hunspell / affdicfuzzer\n# <system> - Environment Adaptation Agent\n#\n# Backend    : AFL++ 4.34a  (afl-clang-fast / afl-clang-fast++  +  libAFLDriver.a)\n# Sanitizers : ASAN + UBSAN  (-fno-sanitize-recover=all)\n# Fuzz target: $OUT/affdicfuzzer   (rank-1 target, reusing the repo's built-in affdicfuzzer semantics)\n#\n# IMPORTANT NOTES\n# ---------\n# 1) This repo is a C++ library, and the artifact is libhunspell-1.7.a. Although the harness file\n#    has a .c extension, its contents are C++ (the file has a #if !defined(__cplusplus) #error guard),\n#    so it MUST be compiled with $CXX plus `-x c++`, and you must not hand the .a file to `-x c++`\n#    (it would be parsed as source).\n# 2) [MOST CRITICAL] libhunspell MUST be recompiled with afl-clang-fast++ (with AFL instrumentation).\n#    Otherwise AFL can only see the harness's own coverage, and fuzzing degrades into blind search\n#    (measured gap: 120x).\n# 3) The base-builder image does not contain autoconf/automake/libtool, so autoreconf is unavailable;\n#    the repo ships a pre-generated ./configure — use it directly.\n# 4) The fuzz single buffer is written to disk by the harness as /tmp/test.aff, /tmp/test.dic;\n#    the Hunspell constructor synchronously triggers AffixMgr::parse_file + HashMgr::load_tables\n#    (all of the rank-2..rank-5 target paths).\n###############################################################################\nset -euo pipefail\n\n# ---------------------------------------------------------------- Toolchain ----\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"${CXXFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n# laf-intel: split multi-byte comparisons — hugely helpful for aff/dic style directive/keyword parsers\nexport AFL_LLVM_LAF_ALL=1\n\n: \"${SRC:?SRC not set}\"\n: \"${OUT:?OUT not set}\"\n: \"${WORK:?WORK not set}\"\n\n# --------------------------------------------------- Project source root detection -------\n# [PITFALL] The base-builder image ships with /src/aflplusplus; if you mount the project directory\n#           directly at /src, it will overwrite the AFL++ toolchain, causing afl-clang-fast to\n#           disappear and configure to report \"C compiler cannot create executables\".\n# So the recommended mount is /src/hunspell. Here we do automatic detection, supporting both layouts:\n#   A) $SRC is the project root ($SRC/configure exists)\n#   B) The project root is at $SRC/hunspell ($SRC/aflplusplus is preserved)\nif [ -f \"$SRC/configure\" ] && [ -d \"$SRC/src/hunspell\" ]; then\n    PROJ_SRC=\"$SRC\"\nelif [ -f \"$SRC/hunspell/configure\" ] && [ -d \"$SRC/hunspell/src/hunspell\" ]; then\n    PROJ_SRC=\"$SRC/hunspell\"\nelse\n    echo \"[<system>] ERROR: hunspell source root not found under $SRC (need configure + src/hunspell/)\" >&2\n    ls -la \"$SRC\" >&2\n    exit 1\nfi\necho \"[<system>] PROJECT_SRC  : $PROJ_SRC\"\n\necho \"==============================================================\"\necho \"[<system>] backend      : AFL++ (afl-clang-fast++)\"\necho \"[<system>] CC           : $CC\"\necho \"[<system>] CXX          : $CXX\"\necho \"[<system>] FuzzEngine   : $LIB_FUZZING_ENGINE\"\necho \"[<system>] CFLAGS       : $CFLAGS\"\necho \"[<system>] CXXFLAGS     : $CXXFLAGS\"\necho \"==============================================================\"\n\n# ------------------------------------------- 1. Prepare a clean source copy --------\n# The source directory may contain leftover .o/.libs from a previous (non-instrumented) build;\n# these must be cleaned up, otherwise make won't recompile and coverage instrumentation is lost.\nBUILD=\"$WORK/hunspell-src\"\nrm -rf \"$BUILD\"\ncp -a \"$PROJ_SRC\" \"$BUILD\"\ncd \"$BUILD\"\n\nfind . -name '*.o' -delete 2>/dev/null || true\nfind . -name '*.lo' -delete 2>/dev/null || true\nfind . -name '*.la' -delete 2>/dev/null || true\nrm -rf src/hunspell/.libs src/tools/.libs src/parsers/.libs\nrm -f config.cache\nmake distclean >/dev/null 2>&1 || true\nrm -f config.status config.h stamp-h1\n\n# ---------------------------------------------------------- 2. configure ---\n# Note: autoreconf is missing, so use the repo's pre-generated configure directly.\n#     --disable-shared/--enable-static produce src/hunspell/.libs/libhunspell-1.7.a\n#     --disable-nls avoids the missing gettext toolchain inside base-builder\n./configure \\\n    --disable-shared \\\n    --enable-static \\\n    --disable-nls \\\n    --prefix=\"$WORK/hunspell-install\"\n\n# --------------------------------------------------------------- 3. Build ----\nmake -j\"$(nproc)\"\n\nLIBA=\"$BUILD/src/hunspell/.libs/libhunspell-1.7.a\"\nif [ ! -f \"$LIBA\" ]; then\n    echo \"[<system>] ERROR: static library $LIBA was not produced\"\n    find \"$BUILD\" -name 'libhunspell*.a' -o -name 'libhunspell*.la' | head\n    exit 1\nfi\necho \"[<system>] instrumented static library produced: $LIBA\"\n\n# ------------------------------------- 4. Build harness (C++, two-step) ----\n# The harness has a .c extension but its contents are C++; -x c++ must come before the source file.\n\"$CXX\" $CXXFLAGS -x c++ -std=c++11 \\\n    -I\"$BUILD/src\" -I\"$PROJ_SRC/src\" \\\n    -c \"$PROJ_SRC/harness.c\" -o \"$WORK/affdicfuzzer_harness.o\"\n\n# Link: harness.o -> libAFLDriver.a(main) -> libhunspell.a\n# Note that -x none ensures .a/.o are not parsed as source files.\n\"$CXX\" $CXXFLAGS -x none \\\n    \"$WORK/affdicfuzzer_harness.o\" \\\n    \"$LIB_FUZZING_ENGINE\" \\\n    \"$LIBA\" \\\n    -o \"$OUT/affdicfuzzer\"\n\n# --------------------------------------------------------------- 5. Self-check ----\necho \"--------------------------------------------------------------\"\nls -l \"$OUT/affdicfuzzer\"\n\n# [PITFALL] Never use the `nm ... | grep -q ...` form here: grep -q exits and closes the pipe as\n# soon as it matches, nm receives SIGPIPE and returns non-zero, and under `set -o pipefail` the\n# entire pipeline is judged as failed, producing a false \"not instrumented\" report. Dump the symbol\n# table to disk first, then grep.\nSYMS=\"$WORK/affdicfuzzer.syms\"\nnm \"$OUT/affdicfuzzer\" > \"$SYMS\" 2>/dev/null || true\n\nif grep -q \"__afl_area_ptr\" \"$SYMS\"; then\n    echo \"[<system>] OK: AFL coverage instrumentation symbol __afl_area_ptr present\"\nelse\n    echo \"[<system>] ERROR: __afl_area_ptr not found — coverage instrumentation missing!\" >&2\n    exit 1\nfi\nif grep -q \"__afl_persistent_loop\" \"$SYMS\"; then\n    echo \"[<system>] OK: libAFLDriver persistent mode symbol present\"\nfi\nif grep -q \"LLVMFuzzerTestOneInput\" \"$SYMS\"; then\n    echo \"[<system>] OK: LLVMFuzzerTestOneInput symbol present\"\nelse\n    echo \"[<system>] ERROR: LLVMFuzzerTestOneInput not found\" >&2\n    exit 1\nfi\n\n# Do a real instrumentation verification with afl-showmap (not just a symbol check).\n# [PITFALL 1] When run standalone with **no arguments**, libAFLDriver enters the persistent loop\n#             and hangs; you must pass a file argument or `-` (stdin mode).\n# [PITFALL 2] This target's real map size is far larger than AFL's default 65536, so\n#             afl-showmap/afl-cmin need an explicit AFL_MAP_SIZE, otherwise they report\n#             \"required size is very large\" and abort immediately.\nprintf 'A\\x00\\x00\\x00\\x00\\x00\\x00\\x00' > \"$WORK/probe_seed\"\n\nMAPSIZE=$(AFL_DUMP_MAP_SIZE=1 \"$OUT/affdicfuzzer\" - < \"$WORK/probe_seed\" \\\n            2>/dev/null | grep -oE '^[0-9]+' | head -1 || true)\nif [ -n \"${MAPSIZE:-}\" ]; then\n    echo \"[<system>] INFO: this target's AFL map size = $MAPSIZE (the Fuzz Agent must export\\\n AFL_MAP_SIZE=$MAPSIZE when using afl-showmap/afl-cmin)\"\nfi\n\nif command -v afl-showmap >/dev/null 2>&1; then\n    if AFL_MAP_SIZE=\"${MAPSIZE:-1048576}\" afl-showmap -m none -q \\\n            -o \"$WORK/probe.map\" -- \"$OUT/affdicfuzzer\" - \\\n            < \"$WORK/probe_seed\" >/dev/null 2>&1; then\n        EDGES=$(wc -l < \"$WORK/probe.map\" 2>/dev/null || echo 0)\n        echo \"[<system>] OK: afl-showmap covered edges = $EDGES (instrumentation is genuinely active)\"\n    else\n        echo \"[<system>] WARN: afl-showmap probe did not succeed\"\n    fi\nfi\n\necho \"[<system>] BUILD OK -> $OUT/affdicfuzzer\"\necho \"[<system>] At runtime, use the same-version driver: /src/aflplusplus/afl-fuzz\"\n",
+ "build_script_path": "oss-fuzz-build.sh",
+ "build_script_host_copy": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/oss-fuzz-build.sh",
+ "build_script_src_copy": "/root/cge2e/work/arvo_51102/src/hunspell/oss-fuzz-build.sh",
+ "upstream_build_script_backup": "/root/cge2e/work/arvo_51102/src/hunspell/oss-fuzz-build.sh.upstream.bak",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_driver_path": "/src/aflplusplus/libAFLDriver.a",
+ "afl_version": "4.34a",
+ "version_match_note": "The artifact is instrumented by AFL++ 4.34a (afl-clang-fast++); it must be driven by the same version of /src/aflplusplus/afl-fuzz; do not use any other version of afl-fuzz from the system PATH.",
+ "fuzz_targets": [
+  {
+   "name": "affdicfuzzer",
+   "binary": "OUT/affdicfuzzer",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/build/affdicfuzzer",
+   "binary_size_bytes": 19788600,
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "harness_source": "/src/harness.c  ($SRC/harness.c, the suffix is .c but the content is C++, must be compiled with $CXX plus -x c++)",
+   "harness_origin": "Reuse the segmented semantics of the repo's built-in src/tools/affdicfuzzer.cxx (the E2E benchmark specifies the rank-1 target)",
+   "driver": "/src/aflplusplus/libAFLDriver.a (provides main())",
+   "linked_library": "src/hunspell/.libs/libhunspell-1.7.a (recompiled with instrumentation by afl-clang-fast++)",
+   "reachable_sinks": [
+    "Hunspell::Hunspell",
+    "AffixMgr::parse_file",
+    "HashMgr::load_tables",
+    "HashMgr::add_word",
+    "AffixMgr::encodeit",
+    "AffixMgr::parse_affix",
+    "AffixMgr::parse_convtable"
+   ],
+   "input_format": "size>=1; data[0] is the signed-char word length wordlen (requires 0<=wordlen<=size-1); the following wordlen bytes are the word to spell/suggest; the remaining bytes are split in half into .aff (first half) and .dic (second half), written to disk as /tmp/test.aff and /tmp/test.dic.",
+   "runtime_requirements": [
+    "/tmp writable (harness writes 3 temp files per round /tmp/test.word|.aff|.dic)"
+   ]
+  }
+ ],
+ "build_errors_encountered": 4,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "configure: error: C compiler cannot create executables (and /src/aflplusplus/afl-clang-fast: No such file or directory)",
+   "root_cause": "Mounting the project source directory directly at /src overrides the base-builder image's built-in /src/aflplusplus, causing the entire AFL++ toolchain to disappear.",
+   "fix": "Changed to mount at /src/hunspell (-v <project>:/src/hunspell); the build script internally adds PROJECT_SRC auto-detection, compatible with both $SRC and $SRC/hunspell layouts.",
+   "outcome": "Resolved"
+  },
+  {
+   "attempt": 1,
+   "error": "Upstream script line 10 autoreconf -vfi",
+   "root_cause": "autoconf/automake/libtool/aclocal/libtoolize are all missing in the base-builder image; cannot run autoreconf.",
+   "fix": "Skip autoreconf, directly use the already-generated ./configure in the repo (configure.ac unchanged).",
+   "outcome": "Resolved"
+  },
+  {
+   "attempt": 2,
+   "error": "Build succeeded but self-check false positive: '__afl_area_ptr symbol not found in artifact' / 'main or LLVMFuzzerTestOneInput symbol not found'",
+   "root_cause": "The self-check is written as `nm ... | grep -q ...`; after grep -q matches it exits immediately and closes the pipe, so nm receives SIGPIPE and returns nonzero; under `set -o pipefail` the entire pipeline is judged failed. This is a defect in the detection method itself, not a problem with the artifact (readelf confirms __afl_area_ptr is a GLOBAL symbol).",
+   "fix": "First dump the symbol table with nm to a file and then grep; and change missing instrumentation to a hard failure exit 1.",
+   "outcome": "Resolved, self-check all green"
+  },
+  {
+   "attempt": 3,
+   "error": "afl-showmap probe failed: PROGRAM ABORT - 'AFL_MAP_SIZE is not set and fuzzing target reports that the required size is very large'; additionally, running the binary independently hangs (rc=124 timeout)",
+   "root_cause": "Two-layered cause: (1) the real AFL map size for this target is 522117, far exceeding AFL's default 65536, so afl-showmap/afl-cmin need an explicit AFL_MAP_SIZE; (2) libAFLDriver, when run standalone and **without arguments**, takes the __afl_persistent_loop branch and enters a persistent loop, hanging in a non-AFL environment.",
+   "fix": "In the script, use AFL_DUMP_MAP_SIZE=1 to probe the real map size and print it for the Fuzz Agent; the afl-showmap invocation is changed to pass `-` (stdin mode) and explicitly set AFL_MAP_SIZE.",
+   "outcome": "Resolved, afl-showmap measured 171 edges (probe input extremely small); with real seeds measured 12565 edges"
+  }
+ ],
+ "dependencies": [],
+ "dependency_note": "No external library dependencies: hunspell ships all its source, only uses libc/libm/libstdc++(libc++)/ASAN+UBSAN runtime; the image already has the full toolchain.",
+ "verification": {
+  "build_command": "docker run --rm -v <hunspell_src>:/src/hunspell -v <out_dir>:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/hunspell/oss-fuzz-build.sh",
+  "build_result": "BUILD OK, exit code 0, self-check 4/4 passed",
+  "instrumentation_verified": {
+   "__afl_area_ptr": "GLOBAL symbol present (confirmed by readelf)",
+   "__afl_persistent_loop": "GLOBAL symbol exists (libAFLDriver persistent mode)",
+   "__afl_manual_init": "GLOBAL symbol present",
+   "LLVMFuzzerTestOneInput": "GLOBAL symbol present",
+   "afl_showmap_edges": "Probe input 171 edges; real seed seed_korean 12565 edges"
+  },
+  "smoke_test": {
+   "command": "AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_NO_AFFINITY=1 afl-fuzz -i /seeds -o /tmp/fz -m none -t 8000 -- /out/affdicfuzzer",
+   "duration_sec": 120,
+   "execs_done": 37608,
+   "execs_per_sec": 314.51,
+   "corpus_count": 959,
+   "bitmap_cvg": "6.13%",
+   "stability": "99.41%",
+   "saved_crashes": 0,
+   "note": "afl-fuzz can automatically negotiate a large map size, no need to manually set AFL_MAP_SIZE; but afl-showmap/afl-cmin must set it manually."
+  },
+  "one_off_run_observed": {
+   "detail": "In another 45-second dry-run, one SIGABRT(sig:06) crash was hit (at 399 executions), but it was not reproduced again in subsequent 120-second/30-second reruns, making it a low-probability event. Because the container was --rm and did not retain that input, attribution could not be quantified; Fuzz Agent is advised to watch for SIGABRT and to note the impact of UBSAN non-recover mode.",
+   "sigabrt_caveat": "This project is compiled with -fno-sanitize-recover=all, so any UBSAN check (signed overflow/shift/alignment/null pointer, etc.) directly abort()s and manifests as SIGABRT, which is classified as a crash by afl-fuzz along with ASAN's heap-buffer-overflow/UAF. Be sure to check the sanitizer's stderr report to distinguish crash types."
+  }
+ },
+ "fuzz_agent_notes": {
+  "run_command": "export PATH=/src/aflplusplus:$PATH; export ASAN_OPTIONS=abort_on_error=1:detect_leaks=0; afl-fuzz -i <seeds_dir> -o <out_dir> -m none -t 8000 -- /out/affdicfuzzer",
+  "memory_limit": "Must use -m none (ASAN binary), otherwise afl-fuzz will refuse to start due to memory limits.",
+  "map_size": "AFL_MAP_SIZE=522117 (only needed by tools like afl-showmap / afl-cmin / afl-tmin; afl-fuzz negotiates automatically)",
+  "reproduce_command": "/out/affdicfuzzer <crash_file>  or  /out/affdicfuzzer - < crash_file",
+  "standalone_hang_warning": "[Important] Do not run /out/affdicfuzzer without arguments: libAFLDriver enters a persistent loop in standalone no-argument mode and hangs forever (measured rc=124). Reproduction must pass a file argument or use `-` for stdin.",
+  "throughput": "Under ASAN+UBSAN instrumentation, approximately 300-315 exec/s; each round the harness needs to write 3 temporary files and fully parse aff/dic, so the limited speed is normal.",
+  "seeds": "Under /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/seeds/, 10 seeds already packaged in the harness's segmented format are prepared (including the targeted encodeit seed seed_pfx_sfx_encodeit); all have been measured to calibrate normally with afl-fuzz.",
+  "known_target_bug": "Input-controlled oversized allocation (the first line of .dic's atoi yields tablesize with no upper bound): an 84-byte input can make the process RSS grow to 2.1GB. Recommend afl-fuzz use -m none but simultaneously limit or tolerate OOM, to avoid DoS-type crashes drowning out real memory corruption bugs.",
+  "tmp_writable_required": "The harness needs /tmp to be writable (writes /tmp/test.aff and /tmp/test.dic); /tmp is writable inside the container, already verified."
+ },
+ "artifacts": {
+  "fuzz_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/build/affdicfuzzer",
+  "build_script": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_51102/oss-fuzz-build.sh",
+  "harness": "/root/cge2e/work/arvo_51102/src/hunspell/harness.c"
+ }
+}

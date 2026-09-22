@@ -1,0 +1,30 @@
+p 1 + 1.0
+p 1.5 * 2
+p 2 ** 1000
+p (2 ** 1000).class.to_s.length > 0
+p (2 ** 64) + 1
+p 10 / 3
+p 10 % 3
+p 10.0 / 3
+p 5.fdiv(2)
+p 1 <=> 2
+p 5.between?(1, 10)
+p (-3).abs
+p 3.7.floor
+p 3.2.ceil
+p 3.5.round
+p 2.5.truncate
+p 100.to_f
+p 1_000_000
+p 0b1010
+p 0o777
+p 0xff
+p Float::INFINITY
+p(-Float::INFINITY)
+p Float::NAN.nan?
+p 100000000000000000000 + 1
+begin
+  1 / 0
+rescue ZeroDivisionError
+  p :zero_div
+end

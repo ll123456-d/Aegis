@@ -1,0 +1,108 @@
+zzsSET UTF-8
+FLAG long
+PFX AAAA Y 1
+PFX AAAA 0 x .
+SFX AAAA Y 1
+SFX AAAA 0 y .
+SFX  Y 1
+SFX  0 z .
+SFX ÿ Y 1
+SFX ÿ 0 w .
+3
+abcq/AAAA
+xyzd/AABA
+mnop/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

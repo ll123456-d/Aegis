@@ -1,0 +1,6 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FuzzAgent//refine//EN
+ATTENDEE;ROLE=CHAIR;PARTSTAT=TENTATIVE;RSVP=TRUE;CN="Doe; John: Jr":mailto:jdoe@example.com
+X-P;P="a;b:c":value
+END:VCALENDAR

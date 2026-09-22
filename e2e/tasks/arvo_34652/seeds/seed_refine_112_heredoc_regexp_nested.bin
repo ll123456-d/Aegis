@@ -1,0 +1,18 @@
+# heredoc linked-list (<<A, <<B) + %r custom delimiters
+a = <<~EOS
+  line1 #{1 + 2}
+  line2
+EOS
+def two(p, q)
+  [p, q]
+end
+res = two(<<A, <<B)
+aa
+A
+bb
+B
+r1 = %r{a/b}
+r2 = %r[(x)]
+r3 = %r!\w+!i
+r4 = /a\d+/
+puts a.size, res.size, r1.source.size, r2.source.size, r3.source.size, r4.source.size

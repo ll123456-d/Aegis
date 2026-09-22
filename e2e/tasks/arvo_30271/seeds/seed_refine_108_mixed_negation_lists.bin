@@ -1,0 +1,4 @@
+User_Alias MIX = !bob, !%wheel, !+ng, !#0, ALL
+Cmnd_Alias CS = /bin/ls, !/usr/bin/su
+MIX ALL = !CS, !/bin/rm
+MIX ALL = !ALL

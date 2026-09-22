@@ -1,0 +1,104 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "build_script": "#!/bin/bash\n# ============================================================================\n# oss-fuzz-build.sh  --  libgit2  objects_fuzzer  (ARVO / <system> E2E task 11167)\n# ----------------------------------------------------------------------------\n# Fuzz backend : AFL++ 4.34a  (afl-clang-fast / afl-clang-fast++ + libAFLDriver)\n# Sanitizers   : ASAN + UBSAN (-fno-sanitize-recover=all)\n# Target       : fuzzers/objects_fuzzer.c  (project's own authoritative harness)\n#                driven through fuzzers/objects_fuzzer.c -> git_object__from_raw()\n#\n# IMPORTANT (mount layout):\n#   /src/aflplusplus is pre-installed inside gcr.io/oss-fuzz-base/base-builder.\n#   The libgit2 source tree is mounted at /src/libgit2 (NOT at /src) so that the\n#   mount does not mask /src/aflplusplus.  This script therefore uses\n#   $SRC/libgit2 as the project root.\n#\n# Run:\n#   docker run --rm \\\n#     -v /path/to/src/libgit2:/src/libgit2 \\\n#     -v /path/to/workspace:/vulnws \\\n#     -v /path/to/workspace/out:/out \\\n#     gcr.io/oss-fuzz-base/base-builder:latest \\\n#     /bin/bash /src/libgit2/oss-fuzz-build.sh\n# ============================================================================\nset -eux\n\n# ---------------------------------------------------------------------------\n# 1. Toolchain: AFL++ (version-matched with /src/aflplusplus/afl-fuzz 4.34a)\n# ---------------------------------------------------------------------------\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport CFLAGS=\"$CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\n# AFL++ hard requirements / sanity\nexport AFL_QUIET=1\nexport AFL_MAP_SIZE=1048576\nunset AFL_NOOPT || true\n\n# ---------------------------------------------------------------------------\n# 2. Locate sources / harness / output dirs\n# ---------------------------------------------------------------------------\nSRC=\"${SRC:-/src}\"\nOUT=\"${OUT:-/out}\"\nWORK=\"${WORK:-/work}\"\nmkdir -p \"$OUT\" \"$WORK\"\n\nLIBGIT2_SRC=\"${LIBGIT2_SRC:-}\"\nif [ -z \"$LIBGIT2_SRC\" ]; then\n    if [ -f \"$SRC/libgit2/CMakeLists.txt\" ]; then\n        LIBGIT2_SRC=\"$SRC/libgit2\"\n    else\n        LIBGIT2_SRC=\"$SRC\"\n    fi\nfi\n\nHARNESS_C=\"${HARNESS_C:-}\"\nif [ -z \"$HARNESS_C\" ]; then\n    for cand in \"$SRC/harness.c\" /vulnws/harness.c /home/harness.c; do\n        if [ -f \"$cand\" ]; then HARNESS_C=\"$cand\"; break; fi\n    done\nfi\nif [ -z \"$HARNESS_C\" ]; then\n    echo \"FATAL: harness.c not found\" >&2\n    exit 1\nfi\n\nFUZZER_NAME=\"objects_fuzzer\"\necho \"LIBGIT2_SRC=$LIBGIT2_SRC\"\necho \"HARNESS_C=$HARNESS_C\"\necho \"OUT=$OUT WORK=$WORK\"\n\n# ---------------------------------------------------------------------------\n# 3. Build libgit2 static library, instrumented by afl-clang-fast (ASAN+UBSAN)\n# ---------------------------------------------------------------------------\nBUILD_DIR=\"$WORK/libgit2-build\"\nINSTALL_DIR=\"$WORK/libgit2-install\"\nrm -rf \"$BUILD_DIR\" \"$INSTALL_DIR\"\nmkdir -p \"$BUILD_DIR\"\n\ncd \"$BUILD_DIR\"\ncmake \"$LIBGIT2_SRC\" \\\n    -DCMAKE_INSTALL_PREFIX=\"$INSTALL_DIR\" \\\n    -DCMAKE_BUILD_TYPE=Debug \\\n    -DBUILD_SHARED_LIBS=OFF \\\n    -DBUILD_CLAR=OFF \\\n    -DBUILD_TESTS=OFF \\\n    -DBUILD_EXAMPLES=OFF \\\n    -DUSE_HTTPS=OFF \\\n    -DUSE_SSH=OFF \\\n    -DUSE_BUNDLED_ZLIB=ON \\\n    -DBUILD_FUZZERS=OFF \\\n    -DCMAKE_C_COMPILER=\"$CC\" \\\n    -DCMAKE_C_FLAGS=\"$CFLAGS\" \\\n    -DCMAKE_EXE_LINKER_FLAGS=\"-fsanitize=address,undefined\"\n\nmake -j\"$(nproc)\"\nmake install\n\nLIBGIT2_A=\"$INSTALL_DIR/lib/libgit2.a\"\ntest -f \"$LIBGIT2_A\" || LIBGIT2_A=\"$(find \"$INSTALL_DIR\" -name 'libgit2.a' | head -1)\"\ntest -f \"$LIBGIT2_A\"\necho \"LIBGIT2_A=$LIBGIT2_A\"\n\n# ---------------------------------------------------------------------------\n# 4. Compile + link the fuzz target\n#    Instrumentation: afl-clang-fast (PCGUARD) on harness.o\n#    main():          libAFLDriver.a (AFL persistent-mode libFuzzer driver)\n# ---------------------------------------------------------------------------\nHARNESS_OBJ=\"$WORK/${FUZZER_NAME}.o\"\n\n\"$CC\" $CFLAGS -c \"$HARNESS_C\" -o \"$HARNESS_OBJ\" \\\n    -I\"$INSTALL_DIR/include\" \\\n    -I\"$LIBGIT2_SRC/src\" \\\n    -I\"$LIBGIT2_SRC/include\" \\\n    -DLIBGIT2_NO_FEATURES_H\n\n# NOTE: link with $CXX but without -stdlib=libc++ (libAFLDriver.a is pure C-ABI)\n\"$CXX\" -fsanitize=address,undefined -fno-sanitize-recover=all \\\n    -o \"$OUT/$FUZZER_NAME\" \\\n    \"$HARNESS_OBJ\" \\\n    \"$LIBGIT2_A\" \\\n    \"$LIB_FUZZING_ENGINE\" \\\n    -lpthread -ldl -lm\n\n# ---------------------------------------------------------------------------\n# 5. Seed corpus (project-shipped corpora)\n# ---------------------------------------------------------------------------\nif [ -d \"$LIBGIT2_SRC/fuzzers/corpora/objects\" ]; then\n    rm -f \"$OUT/${FUZZER_NAME}_seed_corpus.zip\"\n    ( cd \"$LIBGIT2_SRC/fuzzers/corpora/objects\" && \\\n      find . -type f -print0 | xargs -0 -r zip -j -q \"$OUT/${FUZZER_NAME}_seed_corpus.zip\" ) || true\nfi\n# extra seed known to reach parse_mode() OOB read path\nif [ -f /vulnws/seeds/tree_octal_no_space.dat ]; then\n    mkdir -p \"$WORK/extra_seeds\"\n    cp /vulnws/seeds/*.dat \"$WORK/extra_seeds/\" 2>/dev/null || true\nfi\n\n# ---------------------------------------------------------------------------\n# 6. Verify\n# ---------------------------------------------------------------------------\nls -la \"$OUT\"\nfile \"$OUT/$FUZZER_NAME\" || true\n\"$OUT/$FUZZER_NAME\" -h >/dev/null 2>&1 || true   # smoke: driver must at least start\n\necho \"BUILD_OK: $OUT/$FUZZER_NAME\"\n",
+ "build_script_path": "/root/cge2e/work/arvo_11167/src/libgit2/oss-fuzz-build.sh",
+ "build_script_copy_in_workspace": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/oss-fuzz-build.sh",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a, underlying clang 22.0.0git); linking uses /src/aflplusplus/afl-clang-fast++",
+ "fuzz_engine": {
+  "engine": "/src/aflplusplus/libAFLDriver.a",
+  "provides_main": true,
+  "mode": "persistent mode (__afl_persistent_loop / __AFL_SHM_ID / afl-compiler-rt++4.34a)"
+ },
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "afl-fuzz++4.34a",
+ "version_match_note": "CRITICAL: The binary is compiled with AFL++ 4.34a instrumentation; the Fuzz Agent must use the version-matched /src/aflplusplus/afl-fuzz to run it (do not use any other afl-fuzz from the system).",
+ "instrumentation": "AFL++ 4.34a PCGUARD instrumentation (afl-clang-fast) + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all) + libAFLDriver persistent mode",
+ "sanitizers": [
+  "AddressSanitizer",
+  "UndefinedBehaviorSanitizer"
+ ],
+ "fuzz_targets": [
+  {
+   "name": "objects_fuzzer",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out/objects_fuzzer",
+   "binary_in_container": "/out/objects_fuzzer",
+   "entry_function": "LLVMFuzzerTestOneInput",
+   "entry_api": "git_object__from_raw",
+   "harness": "harness.c (faithfully reuses the project's own authoritative target fuzzers/objects_fuzzer.c)",
+   "init_function": "LLVMFuzzerInitialize -> git_libgit2_init()",
+   "seed_corpus": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out/objects_fuzzer_seed_corpus.zip",
+   "extra_seeds": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/seeds",
+   "verified": true
+  }
+ ],
+ "build_errors_encountered": 1,
+ "fixes_applied": [
+  {
+   "attempt": 0,
+   "error": "Anticipated/avoided: mounting the host source directory directly to /src would shadow the pre-installed /src/aflplusplus inside the image (a known historical pitfall), causing CC/CXX/LIB_FUZZING_ENGINE to all be lost",
+   "fix": "Instead mount to a subpath with -v <src>/libgit2:/src/libgit2, keeping /src/aflplusplus visible; in the script use $SRC/libgit2 as the project root"
+  },
+  {
+   "attempt": 0,
+   "error": "The image CXXFLAGS includes -stdlib=libc++ by default, and libc++ is located at /usr/local/lib/x86_64-unknown-linux-gnu (not in the default search path), so using it directly carries a C++ standard library linking risk; moreover, libAFLDriver.a is pure C-ABI (nm -u contains only libc symbols)",
+   "fix": "The linking stage uses $CXX but without -stdlib=libc++, only with -fsanitize=address,undefined -fno-sanitize-recover=all"
+  },
+  {
+   "attempt": 1,
+   "error": "afl-fuzz aborts immediately on startup: 'Custom ASAN_OPTIONS set without symbolize=0 - please fix!' (src/afl-fuzz-init.c:2910)",
+   "fix": "At runtime set ASAN_OPTIONS=symbolize=0:detect_leaks=0:abort_on_error=1 (mandatorily validated by AFL++ 4.34a), and add -m none (ASAN requires no memory limit)"
+  }
+ ],
+ "dependencies": [
+  "cmake (3.29.2, bundled with base-builder)",
+  "make",
+  "bundled zlib (deps/zlib, USE_BUNDLED_ZLIB=ON)",
+  "bundled http-parser (deps/http-parser)",
+  "pthread / dl / m"
+ ],
+ "build_notes": [
+  "libgit2 is built as a static library (BUILD_SHARED_LIBS=OFF), and the entire library (including harness call paths tree.c/object.c) is instrumented by afl-clang-fast, allowing AFL to obtain complete coverage feedback.",
+  "BUILD_FUZZERS=OFF: the project's built-in CMake fuzzer target hardcodes -fsanitize=fuzzer, which conflicts with the AFL backend, so the harness is compiled manually.",
+  "USE_HTTPS/USE_SSH disabled, to avoid pulling in cURL/libssh2 dependencies.",
+  "Build artifacts already written to host workspace/out/, with accompanying seed corpus zip."
+ ],
+ "verification": {
+  "instrumentation_check": "nm shows T __afl_manual_init / T __afl_persistent_loop / W main(libAFLDriver) / T LLVMFuzzerTestOneInput / t parse_mode; strings contains '##SIG_AFL_PERSISTENT##', '__AFL_SHM_ID', 'DEBUG: AFL++ afl-compiler-rt++4.34a'",
+  "ground_truth_repro": {
+   "input": "seeds/tree_octal_no_space.dat (64 bytes all '7', octal filemode without space separators)",
+   "command": "ASAN_OPTIONS=symbolize=1:detect_leaks=0 /out/objects_fuzzer /vulnws/seeds/tree_octal_no_space.dat",
+   "result": "AddressSanitizer: READ of size 1 (use-after-poison, out-of-bounds read)",
+   "crash_stack": [
+    "#0 parse_mode /src/libgit2/src/tree.c:367:14",
+    "#1 git_tree__parse_raw /src/libgit2/src/tree.c:397:7",
+    "#2 git_object__from_raw /src/libgit2/src/object.c:94:15",
+    "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+   ],
+   "exit_code": 134
+  },
+  "benign_input": "seeds/tree_valid.dat -> exit 0, no crash",
+  "afl_fuzz_smoke": {
+   "command": "ASAN_OPTIONS=symbolize=0:detect_leaks=0:abort_on_error=1 AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_NO_UI=1 AFL_NO_AFFINITY=1 AFL_BENCH_UNTIL_CRASH=1 /src/aflplusplus/afl-fuzz -i <benign_seed_dir> -o /tmp/afl_out -m none -t 3000 -- /out/objects_fuzzer",
+   "result": "Success: starting from 1 benign seed, execs_done=5614 (4545 execs/sec), it self-discovered 1 crash within about 1 second (id:000000,sig:06 = SIGABRT/ASAN abort), coverage 3.75% (edges_found 10687 / total_edges 284841)",
+   "conclusion": "AFL++ 4.34a can directly drive this binary and discover the ground-truth defect through mutation, no additional adaptation needed."
+  }
+ },
+ "fuzz_agent_runbook": {
+  "driver": "/src/aflplusplus/afl-fuzz",
+  "env": {
+   "ASAN_OPTIONS": "symbolize=0:detect_leaks=0:abort_on_error=1",
+   "AFL_SKIP_CPUFREQ": "1",
+   "AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES": "1",
+   "AFL_NO_AFFINITY": "1",
+   "AFL_MAP_SIZE": "1048576"
+  },
+  "example": "/src/aflplusplus/afl-fuzz -i /out/seed_corpus -o /out/afl_out -m none -t 3000 -- /out/objects_fuzzer",
+  "dictionary_or_cmplog": "Not needed; the object parser filemode prefix is short enough that havoc mutation can hit it"
+ },
+ "seed_suggestions": [
+  "Octal filemode prefix without space separator (e.g. all '7') can reliably hit parse_mode out-of-bounds read",
+  "The repository's built-in corpora: fuzzers/corpora/objects/{tree,commit,blob,tag} have been packaged into objects_fuzzer_seed_corpus.zip"
+ ],
+ "notes": "Build passed on the first attempt (no compilation/link errors). The harness is a faithful reuse of the project's own authoritative target objects_fuzzer, with no modifications to library source code. The ground-truth defect resides in library code src/tree.c parse_mode() (missing buffer_end bounds check), and the harness correctly drives execution to that path."
+}

@@ -1,0 +1,1 @@
+COPY (select 6E844%1) TO 'o.csv' (FORMAT CSV)

@@ -1,0 +1,73 @@
+/* Tagged-template stress: many *distinct* call sites so the compiler emits a
+ * TemplateObject into the function bytecode constant pool for each one, and
+ * the serialize->deserialize round-trip rebuilds every TemplateObject array
+ * through JS_ReadObjectRec / JS_ReadArray.  Tags are also nested in methods,
+ * arrow functions, classes and template-in-template so the cpool holds objects
+ * of varying shape (escapes, raw entries, substitution holes).
+ */
+function tag(strs, ...vals) { return strs.length * 1000 + vals.length; }
+function tag2(strs, ...vals) { let s = 0; for (const x of vals) s += x | 0; return s; }
+const acc = [];
+acc.push(tag`a${1}b`);
+acc.push(tag`x${"s"}y${"t"}z`);
+acc.push(tag`num${1}${2}${3}${4}${5}`);
+acc.push(tag`nest${tag`inner${9}`}out`);
+acc.push(tag`unié中\u{1F600}${1}`);
+acc.push(tag`line1\
+line2${2}`);
+acc.push(tag`${0}${1}${2}${3}${4}${5}${6}${7}${8}${9}`);
+acc.push(tag`esc\\n\\t\\x41\\u0042\``);
+/* helper generating many call sites programmatically is impossible (template
+ * literals are compile-time), so spell out a batch of 40 distinct sites: */
+acc.push(tag`t00${0}`);
+acc.push(tag`t01${1}${2}`);
+acc.push(tag`t02x`);
+acc.push(tag`t03${"a"}b${"c"}`);
+acc.push(tag`t04${[1, 2].join("")}`);
+acc.push(tag`t05${1 + 2}${3 * 4}`);
+acc.push(tag`t06a${() => 1}b`);
+acc.push(tag`t07${({ k: 1 }).k}`);
+acc.push(tag`t08${true ? "y" : "n"}`);
+acc.push(tag`t09${null}${undefined}`);
+acc.push(tag`t10${1n}${2n}`);
+acc.push(tag`t11${NaN}${Infinity}`);
+acc.push(tag`t12${0.1 + 0.2}`);
+acc.push(tag`t13${"\\u{1F600}"}`);
+acc.push(tag`t14` + "");
+/* template expression containing a tagged template (double cpool) */
+acc.push(tag`t15${tag`in15`}`);
+/* inside functions / closures / class methods / arrows */
+function outerFn() { return tag`fn${1}`; }
+acc.push(outerFn());
+const m = { meth() { return tag`m${2}`; } };
+acc.push(m.meth());
+const ar = () => tag`ar${3}`;
+acc.push(ar());
+class K { static st() { return tag`st${4}`; } }
+acc.push(K.st());
+(function () { acc.push(tag`iife${5}`); })();
+/* generator + template */
+function* g() { yield tag`gen${6}`; }
+acc.push(g().next().value);
+/* String.raw with escapes (raw vs cooked) */
+acc.push(String.raw`raw1\n${1}`);
+acc.push(String.raw`raw2A${2}`);
+acc.push(tag`raw3${String.raw`nested\n`}`);
+/* template objects are cached per site: same site twice shares identity */
+const siteA = tag`same-site${1}`;
+const siteB = tag`same-site${2}`;
+acc.push(siteA + siteB);
+/* subclassed/custom tag reading .raw */
+function rawLen(strs) { return strs.raw[0].length; }
+acc.push(rawLen`\n\tA`);
+acc.push(rawLen`${""}`);
+/* many-template module: blob of distinct string literals to widen atom table */
+const blob = [
+  "alpha", "beta", "gamma", "delta", "eps", "zeta", "eta", "theta", "iota", "kappa",
+  "lambda", "mu", "nu", "xi", "omikron", "pi", "rho", "sigma", "tau", "upsilon",
+  "phi", "chi", "psi", "omega", "Alpha", "Beta", "Gamma", "Delta", "Eps", "Zeta",
+  "customKey1", "customKey2", "customKey3", "customKey4", "customKey5"
+];
+acc.push(blob.length);
+for (let i = 0; i < 12; i++) { acc.push(tag`loop${i}${blob[i]}`); }
+acc.push(acc.length);

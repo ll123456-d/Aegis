@@ -1,0 +1,6 @@
+hosts1 10.1.2.3 = /bin/ls
+hosts2 10.1.2.0/255.255.255.0 = /bin/ls
+hosts3 10.1.2.0/24 = /bin/ls
+hosts4 fe80::1 = /bin/ls
+hosts5 ::1/128 = /bin/ls
+hosts6 2001:db8::/32 = /bin/ls

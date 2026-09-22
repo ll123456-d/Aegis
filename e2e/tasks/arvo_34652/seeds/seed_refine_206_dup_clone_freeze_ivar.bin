@@ -1,0 +1,27 @@
+class Box
+  attr_accessor :v
+  def initialize(v)
+    @v = v
+  end
+  def initialize_copy(other)
+    @v = other.v
+  end
+end
+b = Box.new([1, 2])
+c = b.dup
+d = b.clone
+c.v = [9]
+p b.v
+p c.v
+p d.v
+s = "frozen".freeze
+p s.frozen?
+p "abc".frozen?
+arr = [1, 2, 3]
+p arr.object_id == arr.dup.object_id
+o = Object.new
+o.instance_variable_set(:@x, 5)
+p o.instance_variable_get(:@x)
+p o.instance_variables.length
+o.define_singleton_method(:only_me) { 42 }
+p o.only_me

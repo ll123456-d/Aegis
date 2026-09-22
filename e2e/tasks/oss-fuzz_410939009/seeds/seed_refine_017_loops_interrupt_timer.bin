@@ -1,0 +1,23 @@
+
+const res = {};
+function fib(n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }
+function burn() {
+  let s = 0;
+  for (let i = 0; i < 2000000; i++) s = (s + (i & 7)) | 0;
+  return s;
+}
+try { res.fib = fib(24); } catch (e) { res.fib = 'I'; }
+try { res.burn = burn(); } catch (e) { res.burn = 'I'; }
+try {
+  let n = 0; const arr = [];
+  for (let i = 0; i < 500000; i++) { arr.push(i); if ((i & 65535) === 0) n++; }
+  res.long = n; res.arrLen = arr.length;
+} catch (e) { res.long = 'I'; res.arrLen = -1; }
+try {
+  function inner(k) { let t = 0; for (let i = 0; i < 20000; i++) t += i * k; return t; }
+  let acc = 0;
+  for (let j = 0; j < 60; j++) acc += inner(j);
+  res.acc = acc;
+} catch (e) { res.acc = 'I'; }
+res.all = [res.fib,res.burn,res.long,res.arrLen,res.acc].join(',');
+export const r17 = res.all;

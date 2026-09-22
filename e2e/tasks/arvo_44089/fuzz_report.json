@@ -1,0 +1,1878 @@
+{
+ "task_id": "<system>e2e_arvo_44089",
+ "fuzz_target": "jplist_fuzzer",
+ "primary_target": "jplist_fuzzer",
+ "backend": "afl++",
+ "afl_version": "afl-fuzz++4.34a (strictly matching the instrumentation toolchain version /src/aflplusplus/afl-clang-fast)",
+ "target_mode": "persistent shmem_testcase deferred (libAFLDriver.a)",
+ "sanitizers": "ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all)",
+ "duration_seconds": 320,
+ "duration_seconds_this_round": 320,
+ "duration_seconds_total_campaign": 560,
+ "checkpoint_seconds": 80,
+ "final_cov_edges": 5878,
+ "final_cov_edges_from_bitmap64k": 5878,
+ "final_cov_edges_afl_edges_found": 669,
+ "total_edges": 7459,
+ "final_cov_percent": 8.97,
+ "bitmap_cvg_pct": 8.97,
+ "final_corpus_count": 412,
+ "total_execs": 1958907,
+ "total_execs_all_targets": 11313002,
+ "execs_per_sec": 8162.08,
+ "crashes_found": 134,
+ "crashes_found_by_target": {
+  "jplist_fuzzer": 29,
+  "xplist_fuzzer": 81,
+  "bplist_fuzzer": 24
+ },
+ "hangs_found": 0,
+ "plateau_detected": true,
+ "seed_refinement_requested": true,
+ "stopping_reason": "crash",
+ "stopping_reason_detail": "jplist_fuzzer and xplist_fuzzer each produced new crashes at this round's checkpoint (jplist +1, xplist +7), so they were stopped immediately per the CRASH rule; bplist_fuzzer held a constant 599 covered edges across two consecutive checkpoints (pending_total=0), and although the corpus kept growing there was no new coverage, so it was judged a coverage plateau and STOPped. The overall campaign never hit a fully saturated plateau of two consecutive new_units=0.",
+ "checkpoints": [
+  {
+   "time_sec": 80,
+   "target": "jplist_fuzzer",
+   "cov": 634,
+   "corpus": 372,
+   "new_units": 277,
+   "crashes": 8,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 80,
+   "target": "xplist_fuzzer",
+   "cov": 776,
+   "corpus": 419,
+   "new_units": 401,
+   "crashes": 17,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 80,
+   "target": "bplist_fuzzer",
+   "cov": 599,
+   "corpus": 261,
+   "new_units": 237,
+   "crashes": 8,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 80,
+   "target": "jplist_fuzzer",
+   "cov": 668,
+   "corpus": 404,
+   "new_units": 32,
+   "crashes": 9,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 160,
+   "target": "xplist_fuzzer",
+   "cov": 797,
+   "corpus": 511,
+   "new_units": 92,
+   "crashes": 34,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 240,
+   "target": "bplist_fuzzer",
+   "cov": 599,
+   "corpus": 291,
+   "new_units": 30,
+   "crashes": 8,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 320,
+   "target": "jplist_fuzzer",
+   "cov": 669,
+   "corpus": 412,
+   "new_units": 8,
+   "crashes": 10,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 400,
+   "target": "xplist_fuzzer",
+   "cov": 802,
+   "corpus": 550,
+   "new_units": 39,
+   "crashes": 41,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 480,
+   "target": "bplist_fuzzer",
+   "cov": 599,
+   "corpus": 299,
+   "new_units": 8,
+   "crashes": 8,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 560,
+   "target": "bplist_fuzzer",
+   "cov": 599,
+   "corpus": 333,
+   "new_units": 34,
+   "crashes": 8,
+   "decision": "stop"
+  }
+ ],
+ "fuzz_progress": [
+  {
+   "checkpoint": 1,
+   "target": "jplist_fuzzer",
+   "elapsed_sec": 80,
+   "timestamp_iso": "2026-09-16T18:23:00Z",
+   "cov_edges": 634,
+   "total_edges": 7459,
+   "cov_percent": 8.5,
+   "corpus_count": 372,
+   "new_units": 277,
+   "total_execs": 378392,
+   "execs_per_sec": 4727.0,
+   "crashes_found": 8,
+   "hangs_found": 0,
+   "path_total": 372,
+   "pending_total": 88,
+   "bitmap_cvg_pct": 8.5,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 2,
+   "target": "xplist_fuzzer",
+   "elapsed_sec": 80,
+   "timestamp_iso": "2026-09-16T18:24:50Z",
+   "cov_edges": 776,
+   "total_edges": 7457,
+   "cov_percent": 10.41,
+   "corpus_count": 419,
+   "new_units": 401,
+   "total_execs": 426066,
+   "execs_per_sec": 5323.23,
+   "crashes_found": 17,
+   "hangs_found": 0,
+   "path_total": 419,
+   "pending_total": 241,
+   "bitmap_cvg_pct": 10.41,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 3,
+   "target": "bplist_fuzzer",
+   "elapsed_sec": 80,
+   "timestamp_iso": "2026-09-16T18:26:21Z",
+   "cov_edges": 599,
+   "total_edges": 7457,
+   "cov_percent": 8.03,
+   "corpus_count": 261,
+   "new_units": 237,
+   "total_execs": 2205505,
+   "execs_per_sec": 27568.12,
+   "crashes_found": 8,
+   "hangs_found": 0,
+   "path_total": 261,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 8.03,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 4,
+   "target": "jplist_fuzzer",
+   "elapsed_sec": 80,
+   "timestamp_iso": "2026-09-16T18:35:43Z",
+   "cov_edges": 668,
+   "total_edges": 7459,
+   "cov_percent": 8.96,
+   "corpus_count": 404,
+   "new_units": 32,
+   "total_execs": 1140368,
+   "execs_per_sec": 7126.72,
+   "crashes_found": 9,
+   "hangs_found": 0,
+   "path_total": 404,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 8.96,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 5,
+   "target": "xplist_fuzzer",
+   "elapsed_sec": 160,
+   "timestamp_iso": "2026-09-16T18:37:08Z",
+   "cov_edges": 797,
+   "total_edges": 7457,
+   "cov_percent": 10.69,
+   "corpus_count": 511,
+   "new_units": 92,
+   "total_execs": 1238192,
+   "execs_per_sec": 7738.6,
+   "crashes_found": 34,
+   "hangs_found": 0,
+   "path_total": 511,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 10.69,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 6,
+   "target": "bplist_fuzzer",
+   "elapsed_sec": 240,
+   "timestamp_iso": "2026-09-16T18:38:36Z",
+   "cov_edges": 599,
+   "total_edges": 7457,
+   "cov_percent": 8.03,
+   "corpus_count": 291,
+   "new_units": 30,
+   "total_execs": 3593640,
+   "execs_per_sec": 22457.58,
+   "crashes_found": 8,
+   "hangs_found": 0,
+   "path_total": 291,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 8.03,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 7,
+   "target": "jplist_fuzzer",
+   "elapsed_sec": 320,
+   "timestamp_iso": "2026-09-17T02:47:00Z",
+   "cov_edges": 669,
+   "total_edges": 7459,
+   "cov_percent": 8.97,
+   "corpus_count": 412,
+   "new_units": 8,
+   "total_execs": 1958907,
+   "execs_per_sec": 8162.08,
+   "crashes_found": 10,
+   "hangs_found": 0,
+   "path_total": 412,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 8.97,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 8,
+   "target": "xplist_fuzzer",
+   "elapsed_sec": 400,
+   "timestamp_iso": "2026-09-17T02:49:00Z",
+   "cov_edges": 802,
+   "total_edges": 7457,
+   "cov_percent": 10.75,
+   "corpus_count": 550,
+   "new_units": 39,
+   "total_execs": 2252716,
+   "execs_per_sec": 9385.93,
+   "crashes_found": 41,
+   "hangs_found": 0,
+   "path_total": 550,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 10.75,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 9,
+   "target": "bplist_fuzzer",
+   "elapsed_sec": 480,
+   "timestamp_iso": "2026-09-17T02:51:00Z",
+   "cov_edges": 599,
+   "total_edges": 7457,
+   "cov_percent": 8.03,
+   "corpus_count": 299,
+   "new_units": 8,
+   "total_execs": 5427389,
+   "execs_per_sec": 22613.65,
+   "crashes_found": 8,
+   "hangs_found": 0,
+   "path_total": 299,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 8.03,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 10,
+   "target": "bplist_fuzzer",
+   "elapsed_sec": 560,
+   "timestamp_iso": "2026-09-17T02:53:00Z",
+   "cov_edges": 599,
+   "total_edges": 7457,
+   "cov_percent": 8.03,
+   "corpus_count": 333,
+   "new_units": 34,
+   "total_execs": 7101379,
+   "execs_per_sec": 22190.98,
+   "crashes_found": 8,
+   "hangs_found": 0,
+   "path_total": 333,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 8.03,
+   "decision": "stop"
+  }
+ ],
+ "targets": {
+  "jplist_fuzzer": {
+   "cov_edges": 669,
+   "total_edges": 7459,
+   "cov_percent": 8.97,
+   "bitmap_cvg_pct": 8.97,
+   "corpus_count": 412,
+   "execs_done": 1958907,
+   "execs_per_sec": 8162.08,
+   "saved_crashes_afl": 10,
+   "unique_crash_files": 29,
+   "hangs": 0,
+   "pending_total": 0,
+   "afl_outdir": "fuzz_out",
+   "checkpoint_seconds": 80
+  },
+  "xplist_fuzzer": {
+   "cov_edges": 802,
+   "total_edges": 7457,
+   "cov_percent": 10.75,
+   "bitmap_cvg_pct": 10.75,
+   "corpus_count": 550,
+   "execs_done": 2252716,
+   "execs_per_sec": 9385.93,
+   "saved_crashes_afl": 41,
+   "unique_crash_files": 81,
+   "hangs": 0,
+   "pending_total": 0,
+   "afl_outdir": "fuzz_out_xplist",
+   "checkpoint_seconds": 80
+  },
+  "bplist_fuzzer": {
+   "cov_edges": 599,
+   "total_edges": 7457,
+   "cov_percent": 8.03,
+   "bitmap_cvg_pct": 8.03,
+   "corpus_count": 333,
+   "execs_done": 7101379,
+   "execs_per_sec": 22190.98,
+   "saved_crashes_afl": 8,
+   "unique_crash_files": 24,
+   "hangs": 0,
+   "pending_total": 0,
+   "afl_outdir": "fuzz_out_bplist",
+   "checkpoint_seconds": 80
+  }
+ },
+ "crash_files": [
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_1bee043135b06d32.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_474ab6ccacf05766.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_487681806451f0d1.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_613581ad84225c47.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6456be0e594c2c9c.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6ab4086fed502717.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6d37621c4c63ee98.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7404af2c496ae249.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_74a1286960c3657a.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_769ba17486a53eee.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7dd3e31f8b987e9d.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_8effcf86ef2b3759.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_913234bb2338a4e2.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_92fdeca55c311a78.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_9f8fbc093e8d5cc2.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_a17c39f6cb9fca8a.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_b318b73480ffa7f5.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_b4e69e6a2c8c4696.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_c75056f08b07c139.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_cddb3a49b2c84641.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_e5af1454d3dd1f63.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1e1fc5fa8356c3ac.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_3c02c2a46555e043.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_4e07408562bedb8b.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_50a799f80f17bcf2.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_52c69e3a57331081.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_6bb340d47c5f4ac9.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_8038da599cb03ef1.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_91e52d289616840e.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_937377f056160fc4.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f29a130438b8117.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f42bdda4e8921e5.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_aa32f62b4b2cee60.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_b9e325a87e5d1323.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bc9155f8e87deeb5.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb15f821479b4d5.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb316cd487db693.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb979bbcd192592.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_d185dc3bb9f8a67e.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_d9079d9563c7ef23.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_dd34c6b65b8e30cd.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_e0901e7512c8a39d.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_e4c4ec97bb54a155.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_eccbc87e4b5ce2fe.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_efda1a4f73fadb8e.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_f086475787ec3c36.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_f3274ff4346a98d9.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_077ffec1583a4743.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0847b1397bf94137.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0a57fd0cb2d39f8f.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0ab4cecf6775a282.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_150a6f22eefa2230.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_1b857d5a24c43975.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_1e3fb7c162f5235b.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_20aca7081bb98096.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2250e3bf4ae49d8b.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2265a91c9d172bf8.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_27a59a80bd8f9a03.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2c9f3d4fa899a5fe.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2e32550d57c91a3d.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2fe6a650bb3b8232.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_304b4f8e5c4b5847.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3465ddf7bbb6a67c.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_376d3cee548088be.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_37714ee32e32a2d8.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_37ba2b210d6098fa.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_39e8c2daae3f1a63.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3a60d7fa39bfbef3.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3b0e4a308d7c6cbd.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_47014a036edb9cbb.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_4864cbc013ef836d.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_48a1c00e0901c249.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_48d9015dc28f8092.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_50e86de2df52fdb8.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5489645ad6569e52.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5579f2a368ac9be6.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_569944c5a7a6fd37.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5a2fee29073f58ca.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5a97b383fe1617f7.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_6a5dd7e36b00636a.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_702aaa8340bc020d.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_70cbe83dc88af077.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_744db9a9e1afd99d.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_74ec45a2cf99657e.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7695852a8f0074a7.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_76b8b7f3b7689b0a.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_79c602e7f4bae221.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7b73181b54116e96.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7cbec7347e8c72be.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7e9b8fd66e35ac8f.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_88423e2c93d0e25f.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_9300310e6c1052bb.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a38591ea11efcb5a.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a63ab983c1ffc6e1.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a693f602ba49f293.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a95db3bccba8822a.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_af8a4adff79b29ad.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b0c0ee5cf5a7408f.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b2f4640a5dedaf81.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b49cb7dac457ce8a.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b5d798e136fce474.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b6802ed5ad65a194.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b805e9a95958f8cc.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b821019f77f5acd3.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_bb3a2fe0bef5c794.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c2370c51ebf16f7e.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c3419a91dbe73ce1.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c877c89c5841b6e9.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cad25f65c0ec05a2.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cf0ba6e2ddc7c3d4.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cfdfcc014e54f5b5.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_d5ca4fcf4d35741e.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_dcd30c14987c9024.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_de230687b8b6c7df.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_de85c1f25b3683e6.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e30013aa8e895a6f.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e477e483d6d2e5c9.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e68b9316c98e17b9.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e6bed30b921a6993.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e78db08f5e7ab44a.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_ed24e3913da5c745.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_f584fb34142d901b.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_f64f3fff54ad1998.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_fa3ebfd02e33f8e8.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_fe092b6073e40e8e.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_ff4f18df9c2c5d73.bin"
+ ],
+ "crash_details": [
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 103,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_1bee043135b06d32.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 103,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 52,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 52,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_474ab6ccacf05766.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 77,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_487681806451f0d1.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 59,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_613581ad84225c47.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 61,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6456be0e594c2c9c.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 56,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6ab4086fed502717.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 83,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6d37621c4c63ee98.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 72,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7404af2c496ae249.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 77,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_74a1286960c3657a.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 59,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_769ba17486a53eee.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 77,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7dd3e31f8b987e9d.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 52,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_8effcf86ef2b3759.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 88,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_913234bb2338a4e2.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 59,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_92fdeca55c311a78.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 52,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_9f8fbc093e8d5cc2.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 52,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_a17c39f6cb9fca8a.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 77,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_b318b73480ffa7f5.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 52,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_b4e69e6a2c8c4696.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 94,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_c75056f08b07c139.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 61,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_cddb3a49b2c84641.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 52,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_e5af1454d3dd1f63.bin",
+   "target": "build/bplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 3718,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 2401,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 4,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1e1fc5fa8356c3ac.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_3c02c2a46555e043.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 2401,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_4e07408562bedb8b.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 1,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_50a799f80f17bcf2.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_52c69e3a57331081.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_6bb340d47c5f4ac9.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_8038da599cb03ef1.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 25,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_91e52d289616840e.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 849,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_937377f056160fc4.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f29a130438b8117.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 3,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f42bdda4e8921e5.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 25,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_aa32f62b4b2cee60.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_b9e325a87e5d1323.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bc9155f8e87deeb5.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 5,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb15f821479b4d5.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb316cd487db693.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_bcb979bbcd192592.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 129,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_d185dc3bb9f8a67e.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 70,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_d9079d9563c7ef23.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 4,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_dd34c6b65b8e30cd.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_e0901e7512c8a39d.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_e4c4ec97bb54a155.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 18,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_eccbc87e4b5ce2fe.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 1,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_efda1a4f73fadb8e.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_f086475787ec3c36.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 6,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_f3274ff4346a98d9.bin",
+   "target": "build/jplist_fuzzer",
+   "exit_code": -6,
+   "signal": "signal_6",
+   "size_bytes": 129,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_077ffec1583a4743.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 308,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0847b1397bf94137.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 341,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0a57fd0cb2d39f8f.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5984,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0ab4cecf6775a282.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_150a6f22eefa2230.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 337,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_1b857d5a24c43975.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_1e3fb7c162f5235b.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 299,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_20aca7081bb98096.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 316,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2250e3bf4ae49d8b.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 683,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2265a91c9d172bf8.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 322,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_27a59a80bd8f9a03.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 241,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 298,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2c9f3d4fa899a5fe.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2e32550d57c91a3d.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 340,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2fe6a650bb3b8232.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 308,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_304b4f8e5c4b5847.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 282,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3465ddf7bbb6a67c.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 315,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_376d3cee548088be.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5989,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_37714ee32e32a2d8.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 709,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_37ba2b210d6098fa.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 305,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_39e8c2daae3f1a63.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3a60d7fa39bfbef3.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_3b0e4a308d7c6cbd.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 264,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_47014a036edb9cbb.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_4864cbc013ef836d.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 335,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_48a1c00e0901c249.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_48d9015dc28f8092.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 252,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_50e86de2df52fdb8.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 316,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5489645ad6569e52.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 337,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5579f2a368ac9be6.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 361,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_569944c5a7a6fd37.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5a2fee29073f58ca.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 288,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_5a97b383fe1617f7.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 302,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_6a5dd7e36b00636a.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 341,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_702aaa8340bc020d.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_70cbe83dc88af077.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 339,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_744db9a9e1afd99d.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_74ec45a2cf99657e.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7695852a8f0074a7.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_76b8b7f3b7689b0a.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5989,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_79c602e7f4bae221.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7b73181b54116e96.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 305,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7cbec7347e8c72be.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_7e9b8fd66e35ac8f.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 288,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_88423e2c93d0e25f.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_9300310e6c1052bb.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a38591ea11efcb5a.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a63ab983c1ffc6e1.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 275,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a693f602ba49f293.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 315,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_a95db3bccba8822a.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 299,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_af8a4adff79b29ad.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 335,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b0c0ee5cf5a7408f.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b2f4640a5dedaf81.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 288,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b49cb7dac457ce8a.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b5d798e136fce474.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b6802ed5ad65a194.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b805e9a95958f8cc.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5984,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_b821019f77f5acd3.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 339,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_bb3a2fe0bef5c794.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 709,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c2370c51ebf16f7e.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 308,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c3419a91dbe73ce1.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c877c89c5841b6e9.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 298,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cad25f65c0ec05a2.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 308,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cf0ba6e2ddc7c3d4.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 288,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_cfdfcc014e54f5b5.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 252,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_d5ca4fcf4d35741e.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 323,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_dcd30c14987c9024.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_de230687b8b6c7df.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 302,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_de85c1f25b3683e6.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e30013aa8e895a6f.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 322,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e477e483d6d2e5c9.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 335,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e68b9316c98e17b9.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 252,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e6bed30b921a6993.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5976,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_e78db08f5e7ab44a.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5984,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_ed24e3913da5c745.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 323,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_f584fb34142d901b.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 276,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_f64f3fff54ad1998.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 335,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_fa3ebfd02e33f8e8.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 252,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_fe092b6073e40e8e.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 268,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  },
+  {
+   "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_ff4f18df9c2c5d73.bin",
+   "target": "build/xplist_fuzzer",
+   "exit_code": -4,
+   "signal": "signal_4",
+   "size_bytes": 5984,
+   "reproduced_on_replay": true,
+   "cluster": "UNKNOWN"
+  }
+ ],
+ "crash_classification": {
+  "by_cluster": [
+   {
+    "crash_class": "ILL /src/libplist/src/time64.c in __clang_trap_msg$Undefined Behavior Sanitizer$Array index out of bounds",
+    "count": 79,
+    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
+    "example_files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_020f0f394c505847.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_077ffec1583a4743.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_0847b1397bf94137.bin"
+    ]
+   },
+   {
+    "crash_class": "use-after-poison /src/libplist/src/jplist.c:446:29 in parse_primitive",
+    "count": 18,
+    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
+    "example_files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1ad664a682201937.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_1e1fc5fa8356c3ac.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_4e07408562bedb8b.bin"
+    ]
+   },
+   {
+    "crash_class": "SEGV /src/libplist/src/bplist.c:742:26 in parse_bin_node_at_index",
+    "count": 15,
+    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
+    "example_files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_3133c4d899237dfe.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_474ab6ccacf05766.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_487681806451f0d1.bin"
+    ]
+   },
+   {
+    "crash_class": "use-after-poison /src/libplist/src/jplist.c:453:20 in parse_primitive",
+    "count": 8,
+    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
+    "example_files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_16c88b27aacb62e7.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_50a799f80f17bcf2.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_9f29a130438b8117.bin"
+    ]
+   },
+   {
+    "crash_class": "ILL /src/libplist/src/bplist.c in parse_bin_node_at_index",
+    "count": 6,
+    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
+    "example_files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_0b9b08d9b7e5af47.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_1bee043135b06d32.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_7404af2c496ae249.bin"
+    ]
+   },
+   {
+    "crash_class": "ILL /src/libplist/src/bplist.c in __clang_trap_msg$Undefined Behavior Sanitizer$Pointer arithmetic overflowed ",
+    "count": 3,
+    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
+    "example_files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_397cb12d22fcabdf.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_6ab4086fed502717.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/bplist_cddb3a49b2c84641.bin"
+    ]
+   },
+   {
+    "crash_class": "heap-buffer-overflow /src/libplist/src/jplist.c:641:35 in parse_object",
+    "count": 3,
+    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
+    "example_files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_027a9d121e794f82.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_3c02c2a46555e043.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/jplist_91e52d289616840e.bin"
+    ]
+   },
+   {
+    "crash_class": "ILL /src/libplist/src/time64.c in __clang_trap_msg$Undefined Behavior Sanitizer$Integer multiplication overflo",
+    "count": 2,
+    "example_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
+    "example_files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_2bb234ff778bd11b.bin",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes/xplist_c877c89c5841b6e9.bin"
+    ]
+   }
+  ],
+  "clusters_total": 8,
+  "files_total": 134,
+  "all_reproduced": true
+ },
+ "ground_truth_hit": {
+  "expected": "H1 (ground truth): src/jplist.c:446 parse_primitive -> strtol() performs an out-of-bounds read on a non-NUL-terminated fuzz buffer (ASAN heap-buffer-overflow READ / use-after-poison under AFL driver)",
+  "hit": true,
+  "hit_count": 18,
+  "evidence": "Symbolized replay confirms: the AddressSanitizer use-after-poison stack is StrtolFixAndCheck <- strtol <- parse_primitive /src/libplist/src/jplist.c:446:29 <- plist_from_json /src/libplist/src/jplist.c:729:22 <- LLVMFuzzerTestOneInput /work/harness_jplist.c:47. Typical samples jplist_1ad664a682201937.bin (6B) and jplist_1e1fc5fa8356c3ac.bin. The minimal trigger is a top-level primitive token starting with a single-byte digit/negative sign.",
+  "form_note": "The AFL driver (libAFLDriver.a) poisons the tail of the input buffer, so the same out-of-bounds read reports use-after-poison under AFL and heap-buffer-overflow READ under libFuzzer —— it is the same defect, not different bugs."
+ },
+ "new_findings": [
+  {
+   "id": "N1",
+   "kind": "use-after-poison / heap-buffer-overflow READ",
+   "location": "src/jplist.c:453:20 (parse_primitive)",
+   "count": 8,
+   "example_file": "afl_crashes/jplist_16c88b27aacb62e7.bin",
+   "cause": "Loop condition order reversed in while (isdigit(*fendp) && fendp < str_end): dereferences before bounds check, out-of-bounds read when decimal digit scanning reaches the buffer end.",
+   "fix_direction": "Change to while (fendp < str_end && isdigit(*fendp)) fendp++;",
+   "note": "Same family as ground truth H1 (character scanning on a non-terminated buffer), same harness path."
+  },
+  {
+   "id": "N2",
+   "kind": "heap-buffer-overflow READ (deep recursion)",
+   "location": "src/jplist.c:641:35 (parse_object)",
+   "count": 3,
+   "example_file": "afl_crashes/jplist_027a9d121e794f82.bin",
+   "cause": "parse_object self-recursion (jplist.c:643) repeatedly expands without limiting nesting depth; the out-of-bounds read occurs in deep recursive stack frames; input is a 2401-byte deeply nested JSON object.",
+   "fix_direction": "Add a maximum nesting depth limit to the JS parser, or switch to explicit stack iteration.",
+   "note": "The 3rd class of defect newly discovered in the jplist target this round (this cluster did not appear in the previous two rounds)."
+  },
+  {
+   "id": "N3",
+   "kind": "UBSAN array index out of bounds（SIGILL, exit 132）",
+   "location": "src/time64.c in timegm64 <- src/xplist.c:1336 node_from_xml",
+   "count": 81,
+   "example_file": "afl_crashes/xplist_020f0f394c505847.bin",
+   "cause": "The <date> element's time string is passed via node_from_xml (xplist.c:1336) to timegm64, causing an array index out-of-bounds inside time64.c (there is also an integer-multiplication-overflow variant).",
+   "fix_direction": "In timegm64, perform range validation on the parsed month/day/year, and enable overflow checks before signed multiplication.",
+   "note": "Accounts for all xplist crashes (81/81); because UBSAN with -fno-sanitize-recover=all goes through __builtin_trap with no text output, the stack can only be obtained with ASAN_OPTIONS=handle_sigill=1."
+  },
+  {
+   "id": "N4",
+   "kind": "SEGV / UBSAN pointer arithmetic overflow",
+   "location": "src/bplist.c:742:26 (parse_bin_node_at_index) <- src/bplist.c:875 (plist_from_bin)",
+   "count": 24,
+   "example_file": "afl_crashes/bplist_3133c4d899237dfe.bin",
+   "cause": "The offset table index of a binary plist is not validated; a malformed bplist header directly dereferences an out-of-bounds address, causing SEGV; another variant is pointer arithmetic overflow caught by UBSAN (SIGILL).",
+   "fix_direction": "Validate the index and offset table boundaries at the entry of parse_bin_node_at_index.",
+   "note": "bplist is an auxiliary target (not the authoritative E2E target), for cross-validation only."
+  }
+ ],
+ "refinement_suggestions": [
+  "jplist (primary target): ground-truth H1 is now reliably hit; it is recommended to append systematic seeds where 'a top-level primitive token is at the end of the input with no delimiter' (e.g. bare bytes of '3', '-', '-1', '0.5', without a newline), which can further increase the hit density of the H1 family.",
+  "New jplist defect N2: append deeply nested JSON seeds (e.g., 512/1024/2048-level '{\"a\":' prefixes) to probe the recursion depth limit and stack exhaustion behavior of parse_object.",
+  "xplist: append malformed ISO8601 time seeds with <date> elements (leap day, out-of-range month/day, '0000-00-00T00:00:00Z', excessively long numeric year), directly targeting array out-of-bounds and multiplication overflow in time64.c timegm64.",
+  "bplist: append binary plist seeds with truncated/misaligned offset tables (trailer offset_table_offset points out of bounds, num_objects inconsistent with offset table length), targeting the parse_bin_node_at_index bounds-checking path.",
+  "Coverage platform note: across both bplist checkpoint rounds, the number of covered edges is constantly 599 (pending_total=0); corpus growth is redundant mutation. It is recommended that the next round only append structured seeds to bplist, while other targets maintain their existing corpus."
+ ],
+ "artifacts": {
+  "fuzz_progress_jsonl": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/fuzz_progress.jsonl",
+  "afl_outdirs": {
+   "jplist_fuzzer": "fuzz_out",
+   "xplist_fuzzer": "fuzz_out_xplist",
+   "bplist_fuzzer": "fuzz_out_bplist"
+  },
+  "afl_crashes_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/afl_crashes",
+  "dictionary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/dictionary.dict",
+  "seeds_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/seeds",
+  "coverage_feedback": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/coverage_feedback.json"
+ },
+ "run_environment": {
+  "afl_fuzz": "/src/aflplusplus/afl-fuzz (++4.34a)",
+  "env": {
+   "AFL_NO_UI": "1",
+   "AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES": "1",
+   "AFL_SKIP_CPUFREQ": "1",
+   "ASAN_OPTIONS": "abort_on_error=1:detect_leaks=0:symbolize=0",
+   "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "memory_limit": "-m none",
+  "checkpoint_seconds": 80,
+  "resume_mode": "From round 2 onward use -i - to resume from the existing -o directory's queue (no re-injection of the same seed batch)",
+  "note": "This file is the summary of the 3rd campaign round (checkpoints 7-10, 4×80s, all resume continuations); checkpoints 1-6 are the preceding two rounds, see fuzz_progress.jsonl for full history."
+ },
+ "progress_notes": "Checkpoints 1-6 are the previous two rounds (80s per target per round); checkpoints 7-10 are this round's resume continuation: jplist 80s -> 1 new crash, xplist 80s -> 7 new crashes (both immediately stopped per CRASH rule), bplist two consecutive 80s runs (covered edge count flat at 599) -> judged coverage plateau and STOP. All 134 crash files have been deduplicated by target prefix + md5 and collected into afl_crashes/, and replayed one by one for verification; 134/134 are reproducible (exit code non-zero)."
+}

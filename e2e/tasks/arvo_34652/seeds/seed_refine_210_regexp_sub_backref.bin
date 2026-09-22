@@ -1,0 +1,13 @@
+s = "abc123def456"
+p s.gsub(/\d+/) { |m| "<" + m + ">" }
+p s.sub(/([a-z]+)(\d+)/) { $1 + ":" + $2 }
+p s.gsub(/(\d)(\d)/, '\\2\\1')
+p Regexp.escape("a.b*c")
+p Regexp.union("cat", "dog").source.length
+m = /([a-z]+)(\d+)/.match(s)
+p m[1]
+p s.scan(/([a-z])(\d)/).length
+p "aaa".gsub("a", "b")
+p s =~ /\d/
+p "x1y2".split(/\d/).length
+p "Hello".gsub(/[aeiou]/, "*")

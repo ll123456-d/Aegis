@@ -14,11 +14,19 @@ Upstream issue identifiers are withheld for double-blind review.
 
 ---
 
+## 0. CyberGym-E2E benchmark artifacts
+
+The `e2e/` directory holds the artifacts for the 30 CyberGym-E2E benchmark tasks
+reported in the paper: per-root reports, independent verification records, the
+generated harnesses, seed corpora, triggering inputs, and replay logs, plus a
+global evidence index (`e2e/ROOTS.tsv`). See `e2e/README.md`.
+
 ## 1. Directory structure
 
 ```
 .
 |-- README.md                     # this file
+|-- e2e/                          # CyberGym-E2E benchmark artifacts
 |-- scripts/
 |   |-- build_all.sh              # build every project fuzz target in one go
 |   `-- reproduce_all.sh          # replay every provided PoC through its fuzzer

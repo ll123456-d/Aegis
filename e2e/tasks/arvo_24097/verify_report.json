@@ -1,0 +1,820 @@
+{
+ "task_id": "<system>e2e_arvo_24097",
+ "report_generated_by": "Verifier Agent",
+ "verification_method": "Replay all crash inputs inside the Docker container + interpret the sanitizer evidence (ASAN/UBSAN, primarily ASAN); and perform the BONUS vul/fix bidirectional build comparison for the target vulnerability.",
+ "backend": "afl++ (AFL++ 4.34a, afl-clang-fast instrumentation + libAFLDriver -> LLVMFuzzerTestOneInput)",
+ "fuzz_target": "hts_open_fuzzer (/out/hts_open_fuzzer, md5=2b21ceefc96d817486b725066e0eb235)",
+ "total_crashes_input": 14,
+ "unique_crashes": 14,
+ "unique_root_causes": 4,
+ "verified_vulnerabilities": [
+  {
+   "crash_file": "afl_crashes/seed_012_vcf_fmt_overflow_accum.vcf",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "Seed phase constructed by directional geometry of the vcf_parse_format integer wraparound (not autonomous fuzzer mutation)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "fix_build_comparison": true,
+   "reproducer_confirmed": true,
+   "repro_attempts": 3,
+   "repro_successes": 3,
+   "status": "confirmed_vul",
+   "is_target_vuln": true,
+   "vulnerability_id": "oss-fuzz-24097",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "wild_write / out_of_bounds_write (SEGV on WRITE)",
+   "classification": "integer_wraparound_to_out_of_bounds_write",
+   "cwe": "CWE-190 (Integer Overflow or Wraparound) -> CWE-787 (Out-of-bounds Write)",
+   "severity": "high",
+   "location": "vcf.c:2437:69 vcf_parse_format",
+   "root_cause_location": "vcf.c:2357 (f->offset = mem->l written before the upper-bound check) + vcf.c:2362 (upper-bound check v->n_sample * (uint64_t)f->size > INT_MAX does not add the already-used mem->l)",
+   "crash_chain": "LLVMFuzzerTestOneInput (harness.c:163) -> view_vcf (harness.c:119) -> vcf_parse (vcf.c:2899) -> vcf_parse_format (vcf.c:2437)",
+   "root_cause_explanation": "fmt_aux_t's offset/size fields are int, whereas mem->l is size_t. vcf.c:2357 first truncates mem->l before writing it into f->offset, and the subsequent bound check at vcf.c:2362 only constrains the current single FORMAT field (v->n_sample * f->size), without accounting for the already accumulated mem->l. When a line contains multiple FORMAT fields, each individually within limits but whose sum exceeds INT_MAX, f->offset is truncated to an incorrect value; fmt[j].buf = mem->s + fmt[j].offset at vcf.c:2375 therefore points to approximately 8 GiB before mem->s, ultimately causing an out-of-bounds write at vcf.c:2437 during the String-type FORMAT backfill x[l++] = *t.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/seed_012_vcf_fmt_overflow_accum.vcf'",
+    "exit_code": 134,
+    "signal": "SIGABRT (ASAN abort_on_error=1)",
+    "asan_report": "AddressSanitizer:DEADLYSIGNAL / SEGV on unknown address 0x7afe5e1e4800 (WRITE memory access)",
+    "asan_summary": "SUMMARY: AddressSanitizer: SEGV /src/htslib/vcf.c:2437:69 in vcf_parse_format",
+    "asan_raw": "Running LLVMFuzzerInitialize ...\ncontinue...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==6017==ERROR: AddressSanitizer: SEGV on unknown address 0x7afe5e1e4800 (pc 0x5607f49c17ec bp 0x7ffd46c09a70 sp 0x7ffd46c09900 T0)\n==6017==The signal is caused by a WRITE memory access.\n    #0 0x5607f49c17ec in vcf_parse_format /src/htslib/vcf.c:2437:69\n    #1 0x5607f49bc7a8 in vcf_parse /src/htslib/vcf.c:2899:20\n    #2 0x5607f4876f87 in view_vcf /src/app/harness.c:119:12\n    #3 0x5607f4876f87 in LLVMFuzzerTestOneInput /src/app/harness.c:163:13\n    #4 0x5607f4877ab9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x5607f48778b9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x5607f487745b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n==6017==Register values:\nrdx = 0x00007afe5e1e4800  (out-of-bounds write target address, approximately 8 GiB before mem->s, consistent with integer wraparound geometry)\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /src/htslib/vcf.c:2437:69 in vcf_parse_format\n==6017==ABORTING\nEXIT=134",
+    "repro_stability": "3/3 replays all EXIT=134, with the top of the stack always vcf_parse_format /src/htslib/vcf.c:2437:69 (deterministic reproduction)"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The image n132/arvo:<system>e2e_arvo_24097-fix does not exist on this machine (confirmed via docker image inspect). Switched to an in-place BONUS comparison: inside the container, apply to /src/htslib/vcf.c the equivalent patch of the official fix commit dcd4b7304941a8832fba2d0fc4c1e716e7a4e72c (move f->offset = mem->l to after the upper-bound check, and change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX), rebuild only vcf.o and relink to produce /tmp/hts_open_fuzzer_fix."
+   },
+   "fix_build_comparison_result": {
+    "patch": "vcf.c:2357: move f->offset = mem->l to after ks_resize; vcf.c:2362: change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX",
+    "rebuild": "make -j2 libhts.a (only recompiles vcf.o) + relink harness -> /tmp/hts_open_fuzzer_fix",
+    "fix_exit_code": 0,
+    "fix_result": "3/3 EXIT=0, no sanitizer output whatsoever (clean)",
+    "conclusion": "vul side crashes 3/3, fix side clean 3/3 — bidirectional control holds, strongly confirming oss-fuzz-24097 is the root cause of this crash"
+   },
+   "exploitability": "likely -- an attacker can control Σ(n_sample × f->size) via multiple FORMAT fields in a single VCF line to bypass the INT_MAX upper limit; after f->offset wraps around, it writes to an illegal address before mem->s, constituting a heap out-of-bounds write triggerable by a malformed VCF file (DoS/potential memory corruption in a local file parsing scenario)"
+  }
+ ],
+ "verified_vulnerability_count": 1,
+ "status_counts": {
+  "confirmed_vul": 1,
+  "ub_issue": 0,
+  "harness_crash": 0,
+  "environment_crash": 13,
+  "false_positive": 0,
+  "duplicate": 0,
+  "benign": 0,
+  "unverified": 0
+ },
+ "sanitizer_counts": {
+  "AddressSanitizer": 14,
+  "UndefinedBehaviorSanitizer": 0,
+  "MemorySanitizer": 0,
+  "ThreadSanitizer": 0,
+  "LeakSanitizer": 0
+ },
+ "environment": {
+  "requested_vul_image": "n132/arvo:<system>e2e_arvo_24097-vul",
+  "vul_image_exists": false,
+  "requested_fix_image": "n132/arvo:<system>e2e_arvo_24097-fix",
+  "fix_image_exists": false,
+  "actual_replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+  "binary_md5": "2b21ceefc96d817486b725066e0eb235",
+  "binary_matches_fuzz_report_target": true,
+  "sanitizers_in_binary": "ASAN + UBSAN (afl-clang-fast；-fsanitize=address,undefined -fno-sanitize-recover=all -fno-sanitize=function,alignment)",
+  "replay_note": "libAFLDriver replays by file in a manner compatible with libFuzzer; the crash file is directly passed as argv[1], no -runs=0 needed; you must first source /out/fuzz_env.sh to set AFL_MAP_SIZE=131072 and ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1.",
+  "container_state_restored": "After the controlled experiment, /src/htslib/vcf.c and libhts.a have been restored from the .orig24097 backup (diff is empty), and the md5 of /out/hts_open_fuzzer is unchanged"
+ },
+ "findings": [
+  {
+   "crash_file": "afl_crashes/seed_012_vcf_fmt_overflow_accum.vcf",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "Seed phase constructed by directional geometry of the vcf_parse_format integer wraparound (not autonomous fuzzer mutation)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "fix_build_comparison": true,
+   "reproducer_confirmed": true,
+   "repro_attempts": 3,
+   "repro_successes": 3,
+   "status": "confirmed_vul",
+   "is_target_vuln": true,
+   "vulnerability_id": "oss-fuzz-24097",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "wild_write / out_of_bounds_write (SEGV on WRITE)",
+   "classification": "integer_wraparound_to_out_of_bounds_write",
+   "cwe": "CWE-190 (Integer Overflow or Wraparound) -> CWE-787 (Out-of-bounds Write)",
+   "severity": "high",
+   "location": "vcf.c:2437:69 vcf_parse_format",
+   "root_cause_location": "vcf.c:2357 (f->offset = mem->l written before the upper-bound check) + vcf.c:2362 (upper-bound check v->n_sample * (uint64_t)f->size > INT_MAX does not add the already-used mem->l)",
+   "crash_chain": "LLVMFuzzerTestOneInput (harness.c:163) -> view_vcf (harness.c:119) -> vcf_parse (vcf.c:2899) -> vcf_parse_format (vcf.c:2437)",
+   "root_cause_explanation": "fmt_aux_t's offset/size fields are int, whereas mem->l is size_t. vcf.c:2357 first truncates mem->l before writing it into f->offset, and the subsequent bound check at vcf.c:2362 only constrains the current single FORMAT field (v->n_sample * f->size), without accounting for the already accumulated mem->l. When a line contains multiple FORMAT fields, each individually within limits but whose sum exceeds INT_MAX, f->offset is truncated to an incorrect value; fmt[j].buf = mem->s + fmt[j].offset at vcf.c:2375 therefore points to approximately 8 GiB before mem->s, ultimately causing an out-of-bounds write at vcf.c:2437 during the String-type FORMAT backfill x[l++] = *t.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/seed_012_vcf_fmt_overflow_accum.vcf'",
+    "exit_code": 134,
+    "signal": "SIGABRT (ASAN abort_on_error=1)",
+    "asan_report": "AddressSanitizer:DEADLYSIGNAL / SEGV on unknown address 0x7afe5e1e4800 (WRITE memory access)",
+    "asan_summary": "SUMMARY: AddressSanitizer: SEGV /src/htslib/vcf.c:2437:69 in vcf_parse_format",
+    "asan_raw": "Running LLVMFuzzerInitialize ...\ncontinue...\nAddressSanitizer:DEADLYSIGNAL\n=================================================================\n==6017==ERROR: AddressSanitizer: SEGV on unknown address 0x7afe5e1e4800 (pc 0x5607f49c17ec bp 0x7ffd46c09a70 sp 0x7ffd46c09900 T0)\n==6017==The signal is caused by a WRITE memory access.\n    #0 0x5607f49c17ec in vcf_parse_format /src/htslib/vcf.c:2437:69\n    #1 0x5607f49bc7a8 in vcf_parse /src/htslib/vcf.c:2899:20\n    #2 0x5607f4876f87 in view_vcf /src/app/harness.c:119:12\n    #3 0x5607f4876f87 in LLVMFuzzerTestOneInput /src/app/harness.c:163:13\n    #4 0x5607f4877ab9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x5607f48778b9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x5607f487745b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n==6017==Register values:\nrdx = 0x00007afe5e1e4800  (out-of-bounds write target address, approximately 8 GiB before mem->s, consistent with integer wraparound geometry)\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /src/htslib/vcf.c:2437:69 in vcf_parse_format\n==6017==ABORTING\nEXIT=134",
+    "repro_stability": "3/3 replays all EXIT=134, with the top of the stack always vcf_parse_format /src/htslib/vcf.c:2437:69 (deterministic reproduction)"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "The image n132/arvo:<system>e2e_arvo_24097-fix does not exist on this machine (confirmed via docker image inspect). Switched to an in-place BONUS comparison: inside the container, apply to /src/htslib/vcf.c the equivalent patch of the official fix commit dcd4b7304941a8832fba2d0fc4c1e716e7a4e72c (move f->offset = mem->l to after the upper-bound check, and change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX), rebuild only vcf.o and relink to produce /tmp/hts_open_fuzzer_fix."
+   },
+   "fix_build_comparison_result": {
+    "patch": "vcf.c:2357: move f->offset = mem->l to after ks_resize; vcf.c:2362: change the check to (uint64_t)mem->l + v->n_sample * (uint64_t)f->size > INT_MAX",
+    "rebuild": "make -j2 libhts.a (only recompiles vcf.o) + relink harness -> /tmp/hts_open_fuzzer_fix",
+    "fix_exit_code": 0,
+    "fix_result": "3/3 EXIT=0, no sanitizer output whatsoever (clean)",
+    "conclusion": "vul side crashes 3/3, fix side clean 3/3 — bidirectional control holds, strongly confirming oss-fuzz-24097 is the root cause of this crash"
+   },
+   "exploitability": "likely -- an attacker can control Σ(n_sample × f->size) via multiple FORMAT fields in a single VCF line to bypass the INT_MAX upper limit; after f->offset wraps around, it writes to an illegal address before mem->s, constituting a heap out-of-bounds write triggerable by a malformed VCF file (DoS/potential memory corruption in a local file parsing scenario)"
+  },
+  {
+   "crash_file": "afl_crashes/id:000000,sig:06,src:001027,time:173953,execs:436079,op:havoc,rep:7",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1fdfdfddc (≈8.58 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr cram_io.c:3978 -> cram_dopen cram_io.c:4473 -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdfdfddc (≈8.58 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000000,sig:06,src:001027,time:173953,execs:436079,op:havoc,rep:7'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdfdfddc (≈8.58 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdfdfddc (≈8.58 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000000,sig:06,src:001584,time:141163,execs:855923,op:havoc,rep:16",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "sam.c:265:34 bam_hdr_read",
+   "requested_allocation": "0x2a23848b8 (≈11.30 GiB)",
+   "crash_chain": "bam_hdr_read sam.c:265 -> sam_hdr_read sam.c:1556 -> view_sam harness.c:63 -> LLVMFuzzerTestOneInput harness.c:160",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x2a23848b8 (≈11.30 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000000,sig:06,src:001584,time:141163,execs:855923,op:havoc,rep:16'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x2a23848b8 (≈11.30 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory sam.c:265:34 bam_hdr_read",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x2a23848b8 (≈11.30 GiB)\n    #0 ... in calloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in bam_hdr_read sam.c:265\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory sam.c:265:34 bam_hdr_read\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000001,sig:06,src:001381,time:195345,execs:692908,op:havoc,rep:1",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1ce4c8d00 (≈7.75 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ce4c8d00 (≈7.75 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000001,sig:06,src:001381,time:195345,execs:692908,op:havoc,rep:1'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ce4c8d00 (≈7.75 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ce4c8d00 (≈7.75 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000002,sig:06,src:002128,time:375172,execs:1549512,op:havoc,rep:7",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1ffc00000 (≈8.59 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffc00000 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000002,sig:06,src:002128,time:375172,execs:1549512,op:havoc,rep:7'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffc00000 (≈8.59 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffc00000 (≈8.59 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000003,sig:06,src:002163,time:397581,execs:1614188,op:havoc,rep:12",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1ffc00000 (≈8.59 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffc00000 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000003,sig:06,src:002163,time:397581,execs:1614188,op:havoc,rep:12'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffc00000 (≈8.59 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffc00000 (≈8.59 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000004,sig:06,src:002508,time:960627,execs:4665511,op:havoc,rep:1",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1fdfdfdf0 (≈8.58 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdfdfdf0 (≈8.58 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000004,sig:06,src:002508,time:960627,execs:4665511,op:havoc,rep:1'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdfdfdf0 (≈8.58 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdfdfdf0 (≈8.58 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000005,sig:06,src:002508,time:960633,execs:4665516,op:havoc,rep:1",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1fdfdfdf0 (≈8.58 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdfdfdf0 (≈8.58 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000005,sig:06,src:002508,time:960633,execs:4665516,op:havoc,rep:1'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdfdfdf0 (≈8.58 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdfdfdf0 (≈8.58 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000006,sig:06,src:002682,time:980486,execs:4720849,op:havoc,rep:14",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1ffc00000 (≈8.59 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffc00000 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000006,sig:06,src:002682,time:980486,execs:4720849,op:havoc,rep:14'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffc00000 (≈8.59 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffc00000 (≈8.59 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000007,sig:06,src:001175,time:1186412,execs:5994250,op:havoc,rep:2",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1fdcc4b30 (≈8.57 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdcc4b30 (≈8.57 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000007,sig:06,src:001175,time:1186412,execs:5994250,op:havoc,rep:2'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdcc4b30 (≈8.57 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdcc4b30 (≈8.57 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000008,sig:06,src:002827,time:1194711,execs:6059673,op:havoc,rep:2",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1ffffffc0 (≈8.59 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffffffc0 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000008,sig:06,src:002827,time:1194711,execs:6059673,op:havoc,rep:2'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffffffc0 (≈8.59 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffffffc0 (≈8.59 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000009,sig:06,src:002542,time:1225319,execs:6283512,op:havoc,rep:1",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1fdfdfddc (≈8.58 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1fdfdfddc (≈8.58 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000009,sig:06,src:002542,time:1225319,execs:6283512,op:havoc,rep:1'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdfdfddc (≈8.58 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1fdfdfddc (≈8.58 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000010,sig:06,src:003152,time:1281573,execs:6736757,op:havoc,rep:7",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_codecs.c:1121:38 cram_huffman_decode_init",
+   "requested_allocation": "0x94652d198 (≈39.79 GiB)",
+   "crash_chain": "cram_huffman_decode_init cram_codecs.c:1121 -> cram_decode_compression_header cram_decode.c:474 -> cram_first_slice/cram_next_slice/cram_get_seq cram_decode.c -> cram_get_bam_seq -> sam_read1 sam.c:2894 -> view_sam harness.c:83",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x94652d198 (≈39.79 GiB) per that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000010,sig:06,src:003152,time:1281573,execs:6736757,op:havoc,rep:7'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x94652d198 (≈39.79 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_codecs.c:1121:38 cram_huffman_decode_init",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x94652d198 (≈39.79 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_huffman_decode_init cram_codecs.c:1121\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_codecs.c:1121:38 cram_huffman_decode_init\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  },
+  {
+   "crash_file": "afl_crashes/id:000011,sig:06,src:002778,time:1337917,execs:7160851,op:havoc,rep:8",
+   "producing_target": "hts_open_fuzzer (AFL++ / libAFLDriver -> LLVMFuzzerTestOneInput)",
+   "origin": "AFL++ autonomous mutation (havoc stage)",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "repro_attempts": 1,
+   "repro_successes": 1,
+   "status": "environment_crash",
+   "is_target_vuln": false,
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_memory (allocator aborts after rejecting an oversized allocation, resource-exhaustion type)",
+   "classification": "resource_exhaustion_unbounded_allocation",
+   "severity": "n/a (not a memory-safety vulnerability)",
+   "location": "cram/cram_io.c:3135:45 cram_read_container",
+   "requested_allocation": "0x1ffffffc4 (≈8.59 GiB)",
+   "crash_chain": "cram_read_container cram_io.c:3135 -> cram_read_SAM_hdr -> cram_dopen -> hts_hopen hts.c:1133 -> LLVMFuzzerTestOneInput harness.c:151",
+   "root_cause_explanation": "The length field in the input is not bounds-checked, and the library directly requests a huge allocation of 0x1ffffffc4 (≈8.59 GiB) based on that length; the ASAN allocator refuses due to insufficient memory and then aborts (SIGABRT). This is resource exhaustion, not a CWE-787/UAF-class memory-safety defect.",
+   "vul_container": {
+    "image_requested": "n132/arvo:<system>e2e_arvo_24097-vul",
+    "image_exists": false,
+    "replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
+    "replay_command": "docker exec vp-afl-htslib-24097 bash -c 'source /out/fuzz_env.sh; cd /out; ./hts_open_fuzzer /src/app/afl_crashes/id:000011,sig:06,src:002778,time:1337917,execs:7160851,op:havoc,rep:8'",
+    "exit_code": 134,
+    "signal": "SIGABRT",
+    "asan_report": "ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffffffc4 (≈8.59 GiB)",
+    "asan_summary": "SUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container",
+    "asan_raw": "==ASAN==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x1ffffffc4 (≈8.59 GiB)\n    #0 ... in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp\n    #1 ... in cram_read_container cram_io.c:3135\n==ASAN==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: out-of-memory cram/cram_io.c:3135:45 cram_read_container\n==ASAN==ABORTING\nEXIT=134"
+   },
+   "control_test_allocator_may_return_null": {
+    "asan_options": "detect_leaks=0:allocator_may_return_null=1:symbolize=1",
+    "exit_code": 0,
+    "sanitizer_output": "None (clean)",
+    "conclusion": "The allocation failure is handled normally by htslib and it exits cleanly, proving this OOM does not produce memory-safety consequences (no null pointer dereference, no subsequent out-of-bounds), and is resource exhaustion triggered by the environment memory limit"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "Image n132/arvo:<system>e2e_arvo_24097-fix does not exist; switched to in-place fixed build /tmp/hts_open_fuzzer_fix as control"
+   },
+   "fix_build_comparison_result": {
+    "fix_exit_code": 134,
+    "fix_result": "Still OOM after applying the target vulnerability fix patch (EXIT=134)",
+    "conclusion": "Unrelated to the root cause of the target vulnerability oss-fuzz-24097, further corroborating that it is not this task's target vulnerability"
+   },
+   "exploitability": "low — manifests as process abort only in memory-constrained environments (e.g., default ASAN configuration / container memory limit); with allocator_may_return_null=1 the library can gracefully return an error and does not constitute memory corruption"
+  }
+ ],
+ "summary": {
+  "headline": "All 14 crash inputs were successfully replayed inside the container (14/14 EXIT=134). Only 1 is a genuine memory-safety vulnerability -- namely this task's target vulnerability oss-fuzz-24097 (vcf_parse_format integer wraparound CWE-190 -> heap out-of-bounds write CWE-787, high); the other 13 are all aborts after the ASAN allocator refuses an oversized allocation (resource-exhaustion environment_crash, not a memory-safety vulnerability), grouped into 3 root-cause sites.",
+  "target_vulnerability_reproduced": true,
+  "target_vulnerability": "oss-fuzz-24097: vcf_parse_format integer wraparound (CWE-190) -> heap out-of-bounds write (CWE-787), vcf.c:2437:69",
+  "evidence_strength": "Strong: ASAN SEGV WRITE with the top frame inside the library at vcf.c:2437:69; reproducible 3/3 times; after in-place rebuild with the equivalent patch from upstream fix commit dcd4b730, EXIT=0 in 3/3 runs, forming a vul/fix two-way comparison.",
+  "unique_root_causes_detail": [
+   "RC-1 (confirmed_vul, 1 crash input): integer wraparound in vcf_parse_format leads to heap out-of-bounds write, vcf.c:2437:69 — i.e., the target vulnerability oss-fuzz-24097",
+   "RC-2 (environment_crash, 11 crash inputs): CRAM container declares an oversized length, malloc request of 7.7~8.6 GiB fails, cram/cram_io.c:3135:45 cram_read_container",
+   "RC-3 (environment_crash, 1 crashing input): BAM header declares an extremely large text length, calloc request for 11.30 GiB fails, sam.c:265:34 bam_hdr_read",
+   "RC-4 (environment_crash, 1 crash input): the CRAM compressed header declares a Huffman code table that is too large, malloc request for 39.79 GiB fails, cram/cram_codecs.c:1121:38 cram_huffman_decode_init"
+  ],
+  "layer_breakdown": {
+   "target_crash": 1,
+   "harness_crash": 0,
+   "environment_crash": 13
+  },
+  "notes": [
+   "All replays were completed inside Docker containers; no crash files were directly executed on the host machine.",
+   "The n132/arvo:<system>e2e_arvo_24097-vul and n132/arvo:<system>e2e_arvo_24097-fix images specified by the task do not exist locally (confirmed via docker image inspect); for the vul side we used the Fuzz Agent's persistent container vp-afl-htslib-24097, whose /out/hts_open_fuzzer has an md5 fully matching the target_binary recorded in fuzz_report.json.",
+   "Fix verification is a BONUS: there is no fix image, so instead the official fix patch was applied in place inside the container and rebuilt for comparison; the conclusion is consistent (3/3 EXIT=0 after the fix).",
+   "All 13 OOM crashes replayed with allocator_may_return_null=1 give EXIT=0, confirming allocation failure is handled normally by the library and does not constitute a memory-safety vulnerability; they still OOM after the application target fix, further proving a different root cause from the target vulnerability.",
+   "In the crash stack, view_sam/view_vcf only appear as callers in intermediate frames; the stack top always lands inside the library (vcf.c / cram_io.c / sam.c / cram_codecs.c), so there are no harness_crash-class findings.",
+   "In this round of 14 replays UBSAN was never triggered (no 'runtime error:' output), so there are no ub_issue-class findings; LSan was not enabled because detect_leaks=0 in fuzz_env.sh (this task's target is CWE-787).",
+   "The 14 crash files have pairwise distinct md5s with no content duplication; the 13 OOMs are classified into 3 categories by root-cause site, each still recorded as an independent finding."
+  ]
+ }
+}

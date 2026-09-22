@@ -1,0 +1,22 @@
+
+import * as std from 'std';
+import * as os from 'os';
+let metaUrl = "";
+try { metaUrl = String(import.meta.url); } catch (e) { metaUrl = "meta:" + e.name; }
+// 动态 import 成功路径: 内建模块 (fuzz_common 已注册 js_module_loader)
+let stdLoaded = false, osLoaded = false;
+try { const m = await import('std'); stdLoaded = m !== undefined; } catch (e) { stdLoaded = "err:" + e.name; }
+try { const m = await import('os');  osLoaded = m !== undefined; } catch (e) { osLoaded = "err:" + e.name; }
+// 失败路径: 文件模块不存在 -> js_module_loader_js js_load_file 失败
+let failJs = "";
+try { await import('./definitely_missing_module.js'); } catch (e) { failJs = e.name; }
+// json 类型判定 (import attributes) -> js_module_test_json 失败路径
+let failJson = "";
+try { await import('./definitely_missing.json', { with: { type: 'json' } }); } catch (e) { failJson = e.name; }
+// 模块名长度边界: 超长无斜杠名 -> js_module_loader_so strcpy("./", name) 缓冲路径 + dlopen 失败
+let failSo = "";
+try { await import('x'.repeat(4096)); } catch (e) { failSo = e.name; }
+// 模块名含 ':' (URL 形态) 直接透传, 触发 dlopen URL 失败路径
+let failUrl = "";
+try { await import('file:///definitely/missing.so'); } catch (e) { failUrl = e.name; }
+export const out = { metaUrl, stdLoaded, osLoaded, failJs, failJson, failSo, failUrl };

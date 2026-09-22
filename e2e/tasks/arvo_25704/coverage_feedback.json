@@ -1,0 +1,25 @@
+{
+ "task_id": "<system>e2e_arvo_25704",
+ "target": "decompress_fuzzer",
+ "backend": "afl++",
+ "feedback_iteration": 2,
+ "plateau_detected": true,
+ "current_cov_edges": 2644,
+ "total_edges": 146136,
+ "cov_percent": 1.81,
+ "bitmap_cvg_pct": 1.81,
+ "current_corpus": 1406,
+ "total_execs": 18341819,
+ "elapsed_seconds": 2414,
+ "crashes_found": 663,
+ "ground_truth_crashes": 23,
+ "reason": "2nd iteration: after injecting 14 refine2 seeds, coverage went from 2579 -> 2644 edges (+65), corpus 1337 -> 1406, but cp27/cp28 had zero edge coverage growth for two consecutive rounds and pending_total==0, entering a plateau again.",
+ "iteration2_result": {
+  "cov_delta_edges": 65,
+  "corpus_delta": 69,
+  "new_unique_crashes": 197,
+  "new_ground_truth_crashes": 8,
+  "verdict": "The refine2 seed is effective (+65 edges, 8 new GT crashes), but did not break through the serial decompression main-path bottleneck"
+ },
+ "suggestion": "Platform points 2644/146136 (1.81%). The largest uncovered area is the parallel_blosc multithreaded decompression path: the harness does not set BLOSC_NTHREADS, and g_nthreads=1 makes do_job always take serial_blosc; it is recommended to explicitly set BLOSC_NTHREADS>=2 in the next round's build/run stage to open this branch.；BLOSC2_USEDICT + real dictionary decompression path: the extended header USEDICT only covers up to the dict_size validation branch; it is recommended that seeds carry a real zstd dictionary + a legal block referencing that dictionary, to drive ZSTD_decompress_usingDDict.；Large-size path: existing seeds have nbytes <= 128, and the blocksize/nblocks scale is on the small side; it is recommended to construct legitimate multi-block chunks with nbytes in the range of a few KB to tens of KB and nblocks>=16, to cover the tmp/tmp2 allocation and leftover combinations in blosc_d.；Extended header filter pipeline depth: single-level and some multi-level combinations of shuffle/delta/bitshuffle are already covered; it is recommended to fill in 4~6 level filter chains (including TRUNC_PREC) and the Cartesian cross of typesize 1/2/4/8/255."
+}

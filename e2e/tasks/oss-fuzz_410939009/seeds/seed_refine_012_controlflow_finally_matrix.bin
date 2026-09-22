@@ -1,0 +1,55 @@
+
+const res = {};
+function m1() {
+  let s = '';
+  for (let i = 0; i < 3; i++) {
+    try { if (i === 1) continue; s += i; } finally { s += 'f'; }
+  }
+  return s;
+}
+function m2() {
+  let s = '';
+  outer: for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 3; j++) {
+      if (j === 1) break outer;
+      s += i + ',' + j + ';';
+    }
+  }
+  return s;
+}
+function m3() {
+  let s = '';
+  for (let i = 0; i < 4; i++) {
+    try { if (i === 2) break; s += i; } finally { s += ']'; }
+  }
+  return s;
+}
+function m4() {
+  let s = ''; let i = 0;
+  do { i++; if (i === 2) continue; if (i === 5) break; s += i; } while (i < 8);
+  return s;
+}
+function m5(x) {
+  try { if (x) return 'a'; return 'b'; }
+  finally { }
+}
+function m6() {
+  let s = '';
+  for (const k of ['x', 'y', 'z']) {
+    switch (k) {
+      case 'x': s += 1; break;
+      case 'y': s += 2; // fallthrough
+      default: s += 3; break;
+    }
+  }
+  return s;
+}
+function m7() {
+  let log = '';
+  function inner() { try { return 'I'; } finally { log += 'L'; } }
+  const v = inner(); return v + log;
+}
+res.m1 = m1(); res.m2 = m2(); res.m3 = m3(); res.m4 = m4();
+res.m5a = m5(1); res.m5b = m5(0); res.m6 = m6(); res.m7 = m7();
+res.all = [res.m1,res.m2,res.m3,res.m4,res.m5a,res.m5b,res.m6,res.m7].join('|');
+export const r12 = res.all;

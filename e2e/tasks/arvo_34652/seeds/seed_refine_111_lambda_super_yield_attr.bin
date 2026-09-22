@@ -1,0 +1,28 @@
+# OP_LAMBDA / OP_SUPER / yield / attr_* dispatch
+class P
+  attr_accessor :name
+  attr_reader :r
+  attr_writer :w
+  def initialize(n)
+    @name = n
+    @r = 1
+  end
+  def greet
+    yield @name if block_given?
+    "P"
+  end
+end
+class Q < P
+  def greet
+    super + "!"
+  end
+end
+f = ->(a, b = 2) { a + b }
+g = lambda { |x| x * 2 }
+h = proc { |y| y }
+puts f.call(1), g.(3), h[4]
+q = Q.new("z")
+puts q.greet
+q.name = "w"
+puts q.name, q.r
+P.new("k").greet { |n| puts n }

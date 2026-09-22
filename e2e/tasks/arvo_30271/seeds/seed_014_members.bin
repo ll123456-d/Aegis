@@ -1,0 +1,6 @@
+%wheel ALL = ALL
++netgroup ALL = /bin/ls
+#0 ALL = ALL
+ALL ALL = !/usr/bin/su
+alice bob,charlie ALL = /bin/echo *, /bin/ls ?ar[0-9]
+user5 192.168.0.0/24 = /bin/true

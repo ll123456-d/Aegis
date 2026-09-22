@@ -1,0 +1,27 @@
+
+const res = {};
+function F() {
+  res.nt = new.target ? new.target.name : 'none';
+  if (new.target) this.fromNew = true;
+}
+F();            // 普通调用 -> new.target === undefined
+const f1 = new F(); // new 调用
+res.f1 = f1.fromNew;
+class P { constructor() { res.base = new.target.name; } }
+class D extends P { constructor() { super(); } }
+new D();        // new.target 在父类构造中应可见为 D
+// Reflect.construct 显式 newTarget
+class R { constructor() { res.rt = new.target.name; } }
+const rInst = Reflect.construct(R, [], D);
+res.rInstCtor = rInst instanceof D;
+// 箭头函数捕获外围 new.target
+class Q {
+  constructor() { this.arrow = () => new.target.name; }
+}
+const q = new Q();
+res.q = q.arrow();
+// 构造返回对象覆盖 this
+function Ret() { return { custom: true }; }
+const r2 = new Ret();
+res.r2 = r2.custom;
+export const out = res;

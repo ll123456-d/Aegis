@@ -1,0 +1,11 @@
+x = <<~EOS
+  #{begin; sprintf("%f", 1e-127); rescue => e; "E"; end}
+  plain #{1 + 1}
+EOS
+y = <<-END
+  #{begin; sprintf("%.0f", 1e-300); rescue => e; "E"; end}
+END
+z = <<EOT
+  #{begin; sprintf("%e", 1e-127); rescue => e; "E"; end}
+EOT
+begin; puts x.length + y.length + z.length; rescue => e; end

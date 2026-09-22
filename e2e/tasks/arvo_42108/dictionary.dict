@@ -1,0 +1,159 @@
+# AFL++ dictionary — LibRaw / libraw_fuzzer (ARVO 42108)
+# Source (all verified against Phase 1 source): src/metadata/identify.cpp's magic dispatch chain (410-720),
+#   parse_fuji/RAFData tag in src/metadata/fuji.cpp, src/decoders/fuji_compressed.cpp:1158
+#   the 12 checks of parse_fuji_compressed_header, the CR3 box of src/metadata/cr3_parser.cpp,
+#   TIFF tags in src/metadata/tiff.cpp.
+#
+# [Input model] libraw_fuzzer's input = [payload][trailing 108-byte FuzzedDataProvider parameter area].
+#   The trailing 108 bytes will be consumed from the 【input tail】 by ConsumeFloatingPoint/ConsumeIntegral,
+#   payload(prefix) is the RAW file content. So dictionary tokens must be mutated into the input 【prefix】 to be meaningful.
+#   payload must also be >= 64 bytes, otherwise fread(head,1,64) inside identify() fails and throws directly.
+
+# ---- Top-level format magic (identify.cpp:502-720) ----
+magic_fujifilm="FUJIFILM"
+magic_tiff_le="II\x2a\x00"
+magic_tiff_be="MM\x00\x2a"
+magic_ciff_heapccdr="HEAPCCDR"
+magic_cr3_ftyp="ftypcrx "
+magic_jpeg_soi="\xff\xd8"
+magic_jpeg_app1="\xff\xd8\xff\xe1"
+magic_exif="Exif\x00\x00"
+magic_riff="RIFF"
+magic_list="LIST"
+magic_webp="WEBP"
+magic_qt="ftypqt   "
+magic_nokia_head="\x00\x01\x00\x01\x00\x40"
+magic_nokiraw="NOKIARAW"
+magic_minolta="\x00MRM"
+magic_x3f="FOVb"
+magic_cine="CI"
+magic_rollei="DSC-Image"
+magic_sinar="PWAD"
+magic_phaseone_a="MMMM"
+magic_phaseone_b="IIII"
+magic_contax="ARECOYK"
+magic_logitech="PXN"
+magic_apple_qktk="qktk"
+magic_apple_qktn="qktn"
+magic_smal="SMaL"
+magic_broadcom="BRCM"
+
+# ---- ISO-BMFF / CR3 box (cr3_parser.cpp, identify.cpp:704) ----
+box_ftyp="ftyp"
+box_crx_brand="crx "
+box_moov="moov"
+box_trak="trak"
+box_mdia="mdia"
+box_minf="minf"
+box_stbl="stbl"
+box_tkhd="tkhd"
+box_mdhd="mdhd"
+box_hdlr="hdlr"
+box_uuid="uuid"
+box_ctmd="CTMD"
+box_cnth="CNTH"
+box_cnda="CNDA"
+brand_isom="isom"
+brand_qt="qt  "
+
+# ---- RIFF subchunks ----
+riff_avi="AVI "
+riff_nctg="nctg"
+riff_idit="IDIT"
+riff_vp8="VP8 "
+
+# ---- TIFF / Exif tags (little-endian 2 bytes) ----
+tag_le_imagewidth="\x00\x01"
+tag_le_imagelength="\x01\x01"
+tag_le_bitspersample="\x02\x01"
+tag_le_compression="\x03\x01"
+tag_le_photometric="\x06\x01"
+tag_le_make="\x0f\x01"
+tag_le_model="\x10\x01"
+tag_le_stripoffsets="\x11\x01"
+tag_le_subifds="\x14\x01"
+tag_le_exififd="\x69\x87"
+tag_le_dngversion="\x12\xc6"
+tag_le_uniquecamera="\x14\xc6"
+
+# ---- TIFF / Exif tags (big-endian 2 bytes) ----
+tag_be_imagewidth="\x01\x00"
+tag_be_make="\x01\x0f"
+tag_be_model="\x01\x10"
+tag_be_stripoffsets="\x01\x11"
+tag_be_exififd="\x87\x69"
+tag_be_dngversion="\xc6\x12"
+
+# ---- Vendor names (CorpTable reverse lookup / makeIs branches) ----
+make_canon="Canon"
+make_nikon="NIKON CORPORATION"
+make_fujifilm="FUJIFILM"
+make_pentax="PENTAX"
+make_sony="SONY"
+make_olympus="OLYMPUS"
+make_panasonic="Panasonic"
+make_samsung="SAMSUNG"
+make_kodak="Kodak"
+make_leica="Leica"
+make_adobe="Adobe"
+make_dng="DNG"
+make_smal="SMaL"
+make_nokia="NOKIA"
+make_contax="Contax"
+make_logitech="Logitech"
+make_apple="Apple"
+make_rollei="Rollei"
+
+# ---- Fujifilm RAF header fields (identify.cpp:552-583) ----
+raf_ver_0100="0100"
+raf_ver_0201="0201"
+raf_model_finepix="FinePix"
+raf_model_f710="FinePix F710"
+raf_model_s5500="FinePix S5500"
+raf_ccd_raw="CCD-RAW"
+
+# ---- Fujifilm RAFData private tags (fuji.cpp:1248) ----
+fuji_tag_rafdata_le="\x00\xc0"
+fuji_tag_rafdata_be="\xc0\x00"
+fuji_serial_prefix="FF390103"
+
+# ---- Fuji compressed RAW header (fuji_compressed.cpp:1169-1178, parse_fuji_compressed_header) ----
+# [IMPORTANT CORRECTION] sgetn() is [big-endian] (libraw.h:323: result=(result<<8)|*s++),
+#   Therefore the byte sequence for signature 0x4953 is 'I','S', not 'S','I'.
+fuji_comp_sig="IS"
+# h_block_size must be exactly == 0x300 (big-endian byte order)
+fuji_comp_block_size="\x03\x00"
+# h_raw_height must be %6==0 and == h_total_lines*6
+fuji_comp_height_6="\x00\x06"
+fuji_comp_height_12="\x00\x0c"
+# h_raw_width / h_raw_rounded_width must be %24==0, >=0x300, <=0x4200
+fuji_comp_width_768="\x03\x00"
+fuji_comp_width_max="\x42\x00"
+fuji_comp_height_max="\x40\x02"
+# h_blocks_in_row ∈ [1,0x10] and == h_raw_rounded_width/0x300
+fuji_comp_blocks_1="\x01"
+fuji_comp_blocks_16="\x10"
+# h_total_lines ∈ [1,0xAAB] and == h_raw_height/6
+fuji_comp_totallines_max="\x0a\xab"
+fuji_comp_lossless_0="\x00"
+fuji_comp_lossless_1="\x01"
+fuji_comp_type16="\x10"
+fuji_comp_bits12="\x0c"
+fuji_comp_bits14="\x0e"
+fuji_comp_bits16="\x10"
+
+# ---- Canon CRX sub-header (crx.cpp, sgetn big-endian) ----
+crx_subband_ff03="\xff\x03"
+crx_subband_ff13="\xff\x13"
+
+# ---- structural constants ----
+u32_be_8="\x00\x00\x00\x08"
+u32_be_16="\x00\x00\x00\x10"
+u32_be_32="\x00\x00\x00\x20"
+u32_be_0="\x00\x00\x00\x00"
+u32_le_8="\x08\x00\x00\x00"
+u32_max="\xff\xff\xff\xff"
+ifd_count_zero="\x00\x00"
+ifd_next_zero="\x00\x00\x00\x00"
+tiff_magic_le_full="II\x2a\x00\x08\x00\x00\x00"
+tiff_magic_be_full="MM\x00\x2a\x00\x00\x00\x08"

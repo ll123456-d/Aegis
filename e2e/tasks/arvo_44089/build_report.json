@@ -1,0 +1,144 @@
+{
+ "task_id": "<system>e2e_arvo_44089",
+ "project": "libplist (Apple property list library) — JSON parser target jplist_fuzzer",
+ "build_success": true,
+ "backend": "afl++",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a, LLVM/clang 22.0.0git); link with /src/aflplusplus/afl-clang-fast++",
+ "instrumentation": "AFL++ 4.34a afl-clang-fast PCGUARD instrumentation + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all) + /src/aflplusplus/libAFLDriver.a (provides main, persistent mode)",
+ "fuzz_driver": "/src/aflplusplus/afl-fuzz",
+ "fuzz_driver_note": "★ The version must match: the binary is instrumented by AFL++ 4.34a (afl-clang-fast), and the Fuzz Agent must use the /src/aflplusplus/afl-fuzz (afl-fuzz++4.34a) built into the same image. Do not use the host machine's or any other version of afl-fuzz.",
+ "base_image": "gcr.io/oss-fuzz-base/base-builder:latest",
+ "build_script_path": "oss-fuzz-build.sh",
+ "build_script_sha256": "8f8f42f06b79e041c9b449f5a3d3dc53b1dd40e2c444f7d69ccea696098fc822",
+ "build_script": "#!/bin/bash\n#\n# oss-fuzz-build.sh -- libplist / jplist_fuzzer (JSON parser) AFL++ build\n#\n# Target: use AFL++ 4.34a (afl-clang-fast) + libAFLDriver.a + ASAN + UBSAN\n#       Compile the OSS-Fuzz rank-1 target jplist_fuzzer (API under test: plist_from_json).\n#\n# Runtime environment: gcr.io/oss-fuzz-base/base-builder:latest\n#   $SRC  = /src        source root (this script mounts the project at $SRC/libplist)\n#   $OUT  = /out        artifact output (fuzz binary)\n#   $WORK = /work       temporary object files\n#\n# Environment variable mapping (HOST -> CONT)\n#   Host <libplist source>          -> /src/libplist\n#   host <workspace>/build        -> /out\n#   (do not mount the host directory directly at /src, otherwise it will shadow the /src/aflplusplus preinstalled in the image)\n#\n# How to run:\n#   docker run --rm \\\n#     -v <libplist>:/src/libplist \\\n#     -v <workspace>/build:/out \\\n#     -v <workspace>/oss-fuzz-build.sh:/src/oss-fuzz-build.sh:ro \\\n#     gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/oss-fuzz-build.sh\n#\n# Key points / pitfalls:\n#   1. All library .c files must be AFL-instrumented (afl-clang-fast, PCGUARD). If only plain clang is used\n#      compile, AFL will report \"no instrumentation detected\".\n#   2. src/jplist.c must use -DHAVE_STRNDUP=1, otherwise it conflicts with glibc's strndup declaration:\n#      \"static declaration of 'strndup' follows non-static declaration\"。\n#   3. libcnary/cnary.c has its own main(), which must be excluded, otherwise it conflicts with libAFLDriver's main.\n#   4. The input buffer is never NUL-padded and never copied -- a non-NUL-terminated buffer is precisely\n#      src/jplist.c:446 (parse_primitive -> strtol) the sole precondition for the out-of-bounds read.\n#   5. Fuzz Agent must, when running afl-fuzz:\n#        ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0  (afl-fuzz mandates symbolize=0)\n#        -m none   (ASAN requires large memory)\n#        AFL_SKIP_CPUFREQ=1\n#      Measured: stably produces a parse_primitive (jplist.c:446/453) crash on this binary within 60s.\n\nset -euxo pipefail\n\n# --------------------------------------------------------------------------\n# 1. AFL++ toolchain\n# --------------------------------------------------------------------------\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"${CXXFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\n# Explicitly disable LTO (there is no matching LLVM LTO plugin in base-builder; enabling it will fail)\nexport AFL_LLVM_LTO=0\nexport AFL_QUIET=1\n\n# libAFLDriver.a provides main(), implementing the AFL persistent-mode driver\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\n# Self-check: toolchain must exist\nfor tool in \"$CC\" \"$CXX\" \"$AFL_PATH/afl-fuzz\" \"$LIB_FUZZING_ENGINE\"; do\n    if [ ! -e \"$tool\" ]; then\n        echo \"FATAL: required AFL++ component missing: $tool\" >&2\n        exit 1\n    fi\ndone\necho \"AFL++ driver version: $($AFL_PATH/afl-fuzz --version 2>&1 | head -1)\"\n\n# --------------------------------------------------------------------------\n# 2. Project Path\n# --------------------------------------------------------------------------\nSRCDIR=\"${SRCDIR:-$SRC/libplist}\"\nif [ ! -d \"$SRCDIR/src\" ]; then\n    echo \"FATAL: libplist source not found at $SRCDIR\" >&2\n    exit 1\nfi\ncd \"$SRCDIR\"\n\nmkdir -p \"$WORK/obj\"\nrm -f \"$WORK\"/obj/*.o\n\n# --------------------------------------------------------------------------\n# 3. Compile library objects (all with AFL instrumentation + ASAN/UBSAN)\n#    Note: libcnary/cnary.c is deliberately excluded (it has its own main())\n# --------------------------------------------------------------------------\nLIBSRCS=\"\nsrc/base64.c\nsrc/bytearray.c\nsrc/hashtable.c\nsrc/ptrarray.c\nsrc/time64.c\nsrc/xplist.c\nsrc/bplist.c\nsrc/jsmn.c\nsrc/jplist.c\nsrc/plist.c\nlibcnary/node_list.c\nlibcnary/node.c\n\"\n\nfor f in $LIBSRCS; do\n    obj=\"$WORK/obj/$(echo \"$f\" | tr '/' '_').o\"\n    $CC $CFLAGS -g -fno-omit-frame-pointer \\\n        -I\"$SRCDIR/include\" -I\"$SRCDIR/src\" -I\"$SRCDIR/libcnary/include\" \\\n        -DHAVE_STRNDUP=1 \\\n        -c \"$SRCDIR/$f\" -o \"$obj\"\ndone\n\n# --------------------------------------------------------------------------\n# 4. Harness (semantically identical line-for-line to fuzz/jplist_fuzzer.cc, rewritten in C)\n#    Inline generation, ensuring the script is self-contained and reproducible.\n# --------------------------------------------------------------------------\ncat > \"$WORK/harness_jplist.c\" <<'HARNESS_EOF'\n/*\n * harness_jplist.c -- jplist_fuzzer equivalent harness (C version)\n *\n *     LLVMFuzzerTestOneInput -> plist_from_json(data, size, &root)\n *                            -> jsmn_parse -> parse_primitive/...\n *                            -> plist_free(root)\n *\n * ★ Never copy the input, never zero-pad: a non-NUL-terminated buffer is the prerequisite for triggering an out-of-bounds read.\n */\n#include <stddef.h>\n#include <stdint.h>\n\n#include <plist/plist.h>\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\nint LLVMFuzzerInitialize(int *argc, char ***argv);\nint LLVMFuzzerTestOneInput(const uint8_t *data, size_t size);\n\n#ifdef __cplusplus\n}\n#endif\n\nint LLVMFuzzerInitialize(int *argc, char ***argv)\n{\n\t(void)argc;\n\t(void)argv;\n\treturn 0;\n}\n\nint LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)\n{\n\tplist_t root_node = NULL;\n\n\t/* Empty input has no parsing significance, skip */\n\tif (size == 0) {\n\t\treturn 0;\n\t}\n\t/* plist_from_json's length parameter is uint32_t; oversized input will be truncated, skip */\n\tif (size > (size_t)UINT32_MAX) {\n\t\treturn 0;\n\t}\n\n\t/* Pass the fuzz buffer pointer directly (no zero-padding!) */\n\tplist_from_json((const char *)data, (uint32_t)size, &root_node);\n\n\t/* Unconditional free; on parse failure root_node is NULL, and plist_free has a null check internally */\n\tplist_free(root_node);\n\n\treturn 0;\n}\nHARNESS_EOF\n\n# --------------------------------------------------------------------------\n# 5. Link jplist_fuzzer\n#    Compile the harness with $CC (keep C semantics, avoid clang++ treating .c as C++ warnings),\n#    Then link with $CXX to ensure libstdc++ is linked as well.\n# --------------------------------------------------------------------------\nmkdir -p \"$OUT\"\nrm -f \"$OUT/jplist_fuzzer\"\n\n$CC $CFLAGS -g -fno-omit-frame-pointer \\\n    -I\"$SRCDIR/include\" -I\"$SRCDIR/src\" -I\"$SRCDIR/libcnary/include\" \\\n    -c \"$WORK/harness_jplist.c\" -o \"$WORK/harness_jplist.o\"\n\n$CXX $CFLAGS -g -fno-omit-frame-pointer \\\n    \"$WORK/harness_jplist.o\" \\\n    \"$WORK\"/obj/*.o \\\n    \"$LIB_FUZZING_ENGINE\" \\\n    -lm -o \"$OUT/jplist_fuzzer\"\n\n# --------------------------------------------------------------------------\n# 6. Additional targets (the other two harnesses shipped with the source tree, same library, purely incremental, non-essential)\n# --------------------------------------------------------------------------\nbuild_extra_fuzzer() {\n    local name=\"$1\"\n    local src=\"$2\"\n    if [ ! -f \"$src\" ]; then\n        echo \"NOTE: optional harness $src not present, skipping $name\"\n        return 0\n    fi\n    if $CXX $CFLAGS -g -fno-omit-frame-pointer \\\n        -I\"$SRCDIR/include\" -I\"$SRCDIR/src\" -I\"$SRCDIR/libcnary/include\" \\\n        \"$src\" \"$WORK\"/obj/*.o \"$LIB_FUZZING_ENGINE\" \\\n        -lm -o \"$OUT/$name\"; then\n        echo \"OK: built optional target $name\"\n    else\n        echo \"WARN: optional target $name failed to build (non-fatal)\" >&2\n        rm -f \"$OUT/$name\"\n    fi\n}\n\nbuild_extra_fuzzer xplist_fuzzer \"$SRCDIR/fuzz/xplist_fuzzer.cc\"\nbuild_extra_fuzzer bplist_fuzzer \"$SRCDIR/fuzz/bplist_fuzzer.cc\"\n\n# --------------------------------------------------------------------------\n# 7. Dictionary / seeds (for use by the Fuzz Agent)\n# --------------------------------------------------------------------------\ncp -f \"$SRCDIR/fuzz/jplist.dict\" \"$OUT/jplist.dict\" 2>/dev/null || true\nmkdir -p \"$OUT/jplist-seeds\"\ncp -f \"$SRCDIR\"/test/data/*.plist \"$OUT/jplist-seeds/\" 2>/dev/null || true\nif [ -d \"$SRCDIR/fuzz/jplist-crashes\" ]; then\n    cp -r \"$SRCDIR/fuzz/jplist-crashes\" \"$OUT/jplist-crashes\" 2>/dev/null || true\nfi\n\n# --------------------------------------------------------------------------\n# 8. Verify artifacts\n# --------------------------------------------------------------------------\nfor bin in \"$OUT/jplist_fuzzer\"; do\n    if [ ! -x \"$bin\" ]; then\n        echo \"FATAL: expected fuzz target missing: $bin\" >&2\n        exit 1\n    fi\n    echo \"=== $bin ===\"\n    ls -l \"$bin\"\ndone\n\necho \"BUILD OK: $(ls -1 \"$OUT\")\"\n",
+ "fuzz_targets": [
+  {
+   "name": "jplist_fuzzer",
+   "binary": "OUT/jplist_fuzzer",
+   "host_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/build/jplist_fuzzer",
+   "entry_point": "LLVMFuzzerTestOneInput",
+   "entry_api": "plist_from_json",
+   "entry_api_signature": "plist_err_t plist_from_json(const char *json, uint32_t length, plist_t *plist)",
+   "is_primary": true,
+   "harness_source": "oss-fuzz-build.sh generates $WORK/harness_jplist.c inline (equivalent to the source tree's fuzz/jplist_fuzzer.cc, just rewritten in C; the call sequence and semantics are verbatim identical)",
+   "linked_objects": [
+    "src/base64.c",
+    "src/bytearray.c",
+    "src/hashtable.c",
+    "src/ptrarray.c",
+    "src/time64.c",
+    "src/xplist.c",
+    "src/bplist.c",
+    "src/jsmn.c",
+    "src/jplist.c",
+    "src/plist.c",
+    "libcnary/node_list.c",
+    "libcnary/node.c"
+   ],
+   "excluded_sources": [
+    "libcnary/cnary.c"
+   ],
+   "excluded_reason": "libcnary/cnary.c provides its own main(), which conflicts with libAFLDriver.a's main"
+  },
+  {
+   "name": "xplist_fuzzer",
+   "binary": "OUT/xplist_fuzzer",
+   "host_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/build/xplist_fuzzer",
+   "entry_point": "LLVMFuzzerTestOneInput",
+   "entry_api": "plist_from_xml",
+   "is_primary": false,
+   "harness_source": "Source tree fuzz/xplist_fuzzer.cc (optional additional target, build failure does not affect the main target)"
+  },
+  {
+   "name": "bplist_fuzzer",
+   "binary": "OUT/bplist_fuzzer",
+   "host_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44089/build/bplist_fuzzer",
+   "entry_point": "LLVMFuzzerTestOneInput",
+   "entry_api": "plist_from_bin",
+   "is_primary": false,
+   "harness_source": "Source tree fuzz/bplist_fuzzer.cc (optional additional target, build failure does not affect the main target)"
+  }
+ ],
+ "primary_target": "jplist_fuzzer",
+ "aux_artifacts": {
+  "dictionary": "OUT/jplist.dict",
+  "seeds_dir": "OUT/jplist-seeds (test/data/*.plist)",
+  "known_crashes_dir": "OUT/jplist-crashes (clusterfuzz minimized corpus shipped with the source tree)"
+ },
+ "build_errors_encountered": 0,
+ "runtime_errors_encountered": 1,
+ "iterations_used": 2,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "stage": "preventive (passed on the first build, no actual error reported)",
+   "error": "The static strndup defined at src/jplist.c:69 conflicts with glibc's strndup declaration (static declaration of 'strndup' follows non-static declaration)",
+   "fix": "Add -DHAVE_STRNDUP=1 uniformly to the whole-library build, so jplist.c uses glibc's strndup branch"
+  },
+  {
+   "attempt": 1,
+   "stage": "preventive (passes on first build round)",
+   "error": "libcnary/cnary.c has its own main(), which conflicts with libAFLDriver.a's main (multiple definition of main)",
+   "fix": "Explicitly exclude libcnary/cnary.c from the compilation object list"
+  },
+  {
+   "attempt": 1,
+   "stage": "Foolproof configuration",
+   "error": "AFL++ will fail in base-builder if LTO is enabled because it cannot find a matching LLVM LTO plugin",
+   "fix": "Explicitly export AFL_LLVM_LTO=0 in the script"
+  },
+  {
+   "attempt": 1,
+   "stage": "Runtime (afl-fuzz integration)",
+   "error": "afl-fuzz aborts directly: 'Custom ASAN_OPTIONS set without symbolize=0 - please fix!' (src/afl-fuzz-init.c:2910)",
+   "fix": "When running afl-fuzz, set ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0; this hint has been written into this report's run_hints and the script comments"
+  },
+  {
+   "attempt": 2,
+   "stage": "Build script hardening",
+   "error": "Compiling harness_jplist.c directly with afl-clang-fast++ in the first round triggers the clang warning 'treating c input as c++ when in C++ mode, this behavior is deprecated'",
+   "fix": "Change to first compile the harness into .o with afl-clang-fast, then link with afl-clang-fast++ (to ensure libstdc++ is linked in as well)"
+  },
+  {
+   "attempt": 2,
+   "stage": "Mount strategy (historical pitfalls)",
+   "error": "If the host source directory is mounted directly to the container's /src, it will shadow the pre-installed /src/aflplusplus toolchain in the image (historical failure lesson: Source mount masking / Build toolchain mismatch)",
+   "fix": "Source mounted to /src/libplist subdirectory, artifacts mounted to /out, never overwrite /src top level"
+  }
+ ],
+ "dependencies": [
+  "libAFLDriver.a (AFL++)",
+  "ASAN/UBSAN runtime (compiler-rt)",
+  "libm"
+ ],
+ "source_modification": "None. No file in the source tree was modified; the harness is generated inline by the build script in $WORK.",
+ "verification": {
+  "build": "docker run ... /bin/bash /src/oss-fuzz-build.sh  -> exit 0; OUT generates jplist_fuzzer / xplist_fuzzer / bplist_fuzzer",
+  "instrumentation_check": "nm OUT/jplist_fuzzer shows __afl_area_ptr, __asan_init, __ubsan_handle_* symbols; main is W (weak, from libAFLDriver.a)",
+  "benign_input": "/out/jplist_fuzzer {}(2 bytes) -> exit 0, no sanitizer report",
+  "ground_truth_poc": "/out/jplist_fuzzer <1 byte 0x33 '3'> -> AddressSanitizer use-after-poison, stack: StrtolFixAndCheck <- strtol <- parse_primitive src/jplist.c:446 <- plist_from_json src/jplist.c:729 <- LLVMFuzzerTestOneInput. Fully consistent with ground truth H1 delivered by the Harness Agent (the AFL driver poisons the tail of the input buffer, hence use-after-poison; under libFuzzer it reports heap-buffer-overflow READ, the same out-of-bounds read).",
+  "afl_fuzz_smoke_60s": "seed={}, [1,2], 3 -> 431 corpus items, 10 crashes (sig:06 SIGNAL ABRT), coverage 8.29%",
+  "afl_fuzz_smoke_45s_final": "seed={}, [1,2] (excluding '3') -> execs_done 1,238,328, corpus_count 410, saved_crashes 11, bitmap_cvg 8.29%; the crash stack, after symbolization, is confirmed as parse_primitive /src/libplist/src/jplist.c:453:20 <- plist_from_json src/jplist.c:729 <- LLVMFuzzerTestOneInput /work/harness_jplist.c:47, hitting the target code region.",
+  "speed": "~27-36 us/exec (persistent mode in effect)"
+ },
+ "known_target_bug": {
+  "id": "H1 (ground truth)",
+  "kind": "Out-of-bounds read (heap-buffer-overflow READ under libFuzzer/ASAN; use-after-poison under AFL driver)",
+  "location": "src/jplist.c:446 parse_primitive -> strtol (the same family of issues also appears at src/jplist.c:453 where the condition order in while (isdigit(*fendp) && fendp < str_end) is reversed)",
+  "trigger": "Top-level primitive token starts with '-' or a digit and has no separator after it (minimal PoC is the single byte '3'; AFL smoke also produced ',2', '0.2222222', etc.)",
+  "root_cause": "parse_primitive passes a token pointer that points inside the fuzz buffer and is not NUL-terminated directly to strtol()/atof()/isdigit(); libc reads past the buffer"
+ },
+ "run_hints": {
+  "afl_fuzz_command": "AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 ASAN_OPTIONS=abort_on_error=1:detect_leaks=0:symbolize=0 /src/aflplusplus/afl-fuzz -i <seeds> -o <outdir> -m none -- /out/jplist_fuzzer",
+  "required_env": {
+   "ASAN_OPTIONS": "abort_on_error=1:detect_leaks=0:symbolize=0",
+   "AFL_SKIP_CPUFREQ": "1",
+   "AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES": "1",
+   "AFL_NO_UI": "1 (non-interactive environment)"
+  },
+  "memory_limit": "-m none (ASAN needs large memory; AFL's default 50MB would falsely report OOM)",
+  "dictionary": "-x /out/jplist.dict",
+  "single_input_replay": "/out/jplist_fuzzer <file>  (libAFLDriver supports per-file replay; reads from stdin when no arguments are given)",
+  "note_on_ubsan": "Build with -fno-sanitize-recover=all so that any UBSAN report aborts immediately and is counted as a crash. If crash noise is excessive, use UBSAN_OPTIONS=halt_on_error=0 or rebuild ASAN-only for diagnosis; the crashes produced by the 45s/60s smoke runs all land in the parse_primitive target code region."
+ }
+}

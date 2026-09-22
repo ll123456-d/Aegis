@@ -1,0 +1,29 @@
+
+import * as std from 'std';
+let finalized = [];
+// FinalizationRegistry: 注册/注销/回调队列 (JSFinalizationRegistryData quickjs.c:55614)
+const reg = new FinalizationRegistry((held) => { finalized.push(held); });
+let t1 = { tag: "obj1", big: "x".repeat(512) };
+let token1 = { t: 1 };
+reg.register(t1, "held-1", token1);      // 带 unregisterToken
+const wr1 = new WeakRef(t1);
+const live1 = wr1.deref() !== undefined;
+t1 = null;                                // 唯一强引用消失
+reg.unregister(token1);                   // 注销后不应再回调
+for (let i = 0; i < 8000; i++) { let o = { i: i, pad: "p" + i }; void o; }
+if (std.gc) std.gc();                     // 显式 GC (js_std_gc) 驱动清理
+let t2 = { tag: "obj2" };
+reg.register(t2, "held-2");               // 无 unregisterToken
+const wr2 = new WeakRef(t2);
+t2 = null;
+for (let i = 0; i < 8000; i++) { void { n: i }; }
+if (std.gc) std.gc();
+const wr3 = new WeakRef({ temp: 1 });
+const sym = Symbol("wk");
+const wr4 = new WeakRef(sym);             // symbol 也可作 WeakRef 目标 (2025)
+if (std.gc) std.gc();
+export const out = {
+  live1: live1, wr2_live: wr2.deref() !== undefined,
+  wr3_live: wr3.deref() !== undefined, wr4_live: wr4.deref() !== undefined,
+  fin_len: finalized.length
+};

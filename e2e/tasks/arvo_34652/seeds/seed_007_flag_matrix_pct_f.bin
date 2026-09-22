@@ -1,0 +1,7 @@
+sprintf("%+f", 1e-127)
+sprintf("%-f", 1e-127)
+sprintf("%#f", 1e-127)
+sprintf("%0f", 1e-127)
+sprintf("% f", 1e-127)
+sprintf("%.20f", 1e-127)
+sprintf("%#.30f", 1e-127)

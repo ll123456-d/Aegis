@@ -1,0 +1,23 @@
+// realistic-ish module combining many features
+import { platform } from 'os';
+const CACHE = new Map();
+class Vec {
+  constructor(x, y) { this.x = x; this.y = y; }
+  add(o) { return new Vec(this.x + o.x, this.y + o.y); }
+  get len() { return Math.hypot(this.x, this.y); }
+  toString() { return `(${this.x},${this.y})`; }
+}
+function build(n) {
+  const pts = [];
+  for (let i = 0; i < n; i++) pts.push(new Vec(Math.cos(i), Math.sin(i)));
+  return pts;
+}
+const pts = build(500);
+const sum = pts.reduce((a, v) => a.add(v), new Vec(0, 0));
+const maxLen = Math.max(...pts.map(v => v.len));
+const text = pts.slice(0, 3).map(v => String(v)).join(';');
+const key = text + platform;
+CACHE.set(key, { sum: sum.len, maxLen });
+const data = JSON.stringify([...CACHE]);
+const bigCalc = (2n ** 128n) * 3n;
+export const result = { data, big: bigCalc.toString(), ok: CACHE.size === 1 };

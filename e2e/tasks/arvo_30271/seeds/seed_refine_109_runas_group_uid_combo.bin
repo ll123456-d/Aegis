@@ -1,0 +1,6 @@
+Runas_Alias RA = %:wheel, #0, !%:nobody
+user1 ALL = (%:#0) /bin/ls
+user1 ALL = (%:%) /bin/ls
+user1 ALL = (RA) /bin/ls
+user1 ALL = (!RA) /bin/ls
+user1 ALL = () /bin/ls

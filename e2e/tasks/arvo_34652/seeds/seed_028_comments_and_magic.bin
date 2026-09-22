@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+#!/usr/bin/env mruby
+=begin
+block comment
+spanning lines
+=end
+x = 1 # trailing comment
+__END__
+ignored data after __END__

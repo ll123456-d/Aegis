@@ -1,0 +1,78 @@
+# AFL++ dictionary - c-blosc2 / ARVO-25704 / decompress_fuzzer
+# Source: Phase 1 analysis of blosc/blosc2.c + blosc/blosc2.h + README_CHUNK_FORMAT.rst
+# Format spec: name="value", value uses \xNN escapes; all multi-byte integers are little-endian (LE int32)
+
+# ---------------- Version bytes (src[0], src[1]) ----------------
+blosc_version_beta1="\x04\x01"
+blosc_version_alpha="\x03\x01"
+blosc_version_1x_2x="\x02\x01"
+blosc_version_future="\x63\x01"
+
+# ---------------- header length constants ----------------
+min_header_len="\x10\x00\x00\x00"
+extended_header_len="\x20\x00\x00\x00"
+
+# ---------------- header_flags single flag bit (src[2]) ----------------
+flag_doshuffle="\x01"
+flag_memcpyed="\x02"
+flag_dobitshuffle="\x04"
+flag_dodelta="\x08"
+flag_dont_split="\x10"
+flag_ext_header="\x05"
+
+# ---------------- compformat combination flags (src[2] full byte) ----------------
+comp_blosclz="\x00"
+comp_lz4="\x20"
+comp_zlib="\x60"
+comp_zstd="\x80"
+comp_lizard="\xa0"
+comp_blosclz_dontsplit="\x10"
+comp_lz4_dontsplit="\x30"
+comp_zlib_dontsplit="\x70"
+comp_zstd_dontsplit="\x90"
+comp_lizard_dontsplit="\xb0"
+comp_blosclz_shuffle_delta="\x19"
+comp_lizard_delta_dontsplit="\xb9"
+
+# ---------------- bstarts malicious offset (LE int32) ----------------
+bstarts_zero="\x00\x00\x00\x00"
+bstarts_16="\x10\x00\x00\x00"
+bstarts_20="\x14\x00\x00\x00"
+bstarts_28="\x1c\x00\x00\x00"
+bstarts_negative_21="\xeb\xff\xff\xff"
+bstarts_negative_100="\x9c\xff\xff\xff"
+bstarts_negative_200="\x38\xff\xff\xff"
+bstarts_negative_300="\xd4\xfe\xff\xff"
+bstarts_one_mib="\x00\x00\x10\x00"
+bstarts_huge_128mib="\xf0\xff\xff\x7f"
+bstarts_int_min="\x00\x00\x00\x80"
+
+# ---------------- stream cbytes token (LE int32) ----------------
+stream_run_minus1="\xff\xff\xff\xff"
+stream_run_minus65="\xbf\xff\xff\xff"
+stream_run_minus255="\x01\xff\xff\xff"
+stream_run_overflow_minus256="\x00\xff\xff\xff"
+stream_cbytes_16="\x10\x00\x00\x00"
+stream_cbytes_64="\x40\x00\x00\x00"
+stream_cbytes_huge="\xe8\x03\x00\x00"
+
+# ---------------- codec feature bytes ----------------
+zlib_header_default="\x78\x01"
+zlib_header_best="\x78\xda"
+zlib_stored_block_bfinal="\x01"
+lz4_literal_token="\xf0"
+zstd_frame_magic="\x28\xb5\x2f\xfd"
+
+# ---------------- Extension header fields ----------------
+filter_no_filter="\x00"
+filter_shuffle="\x01"
+filter_bitshuffle="\x02"
+filter_delta="\x03"
+filter_truncprec="\x04"
+blosc2_usedict="\x01"
+
+# ---------------- Critical length/size constants ----------------
+sizeof_int32="\x04\x00\x00\x00"
+max_typesize="\xff"
+blosc_max_overhead="\x20\x00\x00\x00"
+dict_size_oversize="\x40\x0d\x03\x00"

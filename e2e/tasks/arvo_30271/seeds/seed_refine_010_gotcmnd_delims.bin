@@ -1,0 +1,6 @@
+ALL ALL = /bin/echo a,b
+ALL ALL = /bin/echo a:b
+ALL ALL = /bin/echo a=b
+ALL ALL = /bin/echo \,x \:y \=z \  q
+ALL ALL = /bin/echo "a b" 'c d'
+ALL ALL = /bin/echo \

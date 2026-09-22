@@ -1,0 +1,131 @@
+################ TAG=LPC  BIN=/out/fuzzer_decoder  CRASH=id:000000,sig:04,src:000009,time:3363,execs:56820,op:flip2,pos:80
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_decoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x000055610aecad42 in FLAC__lpc_restore_signal ()
+
+===== BACKTRACE =====
+#0  0x000055610aecad42 in FLAC__lpc_restore_signal ()
+#1  0x000055610ae65f94 in read_frame_ ()
+#2  0x000055610ae6e5a1 in FLAC__stream_decoder_process_until_end_of_stream ()
+#3  0x000055610ae4ab65 in FLAC::Decoder::Stream::process_until_end_of_stream() ()
+#4  0x000055610ae431be in LLVMFuzzerTestOneInput ()
+#5  0x000055610aefbbaa in ExecuteFilesOnyByOne ()
+#6  0x000055610aefb9aa in LLVMFuzzerRunDriver ()
+#7  0x000055610aefb54c in main ()
+
+===== PC =====
+rip            0x55610aecad42      0x55610aecad42 <FLAC__lpc_restore_signal+65914>
+=> 0x55610aecad42 <FLAC__lpc_restore_signal+65914>:	ud1    0xc(%eax),%eax
+FLAC__lpc_restore_signal + 65914 in section .text of /out/fuzzer_decoder
+
+===== DONE =====
+################ END TAG=LPC
+################ TAG=FIXED  BIN=/out/fuzzer_decoder  CRASH=id:000007,sig:04,src:000706,time:30980,execs:450120,op:quick,pos:79,val:+1
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_decoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x00005652f20cdcc0 in FLAC__fixed_restore_signal ()
+
+===== BACKTRACE =====
+#0  0x00005652f20cdcc0 in FLAC__fixed_restore_signal ()
+#1  0x00005652f20a036c in read_frame_ ()
+#2  0x00005652f20aa5a1 in FLAC__stream_decoder_process_until_end_of_stream ()
+#3  0x00005652f2086b65 in FLAC::Decoder::Stream::process_until_end_of_stream() ()
+#4  0x00005652f207f1be in LLVMFuzzerTestOneInput ()
+#5  0x00005652f2137baa in ExecuteFilesOnyByOne ()
+#6  0x00005652f21379aa in LLVMFuzzerRunDriver ()
+#7  0x00005652f213754c in main ()
+
+===== PC =====
+rip            0x5652f20cdcc0      0x5652f20cdcc0 <FLAC__fixed_restore_signal+6440>
+=> 0x5652f20cdcc0 <FLAC__fixed_restore_signal+6440>:	ud1    0xc(%eax),%eax
+FLAC__fixed_restore_signal + 6440 in section .text of /out/fuzzer_decoder
+
+===== DONE =====
+################ END TAG=FIXED
+################ TAG=BITREADER  BIN=/out/fuzzer_decoder  CRASH=id:000013,sig:04,src:000706,time:33063,execs:467930,op:havoc,rep:9
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_decoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x000055813e262479 in FLAC__bitreader_read_raw_int32 ()
+
+===== BACKTRACE =====
+#0  0x000055813e262479 in FLAC__bitreader_read_raw_int32 ()
+#1  0x000055813e23e508 in read_frame_ ()
+#2  0x000055813e24b5a1 in FLAC__stream_decoder_process_until_end_of_stream ()
+#3  0x000055813e227b65 in FLAC::Decoder::Stream::process_until_end_of_stream() ()
+#4  0x000055813e2201be in LLVMFuzzerTestOneInput ()
+#5  0x000055813e2d8baa in ExecuteFilesOnyByOne ()
+#6  0x000055813e2d89aa in LLVMFuzzerRunDriver ()
+#7  0x000055813e2d854c in main ()
+
+===== PC =====
+rip            0x55813e262479      0x55813e262479 <FLAC__bitreader_read_raw_int32+673>
+=> 0x55813e262479 <FLAC__bitreader_read_raw_int32+673>:	ud1    0x14(%eax),%eax
+FLAC__bitreader_read_raw_int32 + 673 in section .text of /out/fuzzer_decoder
+
+===== DONE =====
+################ END TAG=BITREADER
+################ TAG=LPCWIDE  BIN=/out/fuzzer_decoder  CRASH=id:000034,sig:04,src:000772,time:47785,execs:639217,op:havoc,rep:14
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_decoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x00005608e6b2a322 in FLAC__lpc_restore_signal_wide ()
+
+===== BACKTRACE =====
+#0  0x00005608e6b2a322 in FLAC__lpc_restore_signal_wide ()
+#1  0x00005608e6ab4f94 in read_frame_ ()
+#2  0x00005608e6abd5a1 in FLAC__stream_decoder_process_until_end_of_stream ()
+#3  0x00005608e6a99b65 in FLAC::Decoder::Stream::process_until_end_of_stream() ()
+#4  0x00005608e6a921be in LLVMFuzzerTestOneInput ()
+#5  0x00005608e6b4abaa in ExecuteFilesOnyByOne ()
+#6  0x00005608e6b4a9aa in LLVMFuzzerRunDriver ()
+#7  0x00005608e6b4a54c in main ()
+
+===== PC =====
+rip            0x5608e6b2a322      0x5608e6b2a322 <FLAC__lpc_restore_signal_wide+64778>
+=> 0x5608e6b2a322 <FLAC__lpc_restore_signal_wide+64778>:	ud1    (%eax),%eax
+FLAC__lpc_restore_signal_wide + 64778 in section .text of /out/fuzzer_decoder
+
+===== DONE =====
+################ END TAG=LPCWIDE
+################ TAG=OGGCB  BIN=/out/fuzzer_encoder  CRASH=id:000000,sig:04,src:000000,time:9,execs:257,op:havoc,rep:10
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_encoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x000056047a7e5d1c in FLAC__ogg_encoder_aspect_write_callback_wrapper ()
+
+===== BACKTRACE =====
+#0  0x000056047a7e5d1c in FLAC__ogg_encoder_aspect_write_callback_wrapper ()
+#1  0x000056047a7ca026 in write_bitbuffer_ ()
+#2  0x000056047a7a5b23 in init_stream_internal_ ()
+#3  0x000056047a7a83d7 in FLAC__stream_encoder_init_ogg_stream ()
+#4  0x000056047a7948bc in FLAC::Encoder::Stream::init_ogg() ()
+#5  0x000056047a789fd7 in LLVMFuzzerTestOneInput ()
+#6  0x000056047a8c233a in ExecuteFilesOnyByOne ()
+#7  0x000056047a8c213a in LLVMFuzzerRunDriver ()
+#8  0x000056047a8c1cdc in main ()
+
+===== PC =====
+rip            0x56047a7e5d1c      0x56047a7e5d1c <FLAC__ogg_encoder_aspect_write_callback_wrapper+3252>
+=> 0x56047a7e5d1c <FLAC__ogg_encoder_aspect_write_callback_wrapper+3252>:	ud1    0x6(%eax),%eax
+FLAC__ogg_encoder_aspect_write_callback_wrapper + 3252 in section .text of /out/fuzzer_encoder
+
+===== DONE =====
+################ END TAG=OGGCB

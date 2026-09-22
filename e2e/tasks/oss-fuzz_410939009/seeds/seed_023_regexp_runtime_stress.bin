@@ -1,0 +1,10 @@
+let out = 0;
+const pat = new RegExp('(a+)+$');
+try { pat.test('a'.repeat(24) + 'b'); } catch(e) { out++; }
+const big = 'x'.repeat(100000);
+out += (/(x+)(y?)(z*)/.exec(big + 'yy')||[]).length;
+out += 'abcabcabc'.replace(/(abc)+/g, '$1!').length;
+out += [...'a1b2c3'.matchAll(/(\d)/g)].length;
+out += '\u{1F600}\u{1F601}'.match(/[\u{1F600}-\u{1F64F}]/gu).length;
+out += ('--ab--cd--'.split(/-([a-z]+)-/)).length;
+export const r = out;

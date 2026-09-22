@@ -1,0 +1,16 @@
+class Dyn
+  define_method(:twice) { |x| x * 2 }
+  [:a, :b].each_with_index do |name, i|
+    define_method("m#{i}") { |v| name.to_s + "-" + v.to_s }
+  end
+  def pub(x)
+    x + 1
+  end
+end
+o = Dyn.new
+p o.twice(21)
+p o.send(:pub, 41)
+p o.__send__(:m0, "z")
+p o.public_send(:m1, "w")
+p o.respond_to?(:twice)
+p o.method(:pub).call(1)

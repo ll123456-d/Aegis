@@ -1,0 +1,8 @@
+# alternate front-ends to mrb_f_sprintf (Kernel#format / printf / STDOUT)
+format("%d-%s", 1, "x")
+format("%05.2f", 1.5)
+printf("%s\n", "hi")
+$stdout.printf("%d\n", 3)
+Kernel.format("%x", 255)
+STDOUT.print(format("%b", 5), "\n")
+puts "format-alias done"

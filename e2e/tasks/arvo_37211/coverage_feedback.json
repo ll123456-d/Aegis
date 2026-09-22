@@ -1,0 +1,25 @@
+{
+ "plateau_detected": true,
+ "current_cov_edges": 2936,
+ "current_corpus": 1824,
+ "total_execs": 1222420,
+ "elapsed_seconds": 240,
+ "bitmap_cvg_pct": 27.29,
+ "total_edges": 10759,
+ "consecutive_zero_growth_checkpoints": 3,
+ "reason": "Over 3 consecutive checkpoints (240s total, ~1.22M additional executions), corpus_count stayed at 1824, edges_found stayed at 2936, and bitmap_cvg stayed at 27.29%, with no new edges and no new units; the crash increment decayed from 33/round to 1/round, and all newly added crashes are of the same class (UBSAN trap in exif_entry_get_value), so the marginal return has approached zero. Note that pending_total is still 600 (not 0), so this is 'exploration saturation' rather than 'queue exhaustion'; further automatic mutation struggles to break through and semantic seed guidance is needed.",
+ "coverage_gap_analysis": {
+  "saturated": [
+   "The EXIF_TAG enum mapping branch of exif_entry_get_value (around exif-entry.c:1327) —— 229/234 crashes are concentrated here, indicating this downstream amplification surface has been thoroughly breached by AFL",
+   "The JPEG APP0/APP1 container state machine and the five MakerNote identification branches apple/canon/fuji/olympus/pentax have all been covered"
+  ],
+  "under_covered": [
+   "The precise offset window for exif_mnote_data_apple_load - the ground-truth D1(apple_load:74) is only hit by manually crafted seeds; AFL's havoc/splice cannot maintain the joint constraint that 'the MakerNote entry value offset falls exactly in doff in [ds-18, ds-6-s] and the entry content starts with 'Apple iOS'' (roughly 4 coupled conditions must be satisfied simultaneously)",
+   "GPS IFD(0x8825) / INTEROP IFD(0xa005) deep chains and the IFD1 thumbnail branch",
+   "RATIONAL/SRATIONAL of the EXIF format enum and extreme values of components (integer wraparound window near 0xffffffff)",
+   "FUJI RAW container's EL_SKIP_BYTES crossing a chunk boundary (84-byte skip + 32-bit length field arriving in chunks)"
+  ]
+ },
+ "suggestion": "Generate targeted seeds oriented toward the 'offset window': using seed_004 (70B PoC) as a template, systematically enumerate the entire window of MakerNote entry value offset = ds-18, ds-17, ..., ds-6-s (for each ds take the four tiers 66/96/128/512), and for each tier keep two variants, s=10 (minimum MakerNote data length) and s=22, so that the D1 out-of-bounds condition is explicitly embedded in the corpus rather than relying on chance mutation. Also add GPS/INTEROP IFD and IFD1 thumbnail seeds to fill the uncovered branches noted in the table.",
+ "seed_refinement_requested": true
+}

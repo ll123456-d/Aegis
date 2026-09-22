@@ -1,0 +1,8 @@
+begin; sprintf("%*f", 200, 1e-127); rescue => e; end
+begin; sprintf("%.*f", 0, 1e-127); rescue => e; end
+begin; sprintf("%*.*f", 200, 0, 1e-127); rescue => e; end
+begin; sprintf("%-*f", 5, 1e-127); rescue => e; end
+begin; sprintf("%0*f", 130, 1e-127); rescue => e; end
+begin; sprintf("%*f", 119, 1e-127); rescue => e; end
+begin; sprintf("%*f", 120, 1e-127); rescue => e; end
+puts 4

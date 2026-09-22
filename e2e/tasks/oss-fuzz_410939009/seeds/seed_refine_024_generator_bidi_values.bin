@@ -1,0 +1,70 @@
+const out = [];
+function* counter() {
+  let i = 0;
+  while (true) {
+    const cmd = yield i++;
+    if (cmd === "stop") { out.push("stop"); return 99; }
+    if (cmd) out.push("cmd:" + cmd);
+  }
+}
+const g = counter();
+out.push(String(g.next().value));        /* 0, paused at yield, receives undefined */
+out.push(String(g.next().value));        /* 1 */
+out.push(String(g.next("go").value));    /* 2, cmd consumed */
+out.push(String(g.next("stop").value));  /* -> return 99, done */
+out.push(String(g.next().done));
+/* generator.return() triggers finally close path */
+let closedFlag = 0;
+function* withfin() {
+  try { yield 1; yield 2; } finally { closedFlag++; }
+}
+const gf = withfin();
+gf.next();
+const rr = gf.return(7);
+out.push(String(rr.value) + rr.done);
+out.push("closed" + closedFlag);
+/* yield* delegation returns inner return value into expression */
+function* inner() { yield "i1"; return "IR"; }
+function* outer() { const v = yield* inner(); yield v; yield "tail"; }
+const o = outer();
+out.push(o.next().value);   /* i1 */
+out.push(o.next().value);   /* IR (return value surfaced) */
+out.push(o.next().value);   /* tail */
+/* yield* over a string (default iterator) */
+function* strgen() { yield* "ab"; }
+out.push([...strgen()].join(""));
+/* yield* over array with holes / sparse */
+function* arrgen() { yield* [1, , 3]; }
+const ag = arrgen();
+out.push(String(ag.next().value));
+out.push(String(ag.next().done));  /* skips hole */
+out.push(String(ag.next().value));
+/* throw injected into a paused generator is caught inside */
+function* t() {
+  try { yield 1; } catch (e) { yield "caught:" + e.message; }
+  yield 2;
+}
+const t2 = t();
+out.push(String(t2.next().value));
+out.push(String(t2.throw(new Error("inj")).value));
+out.push(String(t2.next().value));
+/* .throw before first next -> exception propagates out */
+const g3 = counter();
+try { g3.throw(new TypeError("early")); } catch (e) { out.push("early-throw"); }
+/* generator .next(arg) on a *finished* generator is a no-op */
+const g4 = counter(); g4.next("stop");
+const doneG = g4.next("ignored");
+out.push(String(doneG.done) + doneG.value);
+/* generator consumed by for-of with break -> close (finally runs) */
+function* forclose() { try { yield 1; yield 2; yield 3; } finally { out.push("for-closed"); } }
+for (const v of forclose()) { out.push("f" + v); break; }
+/* generator method syntax in object + class */
+const genObj = { *m() { yield "a"; yield "b"; } };
+out.push([...genObj.m()].join(""));
+class GenHost { *m() { yield 1; yield 2; } }
+out.push(String([...new GenHost().m()].length));
+/* calling .return() with no arg, and nested delegation to iterable with return */
+const g5 = counter();
+g5.next();
+out.push(String(g5.return().done));
+out.push(out.length);

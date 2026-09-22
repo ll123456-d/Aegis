@@ -1,0 +1,13 @@
+a = 0
+b = 0xFFFFFFFFFFFFFFFF
+c = 0b1010_1010
+d = 0o777
+e = 0d99
+f = 1_000_000
+g = 1.5e-300
+h = 1e308
+i = 1e-127
+j = 123456789012345678901234567890
+k = -0.0
+l = ?A
+m = 0x7fffffffffffffff

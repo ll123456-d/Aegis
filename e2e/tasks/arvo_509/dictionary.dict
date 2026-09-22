@@ -1,0 +1,160 @@
+# AFL++ dictionary for FreeType2 ftfuzzer -- task vigile2e_arvo_509
+# (OSS-Fuzz issue 509; sink = tt_size_reset in src/truetype/ttobjs.c)
+#
+# All tokens come from Phase 1 source code analysis:
+#   harness.c            USTAR container fields / dispatch logic
+#   src/sfnt/sfobjs.c    sfnt container magic and table tag
+#   src/truetype/ttgxvar.c  fvar / gvar / MVAR / HVAR structure tags
+#   src/cff/cffobjs.c    CFF2 table -> face->isCFF2
+#   src/bdf/bdflib.c     "STARTFONT"
+#   src/pcf/pcf.h        PCF_FILE_VERSION
+#   src/pfr/pfrload.c    "PFR0" signature
+#   src/cid/cidparse.c   "%!PS-Adobe-3.0 Resource-CIDFont"
+#   src/gzip/ftgzip.c    1f 8b 08
+#   src/winfonts/winfnt.c  version 0x0200 / 0x0300
+
+# --- sfnt container magic ---
+sfnt_otf="OTTO"
+sfnt_ttf="\x00\x01\x00\x00"
+sfnt_true="true"
+sfnt_typ1="typ1"
+sfnt_ttcf="ttcf"
+
+# --- sfnt table tag (determines driver and vulnerability reachability) ---
+tag_CFF2="CFF2"
+tag_CFF="CFF "
+tag_fvar="fvar"
+tag_gvar="gvar"
+tag_MVAR="MVAR"
+tag_HVAR="HVAR"
+tag_VVAR="VVAR"
+tag_avar="avar"
+tag_cvar="cvar"
+tag_STAT="STAT"
+tag_head="head"
+tag_hhea="hhea"
+tag_maxp="maxp"
+tag_cmap="cmap"
+tag_name="name"
+tag_post="post"
+tag_OS2="OS/2"
+tag_hmtx="hmtx"
+tag_vmtx="vmtx"
+tag_glyf="glyf"
+tag_loca="loca"
+tag_GDEF="GDEF"
+tag_GPOS="GPOS"
+tag_GSUB="GSUB"
+tag_BASE="BASE"
+tag_gasp="gasp"
+tag_prep="prep"
+tag_fpgm="fpgm"
+tag_cvt="cvt "
+tag_VORG="VORG"
+tag_kern="kern"
+tag_TSI0="TSI0"
+tag_TSI1="TSI1"
+tag_TSI3="TSI3"
+tag_TSI5="TSI5"
+tag_t42="t42"
+tag_sfnt="sfnt"
+tag_SVG="SVG "
+tag_CBDT="CBDT"
+
+# --- MVAR value tags: switch branches of ft_var_get_value_pointer ---
+# Known tag -> returns valid FT_Short*; unknown tag -> returns NULL (ttgxvar.c:1176)
+mvar_hasc="hasc"
+mvar_hdsc="hdsc"
+mvar_hlgp="hlgp"
+mvar_hcla="hcla"
+mvar_hcld="hcld"
+mvar_undo="undo"
+mvar_unds="unds"
+mvar_xhgt="xhgt"
+mvar_stro="stro"
+mvar_strs="strs"
+mvar_cpht="cpht"
+mvar_gasp0="gsp0"
+mvar_gasp1="gsp1"
+mvar_gasp2="gsp2"
+mvar_gasp3="gsp3"
+mvar_gasp4="gsp4"
+mvar_gasp5="gsp5"
+mvar_unknown_zzzz="ZZZZ"
+
+# --- USTAR archive fields (harness.c tar_parse) ---
+tar_magic="ustar"
+tar_magic_ver="ustar\x0000"
+tar_type_file="0"
+tar_type_pax="x"
+tar_type_gnu_longname="L"
+tar_type_gnu_link="K"
+tar_octal_size="00000000000"
+tar_base256_prefix="\x80"
+
+# --- Compressed stream wrapper (src/gzip/ftgzip.c) ---
+gzip_magic="\x1f\x8b\x08"
+gzip_flag_extra="\x04"
+gzip_flag_name="\x08"
+
+# --- Other font driver magics ---
+bdf_startfont="STARTFONT 2.1\n"
+bdf_endfont="ENDFONT\n"
+bdf_startchar="STARTCHAR "
+bdf_startproperties="STARTPROPERTIES"
+pcf_magic="\x01fcp"
+pcf_version="\x01fcp"
+pfr_signature="PFR0"
+pfr_version="\x00\x04"
+pfr_crlf="\x0d\x0a"
+fnt_version_200="\x00\x02"
+fnt_version_300="\x00\x03"
+t1_pfa_header="%!PS-AdobeFont-1.0"
+t1_pfb_seg_ascii="\x80\x01"
+t1_pfb_seg_binary="\x80\x02"
+t1_pfb_seg_end="\x80\x03"
+t1_eexec="currentfile eexec"
+t1_cleartomark="cleartomark"
+cid_header="%!PS-Adobe-3.0 Resource-CIDFont"
+cid_startdata="StartData"
+t42_sfnts="/sfnts"
+
+# --- Other structural keywords ---
+ps_dict_begin="11 dict begin"
+ps_fontname="/FontName /"
+ps_fonttype="/FontType 1 def"
+
+# --- Numeric / boundary ---
+zero32="\x00\x00\x00\x00"
+ones32="\xff\xff\xff\xff"
+maxpos16="\x7f\xff"
+maxneg16="\x80\x00"
+f2dot14_one="\x40\x00"
+tag_hasc_be="\x68\x61\x73\x63"
+
+# --- feedback refinement round 2: targeting zero-coverage handlers observed in practice (winfnt/BDF/CID/Type1/PCF) ---
+fnt_v2_version="\x00\x02"
+fnt_v3_version="\x00\x03"
+fnt_hdr_v2_size="\x76"
+fnt_hdr_v3_size="\x94"
+fnt_dfFirstChar="\x20"
+fnt_dfLastChar="\x22"
+ustar_magic="ustar\x00"
+bdf_startfont="STARTFONT 2.1"
+bdf_chars="CHARS "
+bdf_bitmap="BITMAP"
+bdf_endchar="ENDCHAR"
+bdf_fontbbox="FONTBOUNDINGBOX 8 8 0 0"
+pcf_magic="\x01fcp"
+cid_adobe_header="%!PS-Adobe-3.0 Resource-CIDFont"
+cid_startdata="StartData"
+cid_begindata="%%BeginData:"
+cid_binary_bytes=" Binary Bytes"
+t1_eexec="currentfile eexec"
+t1_fonttype="FontType 1"
+t1_fontmatrix="FontMatrix [0.001 0 0 0.001 0 0]"
+t1_lenIV="/lenIV 4 def"
+t1_cleartomark="cleartomark"
+afm_startfontmetrics="StartFontMetrics 4.1"
+pfm_magic="\x00\x01"
+gzip_magic="\x1f\x8b\x08"

@@ -1,0 +1,43 @@
+{
+ "plateau_detected": false,
+ "stop_reason": "CRASH",
+ "current_cov_edges": 1456,
+ "current_total_edges": 17931,
+ "current_cov_percent": 8.12,
+ "current_corpus": 679,
+ "current_pending_total": 627,
+ "total_execs": 762868,
+ "elapsed_seconds": 160,
+ "crashes_found": 129,
+ "asan_confirmed_crashes": 91,
+ "ubsan_trap_crashes": 38,
+ "reason": "Non-PLATEAU: this round was terminated by the CRASH condition. Both targets produced ground-truth crashes at their respective first checkpoints (80s each) — the main target libical_fuzzer produced 80 crashes (42 ASAN stack-buffer-overflow + 38 UBSAN sig:04 trap), and the ASAN-only variant libical_fuzzer_asan produced 49 crashes (all ASAN stack-buffer-overflow). Their new_units are 627 and 686 respectively (both > 0), with pending_total 627 / 686 far from exhausted, and coverage still growing rapidly (8.12% / 12.98%); there is no case of two consecutive rounds without new units.",
+ "suggestion": "No need to refine seeds to trigger the ground truth — the stack-buffer-overflow of ARVO-47986 (icalvalue.c:409 simple_str_to_doublestr writes out of bounds into struct icalgeotype 'geo', with lat/lon each char[16]) was already hit directly in the first round by seeds/libical_geo_overflow_poc.ics and a large number of variants containing long GEO values, with a 100% hit rate. If the exploration surface still needs to be expanded: it is recommended to add DURATION / UTC-OFFSET / PERIOD properties that go through the same simple_str_to_doublestr path, as well as RRULE/RECUR, VALARM, VTIMEZONE, and VALUE= multi-type dispatch seeds; the main target is flooded with UBSAN traps (38/80 are sig:04 noise), so going forward prioritize continuing with libical_fuzzer_asan to keep the memory-safety signal clean.",
+ "per_target": {
+  "libical_fuzzer": {
+   "cov_edges": 1456,
+   "total_edges": 17931,
+   "bitmap_cvg_pct": 8.12,
+   "corpus_count": 679,
+   "pending_total": 627,
+   "new_units": 627,
+   "execs_done": 381862,
+   "asan_confirmed_crashes": 42,
+   "ubsan_trap_crashes": 38,
+   "decision": "crash"
+  },
+  "libical_fuzzer_asan": {
+   "cov_edges": 1134,
+   "total_edges": 8735,
+   "bitmap_cvg_pct": 12.98,
+   "corpus_count": 719,
+   "pending_total": 686,
+   "new_units": 686,
+   "execs_done": 381006,
+   "asan_confirmed_crashes": 49,
+   "ubsan_trap_crashes": 0,
+   "decision": "crash"
+  }
+ },
+ "note": "This file is also written when not in a plateau state, so the next round's Seed Agent can understand the termination reason; plateau_detected=false explicitly indicates this is not coverage saturation."
+}

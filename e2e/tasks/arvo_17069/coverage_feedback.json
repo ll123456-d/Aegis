@@ -1,0 +1,50 @@
+{
+ "task_id": "<system>e2e_arvo_17069",
+ "plateau_detected": false,
+ "trigger": "crash_masked_not_plateau",
+ "trigger_explanation": "This round was non-coverage stagnation: within 80s the decoder added 947 new corpus units, coverage grew continuously from 14.42%->20.58%; termination was early per the CRASH rule (164 reproducible crashes produced within 80s), and the plateau condition of 'two consecutive checkpoints with no new units' did not occur. The reason for still writing back this file is that all crashes are UBSAN traps, the ground-truth ASan out-of-bounds read is still not hit, and seed-level targeted corrections are needed.",
+ "current_cov_edges": 4542,
+ "total_edges": 22073,
+ "bitmap_cvg_pct": 20.58,
+ "current_corpus": 993,
+ "new_units_last_checkpoint": 947,
+ "pending_total": 261,
+ "total_execs": 852995,
+ "elapsed_seconds": 80,
+ "crashes_found": 164,
+ "hangs_found": 0,
+ "key_finding": "[Decisive new finding this round] Used gdb to instrument and trace all 164 crashes one by one, quantifying the real gap from ground-truth: it is not 'didn't reach', but 'reached but with a 19x gap'.",
+ "measured_distance_to_ground_truth": {
+  "ground_truth_site": "flac/src/libFLAC/bitreader.c:872  b = br->buffer[cwords] << br->consumed_bits;",
+  "asan_signature": "heap-buffer-overflow READ of size 4, 0 bytes to the right of 8192-byte region (br->buffer, capacity=2048 words x 4 bytes)",
+  "probe_method": "gdb breakpoint at bitreader.c:872, hit repeatedly, recording the maximum cwords; also set a breakpoint at the entry of FLAC__bitreader_read_rice_signed_block to count the number of files hit",
+  "files_hitting_rice_signed_block": "1069 hits (a large number of files repeatedly entering this function)",
+  "files_reaching_line_872": 8,
+  "max_cwords_observed_at_872": 108,
+  "required_cwords_for_oob": 2048,
+  "gap_factor": "~19x (108 vs 2048)",
+  "stacks_at_872": [
+   "76x #0 FLAC__lpc_restore_signal",
+   "69x #0 FLAC__lpc_restore_signal",
+   "11x #0 __clang_trap_msg$Undefined Behavior Sanitizer$Shift exponent is too large for the type",
+   "8x  #0 FLAC__fixed_restore_signal"
+  ],
+  "conclusion": "No input caused an out-of-bounds read. When reaching line 872, the index into br->buffer[cwords] is only 43~108, far within the legal range of 2048; these inputs were preempted by the shift-exponent UB at the same line from `<< br->consumed_bits` (consumed_bits>=32), which is SIGILL rather than an ASan report. The previous round's attribution to 'UBSAN shadowing' was only half right — the real primary bottleneck is that the buffer was never filled at all, so even with UBSAN disabled there would be no out-of-bounds access."
+ },
+ "root_cause_bottleneck": {
+  "mechanism": "The harness's read_callback retrieves FLAC bytes via ds.GetData(0); Datasource::get's wire format is [4-byte little-endian uint32 len][len bytes of data], and GetData(0) is passed min=0/max=0, so the amount of data that can be returned in a single call is entirely determined by the seed's 4-byte length prefix.",
+  "observed": "The GetData blocks of all crash inputs are byte-level fragments; each bitreader refill only gets tens to hundreds of bytes, br->capacity(2048 words=8192B) is never filled, br->words stays at 43~108, and once cwords advances to words it exits the process_tail loop due to data exhaustion.",
+  "why_oob_never_happens": "Out-of-bounds read requires br->words to reach capacity (2048) and cwords to advance to 2048 — only possible if a single refill obtains >=8192 bytes.",
+  "handcrafted_seeds_failed": "seeds/seed_020..024 (seed_020_oob_fill8192_p1 8251B, seed_021_oob_fill8191_p1 8250B, seed_022_oob_fill8192_p8, seed_023_oob_fill8192_lpc, seed_024_oob_large_residual 16443B, seed_015_flac_blocksize_max 8306B), despite having file sizes padded to 8KB, were measured via gdb to have max_cwords=0 -- they do not even enter the rice decoding path (the Datasource control flow / block partitioning construction is wrong), making them worse than inputs produced by AFL mutation."
+ },
+ "reason": "All 164 decoder crashes are 100% sig:04 (SIGILL, compile-time UBSAN trap; -fno-sanitize-recover=all compiles UB into ud2), with 0 sig:06/sig:11; the 2 encoder crashes are also sig:04. All 166 have been replayed and reproduced individually (RC=132), with no duplicates and no non-reproducible samples.",
+ "suggestion": "The next-round seed must simultaneously satisfy all 4 of the following conditions, none may be missing: (1) [most critical] the 4-byte little-endian length prefix of the GetData block fed to the decoder must be >= 8192, and must be immediately followed by a complete LPC/Fixed subframe rice residual stream, so that a single read_callback can push br->words to 2048; (2) make rice decoding, with the buffer in the full state, advance br->consumed_words to exactly 2048 and br->consumed_bits == 0 — only then does `br->buffer[2048] << 0` not trigger shift UB, making it a pure ASan heap-buffer-overflow READ of size 4; (3) avoid upstream UB traps throughout: bps strictly within 4..32, blocksize legal, LPC/Fixed order compatible with blocksize (to avoid shift-exponent UB in FLAC__lpc_restore_signal / FLAC__fixed_restore_signal / read_raw_int32 preempting), and stop using inputs like read_subframe_constant_ with bps=33; (4) preserve the val < end condition (nvals not filled), otherwise the process_tail loop exits normally and never reaches line 872.",
+ "build_side_note": "Strongly recommend the Build Agent produce a pure ASan build (drop -fsanitize=undefined, or at least add -fno-sanitize=shift specifically for bitreader.c), otherwise even if the seed satisfies the above conditions, the shift UB at line 872 will still preempt with SIGILL and mask the ASan report, causing the Verifier to see only SIGILL and not the heap-buffer-overflow text.",
+ "reusable_corpus": {
+  "decoder_queue": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_17069/fuzz_out_decoder_r3/default/queue",
+  "decoder_corpus_count": 993,
+  "encoder_queue": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_17069/fuzz_out_encoder_r3/default/queue",
+  "encoder_corpus_count": 201,
+  "note": "The two queues retained all AFL corpus from this round (decoder coverage 20.58%, the highest in this task's history). The next round should continue with an empty input directory + this queue, and should not re-inject the original seeds."
+ }
+}

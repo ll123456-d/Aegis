@@ -1,0 +1,15 @@
+function a() { return b(); }
+function b() { throw new Error('deep'); }
+function c() { try { a(); } catch(e) { return e.stack.length + e.message; } }
+const e1 = c();
+const e2 = new SyntaxError('syn');
+const e3 = new RangeError('range');
+const e4 = new TypeError('type');
+const e5 = new ReferenceError('ref');
+const e6 = new URIError('uri');
+const e7 = new AggregateError([e2, e3], 'agg');
+const e8 = new Error('cause', { cause: e1 });
+function custom() { throw new Error('custom msg with unicode \u4e2d\u6587 and ' + 'x'.repeat(500)); }
+let threw = 0;
+try { custom(); } catch(e) { threw = e.stack.split('\n').length; }
+export const r = [e1, threw, e7.errors.length, e8.cause, e2.name].join('|');

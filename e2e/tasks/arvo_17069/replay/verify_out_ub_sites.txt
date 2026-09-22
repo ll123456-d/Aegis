@@ -1,0 +1,205 @@
+########## TAG=LPC
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_decoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x000055fef9451d42 in FLAC__lpc_restore_signal ()
+
+@@@TRAP pc=0x55fef9451d42
+No line number information available for address 0x55fef9451d42 <FLAC__lpc_restore_signal+65914>
+@@@DISASM
+   0x55fef9451d22 <FLAC__lpc_restore_signal+65882>:	or     $0xb8041,%eax
+   0x55fef9451d27 <FLAC__lpc_restore_signal+65887>:	mov    (%rcx),%rcx
+   0x55fef9451d2a <FLAC__lpc_restore_signal+65890>:	movzbl (%rcx,%rax,1),%edx
+   0x55fef9451d2e <FLAC__lpc_restore_signal+65894>:	inc    %dl
+   0x55fef9451d30 <FLAC__lpc_restore_signal+65896>:	movzbl %dl,%edx
+   0x55fef9451d33 <FLAC__lpc_restore_signal+65899>:	cmp    $0x2,%dl
+   0x55fef9451d36 <FLAC__lpc_restore_signal+65902>:	mov    $0x1,%esi
+   0x55fef9451d3b <FLAC__lpc_restore_signal+65907>:	cmovae %edx,%esi
+   0x55fef9451d3e <FLAC__lpc_restore_signal+65910>:	mov    %sil,(%rcx,%rax,1)
+=> 0x55fef9451d42 <FLAC__lpc_restore_signal+65914>:	ud1    0xc(%eax),%eax
+   0x55fef9451d47 <FLAC__lpc_restore_signal+65919>:	lea    0xc654e(%rip),%rax        # 0x55fef951829c
+   0x55fef9451d4e <FLAC__lpc_restore_signal+65926>:	jmp    0x55fef9451d57 <FLAC__lpc_restore_signal+65935>
+   0x55fef9451d50 <FLAC__lpc_restore_signal+65928>:	lea    0xc6555(%rip),%rax        # 0x55fef95182ac
+   0x55fef9451d57 <FLAC__lpc_restore_signal+65935>:	mov    %rax,-0x48(%rbp)
+@@@FRAME0
+#0  0x000055fef9451d42 in FLAC__lpc_restore_signal ()
+No symbol table info available.
+No symbol table info available.
+Stack level 0, frame at 0x7ffe6e869520:
+ rip = 0x55fef9451d42 in FLAC__lpc_restore_signal; saved rip = 0x55fef93ecf94
+ called by frame at 0x7ffe6e869760
+ Arglist at 0x7ffe6e869510, args: 
+ Locals at 0x7ffe6e869510, Previous frame's sp is 0x7ffe6e869520
+ Saved registers:
+  rbx at 0x7ffe6e8694e8, rbp at 0x7ffe6e869510, r12 at 0x7ffe6e8694f0, r13 at 0x7ffe6e8694f8, r14 at 0x7ffe6e869500, r15 at 0x7ffe6e869508, rip at 0x7ffe6e869518
+@@@FRAME1
+#1  0x000055fef93ecf94 in read_frame_ ()
+1	<built-in>: No such file or directory.
+@@@END
+########## TAG=FIXED
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_decoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x0000557f97cf5cc0 in FLAC__fixed_restore_signal ()
+
+@@@TRAP pc=0x557f97cf5cc0
+No line number information available for address 0x557f97cf5cc0 <FLAC__fixed_restore_signal+6440>
+@@@DISASM
+   0x557f97cf5ca0 <FLAC__fixed_restore_signal+6408>:	or     $0xf10c3,%eax
+   0x557f97cf5ca5 <FLAC__fixed_restore_signal+6413>:	mov    (%rcx),%rcx
+   0x557f97cf5ca8 <FLAC__fixed_restore_signal+6416>:	movzbl (%rcx,%rax,1),%edx
+   0x557f97cf5cac <FLAC__fixed_restore_signal+6420>:	inc    %dl
+   0x557f97cf5cae <FLAC__fixed_restore_signal+6422>:	movzbl %dl,%edx
+   0x557f97cf5cb1 <FLAC__fixed_restore_signal+6425>:	cmp    $0x2,%dl
+   0x557f97cf5cb4 <FLAC__fixed_restore_signal+6428>:	mov    $0x1,%esi
+   0x557f97cf5cb9 <FLAC__fixed_restore_signal+6433>:	cmovae %edx,%esi
+   0x557f97cf5cbc <FLAC__fixed_restore_signal+6436>:	mov    %sil,(%rcx,%rax,1)
+=> 0x557f97cf5cc0 <FLAC__fixed_restore_signal+6440>:	ud1    0xc(%eax),%eax
+   0x557f97cf5cc5 <FLAC__fixed_restore_signal+6445>:	lea    0xf9a80(%rip),%rax        # 0x557f97def74c
+   0x557f97cf5ccc <FLAC__fixed_restore_signal+6452>:	mov    %rax,-0x88(%rbp)
+   0x557f97cf5cd3 <FLAC__fixed_restore_signal+6459>:	mov    -0x88(%rbp),%rax
+   0x557f97cf5cda <FLAC__fixed_restore_signal+6466>:	movslq (%rax),%rax
+@@@FRAME0
+#0  0x0000557f97cf5cc0 in FLAC__fixed_restore_signal ()
+No symbol table info available.
+No symbol table info available.
+Stack level 0, frame at 0x7ffe0752af20:
+ rip = 0x557f97cf5cc0 in FLAC__fixed_restore_signal; saved rip = 0x557f97cc836c
+ called by frame at 0x7ffe0752b160
+ Arglist at 0x7ffe0752af10, args: 
+ Locals at 0x7ffe0752af10, Previous frame's sp is 0x7ffe0752af20
+ Saved registers:
+  rbx at 0x7ffe0752aee8, rbp at 0x7ffe0752af10, r12 at 0x7ffe0752aef0, r13 at 0x7ffe0752aef8, r14 at 0x7ffe0752af00, r15 at 0x7ffe0752af08, rip at 0x7ffe0752af18
+@@@FRAME1
+#1  0x0000557f97cc836c in read_frame_ ()
+1	<built-in>: No such file or directory.
+@@@END
+########## TAG=BITREADER
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_decoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x000055b06378e479 in FLAC__bitreader_read_raw_int32 ()
+
+@@@TRAP pc=0x55b06378e479
+No line number information available for address 0x55b06378e479 <FLAC__bitreader_read_raw_int32+673>
+@@@DISASM
+   0x55b06378e459 <FLAC__bitreader_read_raw_int32+641>:	or     $0xfd90a,%eax
+   0x55b06378e45e <FLAC__bitreader_read_raw_int32+646>:	mov    (%rcx),%rcx
+   0x55b06378e461 <FLAC__bitreader_read_raw_int32+649>:	movzbl (%rcx,%rax,1),%edx
+   0x55b06378e465 <FLAC__bitreader_read_raw_int32+653>:	inc    %dl
+   0x55b06378e467 <FLAC__bitreader_read_raw_int32+655>:	movzbl %dl,%edx
+   0x55b06378e46a <FLAC__bitreader_read_raw_int32+658>:	cmp    $0x2,%dl
+   0x55b06378e46d <FLAC__bitreader_read_raw_int32+661>:	mov    $0x1,%esi
+   0x55b06378e472 <FLAC__bitreader_read_raw_int32+666>:	cmovae %edx,%esi
+   0x55b06378e475 <FLAC__bitreader_read_raw_int32+669>:	mov    %sil,(%rcx,%rax,1)
+=> 0x55b06378e479 <FLAC__bitreader_read_raw_int32+673>:	ud1    0x14(%eax),%eax
+   0x55b06378e47e <FLAC__bitreader_read_raw_int32+678>:	movslq 0x105193(%rip),%rdx        # 0x55b063893618
+   0x55b06378e485 <FLAC__bitreader_read_raw_int32+685>:	movzbl (%rcx,%rdx,1),%esi
+   0x55b06378e489 <FLAC__bitreader_read_raw_int32+689>:	inc    %sil
+   0x55b06378e48c <FLAC__bitreader_read_raw_int32+692>:	movzbl %sil,%esi
+@@@FRAME0
+#0  0x000055b06378e479 in FLAC__bitreader_read_raw_int32 ()
+No symbol table info available.
+No symbol table info available.
+Stack level 0, frame at 0x7ffebf37de00:
+ rip = 0x55b06378e479 in FLAC__bitreader_read_raw_int32; saved rip = 0x55b06376a508
+ called by frame at 0x7ffebf37e040
+ Arglist at 0x7ffebf37ddf0, args: 
+ Locals at 0x7ffebf37ddf0, Previous frame's sp is 0x7ffebf37de00
+ Saved registers:
+  rbx at 0x7ffebf37ddc8, rbp at 0x7ffebf37ddf0, r12 at 0x7ffebf37ddd0, r13 at 0x7ffebf37ddd8, r14 at 0x7ffebf37dde0, r15 at 0x7ffebf37dde8, rip at 0x7ffebf37ddf8
+@@@FRAME1
+#1  0x000055b06376a508 in read_frame_ ()
+1	<built-in>: No such file or directory.
+@@@END
+########## TAG=LPCWIDE
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_decoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x0000563ceb167322 in FLAC__lpc_restore_signal_wide ()
+
+@@@TRAP pc=0x563ceb167322
+No line number information available for address 0x563ceb167322 <FLAC__lpc_restore_signal_wide+64778>
+@@@DISASM
+   0x563ceb167302 <FLAC__lpc_restore_signal_wide+64746>:	or     $0xa7a61,%eax
+   0x563ceb167307 <FLAC__lpc_restore_signal_wide+64751>:	mov    (%rcx),%rcx
+   0x563ceb16730a <FLAC__lpc_restore_signal_wide+64754>:	movzbl (%rcx,%rax,1),%edx
+   0x563ceb16730e <FLAC__lpc_restore_signal_wide+64758>:	inc    %dl
+   0x563ceb167310 <FLAC__lpc_restore_signal_wide+64760>:	movzbl %dl,%edx
+   0x563ceb167313 <FLAC__lpc_restore_signal_wide+64763>:	cmp    $0x2,%dl
+   0x563ceb167316 <FLAC__lpc_restore_signal_wide+64766>:	mov    $0x1,%esi
+   0x563ceb16731b <FLAC__lpc_restore_signal_wide+64771>:	cmovae %edx,%esi
+   0x563ceb16731e <FLAC__lpc_restore_signal_wide+64774>:	mov    %sil,(%rcx,%rax,1)
+=> 0x563ceb167322 <FLAC__lpc_restore_signal_wide+64778>:	ud1    (%eax),%eax
+   0x563ceb167326 <FLAC__lpc_restore_signal_wide+64782>:	lea    0xb8243(%rip),%rax        # 0x563ceb21f570
+   0x563ceb16732d <FLAC__lpc_restore_signal_wide+64789>:	jmp    0x563ceb16735a <FLAC__lpc_restore_signal_wide+64834>
+   0x563ceb16732f <FLAC__lpc_restore_signal_wide+64791>:	lea    0xb822e(%rip),%rax        # 0x563ceb21f564
+   0x563ceb167336 <FLAC__lpc_restore_signal_wide+64798>:	jmp    0x563ceb1673a2 <FLAC__lpc_restore_signal_wide+64906>
+@@@FRAME0
+#0  0x0000563ceb167322 in FLAC__lpc_restore_signal_wide ()
+No symbol table info available.
+No symbol table info available.
+Stack level 0, frame at 0x7ffc8ef2d060:
+ rip = 0x563ceb167322 in FLAC__lpc_restore_signal_wide; saved rip = 0x563ceb0f1f94
+ called by frame at 0x7ffc8ef2d2a0
+ Arglist at 0x7ffc8ef2d050, args: 
+ Locals at 0x7ffc8ef2d050, Previous frame's sp is 0x7ffc8ef2d060
+ Saved registers:
+  rbx at 0x7ffc8ef2d028, rbp at 0x7ffc8ef2d050, r12 at 0x7ffc8ef2d030, r13 at 0x7ffc8ef2d038, r14 at 0x7ffc8ef2d040, r15 at 0x7ffc8ef2d048, rip at 0x7ffc8ef2d058
+@@@FRAME1
+#1  0x0000563ceb0f1f94 in read_frame_ ()
+1	<built-in>: No such file or directory.
+@@@END
+########## TAG=OGGCB
+Dwarf Error: DW_FORM_strx1 found in non-DWO CU [in module /out/fuzzer_encoder]
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGILL, Illegal instruction.
+0x0000562df24bbd1c in FLAC__ogg_encoder_aspect_write_callback_wrapper ()
+
+@@@TRAP pc=0x562df24bbd1c
+No line number information available for address 0x562df24bbd1c <FLAC__ogg_encoder_aspect_write_callback_wrapper+3252>
+@@@DISASM
+   0x562df24bbcfc <FLAC__ogg_encoder_aspect_write_callback_wrapper+3220>:	rex
+   0x562df24bbcfd <FLAC__ogg_encoder_aspect_write_callback_wrapper+3221>:	mov    0x40(%rbx),%rcx
+   0x562df24bbd01 <FLAC__ogg_encoder_aspect_write_callback_wrapper+3225>:	movslq (%rcx),%rcx
+   0x562df24bbd04 <FLAC__ogg_encoder_aspect_write_callback_wrapper+3228>:	movzbl (%rax,%rcx,1),%edx
+   0x562df24bbd08 <FLAC__ogg_encoder_aspect_write_callback_wrapper+3232>:	inc    %dl
+   0x562df24bbd0a <FLAC__ogg_encoder_aspect_write_callback_wrapper+3234>:	movzbl %dl,%edx
+   0x562df24bbd0d <FLAC__ogg_encoder_aspect_write_callback_wrapper+3237>:	cmp    $0x2,%dl
+   0x562df24bbd10 <FLAC__ogg_encoder_aspect_write_callback_wrapper+3240>:	mov    $0x1,%esi
+   0x562df24bbd15 <FLAC__ogg_encoder_aspect_write_callback_wrapper+3245>:	cmovae %edx,%esi
+   0x562df24bbd18 <FLAC__ogg_encoder_aspect_write_callback_wrapper+3248>:	mov    %sil,(%rax,%rcx,1)
+=> 0x562df24bbd1c <FLAC__ogg_encoder_aspect_write_callback_wrapper+3252>:	ud1    0x6(%eax),%eax
+   0x562df24bbd21 <FLAC__ogg_encoder_aspect_write_callback_wrapper+3257>:	movzbl 0x165048(%rip),%edx        # 0x562df2620d70
+   0x562df24bbd28 <FLAC__ogg_encoder_aspect_write_callback_wrapper+3264>:	and    $0x7,%dl
+   0x562df24bbd2b <FLAC__ogg_encoder_aspect_write_callback_wrapper+3267>:	cmp    %cl,%dl
+@@@FRAME0
+#0  0x0000562df24bbd1c in FLAC__ogg_encoder_aspect_write_callback_wrapper ()
+No symbol table info available.
+No symbol table info available.
+Stack level 0, frame at 0x7ffd794b9f00:
+ rip = 0x562df24bbd1c in FLAC__ogg_encoder_aspect_write_callback_wrapper; saved rip = 0x562df24a0026
+ called by frame at 0x7ffd794ba040
+ Arglist at 0x7ffd794b9ef0, args: 
+ Locals at 0x7ffd794b9ef0, Previous frame's sp is 0x7ffd794b9f00
+ Saved registers:
+  rbx at 0x7ffd794b9ec8, rbp at 0x7ffd794b9ef0, r12 at 0x7ffd794b9ed0, r13 at 0x7ffd794b9ed8, r14 at 0x7ffd794b9ee0, r15 at 0x7ffd794b9ee8, rip at 0x7ffd794b9ef8
+@@@FRAME1
+#1  0x0000562df24a0026 in write_bitbuffer_ ()
+1	<built-in>: No such file or directory.
+@@@END

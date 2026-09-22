@@ -1,0 +1,7 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FuzzAgent//refine//EN
+FROBNICATE:no-such-property
+X-FUZZPROP:ok
+NOT-A-PROP:value
+END:VCALENDAR

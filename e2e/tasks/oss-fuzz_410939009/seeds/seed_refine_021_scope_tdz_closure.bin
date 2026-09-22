@@ -1,0 +1,42 @@
+
+const res = {};
+function tdzTest() {
+  try { tdzz; } catch (e) { res.tdzRead = e instanceof ReferenceError; }
+  try { typeof tdzz; } catch (e) { res.tdzTypeof = e instanceof ReferenceError; }
+  let tdzz = 1;
+  return res.tdzRead && res.tdzTypeof;
+}
+tdzTest();
+const fns = [];
+for (let i = 0; i < 5; i++) { fns.push(() => i); }
+res.letClosure = fns.map(f => f()).join(',');
+const vfns = [];
+for (var j = 0; j < 3; j++) { vfns.push(() => j); }
+res.varClosure = vfns.map(f => f()).join(',');
+function deepRead() {
+  let a = 1; const b = 2;
+  function l1() {
+    let c = 3;
+    function l2() { return a + b + c; }
+    return l2;
+  }
+  return l1()();
+}
+res.deep = deepRead();
+function constReassign() {
+  try { const x = 1; x = 2; return false; } catch (e) { return e instanceof TypeError; }
+}
+res.constErr = constReassign();
+res.blockFn = (function () {
+  let r = '';
+  { function blockScoped() { return 'B'; } r = blockScoped(); }
+  return r;
+})();
+function shadow() {
+  let v = 'outer';
+  { let v = 'inner'; if (v === 'inner') {} }
+  return v;
+}
+res.shadow = shadow();
+res.all = [res.tdzRead,res.tdzTypeof,res.letClosure,res.varClosure,res.deep,res.constErr,res.blockFn,res.shadow].join(',');
+export const r21 = res.all;

@@ -1,0 +1,11 @@
+export const n1 = 0, n2 = -0, n3 = .5, n4 = 5., n5 = 1e308;
+export const n6 = 1e-308, n7 = 5e-324, n8 = 1e400;
+export const n9 = 9007199254740993;
+export const n10 = 0x1fffffffffffff, n11 = 0XABCDEF;
+export const n12 = 0b101010101, n13 = 0B11;
+export const n14 = 0o777, n15 = 1_000_000, n16 = 1_2_3_4;
+export const n17 = 123456789012345678901234567890.123456789e-30;
+export const n18 = .0000000000000000000000000000001;
+export const n19 = 1000000000000000000000;
+export const n20 = 1E+308, n21 = 1e-323;
+export const n22 = 0.0, n23 = 3.141592653589793;

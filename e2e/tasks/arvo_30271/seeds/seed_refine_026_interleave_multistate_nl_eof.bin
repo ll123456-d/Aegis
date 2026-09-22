@@ -1,0 +1,4 @@
+User_Alias ADMINS = u1, u2
+Defaults env_keep += "LC_ALL"
+ADMINS ALL = NOPASSWD: /bin/ls, sha256:00 /bin/cat
+@includedir "%h/conf.d"

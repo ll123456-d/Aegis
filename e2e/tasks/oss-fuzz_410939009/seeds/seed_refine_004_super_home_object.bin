@@ -1,0 +1,25 @@
+
+const res = {};
+// 对象字面量方法内 super (home object = 该对象)
+const proto = { greet() { return 'hi'; }, v: 7, tag: 'proto' };
+const obj = { m() { return super.greet() + ':' + super.v; }, n() { super.v = 99; return super.v; } };
+Object.setPrototypeOf(obj, proto);
+res.objm = obj.m();
+res.objn = obj.n();
+// 类派生链 + super 属性读写
+class A { constructor() { this.a = 1; } f() { return 'A:f'; } get g() { return 'A:g'; } }
+class B extends A {
+  constructor() { super(); this.b = super.f(); this.c = super.g; }
+  h() { const arrow = () => super.f(); return arrow(); }   // 箭头函数捕获 super
+  setG(v) { super.g = v; }
+}
+const b = new B();
+res.b = b.b + b.c + b.h();
+// static super (指向父类静态方法)
+class S1 { static who() { return 'S1'; } static get name2() { return 'S1n'; } }
+class S2 extends S1 {
+  static who() { return super.who() + ':S2'; }
+  static get v() { return super.name2; }
+}
+res.s2 = S2.who() + S2.v;
+export const out = res;

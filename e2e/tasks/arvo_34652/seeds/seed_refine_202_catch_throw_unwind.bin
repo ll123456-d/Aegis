@@ -1,0 +1,20 @@
+def find(list, target)
+  catch(:found) do
+    list.each do |x|
+      throw :found, x if x == target
+    end
+    nil
+  end
+end
+p find([1, 2, 3, 4], 3)
+p find([1, 2], 9)
+n = 0
+catch(:outer) do
+  3.times do |i|
+    n += i
+    throw :outer if i == 2
+  end
+end
+p n
+r = catch { throw :t, [1, [2, 3]] }
+p r.length

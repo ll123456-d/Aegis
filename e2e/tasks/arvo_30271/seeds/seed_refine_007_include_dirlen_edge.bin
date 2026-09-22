@@ -1,0 +1,7 @@
+@include "/"
+@include "a/"
+@include "/tmp//x//y"
+@include "./rel.conf"
+@include "nodir"
+@includedir "/"
+@include "/%h/%u/%p"

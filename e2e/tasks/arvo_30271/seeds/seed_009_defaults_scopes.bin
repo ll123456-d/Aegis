@@ -1,0 +1,5 @@
+Defaults@somehost editor=/usr/bin/vi
+Defaults:someuser !lecture
+Defaults>root env_reset
+Defaults!/bin/ls noexec
+Defaults:%wheel,root umask=022

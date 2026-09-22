@@ -1,0 +1,7 @@
+begin; "%<v>f" % {v: 1e-127}; rescue => e; end
+begin; "%{v}" % {v: 1e-127}; rescue => e; end
+begin; "%<a>d-%<b>s" % {a: 1, b: "x"}; rescue => e; end
+begin; "%f" % 1e-127; rescue => e; end
+begin; "%s %s" % ["a", "b"]; rescue => e; end
+begin; "%{x}%{y}" % {x: 1e-127, y: 2.0}; rescue => e; end
+puts 11

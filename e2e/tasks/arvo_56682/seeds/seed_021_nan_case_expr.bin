@@ -1,0 +1,1 @@
+summarize select case when true then 6E844%1 else 1 end

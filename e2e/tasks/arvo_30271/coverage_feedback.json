@@ -1,0 +1,16 @@
+{
+ "plateau_detected": true,
+ "current_cov_edges": 14427,
+ "current_total_edges": 159959,
+ "current_cov_percent": 9.02,
+ "current_corpus": 1343,
+ "total_execs": 1684123,
+ "elapsed_seconds": 1600,
+ "checkpoints_run": 20,
+ "seed_loop_iteration": 4,
+ "reason": "Round 4 iteration (consuming the 12 refined seeds seed_refine_100..111 + 144-line dictionary delivered by the Seed Agent at 21:40) produced a net coverage gain of 0 edges across three checkpoints ck18/19/20 totaling 240s (14427 -> 14428 -> 14427); the corpus +26/+16/+11 are all spurious additions caused by AFL calibration-period instability (stability 96.1%, from the harness's parser/alias global state persisting across iterations); pending_total has long been stuck at 1194~1246 with no consumption seen across four rounds. Combined with the first 3 rounds (ck9/10, ck12, ck14..17 have already entered plateau twice), this target's coverage has stably locked at 14427 edges / 9.02%, constituting a deterministic plateau.",
+ "suggestion": "Stop requesting normal grammar seeds for this target: zero gain from refined-seed injection in rounds 1, 2, and 4 of the 4 iterations, and the round-3 gain of +392 edges has been fully absorbed. The remaining ~91% uncovered edges belong to code surfaces unreachable by this harness — open_sudoers() is stubbed to always return NULL, the real file reads and recursive parsing of @include/@includedir/#include are blocked, leaving only %h expansion and open-failure branches. To further expand coverage, the harness must be modified (enable file reads in open_sudoers and provide a real sudoers directory tree), or -c mode must be enabled on the same binary, which requires a separate cmplog build; on the current harness, additional seed gains are approaching zero. The ground-truth vulnerability (unsigned underflow in expand_include's size_t olen -= 2) has been reliably reproduced by 21 mutually independent inputs (rc=132); recommend moving directly to the vulnerability confirmation and reproduction phase.",
+ "crash_classes": 1,
+ "reproducing_inputs": 21,
+ "note_on_refine_effect": "Round 4 refined seeds (12 total, covering INSTR prefix token attribution, negative member lists, digest base64 length, IPv6 mixed masks, GOTCMND continuation lines, etc.) were all accepted by AFL as new corpus starting points, but did not open any new edges."
+}

@@ -1,0 +1,3 @@
+user2 ALL = (root) CWD=/tmp CHROOT=/var/www TIMEOUT=30 NOTBEFORE=20240101120000Z NOTAFTER=20340101120000Z /bin/ls
+user3 ALL = ( :wheel ) /usr/bin/id
+user4 ALL = (*:*) /bin/cat

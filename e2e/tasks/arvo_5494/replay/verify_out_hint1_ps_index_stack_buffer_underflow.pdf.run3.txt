@@ -1,0 +1,71 @@
+Running LLVMFuzzerInitialize ...
+continue...
+=================================================================
+==7==ERROR: AddressSanitizer: stack-buffer-underflow on address 0x7b57d02d0018 at pc 0x5613a11f6bd9 bp 0x7ffcd39123f0 sp 0x7ffcd39123e8
+READ of size 8 at 0x7b57d02d0018 thread T0
+    #0 0x5613a11f6bd8 in ps_index /src/mupdf/source/pdf/pdf-function.c:321:23
+    #1 0x5613a11f6bd8 in ps_run /src/mupdf/source/pdf/pdf-function.c:509:5
+    #2 0x5613a11e54e4 in eval_postscript_func /src/mupdf/source/pdf/pdf-function.c:924:2
+    #3 0x5613a11dcf7b in pdf_eval_function_imp /src/mupdf/source/pdf/pdf-function.c:1410:19
+    #4 0x5613a11dcf7b in pdf_eval_function /src/mupdf/source/pdf/pdf-function.c:1438:3
+    #5 0x5613a127538a in pdf_sample_composite_shade_function /src/mupdf/source/pdf/pdf-shade.c:19:3
+    #6 0x5613a127538a in pdf_sample_shade_function /src/mupdf/source/pdf/pdf-shade.c:44:3
+    #7 0x5613a1274532 in pdf_load_linear_shading /src/mupdf/source/pdf/pdf-shade.c:132:2
+    #8 0x5613a1274532 in pdf_load_shading_dict /src/mupdf/source/pdf/pdf-shade.c:403:11
+    #9 0x5613a1272e8d in pdf_load_shading /src/mupdf/source/pdf/pdf-shade.c
+    #10 0x5613a120247c in pdf_process_keyword /src/mupdf/source/pdf/pdf-interpret.c:778:12
+    #11 0x5613a11fefc7 in pdf_process_stream /src/mupdf/source/pdf/pdf-interpret.c:963:6
+    #12 0x5613a11fe220 in pdf_process_contents /src/mupdf/source/pdf/pdf-interpret.c:1057:3
+    #13 0x5613a127126c in pdf_run_page_contents_with_usage /src/mupdf/source/pdf/pdf-run.c:84:3
+    #14 0x5613a12709fa in pdf_run_page_contents /src/mupdf/source/pdf/pdf-run.c:110:3
+    #15 0x5613a0ed2df5 in fz_run_page_contents /src/mupdf/source/fitz/document.c:368:4
+    #16 0x5613a0ed31bc in fz_run_page /src/mupdf/source/fitz/document.c:400:2
+    #17 0x5613a1015109 in fz_new_pixmap_from_page /src/mupdf/source/fitz/util.c:237:3
+    #18 0x5613a1015476 in fz_new_pixmap_from_page_number /src/mupdf/source/fitz/util.c:261:9
+    #19 0x5613a0ea3836 in LLVMFuzzerTestOneInput /src/vp/harness.c:127:5
+    #20 0x5613a0ea4249 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7
+    #21 0x5613a0ea4049 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c
+    #22 0x5613a0ea3beb in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10
+    #23 0x7f57d1c3b082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)
+    #24 0x5613a0dbbf8d in _start (/work/fuzz/pdf_fuzzer+0x144f8d)
+
+Address 0x7b57d02d0018 is located in stack of thread T0 at offset 24 in frame
+    #0 0x5613a11e500f in eval_postscript_func /src/mupdf/source/pdf/pdf-function.c:911
+
+  This frame has 1 object(s):
+    [32, 836) 'st' (line 912) <== Memory access at offset 24 underflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-underflow /src/mupdf/source/pdf/pdf-function.c:321:23 in ps_index
+Shadow bytes around the buggy address:
+  0x7b57d02cfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b57d02cfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b57d02cfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b57d02cff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b57d02cff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7b57d02d0000: f1 f1 f1[f1]00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b57d02d0080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b57d02d0100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b57d02d0180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b57d02d0200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7b57d02d0280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==7==ABORTING

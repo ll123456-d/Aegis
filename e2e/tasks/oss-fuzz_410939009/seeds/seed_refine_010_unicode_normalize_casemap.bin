@@ -1,0 +1,25 @@
+
+const res = {};
+// 含 ß İ ﬀ ſ 组合记号 + emoji + 孤立低代理
+const s = 'Aßİﬃſ́\u{1F600}\ud800A';
+for (const f of ['NFC', 'NFD', 'NFKC', 'NFKD']) {
+  try { res['n' + f] = s.normalize(f).length; } catch (e) { res['n' + f] = e.name; }
+}
+// 特殊大小写映射
+res.upper = 'ß'.toUpperCase();        // ß -> SS (长度变化)
+res.lower = 'İ'.toLowerCase();        // İ -> i + dot
+res.upperF = 'ﬃ'.toUpperCase();       // ﬀ ligature 展开
+res.longS = 'ſ'.toUpperCase();        // ſ -> S
+res.title = 'ǅ'.toUpperCase();        // ǅ
+// 码点边界与代理对
+res.maxCP = String.fromCodePoint(0x10FFFF).length;
+res.surrogatePair = '\u{1F600}'.length;    // 2 (utf-16)
+res.loneHigh = '\ud800'.normalize('NFC').length;  // 孤立代理 normalize
+res.revSur = String.fromCharCode(0xD800, 0xDC00, 0x41);
+// trim 与 unicode 空白
+res.trim = '   x 　'.trim();
+// isWellFormed (ES2024) 边界
+try { res.well = '\ud800'.isWellFormed(); res.well2 = '\u{1F600}'.isWellFormed(); } catch (e) { res.well = e.name; }
+// case-insensitive 字符串比较展开
+res.eqFold = 'ß'.toUpperCase() === 'SS';
+export const out = res;

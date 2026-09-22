@@ -1,0 +1,6 @@
+User_Alias ADMINS = %wheel, #0, ALL
+Host_Alias SERVERS = 10.0.0.0/8, ::1, foo.example.com
+Cmnd_Alias SHELLS = /bin/sh, /bin/bash, sudoedit
+Runas_Alias OPS = root, operator
+ADMINS SERVERS = (OPS) SHELLS
+ADMINS ALL = !SHELLS

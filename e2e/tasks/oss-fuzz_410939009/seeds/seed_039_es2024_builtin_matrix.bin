@@ -1,0 +1,21 @@
+
+const results = {};
+try { results.with = [3, 1, 2].with(1, 9); } catch (e) { results.with = e.name; }
+try { results.toReversed = [3, 1, 2].toReversed(); } catch (e) { results.toReversed = e.name; }
+try { results.toSpliced = [3, 1, 2].toSpliced(1, 1, 7, 8); } catch (e) { results.toSpliced = e.name; }
+try { results.toSorted = [3, 1, 2].toSorted(); } catch (e) { results.toSorted = e.name; }
+try { const ta = new Int16Array([2, 1, 3]); results.taw = Array.from(ta.with(0, 9)); results.tas = Array.from(ta.toSorted()); } catch (e) {}
+try { results.at = [5, 6, 7].at(-1); results.fl = [1, 2, 3].findLast(x => x % 2 === 1); results.fli = [1, 2, 3].findLastIndex(x => x === 2); } catch (e) {}
+try { results.hasOwn = Object.hasOwn({ a: 1 }, "a"); } catch (e) {}
+try { results.objGroup = Object.groupBy([1.1, 2.2, 3.3], Math.floor); } catch (e) { results.objGroup = e.name; }
+try { const m = new Map([["a", 1], ["b", 2]]); results.mapGroup = Map.groupBy([...m], kv => kv[0]); } catch (e) { results.mapGroup = e.name; }
+try { const pr = Promise.withResolvers(); pr.resolve(42); results.withResolvers = pr.promise; } catch (e) { results.withResolvers = e.name; }
+try { results.wf1 = "a\uD800b".isWellFormed(); results.wf2 = "a\uD800b".toWellFormed().length; } catch (e) {}
+try { const r1 = new RegExp("a", "d"); results.hasIndices = r1.hasIndices; results.dIdx = ("abca".match(new RegExp("a", "d")) || {}).indices !== undefined; } catch (e) { results.hasIndices = e.name; }
+try { const r2 = new RegExp("\\p{L}&&\\p{ASCII}", "v"); results.unicodeSets = r2.unicodeSets; results.vmatch = r2.test("a"); } catch (e) { results.unicodeSets = e.name; }
+try { const r3 = /[\p{Script=Greek}a]/u; results.uProp = r3.test("\u03b1"); results.vStr = String(new RegExp("[a&&b]", "v")); } catch (e) { results.vStr = e.name; }
+class C { #x = 5; static hasPriv(o) { return #x in o; } }   // 私有字段 in (ES2022+)
+try { results.privIn = C.hasPriv(new C()); results.privInNo = C.hasPriv({}); } catch (e) { results.privIn = e.name; }
+try { results.replaceAll = "aaa".replaceAll("a", "b"); } catch (e) {}
+try { const g = (function* () { yield 1; })(); results.genTag = g.toString().slice(0, 10); } catch (e) {}
+export const out = results;

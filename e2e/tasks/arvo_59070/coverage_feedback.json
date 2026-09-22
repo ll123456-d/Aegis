@@ -1,0 +1,17 @@
+{
+ "plateau_detected": false,
+ "task_id": "<system>e2e_arvo_59070",
+ "fuzz_target": "openexr_exrcorecheck_fuzzer",
+ "backend": "afl++",
+ "stop_reason": "crash",
+ "current_cov_edges": 3441,
+ "total_edges": 160299,
+ "cov_percent": 2.15,
+ "current_corpus": 476,
+ "total_execs": 300740,
+ "elapsed_seconds": 80,
+ "checkpoint_duration_sec": 80,
+ "crashes_found": 23,
+ "reason": "No plateau occurred. The 1st checkpoint (80s) already produced 23 reproducible crashes on the rank-1 target (20x ASAN stack-buffer-overflow @ internal_dwa_classifier.h:111, 3x UBSAN trap @ DwaCompressor_setupChannelData), hitting the E2E ground-truth, and the campaign was terminated per the rule 'stop on crash'.",
+ "suggestion": "No seed refinement needed. If additional coverage is required, expand along the PXR24 / B44 / B44A and rank-2 C++ path directions listed in refinement_suggestions."
+}

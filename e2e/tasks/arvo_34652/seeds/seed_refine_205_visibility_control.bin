@@ -1,0 +1,38 @@
+module Vis
+  module_function
+  def helper(x)
+    x * 3
+  end
+  def wrap(x)
+    helper(x) + 1
+  end
+end
+class Api
+  def initialize
+    @secret = 7
+  end
+  def pub
+    priv + 1
+  end
+  private
+  def priv
+    @secret
+  end
+  protected
+  def prot
+    :p
+  end
+  public
+  def again
+    prot
+  end
+end
+p Vis.wrap(5)
+a = Api.new
+p a.pub
+p a.again
+begin
+  a.priv
+rescue NoMethodError
+  p :private_blocked
+end

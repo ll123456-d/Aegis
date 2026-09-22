@@ -1,0 +1,28 @@
+
+const res = {};
+try { res.addOv = 0x7fffffff + 1; } catch (e) { res.addOv = 'e'; }
+try { res.addOv2 = 2147483647 + 2147483647; } catch (e) { res.addOv2 = 'e'; }
+res.or32 = (2147483648 | 0);
+res.toUint = (-1 >>> 0);
+res.toInt = (4294967295 | 0);
+res.shiftL = (1 << 31);
+res.shiftR = (-1 >> 1);
+res.imul = Math.imul(0x40000000, 2);
+res.imul2 = Math.imul(0x7fffffff, 3);
+res.mulOv = 0x100000000 * 0x100000000;
+res.neg0mul = Object.is(-0, -2 * 0);
+res.divNeg0 = 1 / -0;
+res.divMin = -2147483648 / -1;
+res.modNeg = -7 % 3;
+res.dblAdd = 0.1 + 0.2;
+res.intDiv = 7 / 2;
+res.tilde = ~~3.9;
+res.xor = (-1 ^ 1);
+res.bnot = ~0;
+res.hexUint = 0xFFFFFFFF;
+res.hexInt = 0x7FFFFFFF;
+res.powInt = 2 ** 31;
+res.sum = 0;
+for (let i = 0; i < 100000; i++) { res.sum = (res.sum + i) | 0; }
+res.all = [res.addOv,res.addOv2,res.or32,res.toUint,res.toInt,res.shiftL,res.shiftR,res.imul,res.imul2,res.mulOv,res.neg0mul,res.divNeg0,res.divMin,res.modNeg,res.dblAdd,res.intDiv,res.tilde,res.xor,res.bnot,res.hexUint,res.hexInt,res.powInt,res.sum].join(',');
+export const r13 = res.all;

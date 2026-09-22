@@ -1,0 +1,3 @@
+user12 ALL = /bin/echo a\@b
+user13 ALL = SHA256:00 /bin/ls
+user14 ALL =  /bin/ls

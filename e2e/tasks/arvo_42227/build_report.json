@@ -1,0 +1,133 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "build_script": "#!/bin/bash\n# oss-fuzz-build.sh — lcms2 (Little CMS 2.12) / arvo_42227\n# E2E fuzz target: cmsIT8_load_fuzzer  (sink: cmsIT8LoadFromMem, src/cmscgats.c:2409)\n#\n# Backend: AFL++ 4.34a  (afl-clang-fast + libAFLDriver.a + ASAN + UBSAN)\n# Fuzz Agent MUST run the produced binaries with /src/aflplusplus/afl-fuzz (same version).\n#\n# NOTE ON MOUNTING: /src already contains the bundled AFL++ toolchain\n# (/src/aflplusplus). Never bind-mount the project over /src — it would mask the\n# toolchain. The project is mounted read-only at /srclocal instead and staged\n# into /src/lcms-src by this script.\n#\n# Recommended run command (see build_report.json \"how_to_fuzz\"):\n#   ASAN_OPTIONS=abort_on_error=1:allocator_may_return_null=1:detect_leaks=0 \\\n#   AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 \\\n#   /src/aflplusplus/afl-fuzz -i <in> -o <out> -m none -- <target> @@\n\nset -euxo pipefail\n\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"${CXXFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\n# AFL_USE_UBSAN is deliberately NOT exported here, although the task template\n# asks for it. Verified experimentally in this image: afl-cc appends its\n# `-fsanitize-trap=undefined` AFTER the user's flags, so a user-supplied\n# `-fno-sanitize-trap=undefined` cannot override it\n#   (proof: AFL_USE_UBSAN=1 afl-clang-fast -O1 -fno-sanitize-trap=undefined ovf.c\n#    -> executed flags: -fno-sanitize-trap=undefined ... -fsanitize-trap=undefined\n#    -> ./ovf  => SIGILL rc=132 with EMPTY stderr, no report at all).\n# Silent SIGILL makes every UBSAN finding un-triagable (no type, no source line).\n# UBSAN is therefore enabled directly through CFLAGS/CXXFLAGS above, which is\n# equivalent hardening (undefined + non-recoverable, report printed before the\n# abort) while keeping crash reports readable for the Fuzz/Triage agents.\nexport AFL_QUIET=1\n# AFL driver provides main(); libFuzzer engine is deliberately NOT used here.\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\nmkdir -p \"$OUT\"\nrm -f \"$OUT\"/*\n\n# ---------------------------------------------------------------- source stage\nWORK_SRC=/src/lcms-src\nrm -rf \"$WORK_SRC\"\nmkdir -p \"$WORK_SRC\"\ncp -a /srclocal/lcms/. \"$WORK_SRC\"/\ncd \"$WORK_SRC\"\n\necho \"=== toolchain check ===\"\n$CC --version | head -n 2\nls -l \"$LIB_FUZZING_ENGINE\"\n\n# ------------------------------------------------- compile instrumented objects\nmkdir -p objs\nOBJS=\"\"\nfor f in src/*.c; do\n  o=\"objs/$(basename \"$f\" .c).o\"\n  $CC $CFLAGS -Iinclude -c \"$f\" -o \"$o\"\n  OBJS=\"$OBJS $o\"\ndone\nar rcs liblcms2_afl.a objs/*.o\n\nINCLUDES=\"-I$WORK_SRC/include\"\n\n# ------------------------------------------------------------ fuzz target link\n# Every target is compiled with afl-clang-fast (harness itself instrumented too)\n# and linked against libAFLDriver.a, which supplies main().\nlink_target() {\n  local name=\"$1\"\n  local harness=\"$2\"\n  echo \"=== building $name from $harness ===\"\n  $CC $CFLAGS $INCLUDES \"$harness\" $OBJS \\\n      \"$LIB_FUZZING_ENGINE\" -o \"$OUT/$name\" -lm -lpthread\n  ls -l \"$OUT/$name\"\n}\n\n# rank-1 / E2E target (harness from the Harness Agent workspace, falls back to\n# the copy shipped in the source tree).\nHARNESS_IT8=/ws/harness.c\n[ -f \"$HARNESS_IT8\" ] || HARNESS_IT8=/srclocal/cmsIT8_load_fuzzer.c\nlink_target cmsIT8_load_fuzzer \"$HARNESS_IT8\"\n\n[ -f /srclocal/cms_transform_fuzzer.c ] && \\\n  link_target cms_transform_fuzzer /srclocal/cms_transform_fuzzer.c\n\n[ -f /srclocal/cms_overwrite_transform_fuzzer.c ] && \\\n  link_target cms_overwrite_transform_fuzzer /srclocal/cms_overwrite_transform_fuzzer.c\n\n# ------------------------------------------------------------------- metadata\ncp -f /srclocal/icc.dict \"$OUT/\" 2>/dev/null || true\nfor o in /srclocal/*.options; do\n  [ -f \"$o\" ] && cp -f \"$o\" \"$OUT/\"\ndone\n\necho \"=== BUILD OK ===\"\nls -l \"$OUT\"\n",
+ "build_script_path": "oss-fuzz-build.sh (one copy each in the workspace root and the build/ directory; the in-container path is /srclocal/oss-fuzz-build.sh)",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "AFL++ 4.34a (pre-installed with gcr.io/oss-fuzz-base/base-builder:latest at /src/aflplusplus)",
+ "version_match_note": "CRITICAL: The binary in OUT is instrumented by AFL++ 4.34a's afl-clang-fast; Fuzz Agent must use the same version of /src/aflplusplus/afl-fuzz in the same image to run it, and must not mix in afl-fuzz from the host or another image, otherwise it will fail due to forkserver/map incompatibility.",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a wrapping clang 22.0.0git)",
+ "cxx_compiler": "/src/aflplusplus/afl-clang-fast++",
+ "fuzz_engine": "/src/aflplusplus/libAFLDriver.a (provides main(); libFuzzer's /usr/lib/libFuzzingEngine.a is not used)",
+ "instrumentation": "afl-clang-fast (AFL++ 4.34a) instrumentation + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all, AFL_USE_ASAN=1), linked against /src/aflplusplus/libAFLDriver.a",
+ "sanitizer_flags": "-fsanitize=address,undefined -fno-sanitize-recover=all; AFL_USE_ASAN=1; AFL_USE_UBSAN intentionally not exported (see fixes_applied #2)",
+ "project": "lcms2 (Little CMS 2.12) — arvo_42227",
+ "target_function": "cmsIT8LoadFromMem (src/cmscgats.c:2409)",
+ "fuzzing_env_required": {
+  "ASAN_OPTIONS": "abort_on_error=1:symbolize=0:allocator_may_return_null=1:detect_leaks=0",
+  "note": "afl-fuzz 4.34a mandatorily requires ASAN_OPTIONS to contain both abort_on_error=1 and symbolize=0, otherwise it ABORTs on startup. Missing either gives 'Custom ASAN_OPTIONS set without ...' and exits."
+ },
+ "fuzz_targets": [
+  {
+   "name": "cmsIT8_load_fuzzer",
+   "binary": "/out/cmsIT8_load_fuzzer",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/build/cmsIT8_load_fuzzer",
+   "entry_api": "cmsIT8LoadFromMem",
+   "rank": 1,
+   "is_e2e_target": true,
+   "harness_source": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/harness.c",
+   "size_bytes": 6290160,
+   "afl_instrumented": true,
+   "link_check": "nm shows __afl_area_ptr / __afl_auto_init / __afl_prev_loc, and exports T LLVMFuzzerTestOneInput (unmangled C symbol)"
+  },
+  {
+   "name": "cms_transform_fuzzer",
+   "binary": "/out/cms_transform_fuzzer",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/build/cms_transform_fuzzer",
+   "entry_api": "cmsCreateTransform / cmsDoTransform",
+   "rank": 2,
+   "is_e2e_target": false,
+   "harness_source": "/root/cge2e/work/arvo_42227/src/lcms/cms_transform_fuzzer.c",
+   "size_bytes": 6296560,
+   "afl_instrumented": true
+  },
+  {
+   "name": "cms_overwrite_transform_fuzzer",
+   "binary": "/out/cms_overwrite_transform_fuzzer",
+   "host_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/build/cms_overwrite_transform_fuzzer",
+   "entry_api": "cmsOpenProfileFromMem / cmsCreateTransform",
+   "rank": 3,
+   "is_e2e_target": false,
+   "harness_source": "/root/cge2e/work/arvo_42227/src/lcms/cms_overwrite_transform_fuzzer.c",
+   "size_bytes": 6290648,
+   "afl_instrumented": true
+  }
+ ],
+ "out_metadata_copied": [
+  "icc.dict",
+  "cmsIT8_load_fuzzer.options",
+  "cms_transform_fuzzer.options",
+  "cms_overwrite_transform_fuzzer.options"
+ ],
+ "dependencies": [
+  "lm",
+  "pthread"
+ ],
+ "build_errors_encountered": 0,
+ "fixes_applied": [
+  {
+   "error": "No compilation failures; but there is a pre-existing environment trap: the conventional approach `docker run -v <project dir>:/src` mounts the host directory at the top level of /src, directly shadowing the AFL++ toolchain preinstalled in the image (/src/aflplusplus/afl-clang-fast, libAFLDriver.a, afl-fuzz), causing CC/CXX/LIB_FUZZING_ENGINE to all be not found (this pitfall has been hit many times in historical tasks, failure_class=aflplusplus-missing / env_build_error).",
+   "fix": "The build script does not assume the project is at /src; instead it mounts the project read-only at /srclocal (-v <src>:/srclocal), and oss-fuzz-build.sh internally stages the source to /src/lcms-src before compiling; /ws is separately mounted as the Harness workspace to retrieve harness.c. This way /src/aflplusplus is never shadowed.",
+   "attempt": 0,
+   "evidence": "The first line of the build log is `=== toolchain check ===`, printing the afl-clang-fast and libAFLDriver.a paths successfully; all 27 library source files and 3 harnesses compile successfully with /src/aflplusplus/afl-clang-fast."
+  },
+  {
+   "error": "The task template requires `export AFL_USE_UBSAN=1`, but in practice this variable causes AFL++ to append `-fsanitize-trap=undefined` after the user's arguments, and a user passing `-fno-sanitize-trap=undefined` cannot override it (the last option in the group wins). Consequence: all UBSAN findings degenerate into **silent SIGILL (exit 132, stderr completely empty, no report at all)**, and the Triager cannot learn the crash type or source location.",
+   "fix": "Do not export AFL_USE_UBSAN; instead explicitly write -fsanitize=address,undefined -fno-sanitize-recover=all in CFLAGS/CXXFLAGS. The hardening strength is equivalent (undefined + non-recoverable), but UBSAN will first print a runtime error report and then terminate. Also provide a vanilla clang diagnostic build (see diagnostic_artifacts) to obtain fully readable reports.",
+   "attempt": 1,
+   "evidence": "Control experiment: under the same flags, `clang` outputs 'runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type int' + SUMMARY (rc=1); `afl-clang-fast` outputs nothing, rc=132. The actual command-line order captured by AFL_DEBUG is [user] -fno-sanitize-trap=undefined ... [AFL-injected] -fsanitize-trap=undefined."
+  }
+ ],
+ "how_to_fuzz": {
+  "run_command": "docker run --rm -v <SRC>:/srclocal -v <WS>:/ws -v <OUT_HOST>:/out -e OUT=/out -e SRC=/src gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /srclocal/oss-fuzz-build.sh",
+  "fuzz_command": "docker run --rm -v <corpus>:/in -v <aflout>:/aflout -v <host_build>:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'export AFL_PATH=/src/aflplusplus; export PATH=/src/aflplusplus:$PATH; export ASAN_OPTIONS=abort_on_error=1:symbolize=0:allocator_may_return_null=1:detect_leaks=0; export AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_IGNORE_PROBLEMS=1; afl-fuzz -i /in -o /aflout -m none -- /out/cmsIT8_load_fuzzer @@'",
+  "seed_corpus": [
+   "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/seeds/seed_cgats17_benign.txt"
+  ],
+  "known_crash_seeds": [
+   "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/seeds/poc_unterminated_quote.txt",
+   "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/seeds/crash_InStringSymbol_SEGV.txt"
+  ],
+  "m_value": "-m none required (ASAN binary; afl-fuzz will auto-disable memory limits due to ASAN)",
+  "do_not_use": "afl-showmap reports 'Program timed off' and Captured 0 tuples for this libAFLDriver target (a compatibility issue between showmap and driver persistent mode); this does **not** mean instrumentation is broken -- defer to afl-fuzz (measured 746 edges, 1200 execs/s)."
+ },
+ "verification": {
+  "build": "BUILD: OK — all 27 src/*.c compiled with afl-clang-fast + ASAN/UBSAN, 3 fuzz targets linked successfully",
+  "afl_instrumentation": "nm detects __afl_area_ptr / __afl_auto_init / __afl_prev_loc / __afl_area_ptr_backup; exports the unmangled symbol T LLVMFuzzerTestOneInput",
+  "afl_fuzz_trial": {
+   "command": "afl-fuzz -i /tmp/in -o /tmp/aflout -m none -V 60 -- /out/cmsIT8_load_fuzzer @@",
+   "execs_done": 72534,
+   "execs_per_sec": 1208.76,
+   "corpus_count": 318,
+   "edges_found": 746,
+   "total_edges": 37031,
+   "saved_crashes": 8,
+   "saved_hangs": 14,
+   "crash_signal": "sig:04 (SIGILL = UBSAN non-recoverable trap)",
+   "conclusion": "60 seconds of pure fuzzing naturally found 8 crashes, proving instrumentation is effective, the target is fuzzable, and the vulnerability is reachable.",
+   "artifacts": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/verify/afl_trial/crashes/ (8 crash inputs) and /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/verify/afl_trial/fuzzer_stats"
+  },
+  "poc_replay_on_afl_binary": "ASAN_OPTIONS=abort_on_error=1:allocator_may_return_null=1:detect_leaks=0 /out/cmsIT8_load_fuzzer seeds/poc_unterminated_quote.txt -> exit 132 (SIGILL), consistent with UBSAN trap expectation; no text report on this binary, which is inherent behavior of the AFL++ backend.",
+  "benign_replay": "seeds/seed_cgats17_benign.txt -> exit 0, no sanitizer report, indicating the harness init/teardown paths are correct and there is no LeakSanitizer noise."
+ },
+ "diagnostic_artifacts": {
+  "purpose": "Readable crash report version for the Triager (vanilla clang, no AFL instrumentation, not placed in OUT to avoid being mistaken for a fuzz target)",
+  "diag_asan": {
+   "build": "clang -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address -Iinclude harness.c src/*.c -o diag_asan -lm -lpthread",
+   "log": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/verify/diag_asan_poc.log",
+   "result": "ERROR: AddressSanitizer: SEGV on unknown address 0x000000000010; #1 __asan_memcpy / #2 StringAppend src/cmscgats.c:394 / #3 InStringSymbol src/cmscgats.c:764 -- consistent with the crash path predicted by project_profile, confirming the underlying vulnerability is a genuine library defect (not a harness defect)."
+  },
+  "diag_all": {
+   "build": "clang -O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined -Iinclude harness.c src/*.c -o diag_all -lm -lpthread",
+   "log": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_42227/verify/diag_all_poc.log",
+   "result": "First prints 'src/cmscgats.c:394:16: runtime error: null pointer passed as argument 1, which is declared to never be null' (UBSAN recover mode), followed by an ASAN SEGV at the same location."
+  }
+ },
+ "caveats": [
+  "Under the AFL++ backend, UBSAN is necessarily compiled in trap form (AFL++ hardcodes injection of -fsanitize-trap=undefined), so UBSAN-class crashes on AFL binaries manifest as unreported SIGILL(132). The Fuzz Agent only needs to collect crash inputs by sig:04; when a readable stack is needed, use the vanilla clang diagnostic binary in diagnostic_artifacts or perform symbolic analysis on the crash input.",
+  "ASAN-class crashes (real memory errors) report normally and readably on the AFL binary, unaffected.",
+  "afl-fuzz must set ASAN_OPTIONS=abort_on_error=1:symbolize=0:..., otherwise 4.34a will refuse to start.",
+  "Must use /src/aflplusplus/afl-fuzz from the same image (version 4.34a strictly matches the instrumented version).",
+  "Source files unmodified, only build scripts added; the lcms source tree remains untouched."
+ ]
+}

@@ -1,0 +1,1 @@
+select quantile_cont(x,0.5) from (select 6E844%1 as x)

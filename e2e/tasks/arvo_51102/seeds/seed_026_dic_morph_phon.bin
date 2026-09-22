@@ -1,0 +1,11 @@
+helloSET ISO8859-1
+TRY abcdefghijklmnop
+REP 2
+REP ph f
+REP f ph
+
+
+3
+hello/AB	ph:helo
+world	ph:world
+test/AB	st:testing	ph:test

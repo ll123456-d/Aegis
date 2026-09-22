@@ -1,0 +1,22 @@
+
+const res = {};
+function strictArgs(a, b) {
+  res.strictAlias = (a = 99, arguments[0] === 99);
+  res.strictLen = arguments.length;
+  res.strictIdx = arguments[1];
+  try { const c = arguments.callee; res.callee = typeof c; } catch (e) { res.callee = 'TypeError'; }
+  return 0;
+}
+strictArgs(1, 2);
+const dyn = new Function('a', 'b', 'var r={}; r.dynAlias = (a = 5, arguments[0] === 5); r.dynLen = arguments.length; r.argIt = typeof arguments[Symbol.iterator]; return r;');
+res.dyn = dyn(1, 2);
+function restF(...args) { return arguments.length + ':' + args.length; }
+res.rest = restF(1, 2, 3);
+function defF(a = 7) { return arguments.length + ':' + a; }
+res.def = defF();
+function outer() { const ar = arguments; const fn = () => ar === arguments; return fn(); }
+res.arrow = outer(1, 2);
+function loopF() { let s = 0; for (const v of arguments) s += v; return s; }
+res.loop = loopF(1, 2, 3, 4);
+res.all = [res.strictAlias,res.strictLen,res.strictIdx,res.callee,res.dyn.dynAlias,res.dyn.dynLen,res.dyn.argIt,res.rest,res.def,res.arrow,res.loop].join(',');
+export const r20 = res.all;

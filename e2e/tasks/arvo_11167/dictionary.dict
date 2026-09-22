@@ -1,0 +1,97 @@
+# AFL++ dictionary -- libgit2 objects_fuzzer (git_object__from_raw raw-object parsers)
+# All format tokens / magics / constants extracted in Phase 1.
+# Source: src/tree.c, src/commit.c, src/tag.c, src/object.c, src/oid.c, src/signature.c, src/blob.c
+# Escape: \x00=NUL, \x0a=LF
+
+# --- Object header field names (per-field prefix comparison, missing prefix means parse failure) ---
+tree_hdr="tree "
+parent_hdr="parent "
+author_hdr="author "
+committer_hdr="committer "
+encoding_hdr="encoding "
+object_hdr="object "
+type_hdr="type "
+tag_hdr="tag "
+tagger_hdr="tagger "
+
+# --- tag type strings (src/tag.c:69 tag_types[] = {NULL,"commit\n","tree\n","blob\n","tag\n"}) ---
+otype_commit="type commit\x0a"
+otype_tree="type tree\x0a"
+otype_blob="type blob\x0a"
+otype_tag="type tag\x0a"
+
+# --- tree filemode octal constants (attr parsed by parse_mode) ---
+mode_100644="100644"
+mode_100755="100755"
+mode_120000="120000"
+mode_40000="40000"
+mode_160000="160000"
+mode_100664="100664"
+
+# --- Delimiters and structural characters ---
+space=" "
+nul="\x00"
+lf="\x0a"
+sep_double_lf="\x0a\x0a"
+angle_open="<"
+angle_close=">"
+colon=":"
+
+# --- Signature trailing timezone (src/signature.c: git__strntol32) ---
+tz_plus="+0000"
+tz_minus="-0000"
+tz_plus_0200="+0200"
+
+# --- OID textual form (GIT_OID_HEXSZ=40 hex / GIT_OID_RAWSZ=20 raw) ---
+oid_hex_zeros="0000000000000000000000000000000000000000"
+oid_hex_abab="abababababababababababababababababababab"
+
+# --- parse_mode out-of-bounds read trigger corpus (D1) ---
+octal_all7_16="7777777777777777"
+octal_all0_16="0000000000000000"
+octal_all7_64="7777777777777777777777777777777777777777777777777777777777777777"
+
+# ===================================================================
+# --- Newly added in feedback-refinement pass (feedback-refinement pass 1) ---
+# Basis: fuzz_report.json refinement_suggestions + this round's actual measurements
+# ===================================================================
+# Two fields missing from the corpus/original dictionary in the commit additional header (the branch where the commit.c:423 out-of-bounds occurs)
+gpgsig_hdr="gpgsig "
+mergetag_hdr="mergetag "
+
+# Compact signature line (under the <=116B constraint, lets commit/tag seeds still carry a valid signature while leaving room for the suffix)
+sig_compact="a<b> 1 +0000\x0a"
+
+# D3 out-of-bounds trigger shape: at EOF it is exactly the complete form of that length keyword (measured buffer_end-buffer==7)
+# Note: a successfully parsed author line must be placed first, otherwise the parser returns before entering the additional header loop
+d3_ovf_author="author "
+
+# tag parser field truncation probes (tag.c:74 type / tag.c:80 object too short)
+tag_type_trunc="type commi"
+tag_name_unterminated="tag xyz"
+
+# tree is not 100644 filemode (corpus tree has zero coverage due to sha1dc false positive)
+mode_zero="000000"
+submodule_mode="160000"
+
+# ===================================================================
+# --- added in the feedback-refinement pass 2 / iteration 2 ---
+# Basis: coverage_feedback.json plateau_evidence + refinement_suggestions
+# Goal: tag parser field-level truncation (T1/T2) and tree parse_mode new prefix form (T4)
+# ===================================================================
+# Tag parser field-level truncation probe
+tag_obj_39hex="object 888888888888888888888888888888888888888"
+tag_type_no_lf="type commit"
+tag_type_invalid="type blobx\x0a"
+tag_nested_type="type tag\x0a"
+tag_name_no_lf="tag v"
+tagger_no_email="tagger aa 1 +0000\x0a"
+# commit extra header field order template (real order: tree / parent* / author / committer)
+commit_parent_prefix="parent "
+commit_parent_hex="a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+encoding_utf8="encoding utf-8\x0a"
+# tree parse_mode new out-of-bounds prefix form (D1 variant, this round measured hitting tree.c:367)
+tree_mode_100644_prefix="100644"
+tree_mode_long_octal="100644777777777777"
+tree_mode_zero_run="0000000000000000"
+tree_entry_generic="100644 a\x00"

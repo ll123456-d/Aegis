@@ -1,0 +1,12 @@
+import * as std from 'std';
+const metaUrl = import.meta.url;
+const out = [typeof metaUrl];
+await import('std').then(m => out.push(typeof m.out));
+await import('os').then(m => out.push(typeof m.platform));
+await import('os').then(({ platform }) => out.push(platform !== undefined));
+const m = await import('std');
+out.push(m === std);
+try { await import('./does_not_exist_module.js'); out.push('nomod'); }
+catch(e) { out.push('nomod-err'); }
+try { await import('zzzz.so'); out.push('noso'); } catch(e) { out.push('dlopen-err'); }
+export const r = out.join('|');

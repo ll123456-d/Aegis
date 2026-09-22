@@ -1,0 +1,4 @@
+!#0 ALL = ALL
+user1 ALL = !#1000, #1001
+User_Alias UU = !#0, !#-1, #4294967295
+UU ALL = /bin/ls

@@ -1,0 +1,109 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "afl_version": "AFL++ 4.34a (afl-fuzz++4.34a)",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_showmap_path": "/src/aflplusplus/afl-showmap",
+ "afl_compiler": "/src/aflplusplus/afl-clang-fast",
+ "driver": "/src/aflplusplus/libAFLDriver.a",
+ "compiler": "afl-clang-fast (AFL++ 4.34a, underlying clang 22.0.0git)",
+ "instrumentation": "AFL++ PCGUARD (AFL_LLVM_INSTRUMENT=PCGUARD) + ASAN + UBSAN, linking libAFLDriver.a to provide main()",
+ "build_script_path": "/root/cge2e/work/arvo_509/src/freetype2/oss-fuzz-build.sh",
+ "build_script": "#!/bin/bash -eu\n# ---------------------------------------------------------------------------\n# oss-fuzz-build.sh  --  <system>e2e_arvo_509 (FreeType2 / arvo issue 509)\n#\n#   Goal    : ftfuzzer  (harness.c, the equivalent implementation of src/tools/ftfuzzer/ftfuzzer.cc)\n#   Backend : AFL++ 4.34a  (afl-clang-fast + libAFLDriver.a + ASAN + UBSAN)\n#\n#   Build strategy:\n#     1. Rebuild the FreeType static library (objs/.libs/libfreetype.a) with afl-clang-fast\n#        —— The leftover objs/*.o in the source tree were built with plain clang+ASAN, without AFL\n#           instrumentation, and must be cleaned and rebuilt, otherwise there will be no coverage\n#           feedback during fuzzing.\n#     2. Compile harness.c with afl-clang-fast and link libAFLDriver.a (which provides main).\n#\n#   In-container paths: SRC=/src  OUT=/out  (base-builder)\n# ---------------------------------------------------------------------------\nset -x\n\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\n#   -fno-sanitize=function: clang >= 17 merges the `function` (function pointer type mismatch)\n#   check into the -fsanitize=undefined group. FreeType's module table FT_Module_Class heavily\n#   uses FT_Generic_Function/uniform signatures to call module hooks such as init/init_face;\n#   in practice, ftobjs.c:4509 calls psh_hinter_init through a mismatched function pointer,\n#   which is an inherent \"pseudo-UB\" of the project unrelated to memory safety, but it makes\n#   every input (including empty input) abort at the FT_Init_FreeType stage, directly blocking\n#   fuzzing. Therefore this individual check is disabled, while the remaining UBSAN checks are kept.\n#   -fno-sanitize=pointer-overflow: in the official font-corpus, 40/96 fonts trigger\n#   \"applying non-zero offset <huge> to null pointer\" at src/autofit/afloader.c:394.\n#   That is merely arithmetic on a NULL pointer (not a dereference), an inherent FreeType idiom,\n#   and it causes the vast majority of legitimate fonts to be misclassified as crashes,\n#   completely shutting down fuzzing. So this individual check is also disabled.\n#   -fno-sanitize=signed-integer-overflow: the CFF2 charstring interpreter\n#   (src/cff/cf2intrp.c:845/1568) performs CF2_F16Dot16 fixed-point addition that is designed to\n#   wrap; in practice afl-fuzz produced 3 such \"crashes\" within 40 seconds of starting, which\n#   would drown out the real memory error signal. After disabling it, ASAN's heap-buffer-overflow\n#   becomes the only primary signal.\n#   (To restore full UBSAN: simply remove this option and rebuild.)\nexport CFLAGS=\"$CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all -fno-sanitize=function,pointer-overflow,signed-integer-overflow\"\nexport CXXFLAGS=\"$CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all -fno-sanitize=function,pointer-overflow,signed-integer-overflow\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\n# !! Critical fix (AFL++ 4.34a) !!\n#   The logic in afl-cc.c:1995-2016 is:\n#       if (AFL_USE_UBSAN || command line already has -fsanitize=undefined)\n#           AFL_UBSAN_VERBOSE ? \"-fno-sanitize-recover=undefined\"\n#                             : \"-fsanitize-trap=undefined\"      <-- default\n#   trap mode compiles every UB site into __builtin_trap() -> SIGILL, with no diagnostic output.\n#   Observed consequence: empty input / any ordinary font immediately gets SIGILL at\n#   FT_Init_FreeType -> FT_Add_Module (rc=132), AFL judges every input as a crash, and fuzzing\n#   is completely broken. Setting AFL_UBSAN_VERBOSE=1 makes UBSAN go through the runtime diagnostic\n#   path (-fno-sanitize-recover); UB will still abort (SIGABRT) and AFL will still record it as a\n#   crash, but with a readable UBSAN report.\nexport AFL_UBSAN_VERBOSE=1\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\n# Reduce AFL++ dependencies (minimize the missing symlink directory issue for afl-clang-fast in the container)\nexport AFL_LLVM_INSTRUMENT=PCGUARD\n\nFT2_SRC=\"$SRC/freetype2\"\nHARNESS=\"$SRC/harness.c\"\n\n# --- 1. Clean leftover non-instrumented build artifacts in the source tree -----------------\n#     Note: do not delete the objs/ directory itself —— FreeType's `configure` wrapper will\n#     immediately run `make setup unix`, and that rule requires objs/ and the output directory\n#     for objs/ftmodule.h to already exist (`Generating modules list in ./objs/ftmodule.h`).\n#     Only clean the .o/.lo object files and the .libs static library within it, keeping the\n#     directory structure intact.\ncd \"$FT2_SRC\"\nmkdir -p objs objs/.libs\nrm -f objs/*.o objs/*.lo objs/*.a objs/.libs/* 2>/dev/null || true\nrm -f config.mk builds/unix/unix-def.mk builds/unix/unix-cc.mk 2>/dev/null || true\n\n# --- 2. Build the FreeType static library with the AFL++ compiler -------------------------\n#     There is no zlib.h / png.h / harfbuzz in the container -> disable these external dependencies;\n#     FreeType will use the built-in zlib copy in src/gzip (FT_CONFIG_OPTION_USE_ZLIB remains defined).\n./configure \\\n    --disable-shared \\\n    --enable-static \\\n    --without-bzip2 \\\n    --without-png \\\n    --without-harfbuzz \\\n    --without-brotli \\\n    CFLAGS=\"$CFLAGS\" \\\n    CXXFLAGS=\"$CXXFLAGS\"\n\nmake -j\"$(nproc)\"\n\nFT2_LIB=\"$FT2_SRC/objs/.libs/libfreetype.a\"\ntest -f \"$FT2_LIB\" || { echo \"FATAL: $FT2_LIB not built\"; exit 1; }\n\n# --- 3. Compile the fuzz target ----------------------------------------------------------\nmkdir -p \"$OUT\"\n$CC $CFLAGS \\\n    -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION \\\n    -I\"$FT2_SRC/include\" \\\n    -I\"$FT2_SRC\" \\\n    \"$HARNESS\" \\\n    \"$FT2_LIB\" \\\n    $LIB_FUZZING_ENGINE \\\n    -lm \\\n    -o \"$OUT/ftfuzzer\"\n\n# --- 4. Bundle corpus / options ----------------------------------------------------------\nif [ -d \"$SRC/font-corpus\" ]; then\n  ( cd \"$SRC/font-corpus\" && zip -j -q \"$OUT/ftfuzzer_seed_corpus.zip\" ./* ) || true\nfi\n[ -f \"$SRC/ftfuzzer.options\" ] && cp \"$SRC/ftfuzzer.options\" \"$OUT/\" || true\n\nls -l \"$OUT\"\n",
+ "build_command": "docker run --rm -v /src/aflplusplus:/src/aflplusplus -v <src>/freetype2:/src/freetype2 -v <src>/font-corpus:/src/font-corpus:ro -v <src>/ftfuzzer.options:/src/ftfuzzer.options:ro -v <ws>/harness.c:/src/harness.c:ro -v <ws>/build/out:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/freetype2/oss-fuzz-build.sh",
+ "docker_runner": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_509/build/run_build.sh",
+ "fuzz_targets": [
+  {
+   "name": "ftfuzzer",
+   "binary": "/out/ftfuzzer",
+   "host_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_509/build/out/ftfuzzer",
+   "size_bytes": 9749488,
+   "entry_api": "LLVMFuzzerTestOneInput(const uint8_t*, size_t)",
+   "init_api": "LLVMFuzzerInitialize(int*, char***)",
+   "harness_source": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_509/harness.c",
+   "harness_note": "An equivalent reimplementation of ftfuzzer.cc: uses a built-in USTAR parser instead of libarchive (the container lacks /usr/include/archive.h), with the input contract and call sequence fully identical",
+   "input_contract": "Uncompressed tar archive (member 0 = font, members 1..n = FT_Attach_Stream attachments) or bare font file",
+   "target_sink": "tt_size_reset (src/truetype/ttobjs.c) <- tt_size_reset_iterator <- tt_apply_mvar <- FT_Set_Var_Design_Coordinates"
+  }
+ ],
+ "extra_artifacts": {
+  "seed_corpus_zip": "/out/ftfuzzer_seed_corpus.zip (official font-corpus 85 fonts, all empirically verified non-crashing)",
+  "options": "/out/ftfuzzer.options (libFuzzer format, max_len=30000)",
+  "verification_poc": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_509/seeds/mvar_cff2.otf",
+  "verification_poc_tar": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_509/seeds/mvar_cff2.tar",
+  "afl_found_crash_sample": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_509/build/afltest/poc_afl_crash"
+ },
+ "run_config_required": {
+  "AFL_MAP_SIZE": "131072",
+  "AFL_MAP_SIZE_note": "Binary-instrumented map measured to require 79612 entries (AFL_DUMP_MAP_SIZE=1 output), must be set to 131072 (rounded up to power of 2), otherwise afl-fuzz/afl-showmap directly gives PROGRAM ABORT: AFL_MAP_SIZE is not set",
+  "ASAN_OPTIONS": "detect_leaks=0:abort_on_error=1:symbolize=0",
+  "AFL_SKIP_CPUFREQ": "1",
+  "AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES": "1",
+  "AFL_NO_AFFINITY": "1",
+  "example_cmd": "AFL_MAP_SIZE=131072 ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=0 AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_NO_AFFINITY=1 /src/aflplusplus/afl-fuzz -i <seed_dir> -o <out_dir> -m none -- /out/ftfuzzer @@"
+ },
+ "dependencies": [
+  "AFL++ 4.34a (/src/aflplusplus, version must match the instrumentation version)",
+  "libAFLDriver.a (/src/aflplusplus/libAFLDriver.a)",
+  "FreeType built-in gzip (src/gzip, container has no zlib.h, configured with --without-* external dependencies)"
+ ],
+ "build_errors_encountered": 5,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "make: *** [builds/modules.mk:27: objs/ftmodule.h] Error 2 / '/bin/sh: cannot create ./objs/ftmodule.h: Directory nonexistent'",
+   "root_cause": "FreeType's configure wrapper immediately runs `make setup unix`, which requires the objs/ directory in the source tree to already exist; the cleanup deleted objs/ entirely",
+   "fix": "Changed to mkdir -p objs objs/.libs then only deleting objs/*.o objs/*.lo objs/.libs/*, preserving the directory skeleton; make distclean is no longer used"
+  },
+  {
+   "attempt": 2,
+   "error": "All inputs (including empty input and normal fonts) immediately SIGILL (rc=132) at FT_Init_FreeType -> FT_Add_Module, with no diagnostic output; AFL will misjudge every input as a crash",
+   "root_cause": "In AFL++ 4.34a, afl-cc (src/afl-cc.c:1995-2016) automatically appends -fsanitize-trap=undefined and places it last on the command line as soon as it detects AFL_USE_UBSAN or -fsanitize=undefined; trap mode turns every UB into __builtin_trap()",
+   "fix": "Export AFL_UBSAN_VERBOSE=1 to make afl-cc switch to -fno-sanitize-recover=undefined (UBSAN goes through the runtime diagnostic path, UB still aborts, AFL still records it as a crash but the report is readable)"
+  },
+  {
+   "attempt": 3,
+   "error": "runtime error: call to function ps_hinter_init through pointer to incorrect function type (src/base/ftobjs.c:4509), every input aborts during the initialization phase",
+   "root_cause": "clang >= 17 merges -fsanitize=function into the -fsanitize=undefined group; FreeType's module hook table (FT_Module_Class) inherently uses mismatched function pointer signatures, which is an inherent pseudo-UB of the project",
+   "fix": "Append -fno-sanitize=function to CFLAGS, retain remaining UBSAN checks"
+  },
+  {
+   "attempt": 4,
+   "error": "In the official font-corpus, 40/96 fonts report 'applying non-zero offset 18446744073709551528 to null pointer' (src/autofit/afloader.c:394), causing legitimate fonts to be broadly misclassified as crashes",
+   "root_cause": "-fsanitize=pointer-overflow reports an error for arithmetic offset on a NULL pointer, while that location does not dereference; this is FreeType's inherent coding style",
+   "fix": "Append -fno-sanitize=pointer-overflow to CFLAGS; retest all 85/85 corpus entries with rc=0"
+  },
+  {
+   "attempt": 5,
+   "error": "afl-fuzz produced 3 crashes within 40 seconds of startup, all of them 'signed integer overflow: ... CF2_F16Dot16 (aka int)' at src/cff/cf2intrp.c:845/1568; the real memory error signal is drowned out",
+   "root_cause": "The CFF2 charstring interpreter's CF2_F16Dot16 fixed-point addition wraps around by design; -fsanitize=signed-integer-overflow conflicts with this",
+   "fix": "Append -fno-sanitize=signed-integer-overflow to CFLAGS; retested with 60 seconds of fuzzing and no noisy crashes"
+  }
+ ],
+ "verification": {
+  "sample_corpus_regression": "Official font-corpus 85/85 fonts rc=0 (no misjudged crash)",
+  "poc_reproduces_target_bug": true,
+  "poc_command": "ASAN_OPTIONS=detect_leaks=0 /out/ftfuzzer /seeds/mvar_cff2.otf",
+  "poc_asan_trace": [
+   "==92==ERROR: AddressSanitizer: heap-buffer-overflow on address ... WRITE of size 1",
+   "#0 tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27",
+   "#1 tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5",
+   "#2 FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15",
+   "#3 FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9",
+   "#4 setIntermediateAxis /src/harness.c:306:5",
+   "#5 LLVMFuzzerTestOneInput /src/harness.c:462:13",
+   "#6 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7"
+  ],
+  "poc_matches_project_profile_chain": "tt_apply_mvar -> tt_size_reset_iterator -> tt_size_reset (missing CFF2 early return), fully consistent with the project_profile.json rank-1 target call chain",
+  "poc_works_for_both_inputs": "Both the bare OTF (/seeds/mvar_cff2.otf) and the tar-wrapped (/seeds/mvar_cff2.tar) trigger the same crash",
+  "afl_fuzz_smoke_test": "afl-fuzz -V 60 runs normally: 61 new corpus entries, 9.13% coverage, 0 noisy crashes (previously UBSAN noise flooded the output within 40 seconds)",
+  "instrumentation_check": "nm shows __afl_area_ptr / __afl_final_loc visible; afl-showmap can collect them (requires AFL_MAP_SIZE)"
+ },
+ "notes_for_fuzz_agent": [
+  "Must use /src/aflplusplus/afl-fuzz (AFL++ 4.34a, strictly consistent with the afl-clang-fast instrumentation version), and use AFL_MAP_SIZE=131072.",
+  "Seed suggestion: the official corpus /out/ftfuzzer_seed_corpus.zip (usable directly after unzipping, all 85 fonts non-crashing). Among them, AdobeVFPrototype.otf and TestRVRN-CFF2.otf are CFF2 variable fonts (containing an fvar table), structurally closest to this vulnerability, and are high-quality starting points.",
+  "Note: /workspace/seeds/mvar_cff2.otf and mvar_cff2.tar are directly reproducible verification PoCs; placing them directly into the -i directory will cause afl-fuzz to refuse to start with 'need at least one valid input seed that does not crash'; use them as crash verification cases, or mix them with non-crashing seeds and set AFL_IGNORE_SEED_PROBLEMS=1.",
+  "Target signal: ASAN heap-buffer-overflow, stack top tt_size_reset (src/truetype/ttobjs.c:1215) / tt_size_reset_iterator (ttgxvar.c:1192).",
+  "If full UBSAN coverage is needed (including function/pointer-overflow/signed-integer-overflow), simply remove the -fno-sanitize=... list from the script and rebuild, but that will make every input crash and fuzzing ineffective."
+ ]
+}

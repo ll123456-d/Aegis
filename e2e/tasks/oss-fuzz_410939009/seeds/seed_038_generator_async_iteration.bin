@@ -1,0 +1,22 @@
+
+function* base(n) { for (let i = 0; i < n; i++) { yield i; } }
+function* deleg() { yield* base(4); yield 9; yield* [10, 11]; }
+const g1 = deleg();
+const seq1 = [...g1];
+function* withRet() { try { yield 1; } finally { globalThis.__fin2 = 1; } }
+const it = withRet();
+it.next(); it.return(7);                  // return() 触发 finally
+function* thrower() { try { yield 1; } catch (e) { globalThis.__caught = String(e.message); } }
+const it2 = thrower();
+it2.next(); it2.throw(new Error("inject"));
+async function* agen(n) { for (let i = 0; i < n; i++) { yield await Promise.resolve(i); } }
+async function* adeleg() { yield* agen(3); yield 100; }
+async function consume() {
+  const out = [];
+  for await (const v of adeleg()) out.push(v);   // 异步迭代 for-await-of
+  return out;
+}
+const seq2 = await consume();              // 顶层 await 驱动 async generator
+const g2 = base(3);
+const g3 = (function* () { yield* [1, 2]; })();
+export const out = { seq1, seq2, seq3: [...g3], fin2: globalThis.__fin2, caught: globalThis.__caught };

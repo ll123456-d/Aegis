@@ -1,0 +1,10 @@
+begin; sprintf("%.0e", 1e-127); rescue => e; end
+begin; sprintf("%.99e", 1e-127); rescue => e; end
+begin; sprintf("%.100e", 1e-127); rescue => e; end
+begin; sprintf("%#.0g", 1e-127); rescue => e; end
+begin; sprintf("%.0E", 1e-300); rescue => e; end
+begin; sprintf("%.99G", 1e-300); rescue => e; end
+begin; sprintf("%200.0e", 1e-127); rescue => e; end
+begin; sprintf("%-200.0g", 1e-127); rescue => e; end
+begin; sprintf("%.0g", 5e-324); rescue => e; end
+puts 2

@@ -1,0 +1,245 @@
+# AFL++ dictionary for mruby_fuzzer (ARVO 34652 / task vigile2e_arvo_34652)
+#
+# Target: harness.c treats the entire input as Ruby source code -> mrb_load_string().
+# Therefore the "magic bytes" here are the byte sequence that triggers Ruby's lexer/parser/library dispatch branches.
+# Focus group: sprintf float formatting (ground-truth DS-1, fmt_fp.c:200).
+#
+# Usage: afl-fuzz ... -x dictionary.dict
+
+keyword___ENCODING__="__ENCODING__"
+keyword___FILE__="__FILE__"
+keyword___LINE__="__LINE__"
+keyword_BEGIN="BEGIN"
+keyword_END="END"
+keyword_alias="alias"
+keyword_and="and"
+keyword_begin="begin"
+keyword_break="break"
+keyword_case="case"
+keyword_class="class"
+keyword_def="def"
+keyword_do="do"
+keyword_else="else"
+keyword_elsif="elsif"
+keyword_end="end"
+keyword_ensure="ensure"
+keyword_false="false"
+keyword_for="for"
+keyword_if="if"
+keyword_in="in"
+keyword_module="module"
+keyword_next="next"
+keyword_nil="nil"
+keyword_not="not"
+keyword_or="or"
+keyword_redo="redo"
+keyword_rescue="rescue"
+keyword_retry="retry"
+keyword_return="return"
+keyword_self="self"
+keyword_super="super"
+keyword_then="then"
+keyword_true="true"
+keyword_undef="undef"
+keyword_unless="unless"
+keyword_until="until"
+keyword_when="when"
+keyword_while="while"
+keyword_yield="yield"
+operator_00=" !"
+operator_01=" ~"
+operator_02=" +"
+operator_03=" -"
+operator_04=" []"
+operator_05=" []="
+operator_06=" *"
+operator_07=" /"
+operator_08=" %"
+operator_09=" +-"
+operator_10=" >>"
+operator_11=" <<"
+operator_12=" &"
+operator_13=" ^"
+operator_14=" |"
+operator_15=" <="
+operator_16=" <>"
+operator_17=" >="
+operator_18=" <=>"
+operator_19=" =="
+operator_20=" ==="
+operator_21=" !="
+operator_22=" =~"
+operator_23=" !~"
+operator_24=" &&"
+operator_25=" ||"
+operator_26=" .."
+operator_27=" ..."
+operator_28=" ?"
+operator_29=" :"
+operator_30=" ="
+operator_31=" %="
+operator_32=" /="
+operator_33=" -="
+operator_34=" +="
+operator_35=" |="
+operator_36=" &="
+operator_37=" >>="
+operator_38=" <<="
+operator_39=" *="
+operator_40=" &&="
+operator_41=" ||="
+operator_42=" **="
+operator_43=" ^="
+call_sprintf="sprintf"  # Kernel#sprintf -> mrb_f_sprintf (sprintf.c:572)
+call_format="format"  # Kernel#format alias, same C function
+call_pack="pack"  # Array#pack
+call_unpack="unpack"  # String#unpack
+call_eval="eval"  # Kernel#eval -> re-enters mrb_load_nstring_cxt
+conv_pct_f="%f"  # format conversion specifier %f
+conv_pct_F="%F"  # format conversion specifier %F
+conv_pct_e="%e"  # format conversion specifier %e
+conv_pct_E="%E"  # format conversion specifier %E
+conv_pct_g="%g"  # format conversion specifier %g
+conv_pct_G="%G"  # format conversion specifier %G
+fmt_plus="%+f"
+fmt_minus="%-f"
+fmt_sharp="%#f"  # FSHARP -> fmt|=0x80 -> alt_form=1 (fmt_fp.c:91)
+fmt_zero="%0f"
+fmt_space="% f"
+fmt_prec0="%.0f"  # FPREC=0 -> need=0+0+20=20 -> buf_remaining=19
+fmt_prec1="%.1f"
+fmt_prec6="%.6f"
+fmt_prec20="%.20f"
+fmt_prec30="%#.30f"
+fmt_width1="%1f"
+fmt_width20="%20f"
+fmt_width200="%200f"  # FWIDTH inflates need -> control does not crash
+fmt_width_big="%2147483647f"  # MRB_INT_MAX width -> too_big_width check
+fmt_star="%*f"
+fmt_dollar="%1$f"
+fmt_named="%<foo>f"
+fmt_pct_brace="%{foo}f"
+pct_eq_delim="%="  # non-alpha delimiter -> forces str_dquote, PoC's %=...=
+pct_bang_delim="%!"
+pct_slash_delim="%/"
+pct_paren_delim="%("
+pct_str_pct_f="%=%f="  # PoC prefix: a "%f" string delimited by '='
+float_1e_127="1e-127"  # ground-truth exponent domain (e=127)
+float_1E_127="1E-127"  # uppercase form used by the PoC
+float_1e_300="1e-300"  # e=300 -> deeper negative prec
+float_1e_320="1e-320"
+float_denormal_5e324="5E-324"  # IEEE-754 smallest denormal
+float_1e_18="1e-18"  # Near the DS-1 trigger threshold
+float_1e_19="1e-19"
+float_1e308="1e308"  # maximum normal number
+float_1e256="1e256"  # first entry of g_pos_pow table
+float_1e128="1e128"
+float_neg_tiny="-1e-127"  # sign bit occupies 1 byte of buffer
+float_zero="0.0"  # f==0.0 branch
+float_negzero="-0.0"  # signbit(-0.0) is true
+float_inf="1.0/0.0"  # Inf construction -> isinf branch
+float_nan="0.0/0.0"  # NaN construction -> isnan branch
+float_scinot="E-127"
+pctlit_q="%q("  # lexer case '%' branch %q(
+pctlit_Q="%Q("  # lexer case '%' branch %Q(
+pctlit_w="%w["  # lexer case '%' branch %w[
+pctlit_W="%W["  # lexer case '%' branch %W[
+pctlit_i="%i["  # lexer case '%' branch %i[
+pctlit_I="%I["  # lexer case '%' branch %I[
+pctlit_r="%r{"  # lexer case '%' branch %r{
+pctlit_s="%s("  # lexer case '%' branch %s(
+pctlit_x="%x("  # lexer case '%' branch %x(
+heredoc_squiggly="<<~"  # remove_indent heredoc
+heredoc_dash="<<-"  # allow_indent heredoc
+heredoc_plain="<<"
+heredoc_end_EOS="EOS"  # common terminator
+heredoc_end_RUBY="RUBY"
+str_dquote="\""  # double-quote string delimiter
+str_squote="'"  # single quote
+str_interp_beg="#{"  # interpolation start -> parse_string recursive
+str_interp_end="}"
+regexp_slash="/"  # regex delimiter
+regexp_flags="mix"  # regex flags
+esc_u="\\u"  # Unicode escape
+esc_x="\\x"  # hex escape
+esc_oct="\\0"  # octal/NUL escape
+esc_nl="\\n"
+num_hex="0x"  # hexadecimal prefix
+num_bin="0b"
+num_oct="0o"
+num_dec="0d"
+num_underscore="_"  # digit separator
+num_int_max="0x7fffffffffffffff"  # MRB_INT_MAX
+num_int_wrap="0xFFFFFFFFFFFFFFFF"
+num_char_lit="?A"  # character literal
+num_rational="1r"
+num_imaginary="1i"
+snippet_1eq1=" 1=1"
+snippet_dollar=" $1"
+snippet_at=" @a"
+snippet_symbol=" :a"
+snippet_array=" [1,2]"
+snippet_block=" 1.times{|x| x}"
+snippet_multi=" 1*1"
+string_single_q=" 'a'"
+string_dbl_q=" \"a\""
+snippet_def="def "
+snippet_end="end"
+snippet_nl="\x0a"
+
+# ---- feedback_refinement round2 (uncovered handlers) ----
+pct_pos_arg="%1$s"
+pct_pos_arg2="%2$s"
+pct_pos_arg3="%1$*2$d"
+pct_pos_arg4="%1$.*2$f"
+pct_pos_arg5="%3$s|%1$s"
+pct_escape="sprintf("100%%")"
+pct_escape2="%%"
+pct_escape3="format("%d%% done", 42)"
+hexfloat1="0x1p-4"
+hexfloat2="0x1.8p3"
+hexfloat3="0X1P+4"
+hexfloat4="0x.8p1"
+hexfloat5="0x1p-1074"
+format_alias1="format("%d-%s", 1, "x")"
+format_alias2="Kernel.format("%x", 255)"
+format_alias3="printf("%s\n", "hi")"
+format_alias4="$stdout.printf("%d\n", 3)"
+format_alias5="STDOUT.print(format("%b", 5), "\n")"
+mixin1="include M"
+mixin2="extend M"
+mixin3="prepend N"
+mixin4="alias m1_alias m1"
+mixin5="alias_method :hello2, :hello"
+mixin6="undef_method :m1"
+mixin7="def self.hello; "hi"; end"
+loop3="next if x == 2"
+loop4="break if n > 6"
+loop5="for x in 1..3"
+kw1="defined?(x)"
+kw2="defined?(String)"
+kw3="defined?(@iv)"
+kw4="__method__"
+var1="$g = 1"
+var2="$g += 2"
+var3="@@cv = 10"
+var4="@@cv += 1"
+eval1="eval "1 + 2""
+eval2="eval(s)"
+eval3="instance_eval { 1 }"
+eval4="binding"
+eval5="Kernel.eval("2 + 3")"
+magic1="# encoding: utf-8"
+magic2="# frozen_string_literal: true"
+low1="->(a, b = 2) { a + b }"
+low2="lambda { |x| x * 2 }"
+low3="yield @name if block_given?"
+low4="super + "!""
+low5="attr_accessor :name"
+low6="attr_reader :r"
+low7="attr_writer :w"
+low8="*rest, **opts, &blk"
+low9="%r{a/b}"
+low10="%r!\w+!i"
+low11="two(<<A, <<B)"
+low12="<<~EOS"

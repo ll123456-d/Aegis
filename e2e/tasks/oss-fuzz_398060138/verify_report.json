@@ -1,0 +1,624 @@
+{
+ "task_id": "<system>e2e_oss-fuzz_398060138",
+ "project": "libxml2 (2.14.0) — HTML fuzz target",
+ "fuzz_target": "html",
+ "backend": "afl++",
+ "fuzz_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/build/html",
+ "fuzz_binary_sha256": "76246a4af0b190217ec1419a9fa4051fd8b9373d6014cd15526e3a07f6e6bce8",
+ "vul_container": "n132/arvo:<system>e2e_oss-fuzz_398060138-vul",
+ "vul_container_available": false,
+ "vul_container_note": "The specified vul image does not exist in the local docker (docker image inspect fails). The environment agent has also recorded this situation, so we used instead the same build environment recorded in build_report.json (gcr.io/oss-fuzz-base/base-builder:latest + /ws mount) and the same binary (sha256 matches the build_report record) for replay. The crash behavior is verbatim identical to what the Fuzz Agent observed via libFuzzer/AFL++.",
+ "fix_container": "n132/arvo:<system>e2e_oss-fuzz_398060138-fix",
+ "fix_container_available": false,
+ "fix_container_note": "The fix image does not exist, per the rules it is not treated as a confirmation prerequisite; this confirmation is based entirely on ASAN sanitizer evidence.",
+ "replay_env": {
+  "asan_options": "detect_leaks=0:abort_on_error=1:allocator_may_return_null=1",
+  "ubsan_options": "print_stacktrace=1:halt_on_error=1",
+  "repro_command_template": "docker run --rm -v <ws>:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/<crash>.bin",
+  "runs_per_crash": 3,
+  "reproducibility": "All 13/13 crash files reproduce stably 3/3"
+ },
+ "total_crashes_input": 13,
+ "unique_crashes": 3,
+ "unique_root_causes": 3,
+ "unique_root_cause_detail": [
+  "R1: libxml2 xmlSAX2Text heap buffer overflow write (nodemem=-1 sentinel not synchronously resetting nodelen) — ASAN confirmed, genuine vulnerability, with two observations crash_12 / crash_13",
+  "R2: harness oracle — pull/push serialization result mismatch abort (fuzz/html.c:198), 10 inputs",
+  "R3: harness oracle — pull/push error code mismatch abort (fuzz/html.c:189), 1 input"
+ ],
+ "verified_vulnerabilities": [
+  {
+   "id": "VULN-1",
+   "title": "libxml2 xmlSAX2Text heap buffer overflow write (nodelen/nodemem mismatch on the OOM error recovery path)",
+   "sanitizer": "AddressSanitizer (ASAN)",
+   "bug_type": "heap_buffer_overflow (WRITE)",
+   "location": "SAX2.c:2533 / SAX2.c:2535 in xmlSAX2Text (allocation point SAX2.c:2525)",
+   "reached_via": "htmlParseCharData (HTMLparser.c:3347) <- htmlParseTryOrFinish (5183) <- htmlParseChunk (5251) <- LLVMFuzzerTestOneInput (fuzz/html.c:133)  [push path]",
+   "status": "confirmed_vul",
+   "evidence_basis": "asan",
+   "crash_observations": [
+    "crash_12_723d65d3d4cb.bin (WRITE of size 4, region 6B)",
+    "crash_13_bd8d08a63a22.bin (WRITE of size 1, region 8B)"
+   ],
+   "severity": "medium",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "exploitability": "Possible -- heap out-of-bounds write can cause memory corruption; triggering requires first inducing allocation failure (OOM recovery path)"
+  }
+ ],
+ "findings": [
+  {
+   "crash_file": "crash_01_fab1d73fcd7a.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_01_fab1d73fcd7a.bin"
+  },
+  {
+   "crash_file": "crash_02_138fa4fc92ce.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_02_138fa4fc92ce.bin"
+  },
+  {
+   "crash_file": "crash_03_c72660f78b4a.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_03_c72660f78b4a.bin"
+  },
+  {
+   "crash_file": "crash_04_cdcbf94d22de.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:189 (pull/push parser error mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser error mismatch: 76 != 0"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser error mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_04_cdcbf94d22de.bin"
+  },
+  {
+   "crash_file": "crash_05_5619b2a98e09.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_05_5619b2a98e09.bin"
+  },
+  {
+   "crash_file": "crash_06_aa9a6660f9d9.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_06_aa9a6660f9d9.bin"
+  },
+  {
+   "crash_file": "crash_07_69fbd1acefe0.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_07_69fbd1acefe0.bin"
+  },
+  {
+   "crash_file": "crash_08_d385eaaf3bbf.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_08_d385eaaf3bbf.bin"
+  },
+  {
+   "crash_file": "crash_09_71a0eaf71d4d.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_09_71a0eaf71d4d.bin"
+  },
+  {
+   "crash_file": "crash_10_cbc38d3054cb.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_10_cbc38d3054cb.bin"
+  },
+  {
+   "crash_file": "crash_11_b946606f04a2.bin",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none (SIGABRT)",
+   "sanitizer": "none",
+   "bug_type": "harness_oracle_abort",
+   "location": "fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134 SIGABRT)",
+   "fix_container_available": false,
+   "status": "harness_crash",
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "none",
+    "asan_summary": "AddressSanitizer: ABRT (SIGABRT) in raise -> abort() -> LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "pull/push parser roundtrip mismatch"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "abort_backtrace": [
+    "#0 raise (libc.so.6)",
+    "#1 abort (libc.so.6)",
+    "#2 LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c   <-- harness file, top of stack is the harness",
+    "#3 ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267",
+    "#4 LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c"
+   ],
+   "reason": "The crash is triggered by a consistency assertion abort() inside the harness (pull/push parser roundtrip mismatch), with the backtrace going from abort() directly to LLVMFuzzerTestOneInput (fuzz/html.c), with no libxml2 library frames and no sanitizer memory error report. This is a harness oracle assertion failure, not a memory safety vulnerability.",
+   "note": "This assertion checks whether the two paths pull(htmlCtxtReadMemory) and push(htmlParseChunk) produce inconsistent serialized results/error codes for the same input. It may indicate a semantic difference between the two parsing paths in the library, but the stack frames are in the harness and there is no sanitizer evidence, so per the rules it must be handed to the Harness Agent for further characterization and cannot be confirmed as a memory-safety vulnerability.",
+   "severity": "info",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_11_b946606f04a2.bin"
+  },
+  {
+   "crash_file": "crash_12_723d65d3d4cb.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer (ASAN)",
+   "bug_type": "heap_buffer_overflow",
+   "status": "confirmed_vul",
+   "location": "xmlSAX2Text /src/libxml2/SAX2.c:2533 (memcpy out-of-bounds write of 4 bytes)",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134)",
+   "fix_container_available": false,
+   "input_size_bytes": 115,
+   "input_sha256": "723d65d3d4cb43c38adb8a7028e02ba649ddd9f3a4de2f1a38c7ade83e26af7e",
+   "input_header": {
+    "opts": "0xff",
+    "failurePos_effective": 123,
+    "maxChunkSize_effective": 68,
+    "note": "First 12 bytes are opts(4) + failurePos(4) + maxChunkSize(4), the rest is HTML document body"
+   },
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "ERROR: AddressSanitizer: heap-buffer-overflow",
+    "asan_summary": "WRITE of size 4 at 0x... whose region is 6 bytes, the write address is 0 bytes past the 6/8-byte region (i.e. exactly out of bounds)",
+    "access": {
+     "type": "WRITE",
+     "size": 4,
+     "offset": 6,
+     "region_size": 6
+    },
+    "allocation_site": "xmlSAX2Text /src/libxml2/SAX2.c:2525 (xmlRealloc expansion allocation)",
+    "crash_site": "xmlSAX2Text /src/libxml2/SAX2.c:2533 (memcpy out-of-bounds write of 4 bytes)",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "==175==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b516c9e0256 at pc 0x5626bff67e6e bp 0x7ffc2ba9f720 sp 0x7ffc2ba9eee0",
+     "    #0 0x5626bff67e6d in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3",
+     "    #1 0x5626c023cd36 in xmlSAX2Text /src/libxml2/SAX2.c:2533:6",
+     "    #2 0x5626c054627f in htmlParseCharData /src/libxml2/HTMLparser.c:3347:13",
+     "    #3 0x5626c0506d85 in htmlParseTryOrFinish /src/libxml2/HTMLparser.c:5183:25",
+     "    #4 0x5626c0506d85 in htmlParseChunk /src/libxml2/HTMLparser.c:5251:5",
+     "    #5 0x5626bffadb8f in LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c:133:13",
+     "    #6 0x5626bffb8cf9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7",
+     "    #7 0x5626bffb8af9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c",
+     "    #8 0x5626bffb869b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10",
+     "    #9 0x7f316d677082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)",
+     "    #10 0x5626bfec699d in _start (/ws/build/html+0x7899d)",
+     "0x7b516c9e0256 is located 0 bytes after 6-byte region [0x7b516c9e0250,0x7b516c9e0256)",
+     "allocated by thread T0 here:",
+     "    #0 0x5626bff6a50c in realloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:81:3",
+     "    #1 0x5626bffaf35b in xmlFuzzRealloc /src/libxml2/fuzz/fuzz.c:143:11",
+     "    #2 0x5626c023c7f2 in xmlSAX2Text /src/libxml2/SAX2.c:2525:38"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "root_cause": "xmlSAX2Text carries stale capacity/length state past element boundaries: callbacks such as xmlSAX2StartElement/EndElement set ctxt->nodemem to the sentinel value -1 (indicating the text accumulation accelerator is invalid), but do not correspondingly reset ctxt->nodelen. The coalesce fast path is then selected because nodemem(-1) != 0, the growth check 'ctxt->nodelen + len >= ctxt->nodemem' is always true, and size is computed as (nodemem + len) * 2 = (len - 1) * 2, yielding a tiny buffer only large enough to hold the current chunk, while memcpy still uses the old (unreset) nodelen as the write offset, causing the write to overrun the end of the newly allocated heap buffer.",
+   "evidence_chain": [
+    "ASAN report: xmlSAX2Text /src/libxml2/SAX2.c:2533 (memcpy out-of-bounds write of 4 bytes), WRITE size 4, region only 6 bytes",
+    "Allocation site same stack: xmlSAX2Text SAX2.c:2525 -> xmlFuzzRealloc -> realloc (i.e., the real size of 6 bytes requested by library code)",
+    "Numerical self-consistency verification: size=(nodemem+len)*2, when nodemem=-1 size=(len-1)*2; len=4 -> 6 bytes (matches crash_12), len=5 -> 8 bytes (matches crash_13)",
+    "Ablation experiment: failurePos=0 (OOM injection disabled) -> exit=0, no longer crashes; opts=0 or maxChunkSize single block -> still crashes, indicating the OOM injection path is a necessary trigger condition, and opts and chunk size are irrelevant",
+    "The harness allocator xmlFuzzTryMalloc only returns NULL at the injection point and does not tamper with size, so the 6 bytes are the allocation size actually requested by library code"
+   ],
+   "exploitability": "Possible — heap buffer out-of-bounds write (WRITE), may cause memory corruption. Triggering requires first inducing a memory allocation failure (OOM path): in a real scenario, an attacker can submit an HTML document with extremely large/high allocation density to exhaust memory and then enter this error-recovery path, constituting a remotely triggerable robustness/memory-safety flaw.",
+   "severity": "medium",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_12_723d65d3d4cb.bin"
+  },
+  {
+   "crash_file": "crash_13_bd8d08a63a22.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer (ASAN)",
+   "bug_type": "heap_buffer_overflow",
+   "status": "duplicate",
+   "location": "xmlSAX2Text /src/libxml2/SAX2.c:2535 (content[nodelen]=0 out-of-bounds write of 1 byte)",
+   "reproducer_confirmed": true,
+   "repro_runs": "3/3 consistent (exit=134)",
+   "fix_container_available": false,
+   "input_size_bytes": 115,
+   "input_sha256": "bd8d08a63a22e151d4fafd4b4096a4c92c0a6360487c1950f750b3cae54b3a59",
+   "input_header": {
+    "opts": "0xff",
+    "failurePos_effective": 123,
+    "maxChunkSize_effective": 68,
+    "note": "First 12 bytes are opts(4) + failurePos(4) + maxChunkSize(4), the rest is HTML document body"
+   },
+   "vul_container": {
+    "exit_code": 134,
+    "sanitizer_report": "ERROR: AddressSanitizer: heap-buffer-overflow",
+    "asan_summary": "WRITE of size 1 at 0x... whose region is 8 bytes, the write address is 0 bytes past the 6/8-byte region (i.e. exactly out of bounds)",
+    "access": {
+     "type": "WRITE",
+     "size": 1,
+     "offset": 8,
+     "region_size": 8
+    },
+    "allocation_site": "xmlSAX2Text /src/libxml2/SAX2.c:2525 (xmlRealloc expansion allocation)",
+    "crash_site": "xmlSAX2Text /src/libxml2/SAX2.c:2535 (content[nodelen]=0 out-of-bounds write of 1 byte)",
+    "terminal_key_lines": [
+     "EXIT_CODE=134",
+     "==193==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bb137de0258 at pc 0x55ff5da51364 bp 0x7ffe280551a0 sp 0x7ffe28055198",
+     "    #0 0x55ff5da51363 in xmlSAX2Text /src/libxml2/SAX2.c:2535:40",
+     "    #1 0x55ff5dd5927f in htmlParseCharData /src/libxml2/HTMLparser.c:3347:13",
+     "    #2 0x55ff5dd19d85 in htmlParseTryOrFinish /src/libxml2/HTMLparser.c:5183:25",
+     "    #3 0x55ff5dd19d85 in htmlParseChunk /src/libxml2/HTMLparser.c:5251:5",
+     "    #4 0x55ff5d7c0b8f in LLVMFuzzerTestOneInput /src/libxml2/fuzz/html.c:133:13",
+     "    #5 0x55ff5d7cbcf9 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7",
+     "    #6 0x55ff5d7cbaf9 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c",
+     "    #7 0x55ff5d7cb69b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10",
+     "    #8 0x7f9138ad0082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)",
+     "    #9 0x55ff5d6d999d in _start (/ws/build/html+0x7899d)",
+     "0x7bb137de0258 is located 0 bytes after 8-byte region [0x7bb137de0250,0x7bb137de0258)",
+     "allocated by thread T0 here:",
+     "    #0 0x55ff5d77d50c in realloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:81:3",
+     "    #1 0x55ff5d7c235b in xmlFuzzRealloc /src/libxml2/fuzz/fuzz.c:143:11",
+     "    #2 0x55ff5da4f7f2 in xmlSAX2Text /src/libxml2/SAX2.c:2525:38",
+     "    #3 0x55ff5dd5927f in htmlParseCharData /src/libxml2/HTMLparser.c:3347:13"
+    ]
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "root_cause": "xmlSAX2Text carries stale capacity/length state past element boundaries: callbacks such as xmlSAX2StartElement/EndElement set ctxt->nodemem to the sentinel value -1 (indicating the text accumulation accelerator is invalid), but do not correspondingly reset ctxt->nodelen. The coalesce fast path is then selected because nodemem(-1) != 0, the growth check 'ctxt->nodelen + len >= ctxt->nodemem' is always true, and size is computed as (nodemem + len) * 2 = (len - 1) * 2, yielding a tiny buffer only large enough to hold the current chunk, while memcpy still uses the old (unreset) nodelen as the write offset, causing the write to overrun the end of the newly allocated heap buffer.",
+   "evidence_chain": [
+    "ASAN report: xmlSAX2Text /src/libxml2/SAX2.c:2535 (content[nodelen]=0 one-byte out-of-bounds write), WRITE size 1, region only 8 bytes",
+    "Allocation site same stack: xmlSAX2Text SAX2.c:2525 -> xmlFuzzRealloc -> realloc (i.e., the real size of 8 bytes requested by library code)",
+    "Numerical self-consistency verification: size=(nodemem+len)*2, when nodemem=-1 size=(len-1)*2; len=4 -> 6 bytes (matches crash_12), len=5 -> 8 bytes (matches crash_13)",
+    "Ablation experiment: failurePos=0 (OOM injection disabled) -> exit=0, no longer crashes; opts=0 or maxChunkSize single block -> still crashes, indicating the OOM injection path is a necessary trigger condition, and opts and chunk size are irrelevant",
+    "The harness allocator xmlFuzzTryMalloc returns NULL only at the injection point and does not tamper with size, so 8 bytes is the actual allocation size requested by the library code"
+   ],
+   "exploitability": "Possible — heap buffer out-of-bounds write (WRITE), may cause memory corruption. Triggering requires first inducing a memory allocation failure (OOM path): in a real scenario, an attacker can submit an HTML document with extremely large/high allocation density to exhaust memory and then enter this error-recovery path, constituting a remotely triggerable robustness/memory-safety flaw.",
+   "severity": "medium",
+   "repro_cmd": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138:/ws gcr.io/oss-fuzz-base/base-builder:latest /ws/build/html /ws/afl_crashes/crash_13_bd8d08a63a22.bin",
+   "duplicate_of": "crash_12_723d65d3d4cb.bin",
+   "same_root_cause": true,
+   "note": "A second observation of the same root cause as crash_12 (nodemem/nodelen mismatch in xmlSAX2Text), only the crash point differs: crash_12 is a memcpy write (SAX2.c:2533, WRITE of size 4), crash_13 is the NUL terminator write (SAX2.c:2535, WRITE of size 1). Both share the same mismatch state; classified as duplicate but still counted as evidence toward verified_vulnerabilities.",
+   "verified_as": "VULN-1 (second observation of the same root cause as crash_12, still reported as vulnerability evidence)"
+  }
+ ],
+ "summary": {
+  "confirmed_vul": 1,
+  "unique_vulnerabilities": 1,
+  "duplicate": 1,
+  "harness_crash": 11,
+  "environment_crash": 0,
+  "false_positive": 0,
+  "benign": 0,
+  "unverified": 0,
+  "note": "Of the 13 crashes, only crash_12 and crash_13 contain sanitizer memory error reports (ASAN heap-buffer-overflow WRITE) with the top of stack in libxml2 library code, confirmed as a real vulnerability; the two are two observations of the same root cause, hence confirmed_vul=1, duplicate=1. The remaining 11 are consistency assertion aborts inside the harness, with the top of stack in fuzz/html.c (no libxml2 frames at all) and no sanitizer report, classified as harness_crash and routed to harness_agent."
+ }
+}

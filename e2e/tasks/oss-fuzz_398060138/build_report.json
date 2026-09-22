@@ -1,0 +1,104 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "++4.34a",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a wrapper, clang 22.0.0git)",
+ "instrumentation": "afl-clang-fast (AFL++ 4.34a, LLVM-PCGUARD instrumentation) + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all), linked against /src/aflplusplus/libAFLDriver.a (provides main())",
+ "build_script": "#!/bin/bash -eu\n# =============================================================================\n# oss-fuzz-build.sh  --  libxml2 HTML fuzz target, AFL++ backend\n# =============================================================================\n# Target project : libxml2 (version 2.14.0)\n# Fuzz target     : html  (rank-1 E2E target, official $SRC/libxml2/fuzz/html.c)\n# Backend         : AFL++ 4.34a  (afl-clang-fast + libAFLDriver.a)\n# Sanitizers      : ASAN + UBSAN\n#\n# NOTE ON SOURCE LAYOUT (mounts)\n#   $SRC/libxml2            <- libxml2 source tree (mounted)\n#   $SRC/aflplusplus        <- AFL++ 4.34a (mounted, contains libAFLDriver.a)\n#   $OUT                    <- fuzz binaries are written here (mounted)\n#   $WORK                   <- scratch build dir\n# The image's own /src is NOT masked: the app and the toolchain are mounted\n# as separate subdirectories of /src.\n# =============================================================================\n\nexport AFL_PATH=/src/aflplusplus\nexport PATH=\"$AFL_PATH:$PATH\"\n\nexport CC=\"$AFL_PATH/afl-clang-fast\"\nexport CXX=\"$AFL_PATH/afl-clang-fast++\"\n\n# Sanitizers are injected by the AFL wrapper AND spelled out explicitly.\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport CFLAGS=\"$CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\n\n# The AFL++ driver provides main() and the fuzzing loop.\nexport LIB_FUZZING_ENGINE=\"$AFL_PATH/libAFLDriver.a\"\n\n# AFL wrapper must not try to auto-detect a non-AFL env.\nexport AFL_QUIET=1\nexport AFL_LLVM_LAF_ALL=0\n\nSRCDIR=\"$SRC/libxml2\"\nBUILDDIR=\"$WORK/libxml2-build\"\nmkdir -p \"$BUILDDIR\" \"$OUT\"\n\necho \"=== [1/3] configuring libxml2 with cmake (CC=$CC) ===\"\ncmake -S \"$SRCDIR\" -B \"$BUILDDIR\" \\\n    -DCMAKE_C_COMPILER=\"$CC\" \\\n    -DCMAKE_CXX_COMPILER=\"$CXX\" \\\n    -DCMAKE_C_FLAGS=\"$CFLAGS\" \\\n    -DCMAKE_BUILD_TYPE=RelWithDebInfo \\\n    -DBUILD_SHARED_LIBS=OFF \\\n    -DLIBXML2_WITH_PYTHON=OFF \\\n    -DLIBXML2_WITH_PROGRAMS=OFF \\\n    -DLIBXML2_WITH_TESTS=OFF \\\n    -DLIBXML2_WITH_HTTP=OFF \\\n    -DLIBXML2_WITH_ZLIB=OFF \\\n    -DLIBXML2_WITH_LZMA=OFF \\\n    -DLIBXML2_WITH_ICU=OFF \\\n    -DLIBXML2_WITH_MODULES=OFF\n\necho \"=== [2/3] building static libxml2.a ===\"\ncmake --build \"$BUILDDIR\" -j\"$(nproc)\"\n\nLIBXML2_A=\"$BUILDDIR/libxml2.a\"\ntest -f \"$LIBXML2_A\" || { echo \"FATAL: $LIBXML2_A not built\"; find \"$BUILDDIR\" -name 'libxml2*'; exit 1; }\n\necho \"=== [3/3] building AFL++ fuzz target: html ===\"\n$CC $CFLAGS \\\n    -I\"$BUILDDIR\" \\\n    -I\"$SRCDIR/include\" \\\n    -I\"$SRCDIR/fuzz\" \\\n    \"$SRCDIR/fuzz/html.c\" \\\n    \"$SRCDIR/fuzz/fuzz.c\" \\\n    $LIB_FUZZING_ENGINE \\\n    \"$LIBXML2_A\" \\\n    -lm -lpthread \\\n    -o \"$OUT/html\"\n\n# Copy dictionaries / options next to the binaries (used by the fuzz stage).\ncp -f \"$SRCDIR\"/fuzz/*.dict \"$OUT/\" 2>/dev/null || true\ncp -f \"$SRCDIR\"/fuzz/*.options \"$OUT/\" 2>/dev/null || true\n\n# Optional: bundle a seed corpus if one was mounted alongside the sources.\nfor d in \"$SRC/seeds\" /ws/seeds; do\n    if [ -d \"$d\" ]; then\n        (cd \"$d\" && zip -q -j \"$OUT/html_seed_corpus.zip\" ./*) && \\\n            echo \"seed corpus bundled from $d\"\n        break\n    fi\ndone\n\necho \"=== build finished, artifacts in $OUT ===\"\nls -la \"$OUT\"\n",
+ "build_script_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/oss-fuzz-build.sh",
+ "project": "libxml2 (2.14.0)",
+ "fuzz_targets": [
+  {
+   "name": "html",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/build/html",
+   "out_path": "$OUT/html",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "harness_source": "$SRC/libxml2/fuzz/html.c (official harness, reused verbatim)",
+   "harness_helpers": "$SRC/libxml2/fuzz/fuzz.c + fuzz.h",
+   "sha256": "76246a4af0b190217ec1419a9fa4051fd8b9373d6014cd15526e3a07f6e6bce8",
+   "size_bytes": 33075168,
+   "artifact_host_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/build/html",
+   "driver": "libAFLDriver.a (AFL++ persistent + deferred forkserver driver, argv[1] as the input file)",
+   "dict": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/build/html.dict",
+   "seed_corpus_zip": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/build/html_seed_corpus.zip",
+   "seed_corpus_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/seeds",
+   "covered_targets": [
+    "LLVMFuzzerTestOneInput (rank-1, fuzz/html.c)",
+    "htmlCtxtReadMemory (rank-2, pull path)",
+    "htmlParseChunk (rank-3, push path)",
+    "htmlDocContentDumpOutput (rank-4, serializer)",
+    "htmlParseData (rank-5, ground-truth root cause, static symbol 0x6dea78 already linked into the binary)"
+   ]
+  }
+ ],
+ "build_errors_encountered": 1,
+ "fixes_applied": [
+  {
+   "error": "The container gcr.io/oss-fuzz-base/base-builder:latest lacks autoconf/automake/libtool/autoreconf (which only returns make and clang), so the official fuzz/oss-fuzz-build.sh's ./autogen.sh path cannot execute (autogen.sh hard-requires autoconf + libtoolize + automake)",
+   "fix": "Switched to building the libxml2 static library with the cmake already available in the container (/usr/local/bin/cmake): cmake -S $SRC/libxml2 -B $WORK/libxml2-build -DBUILD_SHARED_LIBS=OFF -DLIBXML2_WITH_{PYTHON,PROGRAMS,TESTS,HTTP,ZLIB,LZMA,ICU,MODULES}=OFF, then manually compiling fuzz/html.c + fuzz/fuzz.c with afl-clang-fast and linking libAFLDriver.a + libxml2.a. No dependency on autotools whatsoever.",
+   "attempt": 1,
+   "verified": true
+  },
+  {
+   "error": "Mount shadowing risk: historically mounting the entire source directory to /src overwrites the image's built-in toolchain paths (aflplusplus-missing / source mount masking)",
+   "fix": "Mount the libxml2 source and the AFL++ toolchain into two separate subdirectories of /src (/src/libxml2 and /src/aflplusplus), preserving the image's own /src contents from being shadowed; AFL_PATH=/src/aflplusplus, and libAFLDriver.a is located in that directory.",
+   "attempt": 1,
+   "verified": true
+  }
+ ],
+ "dependencies": [
+  "cmake (in-container /usr/local/bin/cmake)",
+  "libAFLDriver.a (from /src/aflplusplus, 28680 bytes)",
+  "libxml2 statically compiled from its own bundled source (no external zlib/lzma/icu dependencies: all explicitly disabled)",
+  "libm / libpthread (system)"
+ ],
+ "build_command": "docker run --rm -v <libxml2_src>:/src/libxml2 -v /root/<system>-runtime/aflplusplus:/src/aflplusplus -v <ws>/seeds:/src/seeds -v <ws>:/ws -v <ws>/build:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /ws/oss-fuzz-build.sh",
+ "verification": {
+  "instrumentation_symbols": {
+   "__afl_*": 54,
+   "__asan_*": 320,
+   "__ubsan_*": 52
+  },
+  "host_runs_without_container": true,
+  "known_crash_replay": {
+   "input": "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/verify/crash-min-4015.bin",
+   "command": "ASAN_OPTIONS=detect_leaks=0 ./build/html verify/crash-min-4015.bin",
+   "result": "exit=134 (SIGABRT), stderr='pull/push parser roundtrip mismatch' —— verbatim identical to the reproduction behavior of the libFuzzer build"
+  },
+  "afl_fuzz_smoke": {
+   "driver": "/src/aflplusplus/afl-fuzz (++4.34a, strictly matching the instrumented version)",
+   "runtime_s": 20,
+   "execs_done": 58649,
+   "execs_per_sec": 2930.55,
+   "corpus_count": 866,
+   "bitmap_cvg": "1.19%",
+   "result": "fuzzer successfully starts the fork server (both persistent + deferred are recognized), no spurious crash"
+  },
+  "afl_fuzz_long_run": {
+   "driver": "/src/aflplusplus/afl-fuzz (++4.34a)",
+   "runtime_s": 180,
+   "seeds_input": "590 files (workspace/seeds, 4.6 MB)",
+   "execs_done": 155747,
+   "execs_per_sec": 865.17,
+   "corpus_count": 1712,
+   "bitmap_cvg": "1.26%",
+   "saved_crashes": 0,
+   "comment": "No known oracle crash was naturally hit within 180 seconds; crasheing this harness requires very long structured comment input, and generic havoc mutation is inefficient."
+  },
+  "afl_crash_detection_confirm": {
+   "experiment": "Put verify/crash-min-4015.bin into the -i seed directory, do a trial run with afl-fuzz -V 15",
+   "result": "The AFL dry-run phase immediately reports 'the program crashed with one of the test cases provided' + 'Test case ... results in a crash, skipping', then exits with 'We need at least one valid input seed that does not crash!'",
+   "conclusion": "① The AFL++ instrumentation and crash capture pipeline is fully functional, known oracle crashes are observable by AFL; ② crash inputs must never be placed in the -i seed directory (will directly abort fuzzing); ③ if the Fuzz Agent wants AFL to autonomously discover this crash, it must fuzz the normal seed set for a long time.",
+   "shmem_note": "libAFLDriver works via the AFL SHM_FUZZ (shared-memory testcase passing); AFL automatically switches from @@ to shmem mode, which is normal behavior."
+  }
+ },
+ "fuzz_agent_instructions": {
+  "driver_version_match": "This binary is instrumented by afl-clang-fast from AFL++ 4.34a and must be run with the same version of /src/aflplusplus/afl-fuzz (on the host /src/aflplusplus is a symlink, and afl-fuzz++4.34a can be invoked directly; do not use /usr/bin/afl-fuzz, to avoid a version mismatch).",
+  "run_example": "AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:allocator_may_return_null=1 /src/aflplusplus/afl-fuzz -i <ws>/seeds -o <ws>/afl_out -m none -t 2000 -x <ws>/build/html.dict -- <ws>/build/html @@",
+  "known_crash": "harness oracle abort (pull/push parser roundtrip mismatch, harness.c:220 = official fuzz/html.c:198). Minimal reproducer verify/crash-min-4015.bin (4015B, exit 134); original 13648B version verify/crash-pullpush-roundtrip-mismatch.bin. This abort is located in the harness rather than in a library-internal ASAN report; the backtrace contains no libxml2 frames other than LLVMFuzzerTestOneInput — the Fuzz/Verify phases must distinguish based on this.",
+  "notes": "During AFL++ calibration an 'instability detected' warning appears (caused by global state residue across iterations in libAFLDriver persistent mode), which does not affect fuzzing usability or crash saving.",
+  "known_crash_repro_cmd": "ASAN_OPTIONS=detect_leaks=0 /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/build/html /root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/verify/crash-min-4015.bin   # expect: stderr 'pull/push parser roundtrip mismatch', exit 134",
+  "do_not_seed_with_crash": "Crash inputs under verify/ must not be used as seeds for afl-fuzz -i, otherwise AFL aborts with 'no valid seed'."
+ }
+}

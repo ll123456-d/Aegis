@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------------------
+# FuzzAgent AFL++ dictionary -- zstd v1.4.3 / ARVO 16445 (simple_decompress)
+# Generation basis: Phase 1 source analysis (lib/zstd.h, lib/decompress/zstd_decompress.c,
+#           lib/legacy/zstd_legacy.h, lib/legacy/zstd_v0*.c, lib/common/zstd_internal.h）
+#
+# Important: the first 4 bytes of the harness are consumed by FUZZ_seed(); the real frame starts at the 5th byte of the input.
+#       The byte strings in this dictionary can directly hit any offset within the frame.
+# Byte order: everything is little-endian file order except legacy v0.1 (read as BE).
+# ---------------------------------------------------------------------------
+
+# ===== frame magic (determines top-level dispatch in ZSTD_decompressMultiFrame) =====
+zstd_frame_magic="\x28\xB5\x2F\xFD"
+legacy_v01_magic="\xFD\x2F\xB5\x1E"
+legacy_v02_magic="\x22\xB5\x2F\xFD"
+legacy_v03_magic="\x23\xB5\x2F\xFD"
+legacy_v04_magic="\x24\xB5\x2F\xFD"
+legacy_v05_magic="\x25\xB5\x2F\xFD"
+legacy_v06_magic="\x26\xB5\x2F\xFD"
+legacy_v07_magic="\x27\xB5\x2F\xFD"
+
+# ===== skippable frame magic (0x184D2A50 .. 0x184D2A5F, 16 values) =====
+skippable_magic_0x50="\x50\x2A\x4D\x18"
+skippable_magic_0x51="\x51\x2A\x4D\x18"
+skippable_magic_0x52="\x52\x2A\x4D\x18"
+skippable_magic_0x5F="\x5F\x2A\x4D\x18"
+skippable_mask_low_nibble="\xF0\xFF\xFF\xFF"
+
+# ===== Standard zstd Frame_Header_Descriptor byte (FHD) =====
+fhd_single_segment_fcs1="\x20"
+fhd_checksum_flag="\x04"
+fhd_reserved_bit3="\x08"
+fhd_fcs_flag_1="\x40"
+fhd_fcs_flag_2="\x80"
+fhd_fcs_flag_3="\xC0"
+
+# ===== Window_Descriptor bytes (windowLog = (byte>>3) + 10) =====
+wd_windowlog_min_10="\x00"
+wd_windowlog_23="\x68"
+wd_windowlog_max_31="\xA8"
+wd_windowlog_too_large_32="\xB0"
+
+# ===== standard zstd block header (3 bytes LE: bit0=last, bit1-2=type, bit3-23=size) =====
+zstd_blk_raw_last_size4="\x21\x00\x00"
+zstd_blk_rle_last_size64="\x01\x02\x00"
+zstd_blk_compressed_last="\x02\x00\x00"
+zstd_blk_reserved_last="\x07\x00\x00"
+
+# ===== v0.1 / v0.3 legacy block header (3 bytes, blockType in the top 2 bits) =====
+# v0.3 enum: bt_compressed=0, bt_raw=1, bt_rle=2, bt_end=3 (opposite order from standard zstd!)
+v03_bt_end_block="\xC0\x00\x00"
+v03_bt_compressed_hdr="\x02\x00\x1F"
+v03_bt_raw_hdr="\x40\x00\x0C"
+
+# ===== v0.3 literals header (IS_RAW / IS_RLE, istart[0]&3 determines the branch) =====
+# litSize = (MEM_readLE32(istart) & 0xFFFFFF) >> 2
+v03_lit_raw_poc_header="\x71\x00\x08"
+v03_lit_raw_min_overflow="\x45\x00\x08"
+v03_lit_raw_direct_ref="\x71\x00\x08"
+v03_lit_rle_header="\x02\x01\x00"
+v03_lit_compressed_header="\x00\x00\x00"
+
+# ===== v0.3 key size constants (decimal text, convenient for mutator insertion) =====
+v03_blocksize_131072="\x00\x00\x02"
+v03_litbuffer_131080="\x08\x00\x02"
+
+# ===== v0.5/v0.6/v0.7 legacy frame header first byte =====
+legacy_v5plus_fhd_single="\x20"
+legacy_v5plus_fhd_raw="\x00"
+
+# ===== [feedback_refinement] Added: block loop covering legacy v0.1/v0.2/v0.4~v0.7 =====
+# Purpose: among the existing seeds, each of these six legacy versions has only a single magic-only one; on the parser's first iteration of the chunk loop
+#       i.e. returns; the following tokens are used to advance dispatch into ZSTDv0N_decompressBlock / decodeLiteralsBlock.
+# Layout: [4B RNG] magic [1B FHD (v0.5+ only)] <block_header> <literals_header> ... <bt_end>
+refine_blockloop_compressed="\x00\x00\x04"
+refine_blockloop_rle_lit="\x02\x01\x00"
+refine_blockloop_rle_fill="\x7F"
+refine_bt_end_block="\xC0\x00\x00"
+
+# ===== [feedback_refinement] IS_RAW literals out-of-bounds pattern (ARVO-16445 defect family) =====
+# litSize=131100 > litBuffer(131080); cSize=131103 satisfies litSize > cSize-11 and <= cSize-3.
+# Block header = (131103<<3) = 0x1000F8 -> LE 3 bytes F8 00 10
+refine_lit_raw_131100="\x71\x00\x08"
+refine_blockhdr_csize_131103="\xF8\x00\x10"
+
+# ===== [feedback_refinement] standard zstd: srcSize / cBlockSize mismatch (sequences underflow) =====
+# seed_refine_111 truncates / seed_refine_112 exaggerates the chunk header size field
+refine_zstd_blockhdr_size_max_last="\xFF\xFF\x7F"
+refine_zstd_fhd_checksum_fcs2="\x64"
+
+# ===== [feedback_refinement] Multi-frame cross-format: skippable prefix advances the cursor before entering legacy =====
+refine_skippable_len8="\x50\x2A\x4D\x18\x08\x00\x00\x00\x00\x00\x00\x00"

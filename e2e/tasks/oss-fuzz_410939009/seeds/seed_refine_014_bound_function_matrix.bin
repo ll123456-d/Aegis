@@ -1,0 +1,34 @@
+
+const res = {};
+function base(a, b, c) {
+  return ((a || 0) + (b || 0) + (c || 0)) + (this && this.tag ? ':' + this.tag : '');
+}
+try {
+  const b1 = base.bind(null, 1, 2);
+  res.b1 = b1(3);
+  res.b1name = b1.name;
+  res.b1len = b1.length;
+  const b2 = b1.bind(null, 4);
+  res.b2 = b2(5);
+  const ctx = { tag: 'T' };
+  const b3 = base.bind(ctx, 10);
+  res.b3 = b3(1, 2);
+} catch (e) { res.err1 = String(e); }
+function Klass(v) { this.v = v; }
+try {
+  const BK = Klass.bind(null, 42);
+  const o = new BK();
+  res.ctor = o.v;
+  res.instOf = o instanceof Klass;
+} catch (e) { res.err2 = String(e); }
+try {
+  function g() { return (this && this.x) || 0; }
+  const bg = g.bind({ x: 7 });
+  res.applyBind = bg();
+} catch (e) { res.err3 = String(e); }
+try {
+  const noProto = (function () {}).bind(null);
+  res.bindProto = noProto.prototype === undefined;
+} catch (e) { res.err4 = String(e); }
+res.all = [res.b1,res.b1name,res.b1len,res.b2,res.b3,res.ctor,res.instOf,res.applyBind,res.bindProto,res.err1||'',res.err2||'',res.err3||'',res.err4||''].join('|');
+export const r14 = res.all;

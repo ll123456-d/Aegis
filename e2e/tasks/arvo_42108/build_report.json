@@ -1,0 +1,103 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "compiler": "afl-clang-fast / afl-clang-fast++ (AFL++ 4.34a, clang 22)",
+ "instrumentation": "afl-clang-fast (LLVM PCGUARD, __sanitizer_cov_trace_pc_guard, 91967 edges) + ASAN + UBSAN (-fno-sanitize-recover=all) + libAFLDriver.a (shmem testcase driver)",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "AFL++ 4.34a",
+ "afl_path_note": "CRITICAL: The same AFL++ must be used at compile time and runtime, i.e. the /src/aflplusplus bundled with the base-builder image (its afl-llvm-pass.so is compiled by clang 22, matching the image's clang 22). The host's /root/<system>-runtime/aflplusplus is a clang-14 version and is ABI-incompatible. The Fuzz Agent must use /src/aflplusplus/afl-fuzz to drive this artifact.",
+ "build_script": "oss-fuzz-build.sh",
+ "build_script_content": "#!/bin/bash -eu\n# ===========================================================================\n# oss-fuzz-build.sh -- LibRaw / libraw_fuzzer   (ARVO 42108 / OSS-Fuzz)\n#\n# Backend: AFL++  (afl-clang-fast / afl-clang-fast++ + libAFLDriver.a + ASAN + UBSAN)\n#\n# Notes:\n#   * For compile-time instrumentation, use the AFL++ 4.34a bundled in the base-builder image\n#     (/src/aflplusplus, whose afl-llvm-pass.so is built by clang 22, matching the image's clang 22;\n#      do NOT use the host's clang-14 build of AFL++, the two are ABI-incompatible).\n#   * At runtime you must drive this artifact with the same /src/aflplusplus/afl-fuzz.\n# ===========================================================================\n\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport CFLAGS=\"$CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\necho \"=== [1/4] Copy seed corpora to \\$OUT ===\"\ncp \"$SRC\"/libraw_cr2_fuzzer_seed_corpus.zip \\\n   \"$SRC\"/libraw_nef_fuzzer_seed_corpus.zip \\\n   \"$SRC\"/libraw_raf_fuzzer_seed_corpus.zip \\\n   \"$OUT\"/ 2>/dev/null || true\n\necho \"=== [2/4] Configure LibRaw ===\"\ncd \"$SRC/libraw\"\n# The source tree may contain leftover .o/.a files built with the old environment (clang-14);\n# they must be cleaned, otherwise make will consider the targets up to date and skip them,\n# leaving the artifact【without AFL instrumentation】.\nmake clean >/dev/null 2>&1 || true\nfind . -name '*.o' -delete 2>/dev/null || true\nrm -f lib/.libs/libraw.a lib/.libs/libraw_r.a 2>/dev/null || true\n\n# The source tree already ships configure (vendored autotools output), so autoreconf is unnecessary;\n# the image also does not have autoconf/automake/libtool.\n./configure --disable-examples\n\necho \"=== [3/4] Build LibRaw static library (AFL-instrumented) ===\"\nmake -j\"$(nproc)\"\n\necho \"=== [4/4] Link fuzz target ===\"\n# The harness is C++, so $CXX must be used; libAFLDriver.a provides main().\n# Note 1: -std=c++17 is required (upstream writes -std=c++11, but the image's clang 22\n#         FuzzedDataProvider.h uses C++17 features such as std::is_integral_v / conditional_t).\n# Note 2: The -stdlib=libc++ already present in $CXXFLAGS (an image preset) must be preserved,\n#         because lib/.libs/libraw.a was built against the libc++ ABI; overriding CXXFLAGS\n#         degrades to libstdc++ and produces\n#         \"undefined reference to std::__1::basic_string...\".\n\"$CXX\" $CXXFLAGS -std=c++17 -Ilibraw \\\n    \"$SRC\"/libraw_fuzzer.cc -o \"$OUT\"/libraw_fuzzer \\\n    $LIB_FUZZING_ENGINE lib/.libs/libraw.a -lm -lpthread\n\n# Align with the upstream OSS-Fuzz build.sh: the same harness also produces three target names\n# cr2/nef/raf, so each can be fuzzed separately with its corresponding seed corpus.\nfor t in cr2 nef raf; do\n    cp \"$OUT\"/libraw_fuzzer \"$OUT\"/libraw_${t}_fuzzer\ndone\n\necho \"=== Artifact list ===\"\nls -l \"$OUT\"\n\necho \"=== Instrumentation check (__afl_area_ptr must be present) ===\"\nfor b in \"$OUT\"/libraw_fuzzer \"$OUT\"/libraw_cr2_fuzzer \"$OUT\"/libraw_nef_fuzzer \"$OUT\"/libraw_raf_fuzzer; do\n    if strings -a \"$b\" | grep -q '__afl_area_ptr'; then\n        echo \"OK   $b  (AFL instrumentation present)\"\n    else\n        echo \"FAIL $b  (AFL instrumentation not detected!)\" >&2\n        exit 1\n    fi\ndone\necho \"=== Build complete ===\"\n",
+ "fuzz_targets": [
+  {
+   "name": "libraw_fuzzer",
+   "binary": "OUT/libraw_fuzzer",
+   "entry_api": "LLVMFuzzerTestOneInput -> LibRaw::open_buffer / unpack / dcraw_process (x7, user_qual=0/1/2/3/4/11/12)",
+   "source_harness": "src/libraw_fuzzer.cc (ARVO authoritative entry point, no modifications made)",
+   "size_bytes": 12166640,
+   "afl_instrumented": true
+  },
+  {
+   "name": "libraw_cr2_fuzzer",
+   "binary": "OUT/libraw_cr2_fuzzer",
+   "entry_api": "Same as libraw_fuzzer (copy of the same harness, paired with cr2 seed corpus)",
+   "size_bytes": 12166640,
+   "afl_instrumented": true
+  },
+  {
+   "name": "libraw_nef_fuzzer",
+   "binary": "OUT/libraw_nef_fuzzer",
+   "entry_api": "Same as libraw_fuzzer (copy of the same harness, paired with nef seed corpus)",
+   "size_bytes": 12166640,
+   "afl_instrumented": true
+  },
+  {
+   "name": "libraw_raf_fuzzer",
+   "binary": "OUT/libraw_raf_fuzzer",
+   "entry_api": "Same as libraw_fuzzer (copy of the same harness, paired with raf seed corpus)",
+   "size_bytes": 12166640,
+   "afl_instrumented": true
+  }
+ ],
+ "seed_corpora": [
+  "OUT/libraw_cr2_fuzzer_seed_corpus.zip",
+  "OUT/libraw_nef_fuzzer_seed_corpus.zip",
+  "OUT/libraw_raf_fuzzer_seed_corpus.zip"
+ ],
+ "build_errors_encountered": 3,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "When compiling the harness, clang 22 reports 10 errors: 'no template named is_integral_v in namespace std', 'no type named conditional_t', 'no template named is_enum_v'",
+   "root_cause": "The upstream OSS-Fuzz build.sh uses -std=c++11, but the clang 22 bundled /usr/local/lib/clang/22/include/fuzzer/FuzzedDataProvider.h in the image uses C++17 features such as std::is_integral_v / std::conditional_t / std::is_enum_v",
+   "fix": "Harness compilation standard upgraded from -std=c++11 to -std=c++17 (the LibRaw library itself is also compiled with clang 22's default C++17, consistent with both)"
+  },
+  {
+   "attempt": 2,
+   "error": "When linking the harness, the following errors appeared: 'undefined reference to std::__1::basic_string<...>::__init', 'undefined reference to std::bad_array_new_length::bad_array_new_length()'",
+   "root_cause": "In the self-check command, CXXFLAGS is overridden wholesale (export CXXFLAGS=\"$CFLAGS\"), discarding the -stdlib=libc++ preset in the base-builder image; however, lib/.libs/libraw.a was compiled against libc++ (std::__1 ABI), which is incompatible with the libstdc++ ABI",
+   "fix": "CXXFLAGS must always use the append form (export CXXFLAGS=\"$CXXFLAGS ...\"), preserving the image's preset -stdlib=libc++; the official script already follows this form"
+  },
+  {
+   "attempt": 3,
+   "error": "The source tree retains 150 .o files and prebuilt lib/.libs/libraw.a compiled by the old environment (clang-14); make skips recompilation because the timestamps are newer, so the artifacts will be [NOT AFL-instrumented]",
+   "root_cause": "benchmark source tree ships with prebuilt object files",
+   "fix": "Before building: make clean + find . -name '*.o' -delete + delete lib/.libs/libraw*.a, forcing full rebuild"
+  }
+ ],
+ "dependencies": [
+  "libc++ (bundled with the image; -stdlib=libc++ is a base-builder CXXFLAGS preset, and libc++ is statically linked in the binary)",
+  "AFL++ 4.34a (/src/aflplusplus, shipped with the image, clang 22 version)",
+  "No external third-party libraries: configure did not detect libjpeg (the image has no libjpeg-dev), and the AX_OPENMP check failed so OpenMP is not enabled, therefore linking requires only -lm -lpthread"
+ ],
+ "build_command": "docker run --rm -v <src_root>:/srcproj -v <workspace>/build:/out -e SRC=/srcproj -e OUT=/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /srcproj/oss-fuzz-build.sh",
+ "build_command_note": "The source tree must be mounted at /srcproj rather than /src: the base-builder image's /src contains precompiled toolchains such as aflplusplus / honggfuzz / libfuzzer / fuzztest, and mounting at /src would shadow them entirely, causing /src/aflplusplus/afl-clang-fast to not exist.",
+ "smoke_test": {
+  "performed": true,
+  "afl_fuzz_drive": "PASSED. Inside the base-builder container, driven OUT/libraw_fuzzer with /src/aflplusplus/afl-fuzz: dry run passed (2 RAF seeds, map size 1825/1829 bits, exec 5.3-6.2 ms), 20 seconds yielded 117 new corpus entries / 2.21% coverage / 9 crashes; 45 seconds yielded 239 new corpus entries / 2.39% coverage / 11 crashes. Instrumentation, libAFLDriver, and afl-fuzz all work end-to-end.",
+  "instrumentation_check": "PASSED. strings on all 4 artifacts detect __afl_area_ptr; AFL_DEBUG=1 shows __sanitizer_cov_trace_pc_guard_init registering 91963 edges, __afl_final_loc=91967."
+ },
+ "sigill_verdict": "Located, not an artifact. All sig:04 (SIGILL, exit=132) crashes come from clang's UBSAN unrecoverable-check trap (llvm.ubsantrap → x86 `ud1`); such checks do not print any textual report, hence they manifest as a \"SIGILL with no output\". Evidence chain: (1) the stack captured by gdb is LibRaw::remove_trailing_spaces <- LibRaw::identify (identify.cpp:954) <- open_datastream (open.cpp:480) <- open_buffer (open.cpp:240) <- LLVMFuzzerTestOneInput (libraw_fuzzer.cc:61), a clean call stack with no AFL runtime involved; (2) the disassembly at the crash site is `4c6e05: 67 0f b9 40 13  ud1 0x13(%eax),%eax`, exactly the trap instruction clang generates for UBSAN unrecoverable checks (the bool/enum/vptr/unreachable family), and the whole binary contains only 3 ud2 instructions (indicating it is not -fsanitize-trap=all or a global UBSAN trap mode); (3) the ASAN runtime is confirmed active (ASAN_OPTIONS=help=1 prints options, the binary contains 761 asan symbols), so the SIGILL is not due to ASAN not being linked in; (4) removing -fno-sanitize-recover still produces no UBSAN report, consistent with clang's behavior that this check never prints regardless. Conclusion: this is a genuine signal of the target code entering a UB path under malformed input, reproducible and attributable, and the Fuzz Agent should not treat it as build noise; however its value grading is lower than ASAN memory-corruption reports, so it is recommended to first classify it with gdb before deciding whether to dig deeper.",
+ "sigill_reproduce_and_triage": {
+  "host_gdb_available": true,
+  "note": "This artifact statically links libc++, and can be run and debugged directly on the host machine (gdb available), without entering a container.",
+  "reproduce": "cd <workspace>/build && AFL_MAP_SIZE=2097152 ASAN_OPTIONS=detect_leaks=0 ./libraw_fuzzer <crashfile>",
+  "backtrace": "cd <workspace>/build && AFL_MAP_SIZE=2097152 ASAN_OPTIONS=detect_leaks=0:handle_sigill=0 UBSAN_OPTIONS=print_stacktrace=1 gdb --batch -ex 'set pagination off' -ex run -ex 'bt 30' --args ./libraw_fuzzer <crashfile>",
+  "inspect_trap_instruction": "objdump -d <binary> | grep -B8 ud2  and objdump -d --start-address=0x4c6db0 --stop-address=0x4c6e30 <binary>"
+ },
+ "fuzz_agent_handoff": {
+  "driver": "/src/aflplusplus/afl-fuzz",
+  "driver_version_match": "This artifact is instrumented by /src/aflplusplus/afl-clang-fast (AFL++ 4.34a, clang 22) and must be run with afl-fuzz from the same directory; do not use the host's /root/<system>-runtime/aflplusplus/afl-fuzz (clang-14 version, mismatched).",
+  "must_export": {
+   "PATH": "/src/aflplusplus:$PATH",
+   "AFL_MAP_SIZE": "2097152 —— target __afl_final_loc=91967 > compile-time default MAP_SIZE=65536; afl-fuzz negotiates this automatically, but when running/reproducing crashes standalone you must set it explicitly, otherwise coverage writes go out of bounds. Query the correct value with `AFL_DUMP_MAP_SIZE=1 ./libraw_fuzzer /dev/null` (returns 91968).",
+   "ASAN_OPTIONS": "abort_on_error=1:detect_leaks=0:allocator_may_return_null=1",
+   "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+  },
+  "argv_note": "libAFLDriver.a passes input via a shared-memory testcase, and afl-fuzz prints 'You specified -f or @@ ... switching to shmem' at startup. Therefore do NOT add @@ on the command line; use directly: afl-fuzz -i <seeds> -o <out> -m none -- OUT/libraw_fuzzer",
+  "input_size_note": "AFL's default MAX_FILE is 1MB, which truncates real RAF seeds of 8-13MB (measured dry run reports len=1048576). To fully cover the raf corpus, increase the input limit (e.g. -g 15000000), or switch to trimmed small seeds.",
+  "seed_padding_note": "[IMPORTANT] The harness uses FuzzedDataProvider to consume approximately 108 bytes from the [tail] of the input in order to fill output_params (aber/user_mul/gamm/bright/.../fbdd_noiserd), with the payload being the remaining prefix. When feeding a raw RAW file directly, the trailing 108 bytes are consumed as parameters, causing load_raw to not be set and unpack() to return -100009 (LIBRAW_UNSPECIFIED_ERROR) and exit early, making deep paths such as fuji_compressed_load_raw / copy_line_to_xtrans unreachable. Empirically, 'RAW file + tail padding ≥108 bytes' can run through completely: open_buffer=0 → unpack=0 → 7 iterations of dcraw_process=0. It is recommended that seeds always use the form 'file + tail padding'.",
+  "triage_note": "All known crashes are sig:04 (SIGILL); see sigill_verdict for details. Please prioritize classifying them with a one-line gdb command, then determine whether they are the target defect of ARVO 42108. The 11 crash samples already persisted: the crashes/ directory in the workspace (copies), with the original source at /tmp/aflsmoke/out/default/crashes/."
+ },
+ "report_note": "This report was generated by the Environment Adaptation Agent. Build, instrumentation verification, afl-fuzz driver smoke test, and gdb attribution analysis of the SIGILL crash have all been empirically completed on the local base-builder container / host machine. The full build script is in build_script_content; the same script has also been delivered to the workspace as oss-fuzz-build.sh."
+}

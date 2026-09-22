@@ -1,0 +1,58 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type/Catalog /Pages 2 0 R /Outlines 5 0 R /Names 8 0 R /Dests 9 0 R >>
+endobj
+2 0 obj
+<< /Type/Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type/Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << /Font << /F1 11 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 37 >>
+stream
+BT /F1 12 Tf 10 100 Td (hello) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type/Outlines /First 6 0 R /Last 7 0 R /Count 2 >>
+endobj
+6 0 obj
+<< /Title (First) /Parent 5 0 R /Next 7 0 R /Dest [3 0 R /Fit] >>
+endobj
+7 0 obj
+<< /Title (Second) /Parent 5 0 R /Prev 6 0 R /A << /S/GoTo /D [3 0 R /XYZ 0 100 0] >> >>
+endobj
+8 0 obj
+<< /Dests 10 0 R >>
+endobj
+9 0 obj
+<< /Dests << /d1 [3 0 R /Fit] /d2 [3 0 R /XYZ 0 0 0] >> >>
+endobj
+10 0 obj
+<< /Names [(dest1) [3 0 R /Fit] (dest2) [3 0 R /XYZ 0 0 0]] >>
+endobj
+11 0 obj
+<< /Type/Font /Subtype/Type1 /BaseFont/Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000105 00000 n 
+0000000161 00000 n 
+0000000287 00000 n 
+0000000374 00000 n 
+0000000444 00000 n 
+0000000525 00000 n 
+0000000629 00000 n 
+0000000664 00000 n 
+0000000738 00000 n 
+0000000817 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R  >>
+startxref
+912
+%%EOF

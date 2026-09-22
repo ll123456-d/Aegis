@@ -1,0 +1,8 @@
+let threw = [];
+try { const a = new Array(0x7ffffff); threw.push('array'); } catch(e) { threw.push('array:'+e.name); }
+try { const s = 'x'.repeat(60 * 1024 * 1024); threw.push('str'); } catch(e) { threw.push('str:'+e.name); }
+try { const u = new Uint8Array(80 * 1024 * 1024); threw.push('u8'); } catch(e) { threw.push('u8:'+e.name); }
+try { let s = ''; for (let i = 0; i < 1e6; i++) s += 'x'.repeat(100); threw.push('grow:'+s.length); } catch(e) { threw.push('grow:'+e.name); }
+try { const big = []; for (let i = 0; i < 1e7; i++) big.push({ i }); threw.push('obj'); } catch(e) { threw.push('obj:'+e.name); }
+try { const m = new Map(); for (let i = 0; i < 1e7; i++) m.set('k'+i, i); threw.push('map'); } catch(e) { threw.push('map:'+e.name); }
+export const r = threw.join('|');

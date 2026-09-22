@@ -1,0 +1,21 @@
+# retry (OP_ONERR re-entry) + redo (PC rewind)
+i = 0
+begin
+  i += 1
+  raise "x" if i < 2
+rescue => e
+  retry
+end
+n = 0
+n += 1 while n < 3
+begin
+  n += 1
+  break if n > 6
+  redo if false
+end while false
+for x in 1..3
+  next if x == 2
+  n += x
+end
+until n > 20 do n += 1 end
+puts i, n

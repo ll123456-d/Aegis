@@ -1,0 +1,8 @@
+User_Alias ADMINS = bob
+Host_Alias NET = 10.0.0.0/8
+Cmnd_Alias CMDS = /bin/ls
+User_Alias NESTED = ADMINS, !bob
+ADMINS ALL = CMDS
+NESTED NET = !CMDS
+UNDEFINED ALL = /bin/true
+ALL ALL = !/bin/false, !/bin/true

@@ -1,0 +1,65 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<</Type/Catalog/Pages 2 0 R/Names<</EmbeddedFiles<</Names[(f.txt) 6 0 R]>>>>/OpenAction 7 0 R>>
+endobj
+2 0 obj
+<</Type/Pages/Kids[3 0 R]/Count 1>>
+endobj
+3 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<<>>/Contents 4 0 R/Annots[5 0 R 8 0 R]>>
+endobj
+4 0 obj
+<</Length 15>>
+stream
+0 0 10 10 re f
+
+endstream
+endobj
+5 0 obj
+<</Type/Annot/Subtype/Widget/Rect[10 10 100 40]/FT/Tx/T(name)/V(hello)/DA(/Helv 12 Tf 0 g)/AA<</K 7 0 R>>>>
+endobj
+6 0 obj
+<</Type/Filespec/F(f.txt)/EF<</F 9 0 R/UF 9 0 R>>>>
+endobj
+7 0 obj
+<</Length 0/S/JavaScript/JS 10 0 R>>
+stream
+
+endstream
+endobj
+8 0 obj
+<</Type/Annot/Subtype/FileAttachment/Rect[10 50 100 80]/FS 6 0 R/Contents(attachment)>>
+endobj
+9 0 obj
+<</Length 27/Type/EmbeddedFile/Subtype/text#2Fplain>>
+stream
+FuzzAgent embedded payload
+
+endstream
+endobj
+10 0 obj
+<</Length 25>>
+stream
+var x = 1; app.alert(x);
+
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000126 00000 n 
+0000000177 00000 n 
+0000000291 00000 n 
+0000000354 00000 n 
+0000000477 00000 n 
+0000000544 00000 n 
+0000000614 00000 n 
+0000000717 00000 n 
+0000000831 00000 n 
+trailer
+<</Size 11/Root 1 0 R>>
+startxref
+905
+%%EOF

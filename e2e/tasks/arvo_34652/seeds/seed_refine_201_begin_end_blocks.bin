@@ -1,0 +1,14 @@
+BEGIN { $beg = 1 }
+$seen = 0
+class Probe
+  def initialize(n)
+    @n = n
+  end
+  def to_s
+    "Probe(#{@n})"
+  end
+end
+END { $seen = $seen + 1 }
+p Probe.new(3).to_s
+p $beg
+p $seen

@@ -1,0 +1,143 @@
+# AFL++ dictionary -- arvo_23619 / json-c tokener_parse_ex_fuzzer
+# Target API: json_tokener_parse_ex(tok, (const char*)data, (int)size)
+# source: Phase 1 branch-by-branch analysis of the json_tokener.c state machine (json_tokener.c:248-1186)
+# All entries are literals or byte sequences that actually participate in state transitions/comparisons.
+# usage: afl-fuzz -x dictionary.dict -- <binary>
+
+# ---------- JSON structure (json_tokener_state_start, json_tokener.c:325) ----------
+obj_start="{"
+obj_end="}"
+arr_start="["
+arr_end="]"
+comma=","
+colon=":"
+
+# ---------- Quoting and string escaping (json_tokener.c:354 / :596) ----------
+quote_double="\""
+quote_single="'"
+esc_backslash="\\"
+esc_solidus="\\/"
+esc_u="\\u"
+esc_bs="\\b"
+esc_ff="\\f"
+esc_nl="\\n"
+esc_cr="\\r"
+esc_tab="\\t"
+
+# ---------- literals (json_tokener.c:402 inf / :451 null+NaN / :809 boolean) ----------
+lit_true="true"
+lit_false="false"
+lit_null="null"
+lit_nan="NaN"
+lit_inf="Infinity"
+lit_inf_lower="infinity"
+lit_neginf="-Infinity"
+
+# ---------- number (json_tokener.c:852 number) ----------
+num_exp="e"
+num_exp_plus="e+"
+num_exp_minus="e-"
+num_exp_up="E"
+num_exp_up_plus="E+"
+num_exp_up_minus="E-"
+dot="."
+minus="-"
+digit_zero="0"
+digit_one="1"
+
+# ---------- Vulnerability root cause: replacement character without NUL termination (json_tokener.c:119) ----------
+# static unsigned char utf8_replacement_char[3] = {0xEF,0xBF,0xBD}
+utf8_replacement_char="\xEF\xBF\xBD"
+
+# ---------- UTF-16 surrogate boundaries (macros IS_HIGH_SURROGATE / IS_LOW_SURROGATE, json_tokener.c:116-117) ----------
+sur_hi_low="\\uD800"
+sur_hi_high="\\uDBFF"
+sur_lo_low="\\uDC00"
+sur_lo_high="\\uDFFF"
+sur_hi_low_case="\\ud800"
+sur_lo_low_case="\\udc00"
+# Surrogate pair: hits strcmp at :651 (high surrogate writes replacement char first, low surrogate then compares)
+sur_pair="\\uD800\\uDC00"
+# Double high surrogate: the second is not a low surrogate -> :664 else write 3-byte replacement character
+sur_two_hi="\\uD800\\uD800"
+# High surrogate + truncated \uD: hits strcmp at :800 (PEEK failure branch)
+sur_hi_then_trunc="\\uD800\\uD"
+# ground-truth PoC snippet
+sur_poc_prefix="\\udBdd "
+
+# ---------- comment (only reachable in non-STRICT mode, harness does not call set_flags so flags==0)----------
+comment_open="/*"
+comment_close="*/"
+comment_line="//"
+
+# ---------- deep nesting (json_tokener.c:992 / :1105 depth clamping, max_depth=32) ----------
+deep_array="[[[[[[[["
+deep_object="{\"a\":"
+
+# ================= feedback_refinement round 1 additions (does not overwrite the original 49 entries) =================
+# Based on fuzz_report.json: cov_edges 1375/6044 (22.75%), plateau_detected=false, termination=crash
+# Goal: fill in the entry literals for the following [0 coverage] state exits
+
+# -- literal state machine partial-match failure exits (json_tokener.c:451 null/NaN, :809 boolean, :402 inf) --
+lit_null_partial="nul"
+lit_true_partial="tru"
+lit_false_partial="fals"
+lit_nan_partial="Na"
+lit_inf_partial="Inf"
+lit_neginf_partial="-Inf"
+
+# -- number state value overflow/underflow crash site (after json_tokener.c:956 json_parse_double) --
+num_overflow_inf="1e999"
+num_overflow_neginf="-1e999"
+num_underflow_zero="1e-999"
+num_exp_huge="E+400"
+num_exp_huge_neg="0.0e-400"
+
+# -- Alternating array/object nesting with depth clamping (json_tokener.c:992 / :1105) --
+nest_alt_prefix="[{\"a\":"
+nest_alt_short="[{"
+
+# -- object_field key name escaping (json_tokener.c:1058 -> :1085 '\' -> :596 string_escape) --
+key_esc_nl="a\\nb"
+key_esc_bs="c\\\\d"
+key_esc_uni="e\\u0041f"
+
+# -- bare multibyte UTF-8 in string state (json_tokener.c:560; flags==0, VALIDATE_UTF8 disabled) --
+utf8_raw_cjk="\xe4\xb8\xad\xe6\x96\x87"
+
+# -- Duplicate key replacement (json_tokener.c:1115 json_object_object_add overwrites the old value) --
+dup_key_tail="\",\"a\":"
+
+# -- High surrogate truncation under deep stack (seed_refine_033; combination of :974 push + :800 strcmp) --
+deep_sur_trunc="[[[\"\\udBdd \\ud"
+
+# ================= feedback_refinement round 2 additions (does not overwrite the original 68 entries) =================
+# Based on fuzz_report.json: cov_edges 1375/6044 (22.75%), termination=crash
+# goal: cover the state exit that has [neither seeds nor dictionary entries]
+
+# -- remaining three sides of the literal state machine failure exits (json_tokener.c:402 inf / :451 NaN / :809 false) --
+lit_inf_fail="InfX"
+lit_neginf_fail="-InfX"
+lit_nan_fail="NaX"
+lit_false_fail="falsX"
+
+# -- degenerate finalization of the number state (json_tokener.c:852) --
+num_junk_term="[1x]"
+num_bare_minus="-"
+
+# -- comment-state finalization/reentry (json_tokener.c:510/:528/:547) --
+comment_star_eof="/*a*"
+comment_dstar="/*a**/1"
+comment_eol_obj="//c\n{\"a\":1}"
+
+# -- object/array substate error exits and empty container direct closure (:1032/:974) --
+obj_field_after_sep_invalid="{\"a\":1,x}"
+empty_obj="{}"
+empty_arr="[]"
+
+# -- eatws multibyte leading whitespace (json_tokener.c:305) --
+leading_ws=" \t\r\n"
+
+# -- Construction of the target vulnerability on the [object key name] side (object_field -> escape_unicode -> :800 strcmp) --
+key_sur_poc="{\"\\udBdd \\ud"
+str_esc_u_eof="[\"a\\u"

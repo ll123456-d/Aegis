@@ -1,0 +1,82 @@
+const log = [];
+const obj = {
+  [Symbol.toPrimitive](hint) { log.push("top:" + hint); return hint === "number" ? 5 : "s"; },
+  valueOf() { log.push("valueOf"); return 7; },
+  toString() { log.push("toString"); return "obj"; }
+};
+/* hint number via unary + and arithmetic */
+const n1 = +obj;
+const n2 = obj - 1;
+const n3 = obj * 2;
+const n4 = obj / 2;
+const n5 = obj % 3;
+/* hint default via + with string, and template */
+const s1 = obj + "";
+const tpl = `${obj}`;
+/* hint string via String() and template-with-string-part */
+const s2 = String(obj);
+log.push(String(n1 + n2 + n3));
+/* object without toPrimitive: valueOf then toString */
+const plain = { valueOf() { return 3; }, toString() { return "p"; } };
+const pp = plain + 1;
+const pt = `${plain}`;
+/* valueOf returns object -> fall through to toString */
+const fall = { valueOf() { return {}; }, toString() { return "F"; } };
+const fe = fall == "F";
+/* toString missing -> default [object Object] in comparisons */
+const noTostr = { valueOf() { return 1; } };
+const nt = noTostr == 1;
+/* loose equality matrix */
+const eqs = [];
+eqs.push(null == undefined, null == 0, undefined == 0);
+eqs.push("1" == 1, "1" == true, "" == 0, " " == 0, "\n" == 0);
+eqs.push([] == 0, [] == "", [1] == "1", [1, 2] == "1,2");
+eqs.push([0] == false, [null] == 0, [undefined] == 0);
+eqs.push(({}) == "[object Object]", ({}).toString() == "[object Object]");
+eqs.push(false == 0, true == 1, true == 2);
+eqs.push(NaN == NaN, NaN === NaN, 0 == -0, 0 === -0);
+/* strict equality type sensitivity */
+const ses = [];
+ses.push("1" === 1, null === undefined, 1 === 1, 1n === 1);
+ses.push(Symbol.for("k") === Symbol.for("k"), Symbol("k") === Symbol("k"));
+/* relational comparisons with mixed types */
+const rel = [];
+rel.push("10" < "9", "10" < 9, "abc" < 5, 5 < "abc");
+rel.push("2" > "12", 2 > "12", 2 > "1e1");
+rel.push(null < 1, null >= 0, undefined < 0, undefined > 0);
+rel.push([2] > [11], ({ valueOf() { return 2; } }) < 3);
+/* ToPropertyKey: object / number / bool / symbol keys */
+const keyObj = { toString() { return "k1"; } };
+const keyArr = { toString() { return "0"; } };
+const symKey = Symbol("s");
+const o = {};
+o[keyObj] = 1;
+o[1] = "one";
+o[true] = "yes";
+o[symKey] = "sym";
+o[keyArr] = "zero";
+const keys = Object.keys(o);          /* numeric keys first, ascending, then strings */
+log.push(keys.join(","));
+log.push(o["k1"] + o[1] + o[true] + o[symKey] + o[0]);
+/* canonical numeric-string property names: "01" vs 1 distinct */
+const o2 = { "01": "a", 1: "b" };
+log.push(o2["1"] + o2["01"]);
+/* bitwise / unary ToInt32 on strings and objects */
+const bits = [];
+bits.push(~~"7", ~"0xff", ~~"-3", ~~"  4", ~~"0x10", ~~"010");
+bits.push(~~{ valueOf() { return 5.9; } }, ~~true, ~~null, ~~undefined);
+bits.push("7" | 1, "8" & 7, "3" ^ 1, 1 << "3", 256 >> "4", -1 >>> "28");
+bits.push(1 << 31, 1 << 32, 1 << -1, 0x7fffffff | 0);
+/* unary + / - edge cases */
+const una = [];
+una.push(+"", +"   ", +"1e3", +"0x1F", +null, +undefined, +true, +"Infinity");
+una.push(-"5", -"-5");
+/* void / typeof / in / delete */
+const arr = [1, , 3];
+delete arr[1];
+const din = "0" in arr && 1 in arr && 2 in arr && "length" in arr;
+log.push(typeof void 0, typeof function () {}, typeof 1n);
+log.push(din + ":" + (1 in [1, 2]) + ":" + ("x" in {}));
+log.push(out_len(una, bits, rel, ses, eqs));
+function out_len(...a) { let c = 0; for (const x of a) c += x.length; return c; }
+log.push(log.length);

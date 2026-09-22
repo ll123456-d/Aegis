@@ -1,0 +1,21 @@
+let log = 0;
+const tgt = { a: 1, m(x) { return x * 2; } };
+const h = {
+  get(t, p, r) { log++; if (p === 'boom') throw new Error('x'); return Reflect.get(t, p, r); },
+  set(t, p, v, r) { log++; return Reflect.set(t, p, v, r); },
+  has(t, p) { log++; return p in t; },
+  ownKeys(t) { log++; return Reflect.ownKeys(t); },
+  getOwnPropertyDescriptor(t, p) { log++; return Reflect.getOwnPropertyDescriptor(t, p); },
+  defineProperty(t, p, d) { log++; return Reflect.defineProperty(t, p, d); },
+  deleteProperty(t, p) { log++; return delete t[p]; },
+  apply(t, th, args) { log++; return Reflect.apply(t, th, args); },
+  construct(t, args) { log++; return Reflect.construct(t, args); },
+};
+const p = new Proxy(tgt, h);
+p.a; p.b = 2; 'a' in p; Object.keys(p); Object.getOwnPropertyDescriptor(p,'a');
+Object.defineProperty(p, 'c', {value:3}); delete p.c; p.m(5);
+new Proxy(function(){}, h)();
+const rp = new Proxy({}, { get(){ throw new Error('trap'); } });
+let threw = 0; try { rp.x; } catch(e) { threw = 1; }
+const revoked = Proxy.revocable({}, {}); revoked.revoke();
+export const r = log + ':' + threw;

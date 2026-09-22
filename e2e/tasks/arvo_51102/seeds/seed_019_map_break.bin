@@ -1,0 +1,77 @@
+ab-cSET ISO8859-1
+MAP 3
+MAP aA
+MAP bB
+MAP cC
+BREAK 3
+BREAK -
+BREAK ^-
+BREAK -$
+3
+abc
+ab
+a
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

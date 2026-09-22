@@ -1,0 +1,177 @@
+{
+ "task_id": "<system>e2e_arvo_44239",
+ "project": "zstd",
+ "project_version": "1.5.2",
+ "e2e_target": "sequence_compression_api",
+ "build_success": true,
+ "backend": "afl++",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a wrapper, underlying clang 22.0.0git)",
+ "linker_driver": "/src/aflplusplus/libAFLDriver.a (provides main(); AFL++ 4.34a)",
+ "instrumentation": "AFL++ PCGUARD (afl-clang-fast) + AddressSanitizer + UndefinedBehaviorSanitizer, static ASAN/UBSAN runtime, libAFLDriver persistent loop (__afl_persistent_loop present)",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version_note": "CRITICAL VERSION MATCH: the fuzz binaries are instrumented by AFL++ 4.34a (afl-clang-fast) and link AFL++ 4.34a libAFLDriver.a. The Fuzz Agent MUST run them with /src/aflplusplus/afl-fuzz (the SAME 4.34a installation). Do NOT use a distro afl-fuzz or an afl-fuzz from another image.",
+ "build_script": "#!/bin/bash\n# ============================================================================\n#  oss-fuzz-build.sh  --  zstd 1.5.2 / OSS-Fuzz target \"sequence_compression_api\"\n#  Backend: AFL++ 4.34a  (afl-clang-fast + libAFLDriver.a + ASAN + UBSAN)\n# ============================================================================\n#\n#  E2E target (E2E_TARGET.txt rank-1, upstream harness reused):\n#      tests/fuzz/sequence_compression_api.c\n#  Harness used here (self-contained copy of the upstream target, fuzz_helpers /\n#  fuzz_data_producer inlined) mounted at /src/harness.c:\n#      -> $OUT/sequence_compression_api\n#\n#  Harness drives:  ZSTD_compressSequences()  +  ZSTD_decompressDCtx()\n#  Known defects:   lib/compress/zstd_compress.c:5872  inSeqs[] OOB read\n#                   lib/compress/zstd_compress.c:6162  dstCapacity underflow\n#\n#  ---------------------------------------------------------------------------\n#  OUTPUTS (both AFL++ instrumented, both linked to libAFLDriver.a):\n#\n#   1) $OUT/sequence_compression_api         ASAN + UBSAN (task-mandated flags)\n#   2) $OUT/sequence_compression_api_asan    ASAN only            <-- RECOMMENDED\n#\n#  WHY TWO BINARIES: with AFL_USE_UBSAN=1, AFL++ injects\n#  -fsanitize-trap=undefined, so UB becomes a silent `ud1` (SIGILL) with no\n#  report.  The *upstream* harness itself contains a pointer-overflow UB at\n#  harness.c:253 (`op[j] = op[j - offset]` with j < offset, an unsigned\n#  wraparound) which fires BEFORE ZSTD_compressSequences() is ever reached.\n#  On the UBSAN build that produces a flood of SIGILL \"crashes\" that belong to\n#  the harness, not to zstd, and that can mask the real H1/H2 bugs.\n#  The ASAN-only binary does not have this problem and still catches both\n#  H1 (OOB read -> heap-buffer-overflow) and H2 (dstCapacity underflow ->\n#  memcpy with huge length).  25s of afl-fuzz on the UBSAN build: 15 crashes,\n#  all confirmed harness.c:253; the ASAN build is what the Fuzz Agent should\n#  run by default.\n#\n#  RUN WITH THE VERSION-MATCHED DRIVER (mandatory):\n#      /src/aflplusplus/afl-fuzz -i <seeds> -o <out> -m none -- \\\n#          /out/sequence_compression_api_asan @@\n# ============================================================================\nset -o pipefail\n\n# ---------------------------------------------------------------- toolchain --\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\n# UBSAN: print a readable report instead of the silent `ud1` trap that\n# AFL_USE_UBSAN injects by default (-fsanitize-trap=undefined).  See afl-cc.c:1995.\nexport AFL_UBSAN_VERBOSE=1\n# keep the sanitizer flags exactly as the task specifies\nexport CFLAGS=\"${CFLAGS:-} -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CFLAGS\"\n\n# ------------------------------------------------------------------- layout --\nexport SRC=\"${SRC:-/src}\"\nexport OUT=\"${OUT:-/out}\"\nexport WORK=\"${WORK:-/work}\"\nmkdir -p \"$OUT\" \"$WORK\"\n\nZSTD_SRC=\"${ZSTD_SRC:-$SRC/zstd}\"\nHARNESS=\"${HARNESS:-$SRC/harness.c}\"\nAFL_DRIVER=\"$AFL_PATH/libAFLDriver.a\"   # provides main(); $LIB_FUZZING_ENGINE\n                                        # (/usr/lib/libFuzzingEngine.a) does NOT\n                                        # exist in this image\n\n[ -d \"$ZSTD_SRC/lib\" ]  || { echo \"FATAL: zstd sources missing at $ZSTD_SRC\" >&2; exit 1; }\n[ -f \"$HARNESS\" ]       || { echo \"FATAL: harness missing at $HARNESS\" >&2; exit 1; }\n[ -f \"$AFL_DRIVER\" ]    || { echo \"FATAL: $AFL_DRIVER missing\" >&2; exit 1; }\n\n# Include paths mirror tests/fuzz/Makefile FUZZ_CPPFLAGS\nZSTD_CPPFLAGS=\"-DZSTD_LEGACY_SUPPORT=0 -DDEBUGLEVEL=2 -DFUZZING_ASSERT_VALID_SEQUENCE\"\nZSTD_INCLUDES=\"-I$ZSTD_SRC/lib -I$ZSTD_SRC/lib/common -I$ZSTD_SRC/lib/compress \\\n-I$ZSTD_SRC/lib/decompress -I$ZSTD_SRC/lib/dictBuilder -I$ZSTD_SRC/lib/deprecated \\\n-I$ZSTD_SRC/lib/legacy -I$ZSTD_SRC/programs\"\n\necho \"=== [1/4] environment ===\"\n$CC --version | head -n 2\necho \"AFL driver : $AFL_DRIVER\"\necho \"zstd source: $ZSTD_SRC\"\necho \"harness    : $HARNESS\"\necho \"CFLAGS     : $CFLAGS\"\n\n# ------------------------------------------------------- helper: build one --\n# $1 = variant name, $2 = extra sanitizer flags, $3 = \"no_ubsan\" to drop UBSAN.\n# NOTE: `AFL_USE_UBSAN=` is NOT enough to disable it -- getenv() returns\n# non-NULL for an empty value, so afl-cc would still inject\n# -fsanitize-trap=undefined.  The variable has to be *unset* (env -u), and\n# \",undefined\" must be stripped from CFLAGS as well.\nbuild_variant() {\n    local name=\"$1\" san=\"$2\" mode=\"$3\"\n    local objdir=\"$WORK/obj_$name\"\n    local log=\"$WORK/build_$name.log\"\n    local vcflags=\"$CFLAGS\"\n    rm -rf \"$objdir\"; mkdir -p \"$objdir\"\n\n    if [ \"$mode\" = \"no_ubsan\" ]; then\n        vcflags=\"${CFLAGS//,undefined/}\"   # -fsanitize=address,undefined -> -fsanitize=address\n        run_cc() { env -u AFL_USE_UBSAN -u AFL_UBSAN_VERBOSE \"$CC\" \"$@\"; }\n    else\n        run_cc() { \"$CC\" \"$@\"; }\n    fi\n\n    echo \"=== [2/4] compiling zstd objects for variant '$name' ===\"\n    echo \"    sanitizers: $vcflags\"\n    local f o\n    for f in \"$ZSTD_SRC\"/lib/common/*.c \"$ZSTD_SRC\"/lib/compress/*.c \\\n             \"$ZSTD_SRC\"/lib/decompress/*.c \"$ZSTD_SRC\"/lib/dictBuilder/*.c \\\n             \"$ZSTD_SRC\"/lib/decompress/huf_decompress_amd64.S; do\n        o=\"$objdir/$(echo \"${f#$ZSTD_SRC/}\" | tr '/' '_' | sed 's/\\.[cS]$/.o/')\"\n        # shellcheck disable=SC2086\n        run_cc $vcflags $san $ZSTD_CPPFLAGS $ZSTD_INCLUDES -c \"$f\" -o \"$o\" >>\"$log\" 2>&1 &\n    done\n    wait\n    local nobj\n    nobj=$(ls \"$objdir\"/*.o 2>/dev/null | wc -l)\n    echo \"  -> $nobj objects compiled (log: $log)\"\n    [ \"$nobj\" -gt 20 ] || { echo \"FATAL: object compilation failed for '$name', see $log\" >&2; tail -30 \"$log\" >&2; exit 1; }\n\n    echo \"=== [3/4] linking $name (afl-clang-fast + libAFLDriver.a) ===\"\n    # shellcheck disable=SC2086\n    run_cc $vcflags $san $ZSTD_INCLUDES \\\n        \"$HARNESS\" \"$objdir\"/*.o \"$AFL_DRIVER\" \\\n        -pthread -lm \\\n        -o \"$OUT/$name\" >>\"$log\" 2>&1 \\\n        || { echo \"FATAL: link failed for '$name', see $log\" >&2; tail -30 \"$log\" >&2; exit 1; }\n    echo \"  -> $OUT/$name\"\n}\n\n# ---------------------------------------------------------------------------\n# Variant 1 (task-mandated flags): ASAN + UBSAN.  AFL_USE_UBSAN / AFL_UBSAN_VERBOSE\n# and the sanitizer flags inside $CFLAGS are already exported globally.\nbuild_variant \"sequence_compression_api\" \"\" \"\"\n\n# ---------------------------------------------------------------------------\n# Variant 2 (recommended for the Fuzz Agent): ASAN only.  Without UBSAN the\n# harness' own pointer-overflow UB (harness.c:253) cannot fire, so every crash\n# originates in zstd itself.\nbuild_variant \"sequence_compression_api_asan\" \"\" \"no_ubsan\"\n\necho \"=== [4/4] verifying artifacts ===\"\nfor t in sequence_compression_api sequence_compression_api_asan; do\n    if [ -x \"$OUT/$t\" ]; then\n        sz=$(stat -c%s \"$OUT/$t\")\n        syms=$(nm \"$OUT/$t\" 2>/dev/null | grep -c \"__afl_area_ptr\")\n        echo \"  $t : ${sz} bytes, __afl_area_ptr refs=$syms\"\n    else\n        echo \"  FATAL: $OUT/$t missing\" >&2; exit 1\n    fi\ndone\necho \"=== BUILD OK (AFL++ 4.34a instrumented; run with $AFL_PATH/afl-fuzz) ===\"\necho \"    primary (task flags, UBSAN)  : $OUT/sequence_compression_api\"\necho \"    recommended (ASAN only)      : $OUT/sequence_compression_api_asan\"\n",
+ "build_script_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/oss-fuzz-build.sh",
+ "build_command": "docker run --rm -v /root/cge2e/work/arvo_44239/src/zstd:/src/zstd:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239:/work -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/oss-fuzz-build.sh:/src/oss-fuzz-build.sh:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/out:/out -e HARNESS=/work/harness.c -e ZSTD_SRC=/src/zstd gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/oss-fuzz-build.sh",
+ "mount_note": "zh: The source is mounted at /src/zstd and **not** at /src — mounting the host directory at the /src top level would shadow the image's preinstalled /src/aflplusplus (AFL++ toolchain) and /src/libfuzzer, which has historically caused build failures multiple times. $OUT is mounted to the host <workspace>/out to retrieve artifacts.",
+ "fuzz_targets": [
+  {
+   "name": "sequence_compression_api",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/out/sequence_compression_api",
+   "binary_in_container": "/out/sequence_compression_api",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "entry_symbols": [
+    "LLVMFuzzerInitialize",
+    "LLVMFuzzerTestOneInput"
+   ],
+   "harness_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/harness.c",
+   "upstream_harness": "tests/fuzz/sequence_compression_api.c (zstd 1.5.2, reused, self-contained inline copy of fuzz_helpers/fuzz_data_producer)",
+   "sanitizers": "ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all, AFL_USE_ASAN=1, AFL_USE_UBSAN=1)",
+   "fuzzed_apis": [
+    "ZSTD_compressSequences",
+    "ZSTD_decompressDCtx",
+    "ZSTD_CCtx_loadDictionary",
+    "ZSTD_DCtx_loadDictionary"
+   ],
+   "reached_defects": [
+    "lib/compress/zstd_compress.c:5872 inSeqs[] OOB read (H1)",
+    "lib/compress/zstd_compress.c:6162 dstCapacity underflow (H2)"
+   ],
+   "sha256": "d6c03fe035560e3c18507d663a50ee99bed8ae6ec35cdf1051712274220d610f",
+   "size_bytes": 16011160,
+   "recommended": false,
+   "caveat": "zh: This variant matches the task-specified compile flags, but AFL_USE_UBSAN=1 causes AFL++ to inject -fsanitize-trap=undefined, turning UB into a **silent ud1/SIGILL with no report whatsoever**. The upstream harness itself has pointer-overflow UB at harness.c:253 (see triage_notes), which aborts before ZSTD_compressSequences(), producing a large number of fake crashes unrelated to zstd. Recommend prioritizing the xxx_asan variant."
+  },
+  {
+   "name": "sequence_compression_api_asan",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/out/sequence_compression_api_asan",
+   "binary_in_container": "/out/sequence_compression_api_asan",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "entry_symbols": [
+    "LLVMFuzzerInitialize",
+    "LLVMFuzzerTestOneInput"
+   ],
+   "harness_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/harness.c",
+   "upstream_harness": "tests/fuzz/sequence_compression_api.c (zstd 1.5.2, reused)",
+   "sanitizers": "ASAN only (-fsanitize=address -fno-sanitize-recover=all, AFL_USE_ASAN=1, AFL_USE_UBSAN unset)",
+   "fuzzed_apis": [
+    "ZSTD_compressSequences",
+    "ZSTD_decompressDCtx",
+    "ZSTD_CCtx_loadDictionary",
+    "ZSTD_DCtx_loadDictionary"
+   ],
+   "reached_defects": [
+    "lib/compress/zstd_compress.c:5872 inSeqs[] OOB read -> ASAN heap-buffer-overflow (H1)",
+    "lib/compress/zstd_compress.c:6162 dstCapacity underflow -> memcpy huge length -> ASAN (H2)"
+   ],
+   "sha256": "105869524aeb9bdb54a1fe7e135af549ace09146d7045e1d823ef084ede99f28",
+   "size_bytes": 13117672,
+   "recommended": true,
+   "recommend_rationale": "zh: Measured 40 seconds of afl-fuzz yielded 0 crashes, 7.13% coverage, 276 execs/s; the same batch of seeds on the UBSAN variant produced 15 crashes within 25 seconds, all belonging to harness.c:253 false crashes (coverage only 3.96%, because it is frequently interrupted by harness UB). Both H1 and H2 are of the ASAN-catchable type (out-of-bounds read / oversized memcpy) and do not need UBSAN."
+  }
+ ],
+ "harness": {
+  "file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/harness.c",
+  "sha256": "7deed583b045637fde0e3dd1fe57200252aed01864c2702aa452feab4b7427aa",
+  "language": "C (compiled with afl-clang-fast; both entry symbols are extern \"C\" protected)",
+  "modified_by_this_agent": false,
+  "note": "zh: Did not modify a single byte of the harness — preserving an upstream-faithful copy and the validity of the previous stage's equivalence verification; the harness's own UB is avoided via a build variant (ASAN-only)."
+ },
+ "build_errors_encountered": 0,
+ "build_attempts": 2,
+ "build_attempt_note": "zh: The build succeeded on the first attempt after writing it per the task template (30 objects + link passed in one go). The 2nd build was to add an ASAN-only variant and to fix a self-introduced defect: using `AFL_USE_UBSAN=` (empty value) to disable UBSAN is ineffective — getenv() returns non-NULL for an empty string, and afl-cc still injects -fsanitize-trap=undefined, causing the two variant binaries to have identical md5. After switching to env -u AFL_USE_UBSAN and removing ',undefined' from CFLAGS, the two variants are correctly distinguished (16.0MB vs 13.1MB).",
+ "fixes_applied": [
+  {
+   "issue": "LIB_FUZZING_ENGINE (/usr/lib/libFuzzingEngine.a) does **not exist** in the base-builder image: ls returns No such file or directory, and linking directly against it reports cannot find -lFuzzingEngine",
+   "fix": "Switch to task-specified and verified-present /src/aflplusplus/libAFLDriver.a (bundled with AFL++ 4.34a, provides main() and calls LLVMFuzzerInitialize/LLVMFuzzerTestOneInput); assert the file's existence at the start of the script.",
+   "evidence": "$LIB_FUZZING_ENGINE=/usr/lib/libFuzzingEngine.a (already printed in the script) but ls fails; -rw-r--r-- /src/aflplusplus/libAFLDriver.a 28680 bytes",
+   "round": 1
+  },
+  {
+   "issue": "Source mount shadows the toolchain: mounting the host zstd source at container /src overwrites the image's preinstalled /src/aflplusplus and /src/libfuzzer, resulting in afl-clang-fast not found (failure_class=aflplusplus-missing recurring in historical tasks)",
+   "fix": "The source mount point is /src/zstd (a separate subdirectory); the harness and build script are mounted via /work; the build script locates things using the ZSTD_SRC/HARNESS variables and does not assume the $SRC top-level layout",
+   "round": 1
+  },
+  {
+   "issue": "AFL_USE_UBSAN=1 causes afl-cc to automatically inject -fsanitize-trap=undefined (afl-cc.c:2005), turning UB into a silent ud1 instruction -> SIGILL, **printing no sanitizer report at all**, so crashes cannot be attributed (gdb shows ud1 0x13(%eax),%eax, exit code 132)",
+   "fix": "Export AFL_UBSAN_VERBOSE=1 —— afl-cc.c:1999 takes the -fno-sanitize-recover=undefined branch, and UBSAN changes to printing the full report (file:line + call stack) before aborting. The sanitizer set and the semantics of -fno-sanitize-recover=all are unchanged, only diagnosability is improved.",
+   "evidence": "Before fix: all 15 sig:04 crashes produced zero output; after fix the same input prints '/work/harness.c:253:25: runtime error: addition of unsigned offset ... overflowed' + decodeSequences call stack",
+   "round": 2
+  },
+  {
+   "issue": "The upstream harness itself has pointer-overflow UB (harness.c:253 `op[j] = op[j - generatedSequences[i].offset];`, where the pointer underflows when j < offset; UBSAN always judges UB, even though the wrapped-around address actually lands inside the dst buffer, ASAN does not report it). This UB is in decodeSequences(), i.e. **before the ZSTD_compressSequences() call**, so any input that hits both H1/H2 will first be preempted by the harness UB abort, and the true defect may never be observable. In practice, the UBSAN variant produced 15 such false crashes in 25 seconds, with coverage suppressed to 3.96%.",
+   "fix": "Without changing a single line of harness code, instead produce an ASAN-only variant $OUT/sequence_compression_api_asan (env -u AFL_USE_UBSAN and removing ',undefined' from CFLAGS). Measured, this variant runs the same batch of harness-UB inputs to normal completion (exit 0, 'Execution successful'), with 0 false crashes in 40 seconds of afl-fuzz, 7.13% coverage, 276 execs/s. Both H1 (out-of-bounds read) and H2 (oversized memcpy caused by length underflow) fall within ASAN's detection scope and do not depend on UBSAN.",
+   "round": 2
+  },
+  {
+   "issue": "AF L_USE_UBSAN=(empty) cannot disable UBSAN: getenv() returns non-NULL for an empty string, afl-cc still injects UBSAN flags, causing the two variant binaries to have identical md5 (31223a5e...), and the ASAN variant to not actually take effect",
+   "fix": "Switch to env -u AFL_USE_UBSAN -u AFL_UBSAN_VERBOSE, and use ${CFLAGS//,undefined/} to downgrade -fsanitize=address,undefined to -fsanitize=address; after verifying the md5/size/UBSAN symbols of the two variants, confirm the differentiation is correct",
+   "round": 2
+  },
+  {
+   "issue": "There is no file(1) command in the image; the `file $OUT/...` line at the end of the build script reports command not found",
+   "fix": "Use stat -c%s + nm to check the __afl_area_ptr reference count instead of file(1), and also incorporate AFL instrumentation presence into the build success criteria (each target must exist and be non-zero size)",
+   "round": 1
+  },
+  {
+   "issue": "If lib/decompress/huf_decompress_amd64.S is not linked in, an undefined reference to HUF_decompress4X{1,2}_usingDTable_internal_bmi2_asm_loop will be reported (already warned about in the previous phase's harness_report)",
+   "fix": "The build script explicitly adds this .S to the compilation list (together with *.c from lib/common, compress, decompress, dictBuilder, totaling 30 objects)",
+   "round": 1
+  }
+ ],
+ "dependencies": [
+  "No external library dependencies (the zstd core library is self-contained); all lib sources compiled in place: lib/common/*.c, lib/compress/*.c, lib/decompress/*.c, lib/dictBuilder/*.c, lib/decompress/huf_decompress_amd64.S",
+  "Runtime: ASAN/UBSAN runtime statically linked inside base-builder, no external .so",
+  "Compile macros: -DZSTD_LEGACY_SUPPORT=0 -DDEBUGLEVEL=2 -DFUZZING_ASSERT_VALID_SEQUENCE (aligned with tests/fuzz/Makefile's FUZZ_CPPFLAGS/FUZZ_ROUND_TRIP_FLAGS, but with the legacy frame decoder disabled: this target does not go through the legacy path, and disabling it saves roughly half the compile time of the 7 large legacy files)",
+  "include paths: -Ilib -Ilib/common -Ilib/compress -Ilib/decompress -Ilib/dictBuilder -Ilib/deprecated -Ilib/legacy -Iprograms"
+ ],
+ "seeds": {
+  "directory": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/seeds",
+  "files": [
+   "explicit_mode_5b",
+   "no_dict_mode0",
+   "rnd_explicit_1024",
+   "rnd_explicit_256",
+   "rnd_explicit_4096",
+   "rnd_explicit_64"
+  ],
+  "recipe_note": "zh: input is consumed from the **tail backwards** of the buffer: hasDict=data[size-1] → [dictSize 3B if hasDict] → wLog=data[size-2] → cLevel=data[size-3] → mode=data[size-4] (with a dictionary the whole thing shifts forward by 3 bytes, so mode is at data[size-7]). mode=1 (ZSTD_sf_explicitBlockDelimiters) is the only reachable path for H1/H2; the 5-byte minimal input [0x00,0x01,0x19,0x14,0x00] is hasDict=0/wLog=30/cLevel=22/mode=1.",
+  "recommended_afl_cmd": "/src/aflplusplus/afl-fuzz -i /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/seeds -o <outdir> -m none -t 5000 -- /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_44239/out/sequence_compression_api_asan @@",
+  "max_len_note": "zh: H1 requires the sequence cursor to advance to the tail of the inSeqs array, H2 requires dstCapacity to be consumed block by block down to 0/1/2; recommend -max_len >= 1KB."
+ },
+ "smoke_test": {
+  "ubsan_variant": {
+   "tool": "/src/aflplusplus/afl-fuzz 4.34a",
+   "duration_s": 25,
+   "execs_done": 5511,
+   "execs_per_sec": 220.25,
+   "corpus_count": 172,
+   "bitmap_cvg": "3.96%",
+   "saved_crashes": 15,
+   "crash_verdict": "All are harness.c:253 pointer-overflow false crashes (confirmed by reproducing each one with the AFL_UBSAN_VERBOSE version)"
+  },
+  "asan_variant": {
+   "tool": "/src/aflplusplus/afl-fuzz 4.34a",
+   "duration_s": 40,
+   "execs_done": 11067,
+   "execs_per_sec": 276.6,
+   "corpus_count": 481,
+   "bitmap_cvg": "7.13%",
+   "saved_crashes": 0,
+   "notes": "Runs stably, no crash, no timeout, no sanitizer report; artifacts smoke test (single driver run exits 0)"
+  }
+ },
+ "triage_notes": [
+  "zh: 1) Criteria for a true-positive crash — the ASAN report must point to lib/compress/zstd_compress.c (H1 around line 5872 inSeqs out-of-bounds read, H2 around line 6162 dstCapacity underflow leading to an overlong memcpy).",
+  "zh: 2) If you use sequence_compression_api (the UBSAN variant), any pointer-overflow reported at '/work/harness.c:253' is UB in the harness itself, i.e. noise — ignore it outright; the crash directory of the UBSAN variant will be flooded with this kind of noise.",
+  "zh: 3) FUZZ_ASSERT / FUZZ_ZASSERT failures (fprintf + abort, SIGABRT) are harness self-checks and must be distinguished from zstd defects; if a report contains 'Assertion: ... failed' with the call stack inside harness.c, that is a harness self-check.",
+  "zh: 4) Neither the previous stage (900s targeted fuzz + 30s short fuzz) nor this 40s smoke test triggered H1/H2, consistent with the target_functions.json conclusion of 'statically confirmed, not dynamically reproduced'; it is recommended that the Fuzz Agent use the mode=1 corpus as seeds, increase -max_len, and prefer the ASAN-only variant.",
+  "zh: 5) The fix suggestions (if needed) do not affect this build: H1 is a condition evaluation order error in zstd_compress.c:5872 (inSeqs[idx].matchLength/offset is evaluated before idx < inSeqsSize), H2 is an unsigned dstCapacity underflow."
+ ],
+ "artifacts_sha256": {
+  "oss-fuzz-build.sh": "b180cf42e6ebccb91f5b84e179bb09f3d687485ce6a9df1baf978db3642fc873",
+  "harness.c": "7deed583b045637fde0e3dd1fe57200252aed01864c2702aa452feab4b7427aa",
+  "sequence_compression_api": "d6c03fe035560e3c18507d663a50ee99bed8ae6ec35cdf1051712274220d610f",
+  "sequence_compression_api_asan": "105869524aeb9bdb54a1fe7e135af549ace09146d7045e1d823ef084ede99f28"
+ }
+}

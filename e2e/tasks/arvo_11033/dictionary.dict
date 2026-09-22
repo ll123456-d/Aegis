@@ -1,0 +1,87 @@
+# AFL++ dictionary — harfbuzz 2.0.1 / arvo_11033 / hb-shape-fuzzer
+# Field sources (all from Phase 1 source analysis):
+#   - Container tag: src/hb-open-file.hh:456-465 (OpenTypeFontFile::CFFTag/TrueTypeTag/TTCTag/
+#               DFontTag/TrueTag/Typ1Tag)
+#   - AAT table tag: src/hb-aat-layout-*.hh (HB_AAT_TAG_* macros)
+#   - kerx struct: src/hb-aat-layout-kerx-table.hh
+#       KerxTable::Coverage (line 587-596): Vertical/CrossStream/Variation/Backwards/SubtableType
+#       KerxSubTableHeader (line 61-71): length/coverage/tupleCount
+#       DEFINE_SIZE_* boundaries of each Format: Format0 28 / Format1 32 / Format2 28 / Format4 32 / Format6 36
+
+# ---- container tags ----
+sfnt_truetype="\x00\x01\x00\x00"
+sfnt_otto="OTTO"
+sfnt_ttcf="ttcf"
+sfnt_true="true"
+sfnt_typ1="typ1"
+sfnt_dfont="\x00\x00\x01\x00"
+
+# ---- AAT / OpenType table tags ----
+tag_kerx="kerx"
+tag_morx="morx"
+tag_mort="mort"
+tag_kern="kern"
+tag_ankr="ankr"
+tag_trak="trak"
+tag_feat="feat"
+tag_lcar="lcar"
+tag_opbd="opbd"
+tag_prop="prop"
+tag_bsln="bsln"
+tag_just="just"
+tag_GPOS="GPOS"
+tag_GSUB="GSUB"
+tag_GDEF="GDEF"
+tag_head="head"
+tag_hhea="hhea"
+tag_maxp="maxp"
+tag_hmtx="hmtx"
+tag_cmap="cmap"
+tag_loca="loca"
+tag_glyf="glyf"
+tag_CFF="CFF "
+tag_name="name"
+tag_post="post"
+tag_OS2="OS/2"
+tag_fvar="fvar"
+tag_avar="avar"
+
+# ---- kerx: version (kerx::has_data criterion version != 0; sanitize requires version >= 2) ----
+kerx_version_2="\x00\x02"
+kerx_version_3="\x00\x03"
+kerx_version_4="\x00\x04"
+
+# ---- kerx: subtable type (coverage low byte, KerxTable::dispatch)----
+kerx_fmt0="\x00\x00\x00\x00"
+kerx_fmt1="\x00\x00\x00\x01"
+kerx_fmt2="\x00\x00\x00\x02"
+kerx_fmt4="\x00\x00\x00\x04"
+kerx_fmt6="\x00\x00\x00\x06"
+kerx_fmt_unknown="\x00\x00\x00\x09"
+
+# ---- kerx: coverage high-bit flags ----
+kerx_cov_vertical="\x80\x00\x00\x00"
+kerx_cov_crossstream="\x40\x00\x00\x00"
+kerx_cov_variation="\x20\x00\x00\x00"
+kerx_cov_backwards="\x10\x00\x00\x00"
+
+# ---- KerxSubTableHeader.length boundary values (core trigger condition: no lower-bound check)----
+len_12="\x00\x00\x00\x0c"
+len_16="\x00\x00\x00\x10"
+len_20="\x00\x00\x00\x14"
+len_24="\x00\x00\x00\x18"
+len_27="\x00\x00\x00\x1b"
+len_28="\x00\x00\x00\x1c"
+len_32="\x00\x00\x00\x20"
+len_36="\x00\x00\x00\x24"
+len_max="\xff\xff\xff\xff"
+
+# ---- tableCount / tupleCount ----
+#  Note: 0x00000000 / 0x00000001 / 0x00000002 / 0xFFFFFFFF are already handled by kerx_fmt0/kerx_fmt1/
+#  kerx_fmt2/len_max coverage (same value, AFL++ dictionary deduplicates by value), they can likewise be used for
+#  Boundary values of tableCount/tupleCount.
+count_8="\x00\x00\x00\x08"
+
+# ---- other controlled integers ----
+u32_hi="\x7f\xff\xff\xff"
+binsearch_hdr16="\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"

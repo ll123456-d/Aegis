@@ -1,0 +1,5 @@
+user1 ALL = /bin/echo aaa \
+bbb ccc \
+ddd
+user2 ALL = /bin/ls x\
+,y

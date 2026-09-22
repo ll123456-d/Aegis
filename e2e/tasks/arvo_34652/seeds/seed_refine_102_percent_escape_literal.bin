@@ -1,0 +1,9 @@
+# %% literal branch + sprintf flag matrix
+sprintf("100%%")
+sprintf("%%")
+format("%d%% done", 42)
+sprintf("%-5s|", "x")
+sprintf("%+d % d", 1, 2)
+sprintf("%#x %#o %#b", 255, 255, 255)
+"%s %%" % "x"
+puts "pct-escape done"

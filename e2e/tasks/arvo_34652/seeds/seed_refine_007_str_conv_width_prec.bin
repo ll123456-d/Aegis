@@ -1,0 +1,9 @@
+begin; sprintf("%c", 65); rescue => e; end
+begin; sprintf("%c", 0x1F600); rescue => e; end
+begin; sprintf("%10s", "abc"); rescue => e; end
+begin; sprintf("%.2s", "abcdef"); rescue => e; end
+begin; sprintf("%-10.2s|", "abcdef"); rescue => e; end
+begin; sprintf("%s", 123); rescue => e; end
+begin; sprintf("%.0s", "xyz"); rescue => e; end
+begin; sprintf("%1000s", "x"); rescue => e; end
+puts 7

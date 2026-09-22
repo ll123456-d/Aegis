@@ -1,0 +1,6 @@
+User_Alias X = "%root"
+ALL ALL = "+netgroup"
+ALL ALL = "#1000"
+ALL ALL = "a\\"b"
+ALL ALL = "esc\x41z"
+ALL ALL = "unterminated

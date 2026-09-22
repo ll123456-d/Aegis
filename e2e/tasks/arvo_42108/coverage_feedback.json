@@ -1,0 +1,64 @@
+{
+ "plateau_detected": true,
+ "plateau_scope": "The main instance libraw_fuzzer (libraw_fuzzer binary + 29 mixed seeds) showed no new coverage for two consecutive checkpoints",
+ "current_cov_edges": 4100,
+ "total_edges": 91968,
+ "current_cov_percent": 4.46,
+ "current_corpus": 446,
+ "total_execs": 823647,
+ "elapsed_seconds": 880,
+ "reason": "The libraw_fuzzer instance had new_units == 0 for two consecutive rounds at checkpoint 10 and checkpoint 12, with edges_found constant at 4100 (bitmap_cvg 4.46%); over the same period libraw_raf_fuzzer's edge growth dropped to +4 per round and cr2/nef dropped to +32/+36, indicating the overall run has entered the long tail.",
+ "suggestion": "1) 【High priority】About 70% of the 341 unique crashes in this round stop at LibRaw::remove_trailing_spaces(identify_tools.cpp:104) —— this UB can be hit in the early stage of open_buffer, which will consume a large number of AFL's crash deduplication slots and mask deeper defects. It is recommended to add -ignore_crashes for this location in the next round or strengthen the corpus so that it can stably pass the early stage of identify, and give the compute power to the deep paths of unpack/dcraw_process. 2) 【Deep path seeds】Sampling confirms that there is a class of high-value crashes: dcraw_process(postprocessing/dcraw_process.cpp:116) -> scale_colors -> wavelet_denoise, indicating that the full chain open_buffer->unpack->dcraw_process can be reached. It is recommended to add seeds of 'real RAW file + trailing >=108 bytes padding' (FuzzedDataProvider consumes the 108-byte parameter area from the tail of the input; if not padded, load_raw is not set, unpack returns -100009 and exits early), and give priority to formats that can pass unpack (RAF/Bayer, CR2, NEF), so that fuzz can start mutating from inside the decoder. 3) 【Format coverage】The current corpus dispatch mainly falls on TIFF/CR2/NEF/RAF; CIFF, CR3/CRX, Nokia NRW, PhaseOne, and DNG (including opcode/Makernote rows) listed in seed_plan are insufficiently covered. It is recommended to generate small-volume seeds with complete headers + self-consistent size fields for these handlers. 4) 【Dictionary】Continue to use the workspace dictionary.dict (IFD tag, Make/Model strings, DNG version numbers), and make boundary-value seeds (0, 1, 0x7fffffff) for integer fields such as raw_width/raw_height/tiff_ifd counts. 5) 【Input upper limit】AFL's default MAX_FILE=1MB will truncate real RAF seeds of 8-13MB (dry run reports len=1048576). It is recommended to trim seeds to <=1MB or uniformly add -g 15000000.",
+ "targets": {
+  "libraw_fuzzer": {
+   "edges_found": 4100,
+   "total_edges": 91968,
+   "bitmap_cvg": "4.46%",
+   "corpus_count": 446,
+   "execs_done": 156631,
+   "saved_crashes": 99
+  },
+  "libraw_cr2_fuzzer": {
+   "edges_found": 3222,
+   "total_edges": 91968,
+   "bitmap_cvg": "3.50%",
+   "corpus_count": 444,
+   "execs_done": 270332,
+   "saved_crashes": 168
+  },
+  "libraw_nef_fuzzer": {
+   "edges_found": 3189,
+   "total_edges": 91968,
+   "bitmap_cvg": "3.47%",
+   "corpus_count": 506,
+   "execs_done": 285886,
+   "saved_crashes": 117
+  },
+  "libraw_raf_fuzzer": {
+   "edges_found": 2580,
+   "total_edges": 91968,
+   "bitmap_cvg": "2.81%",
+   "corpus_count": 274,
+   "execs_done": 110798,
+   "saved_crashes": 59
+  }
+ },
+ "unique_crash_files_collected": 341,
+ "crash_classes_observed": [
+  {
+   "top_frame": "LibRaw::remove_trailing_spaces (src/metadata/identify_tools.cpp:104)",
+   "call_path": "open_buffer -> open_datastream -> identify",
+   "share_in_sample": "26/37"
+  },
+  {
+   "top_frame": "LibRaw::wavelet_denoise",
+   "call_path": "dcraw_process:116 -> scale_colors -> wavelet_denoise",
+   "share_in_sample": "10/37"
+  },
+  {
+   "top_frame": "LibRaw::parse_tiff_ifd",
+   "call_path": "open_buffer -> open_datastream -> identify -> parse_tiff",
+   "share_in_sample": "1/37"
+  }
+ ]
+}

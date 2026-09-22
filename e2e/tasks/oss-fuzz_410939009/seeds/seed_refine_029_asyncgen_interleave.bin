@@ -1,0 +1,69 @@
+const log = [];
+const push = (x) => { log.push(x); };
+async function* agen(prefix, n) {
+  for (let i = 0; i < n; i++) {
+    await Promise.resolve();               /* microtask boundary per step */
+    yield prefix + i;
+  }
+  return prefix + "done";
+}
+async function main() {
+  const a = agen("a", 4);
+  const b = agen("b", 4);
+  const ia = a[Symbol.asyncIterator]();
+  const ib = b[Symbol.asyncIterator]();
+  push((await ia.next()).value);           /* a0 */
+  push((await ib.next()).value);           /* b0 */
+  push((await ia.next()).value);           /* a1 */
+  push((await ia.next()).value);           /* a2 */
+  push((await ib.next()).value);           /* b1 */
+  /* drain a */
+  for await (const v of a) push("da" + v);
+  /* for-await over b with early break -> async return() path */
+  for await (const v of b) { push("bb" + v); break; }
+  /* throw injection into a paused async generator */
+  const c = (async function* () {
+    try { yield 1; } catch (e) { yield "ce:" + e.message; }
+    yield 2;
+  })();
+  const ic = c[Symbol.asyncIterator]();
+  push((await ic.next()).value);
+  push((await ic.throw(new Error("inj"))).value);
+  push((await ic.next()).value);
+  /* async generator .return() triggers finally inside */
+  let finallyRan = 0;
+  const d = (async function* () {
+    try { yield 1; yield 2; } finally { finallyRan++; }
+  })();
+  const id = d[Symbol.asyncIterator]();
+  await id.next();
+  const dr = await id.return("early");
+  push(String(dr.done) + ":" + dr.value + ":f" + finallyRan);
+  /* yield* delegating to an inner async generator (return value surfaced) */
+  async function* inner() { yield "x"; return "IR"; }
+  async function* outer() { const v = yield* inner(); yield v; }
+  const e = outer();
+  const ie = e[Symbol.asyncIterator]();
+  push((await ie.next()).value);           /* x */
+  push((await ie.next()).value);           /* IR */
+  push(String((await ie.next()).done));    /* true */
+  /* interleave many async generators via Promise.all over manual next() */
+  const gens = [agen("p", 3), agen("q", 3), agen("r", 3)];
+  const its = gens.map((x) => x[Symbol.asyncIterator]());
+  const step = async (it) => {
+    const r2 = await it.next();
+    return r2.done ? null : r2.value;
+  };
+  for (let round = 0; round < 3; round++) {
+    const vals = await Promise.all(its.map(step));
+    push(vals.join(","));
+  }
+  /* async generator error propagation out of for-await (uncaught) */
+  const bad = (async function* () { throw new TypeError("genboom"); yield 1; })();
+  try {
+    for await (const v of bad) { push("bad" + v); }
+  } catch (e) { push("badcaught"); }
+  push("end");
+}
+await main();
+log.length;

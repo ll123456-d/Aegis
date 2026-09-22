@@ -1,0 +1,75 @@
+# AFL++ dictionary for yara dotnet_fuzzer (arvo_11945)
+# Target: libyara/modules/dotnet.c -- .NET CLI metadata parsing (#~ / #US / #GUID / #Strings / #Blob)
+# All tokens are taken from constants and struct fields in dotnet.c / dotnet.h / pe.h / pe_utils.c.
+
+# ---- PE shell ----
+pe_mz="MZ"
+pe_signature="PE\x00\x00"
+pe_dos_stub="\x0e\x1f\xba\x0e\x00\xb4\x09\xcd\x21"
+pe_machine_i386="\x4c\x01"
+pe_opt_magic32="\x0b\x01"
+pe_pos_elfanew="\x40\x00\x00\x00"
+
+# ---- CLI / metadata ----
+bsjb="BSJB"
+net_version_v4="v4.0.30319"
+net_version_v2="v2.0.50727"
+net_version_v1="v1.1.4322"
+net_metadata_pad="\x00\x00\x00\x00\x04"
+
+# ---- CLI stream names ----
+stream_tilde="#~"
+stream_tilde_unoptimized="#-"
+stream_strings="#Strings"
+stream_us="#US"
+stream_guid="#GUID"
+stream_blob="#Blob"
+stream_pdb="#Pdb"
+stream_minimal="#"
+
+# ---- #~ (TILDE_HEADER) control fields ----
+tilde_reserved1="\x00\x00\x00\x00"
+tilde_major2_minor0="\x02\x00"
+heap_sizes_none="\x00"
+heap_sizes_string4="\x01"
+heap_sizes_guid4="\x02"
+heap_sizes_blob4="\x04"
+heap_sizes_all="\x07"
+valid_all="\xff\xff\xff\xff\xff\xff\xff\xff"
+sorted_all="\xff\xff\xff\xff\xff\xff\xff\xff"
+rows_one="\x01\x00\x00\x00"
+rows_ffff="\xff\xff\x00\x00"
+rows_max="\xff\xff\xff\xff"
+rows_wrap_module="\x9a\x99\x99\x19"
+
+# ---- table/coded index related ----
+customattribute_parent_assembly="\x0e\x00"
+customattribute_type_memberref="\x03\x00"
+memberref_class_typeref="\x01\x00"
+memberref_class_typeref_hi="\xf9\xff"
+typeref_name_hi="\x0b\x00"
+blob_prolog_1="\x01\x00"
+
+# ---- string heap / blob contents ----
+guid_attr="GuidAttribute"
+assembly="Assembly"
+mscorlib="mscorlib"
+foo_exe="foo.exe"
+system="System"
+blob_entry_1="\x01"
+blob_entry_len2="\x80\x01"
+
+# ---- element type / length encoding ----
+element_type_string="\x0e"
+element_type_void="\x01"
+blob_len_short="\x03"
+blob_len_long="\xc0\x00\x00\x03"
+
+# ---- generic integer boundaries ----
+u16_zero="\x00\x00"
+u16_max="\xff\xff"
+u32_zero="\x00\x00\x00\x00"
+u32_max="\xff\xff\xff\xff"
+u32_33ffff="\xff\xff\x03\x00"
+u32_1fff="\xff\x1f\x00\x00"
+u64_zero="\x00\x00\x00\x00\x00\x00\x00\x00"

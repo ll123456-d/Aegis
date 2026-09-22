@@ -1,0 +1,1 @@
+SELECT i, row_number() OVER (PARTITION BY i%2 ORDER BY i) FROM range(6) t(i) QUALIFY row_number() OVER () > 0

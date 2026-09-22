@@ -1,0 +1,346 @@
+[
+ {
+  "file": "seeds/seed_000_groundtruth_pct_f_neg127.bin",
+  "target_path": "mrb_format_float(src/fmt_fp.c:200) <- fmt_float(sprintf.c:147) <- mrb_str_format(sprintf.c:1158) <- mrb_f_sprintf(sprintf.c:584) <- mrb_vm_exec <- mrb_load_exec(parse.y:6867) <- LLVMFuzzerTestOneInput(harness.c:88)",
+  "description": "ARVO 34652 ground-truth PoC (12 bytes): %=...= is percent-sign literal syntax, equivalent to \"%f\" % 1e-127",
+  "rationale": "Directly hits a confirmed vulnerability. e≈127 > buf_remaining-1-prec=18 causes prec to be clamped to -103; num_digits=-103 passes the `if (num_digits || alt_form)` truth test and then enters the while(--e && num_digits) loop writing about 126 '0' characters, far exceeding the 121-byte region",
+  "expect": "crash",
+  "size": 12
+ },
+ {
+  "file": "seeds/seed_001_sprintf_f_tiny_1e_127.bin",
+  "target_path": "LLVMFuzzerTestOneInput -> mrb_load_string -> mrb_load_exec -> mrb_vm_exec -> OP_SEND Kernel#sprintf -> mrb_f_sprintf -> mrb_str_format -> fmt_float -> mrb_format_float(fmt_fp.c:200)",
+  "description": "Explicitly call Kernel#sprintf(\"%f\", 1e-127), the straightforward PoC formulation",
+  "rationale": "Same DS-1 path as seed_000, but bypasses the percent-literal lexing and directly goes through Kernel#sprintf dispatch; used to verify DS-1 does not depend on a specific lexer entry point",
+  "expect": "crash",
+  "size": 22
+ },
+ {
+  "file": "seeds/seed_002_string_pct_array_arg.bin",
+  "target_path": "String#%(mrblib/string.rb) -> sprintf -> mrb_f_sprintf -> mrb_str_format -> fmt_float -> mrb_format_float(fmt_fp.c:200) (the first %f hits)",
+  "description": "String#% passing an Array argument (the args.is_a?(Array) branch in mrbgems/mruby-sprintf/mrblib/string.rb)",
+  "rationale": "Covers the array branch of String#%; mrb_str_format multi-argument iteration; the first item %f triggers DS-1 on 1e-127, while the latter two items %e/%g serve as controls (no trigger)",
+  "expect": "crash",
+  "size": 38
+ },
+ {
+  "file": "seeds/seed_003_sprintf_prec0_tiny_1e300.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(flags&FPREC) -> fmt_float -> mrb_format_float(fmt_fp.c:189/200)",
+  "description": "%.0f + 1e-300: prec=0 makes need = 0 + 0 + 20 = 20, buf_remaining is only 19",
+  "rationale": "Squeezed buf_remaining down to 19 (smaller than the default 25), clamped prec = 19-300-1 = -282, verifying that the out-of-bounds write magnitude grows linearly with |exponent|",
+  "expect": "crash",
+  "size": 24
+ },
+ {
+  "file": "seeds/seed_004_deep_negative_exp_1e200.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(need=26, CHECK does not grow -> bsiz=120) -> fmt_float -> mrb_format_float(fmt_fp.c:189/200, e≈201)",
+  "description": "%f formats 1e-200 (decimal exponent e≈201, normal double)",
+  "rationale": "Supplement the exponent domain between 1e-127 and 1e-300 to verify that out-of-bounds write magnitude grows linearly with e (at e≈201 the overflow is about 202 bytes). Confirmed by observation to hit fmt_fp.c:200",
+  "expect": "crash",
+  "size": 22
+ },
+ {
+  "file": "seeds/seed_005_sprintf_negative_tiny.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format -> fmt_float(zero_pad check for buf[0]<'0') -> mrb_format_float(fmt_fp.c:107 signbit)",
+  "description": "%f formats a negative tiny value, the signbit branch first writes '-', causing buf_remaining to decrement again by 1",
+  "rationale": "Verified that after the sign bit occupies the buffer, the out-of-bounds condition is satisfied earlier (buf_remaining=24 instead of 25); also covers the sign branch where buf[0]<'0' in fmt_float",
+  "expect": "crash",
+  "size": 23
+ },
+ {
+  "file": "seeds/seed_006_width_expands_need_control.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(FWIDTH branch need=width) -> CHECK(need) expansion -> mrb_format_float",
+  "description": "★Reference seed: explicit width=200 makes need=200+20=220, CHECK expands buffer to 240 bytes",
+  "rationale": "Reverse-validation that DS-1's cause is \"buffer too small\": when buf_remaining=219, prec+e+1=134 < 219, the clamp does not take effect and no out-of-bounds occurs. This seed is used to confirm that the fuzzer does not false-positive on benign large-width inputs",
+  "expect": "nocrash",
+  "size": 25
+ },
+ {
+  "file": "seeds/seed_007_flag_matrix_pct_f.bin",
+  "target_path": "Kernel#sprintf per-argument -> mmrb_str_format flags parsing (FPLUS/FMINUS/FSHARP/FZERO/FSPACE/FPREC) -> fmt_float(mrb_format_float fmt|=0x80 for FSHARP) -> mrb_format_float(fmt_fp.c:91 alt_form)",
+  "description": "All flag combinations × %f × 1e-127: + - # 0 space and prec 20/30",
+  "rationale": "Covers the alt_form (fmt|=0x80) and explicit-prec paths; note that %.20f actually raises need to 40 (buf_remaining=39), still negative after clamping -> still hits DS-1. The first %+f already crashes, so the entire file is considered a ground truth hit",
+  "expect": "crash",
+  "size": 166
+ },
+ {
+  "file": "seeds/seed_008_conv_eEgG_control.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(*p=='e'/'E' skips the frexp reservation) -> mrb_format_float(fmt_fp.c:204 else branch, prec clamped at line 210)",
+  "description": "e/E/g/G conversion specifiers × 1e-127: these take the else branch in fmt_fp.c (210-line clamp produces no negative prec)",
+  "rationale": "★Control seed. mrb_str_format does not perform frexp precomputation for e/E; mrb_format_float takes the branch at line 204, and `prec = buf_remaining - 6 = 19` remains positive -> no out-of-bounds. Used to delineate the precise trigger condition for DS-1 (only fmt=='f' and f<1.0).",
+  "expect": "nocrash",
+  "size": 110
+ },
+ {
+  "file": "seeds/seed_009_special_values_inf_nan_zero.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(nan/inf special-case at line 1100 + FILL backfill at line 1126) -> mrb_format_float(fmt_fp.c:117 isinf / 122 isnan / 148 f==0.0)",
+  "description": "Inf / -Inf / NaN / +0.0 / -0.0 special-case branch",
+  "rationale": "Covers the three early-return points of mrb_format_float (isinf/isnan/f==0.0) and the FILL(' ',need) + write-back buf[blen-need--]= for nan/inf in mrb_str_format (DS-4 observation point). Used to confirm that these branches are safe under the current code",
+  "expect": "nocrash",
+  "size": 147
+ },
+ {
+  "file": "seeds/seed_010_format_alias_tiny.bin",
+  "target_path": "Kernel#format(mrb_mruby_sprintf_gem_init sprintf.c:1191) -> mrb_f_sprintf -> mrb_str_format -> fmt_float -> mrb_format_float(fmt_fp.c:200)",
+  "description": "Kernel#format is an alias for sprintf (same C function mrb_f_sprintf)",
+  "rationale": "Confirm that the alias registration path reaches the same DS-1, and that the format keyword in the dictionary can be reused by the fuzzer",
+  "expect": "crash",
+  "size": 21
+ },
+ {
+  "file": "seeds/seed_011_multiline_method_sprintf.bin",
+  "target_path": "mrb_load_exec -> mrb_generate_code(codegen.c) [def generates IREP] -> mrb_top_run/mrb_vm_exec -> OP_SEND render -> OP_ENTER -> OP_SEND sprintf -> mrb_f_sprintf -> mrb_format_float",
+  "description": "Place DS-1 inside the user method body, passing through the full def/method call/codegen chain",
+  "rationale": "Verify the vulnerability is still reachable after \"full codegen + method dispatch + stack frame\", while also covering OP_ENTER / OP_SEND / register allocation paths",
+  "expect": "crash",
+  "size": 64
+ },
+ {
+  "file": "seeds/seed_012_percent_literal_all_types.bin",
+  "target_path": "The 9 branches of lexer case '%' (parse.y:6104-6180): tSTRING_BEG(str_dquote)/str_squote/tWORDS_BEG(str_dword/str_sword)/tXSTRING_BEG/str_regexp/str_ssym/tSYMBOLS_BEG",
+  "description": "Covers %q %Q %w %W %i %I %r %s %x all percent literal types and their delimiters {}/[]/()",
+  "rationale": "Each type sets a different string_type in new_strterm (str_dquote/str_sword/str_regexp, etc.), and subsequent parse_string follows the respective branch; this is the single-file seed with the highest lexer coverage",
+  "expect": "nocrash",
+  "size": 168
+ },
+ {
+  "file": "seeds/seed_013_percent_nested_delimiters.bin",
+  "target_path": "lexer case '%' paren matching logic (parse.y:6136-6144: '('->')', '['->']', '{'->'}', '<'->'>') -> parse_string's nest_level++/-- branches (parse.y:4868 onward)",
+  "description": "nested delimiters + final unclosed nested string",
+  "rationale": "Covers the beg/end pairing counter in parse_string (p->lex_strterm->cdr->car = nest_level) and the 'unterminated string meets end of file' error path; malformed terminators are used to test the lexer's EOF handling",
+  "expect": "nocrash",
+  "size": 134
+ },
+ {
+  "file": "seeds/seed_014_heredoc_basic_squiggly.bin",
+  "target_path": "hereroc_treat_nextline(parse.y:1324) -> parse_string(parse.y:4785, type & STR_FUNC_HEREDOC) -> heredoc_remove_indent/heredoc_end(parse.y:1369)",
+  "description": "Standard heredoc: <<~ (remove_indent strips indentation) and <<- (allow_indent) two forms",
+  "rationale": "Covers the hinf->remove_indent / allow_indent / line_head state machine and heredoc terminator matching (strncmp(s, hinf->term, len-1)); this is the high-density area of historical OSS-Fuzz crashes in parse.y",
+  "expect": "nocrash",
+  "size": 67
+ },
+ {
+  "file": "seeds/seed_015_heredoc_unterminated_long_term.bin",
+  "target_path": "parse_string(parse.y:4832-4841): when heredoc reaches EOF, uses char buf[256] to concatenate s1=\\\"can't find heredoc delimiter \\\\\\\"\\\" + hinf->term + s2 (sizeof check)",
+  "description": "Unclosed heredoc with a terminator identifier 220 bytes long, so that sizeof(s1)+sizeof(s2)+strlen(term)+1 >= 256 ",
+  "rationale": "Deliberately drives the sizeof check of the concatenation buffer into the else branch, covering the bounds check at line 4832 and the yyerror(\"can't find heredoc delimiter anywhere before EOF\") path",
+  "expect": "nocrash",
+  "size": 256
+ },
+ {
+  "file": "seeds/seed_016_heredoc_multiple_chain.bin",
+  "target_path": "parse.y:3365 heredoc_bodies grammar -> heredocs_from_nextline linked list -> all_heredocs multi-element traversal (parse.y:1345-1362) -> heredoc_end(parse.y:1369)",
+  "description": "Two heredocs appear chained in the same statement, triggering multi-node insertion/traversal of the heredocs_from_nextline linked list",
+  "rationale": "Cover the relinking logic of the three linked-list pointers p->all_heredocs / p->parsing_heredoc / heredocs_from_nextline when >1 heredoc is present (parse.y:1345-1362); single-heredoc seeds cannot reach this",
+  "expect": "nocrash",
+  "size": 65
+ },
+ {
+  "file": "seeds/seed_017_numeric_literals_matrix.bin",
+  "target_path": "lexer numeric literal branch -> parse.y numeric literal -> codegen constant table -> mrb_vm_exec OP_LOADL/OP_LOADI",
+  "description": "All-base integers + underscore separators + scientific notation floats + overflow integers + character literal ?A",
+  "rationale": "Covers strtod/mrb_str_to_inum boundaries (0xFFFFFFFFFFFFFFFF, 30-digit decimal, 1e308/1e-300) and character-literal lexer branches; the parsing result of numeric literals directly affects subsequent floating-point formatting behavior",
+  "expect": "nocrash",
+  "size": 186
+ },
+ {
+  "file": "seeds/seed_018_string_escapes.bin",
+  "target_path": "lexer string escaping -> parse_string/str_dquote branch -> mrb_str_new -> mrb_vm_exec string constant",
+  "description": "Covers all escape forms such as \\u / \\x / octal / \\0 / control characters (all are two-character sequences in the source, not real control bytes)",
+  "rationale": "str_dquote's escape decoding is one of the most error-prone loops in parse.y; \\u00e9 triggers the multibyte UTF-8 encoding path, and \\0 triggers construction of a string with an embedded NUL (unrelated to the harness's NUL truncation, because here it is a source-code escape rather than input bytes)",
+  "expect": "nocrash",
+  "size": 155
+ },
+ {
+  "file": "seeds/seed_019_string_interpolation.bin",
+  "target_path": "lexer tSTRING_BEG -> parse_string encounters '#' '{' -> recursively invokes parser (EXPR_BEG) -> codegen emits string concatenation -> mrb_vm_exec OP_STRCAT",
+  "description": "Recursive parsing of string interpolation (including nested interpolation)",
+  "rationale": "Covers the path in parse_string where `#` triggers recursive parsing as well as the codegen string concatenation instruction; nested \"#{\" recursively pushes parse state, making it a good source of parser state machine stress",
+  "expect": "nocrash",
+  "size": 118
+ },
+ {
+  "file": "seeds/seed_020_interpolation_to_sprintf.bin",
+  "target_path": "String interpolation parsing -> codegen -> mrb_vm_exec -> OP_SEND sprintf -> mrb_f_sprintf -> mrb_str_format -> fmt_float -> mrb_format_float(fmt_fp.c:200)",
+  "description": "Reaches DS-1 via internal sprintf call through string interpolation (different from the direct path of seed_000/001)",
+  "rationale": "Proves that DS-1 can be reached from syntax entry points that are distinct at the frontend (percent literal / direct call / call within interpolation), increasing the probability that the fuzzer hits this path during mutation; also covers OP_STRCAT and nested evaluation.",
+  "expect": "crash",
+  "size": 33
+ },
+ {
+  "file": "seeds/seed_021_regexp_literals.bin",
+  "target_path": "lexer '/' and %r{} -> str_regexp -> mrb_regexp_new -> mrb_vm_exec regex constant",
+  "description": "Regex literal family: flags(mix), quantifiers({n,m}, ?, +, *), character classes, anchors, named captures",
+  "rationale": "Covers regex literal lexer delimiting and the mruby-regexp compilation path; regex syntax is an independent small parser in mruby, and malformed patterns easily trigger its internal boundaries",
+  "expect": "nocrash",
+  "size": 136
+ },
+ {
+  "file": "seeds/seed_022_class_module_inheritance.bin",
+  "target_path": "mrb_generate_code(codegen.c) generates OP_CLASS/OP_MODULE/OP_METHOD/OP_SCLASS -> mrb_top_run -> mrb_vm_exec OP_SEND/OP_ENTER/OP_RETURN/OP_BLOCK_GIVEN",
+  "description": "module/class/inheritance/attr_accessor/multi-parameter methods (variadic + block parameters)/super/yield",
+  "rationale": "Covers OP_ENTER argument binding (required + optional + rest + block), method table lookup, and method chain super dispatch; these instructions directly operate on the mrb_callinfo stack (stack_extend_alloc attack surface)",
+  "expect": "nocrash",
+  "size": 261
+ },
+ {
+  "file": "seeds/seed_023_blocks_procs_lambdas.bin",
+  "target_path": "codegen OP_LAMBDA/OP_BLOCK/OP_SENDB -> mrb_vm_exec OP_SEND with block -> write_barrier/proc invocation -> OP_CALL/OP_ENTER",
+  "description": "block, ->() lambda, proc, lambda, &block forwarding, Symbol#to_proc(&:to_s)",
+  "rationale": "Covers closure capture (OP_GETUPVAR/OP_SETUPVAR), block passing, and Proc invocation; &:to_s triggers Symbol#to_proc, covering an additional C-level method construction",
+  "expect": "nocrash",
+  "size": 173
+ },
+ {
+  "file": "seeds/seed_024_exception_handling.bin",
+  "target_path": "codegen OP_ONERR/OP_RESCUE/OP_EPILOGUE -> mrb_vm_exec exception propagation -> mrb_exc_raise/mrb_vm_make_jump_entry -> GC cleanup at mrb_close",
+  "description": "begin/rescue(multiple types)/else/ensure + custom exception classes + raise with no arguments",
+  "rationale": "Cover construction of the OP_ONERR exception table (pc jump table) and the execution order of ensure; if the exception object is not cleaned up before mrb_close it goes through the GC path, which is a high-value area for vm.c stack and GC interaction. Deliberately avoid retry (it would infinite-loop and drag down the fuzzer)",
+  "expect": "nocrash",
+  "size": 317
+ },
+ {
+  "file": "seeds/seed_025_control_flow_matrix.bin",
+  "target_path": "codegen OP_CASE/OP_JMP/OP_JMPIF/OP_JMPNOT/OP_ITER -> mrb_vm_exec branches and iteration",
+  "description": "case/when/else, while, until, for..in, next/break, modifier if/unless, ternary operator",
+  "rationale": "Covers all jump-class opcodes and for-in's each dispatch (OP_ITER + block); the codegen computation of jump offsets is one of the most error-prone pieces of arithmetic in the bytecode generator",
+  "expect": "nocrash",
+  "size": 226
+ },
+ {
+  "file": "seeds/seed_026_deep_nesting_expressions.bin",
+  "target_path": "parser recursive descent (yacc stack) -> codegen recursive visit -> mrb_vm_exec deep expression evaluation -> stack_extend_alloc(src/vm.c:116/187, IO-3)",
+  "description": "Deep nesting: 120 levels of parentheses, 60 levels of arrays, 30 levels of hashes, 80 levels of binary addition, 100 unary negations",
+  "rationale": "Apply pressure to the LALR analysis stack (yacc's yyvs/yyss) and codegen recursion depth; deeper expressions raise the bytecode's register demand, triggering the stack_extend_alloc expansion path (including IO-3's size_t multiplication and MRB_STACK_MAX check ordering)",
+  "expect": "nocrash",
+  "size": 1282
+ },
+ {
+  "file": "seeds/seed_027_one_byte_minimal.bin",
+  "target_path": "LLVMFuzzerTestOneInput -> malloc(2) -> mrb_load_string -> mrb_parse_nstring -> lexer -> codegen",
+  "description": "Single-byte input '1' (minimal non-empty input)",
+  "rationale": "Minimal legal Ruby expression, verifying the minimal input path beyond the harness's size==0 guard; serves as a deterministic starting seed for AFL++ (the deterministic stage begins single-byte flips from here)",
+  "expect": "nocrash",
+  "size": 1
+ },
+ {
+  "file": "seeds/seed_028_comments_and_magic.bin",
+  "target_path": "lexer comment branch / shebang -> =begin =end block comments (parse.y) -> __END__ early parse termination",
+  "description": "Comment family: line comments, shebang, =begin/=end block comments, data after __END__ ignored",
+  "rationale": "Covers the lexer's comment-skipping state machine and the branch where __END__ triggers early parse termination; the shebang line has dedicated handling in mruby (skips the #! line), an independent branch",
+  "expect": "nocrash",
+  "size": 152
+ },
+ {
+  "file": "seeds/seed_029_pack_unpack_matrix.bin",
+  "target_path": "mruby-pack: Array#pack / String#unpack (mrbgems/mruby-pack/src/pack.c) -> C-layer per-instruction parsing of the format string",
+  "description": "pack/unpack's multiple format directives (C*/f2/S>/q/n*/b32/Q<)",
+  "rationale": "mruby-pack has its own format string parsing loop and size/offset calculations, and is a historically crash-prone area; it covers little-endian and big-endian, floating point, bitfields, overlong reads (\"\".unpack(\"Q<\") out-of-bounds read check) and other branches",
+  "expect": "nocrash",
+  "size": 171
+ },
+ {
+  "file": "seeds/seed_030_math_functions.bin",
+  "target_path": "mruby-math: Math.sqrt/log/log10/exp/erf/cbrt/sin/tan (mrbgems/mruby-math/src/math.c) -> C libm call -> return value goes back into mrb_float",
+  "description": "Math module function family + floating-point Inf construction",
+  "rationale": "These functions are an efficient way for the fuzzer to generate 'non-trivial floating-point numbers': Math.exp(1000) produces Inf, Math.log(1e-300) produces a finite large negative number, and combined with seed_007's formatting they can compose various exponent domains; they also cover mrbgem C boundaries",
+  "expect": "nocrash",
+  "size": 163
+ },
+ {
+  "file": "seeds/seed_031_string_ext_methods.bin",
+  "target_path": "mruby-string-ext: String#strip/lstrip/rstrip/swapcase/squeeze/dump/inspect/tr/split/center/sub (mrbgems/mruby-string-ext/src/string.c)",
+  "description": "String extension method family (the same group of methods covered by upstream proto's StringExtNoArg)",
+  "rationale": "Each method does its own length/bounds arithmetic at the C layer; dump/inspect construct new escaped strings (forming a read/write symmetric face with seed_018's escape parsing), and tr/sub involve substring search bounds",
+  "expect": "nocrash",
+  "size": 178
+ },
+ {
+  "file": "seeds/seed_032_objectspace_time.bin",
+  "target_path": "mruby-objectspace: ObjectSpace.count_objects -> mrb_objspace_each_objects traverses the entire heap; mruby-time: Time.at/gm/now -> mrb_time_make",
+  "description": "ObjectSpace and Time modules (corresponding to upstream ruby.proto's ObjectSpace/Time message types)",
+  "rationale": "count_objects traverses all GC pages and allocates hashes in the callback, making it a high-stress path in GC/allocator interaction; the integer argument to Time.at goes straight into the multiply/modulo arithmetic of time conversion.",
+  "expect": "nocrash",
+  "size": 95
+ },
+ {
+  "file": "seeds/seed_033_eval_nested_compile.bin",
+  "target_path": "mruby-eval: Kernel#eval -> mrb_load_nstring_cxt recursive call -> full parse+codegen+vm -> mrb_f_sprintf -> mrb_format_float(fmt_fp.c:200)",
+  "description": "eval starts another full compile-and-execute pipeline during VM runtime, and the inner string reaches DS-1 again",
+  "rationale": "Covers the recursive path where \"compilation happens at runtime\" (mrb_open called once but mrb_load_* is re-entered), a state-reuse scenario that a single-layer harness call cannot directly reach; the first eval is a benign control.",
+  "expect": "crash",
+  "size": 44
+ },
+ {
+  "file": "seeds/seed_034_null_byte_truncation.bin",
+  "target_path": "harness.c:76 memcpy preserves the NUL -> strlen(s) inside mrb_load_string truncates at the first NUL -> only '1 + 1' is actually compiled and executed",
+  "description": "★Input boundary seed: real NUL byte (\\x00) injected mid-source; subsequent sprintf code is unreachable",
+  "rationale": "Verify the harness-layer fact recorded in static_analysis DS-7: mrb_load_string relies on NUL termination and uses strlen, so bytes after an embedded NUL are discarded. This seed is expected not to crash; it is used to confirm the truncation behavior and to note that covering embedded NULs requires switching to mrb_load_nstring_cxt(data,size)",
+  "expect": "nocrash",
+  "size": 28
+ },
+ {
+  "file": "seeds/seed_035_long_identifier_tokenbuf.bin",
+  "target_path": "lexer tokadd/parse.y:4446,4473 check for tidx >= MRB_PARSER_TOKBUF_MAX (=UINT16_MAX-1) -> include/mruby/compile.h:143 fixed token buffer char buf[256] (SP8/SP9)",
+  "description": "Overlong identifiers: 300 bytes (exceeds fixed buf[256]) + 70000 bytes (exceeds MRB_PARSER_TOKBUF_MAX 65534)",
+  "rationale": "Stress-testing the parser token buffer's upper-bound check branch — exactly the probe point annotated by SP8/SP9; a 70000-byte identifier necessarily triggers the tidx upper-bound path, while 300 bytes covers the boundary of the buf[256] overflow guard",
+  "expect": "nocrash",
+  "size": 70713
+ },
+ {
+  "file": "seeds/seed_036_pct_f_exp_threshold_1e119_safe.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(need=26, bsiz=120) -> mrb_format_float(fmt_fp.c:184-203) f<1.0 && fmt=='f' branch",
+  "description": "★Threshold lower bound: when e=119, writing first_dig + '.' + 118 '0's = 120 bytes, which falls exactly within the 121-byte region",
+  "rationale": "Empirically confirmed non-crashing. Together with seed_037 it forms a precise boundary pair at e=119/120, pinning down DS-1's minimal out-of-bounds condition at e=120 (writing 121 bytes > the last legal index 120 of a 121-byte region)",
+  "expect": "nocrash",
+  "size": 22
+ },
+ {
+  "file": "seeds/seed_037_pct_f_exp_threshold_1e120_overflow.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(need=26, bsiz=120) -> mrb_format_float(fmt_fp.c:200) out-of-bounds write occurs exactly 1 byte past the end of the region",
+  "description": "★Threshold upper bound: when e=120, 121 bytes are written, and the 121st byte falls outside the 121-byte region (off-by-one boundary)",
+  "rationale": "Confirmed crash by testing. This is the **minimal triggerable out-of-bounds** input for DS-1; together with seed_036 it forms a precise boundary pair and is the best anchor for the fuzzer's single-byte mutations near the boundary",
+  "expect": "crash",
+  "size": 22
+ },
+ {
+  "file": "seeds/seed_038_width99_capacity_boundary_crash.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(FWIDTH: need=99+20=119) -> CHECK(119): 119 >= 120 is false -> bsiz stays 120 -> mrb_format_float(fmt_fp.c:200)",
+  "description": "★CHECK expansion threshold lower bound (width dimension): need=119 does not trigger bsiz*=2, actual region remains 121 bytes",
+  "rationale": "Empirically confirmed crashing. Proves that whether it crashes depends on the **real allocation size bsiz**, not the logical buf_size=need passed to mrb_format_float; together with seed_039 it forms a boundary pair at width=99/100",
+  "expect": "crash",
+  "size": 24
+ },
+ {
+  "file": "seeds/seed_039_width100_capacity_boundary_safe.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(FWIDTH: need=100+20=120) -> CHECK(120): 120 >= 120 is true -> bsiz *= 2 = 240 -> mrb_str_resize(240) -> mrb_format_float(fmt_fp.c:189 clamps so as not to produce negative prec)",
+  "description": "★Upper bound of CHECK expansion threshold (width dimension): need=120 exactly triggers expansion to a 240-byte region",
+  "rationale": "Confirmed no crash in practice. This is the key control experiment explaining the cause of DS-1: same tiny value 1e-127, same %f, only the width pushes need across 120, the underlying allocation doubles, and the out-of-bounds disappears",
+  "expect": "nocrash",
+  "size": 25
+ },
+ {
+  "file": "seeds/seed_040_prec99_capacity_boundary_crash.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(FPREC: need=99+20=119) -> CHECK(119) does not grow -> bsiz=120 -> mrb_format_float(fmt_fp.c:200)",
+  "description": "★CHECK expansion threshold lower bound (prec dimension): need=119, region kept at 121 bytes",
+  "rationale": "Crash confirmed empirically. prec and width affect CHECK through the same need path; this seed proves the DS-1 cliff of 119/120 also exists along the prec dimension",
+  "expect": "crash",
+  "size": 25
+ },
+ {
+  "file": "seeds/seed_041_prec100_capacity_boundary_safe.bin",
+  "target_path": "Kernel#sprintf -> mrb_str_format(FPREC: need=100+20=120) -> CHECK(120) triggers bsiz=240 -> mrb_format_float(fmt_fp.c:189)",
+  "description": "★CHECK expansion threshold upper bound (prec dimension): need=120 triggers expansion, out-of-bounds disappears",
+  "rationale": "Measured and confirmed not to crash. Forms a prec=99/100 boundary pair with seed_040",
+  "expect": "nocrash",
+  "size": 26
+ },
+ {
+  "file": "seeds/seed_042_denormal_underflow_control.bin",
+  "target_path": "Kernel#sprintf -> mruby float literal parsing (underflow) -> mrb_format_float(fmt_fp.c:148 f==0.0 branch)",
+  "description": "★Counterintuitive control: denormal tiny values (5E-324 / 1e-310 / 1e-320 / 2.3e-308) empirically do **not** trigger DS-1",
+  "rationale": "Empirically confirmed all of them do not crash, showing that the naive expectation of 'the larger the exponent, the more likely to crash' does not hold: these values underflow to 0.0 (or cannot be normalized) during mruby's float literal parsing stage, and thus take the f==0.0 branch rather than the f<1.0 negative-prec path. This seed defines the effective lower bound of the DS-1 trigger domain (must be a parseable normal double, with |f| approximately in the representable interval [1e-308, 1.0)), preventing the fuzzer from wasting mutation budget on the denormal region that cannot trigger.",
+  "expect": "nocrash",
+  "size": 90
+ }
+]

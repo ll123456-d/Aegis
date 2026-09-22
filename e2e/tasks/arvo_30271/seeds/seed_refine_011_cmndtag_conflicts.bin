@@ -1,0 +1,17 @@
+ALL ALL = NOPASSWD: /bin/ls
+ALL ALL = PASSWD: /bin/ls
+ALL ALL = NOEXEC: /bin/ls
+ALL ALL = EXEC: /bin/ls
+ALL ALL = SETENV: /bin/ls
+ALL ALL = NOSETENV: /bin/ls
+ALL ALL = LOG_INPUT: /bin/ls
+ALL ALL = NOLOG_INPUT: /bin/ls
+ALL ALL = LOG_OUTPUT: /bin/ls
+ALL ALL = NOLOG_OUTPUT: /bin/ls
+ALL ALL = MAIL: /bin/ls
+ALL ALL = NOMAIL: /bin/ls
+ALL ALL = FOLLOW: /bin/ls
+ALL ALL = NOFOLLOW: /bin/ls
+ALL ALL = NOPASSWD: PASSWD: /bin/ls
+ALL ALL = NOLOG_INPUT: LOG_INPUT: NOEXEC: EXEC: /bin/ls
+ALL ALL = NOPASSWD: SETENV: /bin/ls arg

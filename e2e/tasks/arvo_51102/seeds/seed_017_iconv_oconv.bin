@@ -1,0 +1,76 @@
+cafeSET ISO8859-1
+ICONV 3
+ICONV á a
+ICONV é e
+ICONV í i
+OCONV 2
+OCONV a á
+OCONV e é
+3
+cafe
+café
+abc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

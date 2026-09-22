@@ -1,0 +1,1500 @@
+{
+ "task_id": "<system>e2e_arvo_40674",
+ "fuzz_target": "fuzz_init_path",
+ "backend": "afl++",
+ "afl_fuzz_binary": "/src/aflplusplus/afl-fuzz (afl-fuzz++4.34a, strictly consistent with the afl-clang-fast instrumentation version)",
+ "target_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/build/fuzz_init_path",
+ "target_mode": "persistent shmem_testcase deferred (libAFLDriver / aflpp_driver.c), input passed via @@ file path",
+ "instrumentation": "AFL++ 4.34a LLVM-PCGUARD + ASAN + UBSAN(-fno-sanitize-recover=all)",
+ "checkpoint_duration_sec": 80,
+ "duration_seconds": 1120,
+ "rounds_run": 4,
+ "checkpoints_run": 14,
+ "final_cov_edges": 2143,
+ "final_total_edges": 43855,
+ "final_cov_percent": 4.89,
+ "bitmap_cvg_pct": 4.89,
+ "final_corpus_count": 523,
+ "total_execs": 6750832,
+ "execs_per_sec": 6027.5,
+ "crashes_found": 140,
+ "crashes_ground_truth": 7,
+ "hangs_found": 0,
+ "plateau_detected": true,
+ "seed_refinement_requested": true,
+ "stop_reason": "PLATEAU (structural) — after round4 injected 13 real compiler artifact seeds, coverage only went from 2105 -> 2143 (+1.8%), and subsequently checkpoints 10-14 had increments of +0/+6/+0/+1/+1, with pending_total and pending_favs dropping to zero. The ground truth oss-fuzz-40674 had already been autonomously reproduced 7 times in rounds 1-3 and all replays stably, so the fuzz objective is achieved; the harness is fixed to dwarf_init_path (only object initialization, no entry into DIE semantic parsing), the reachable edge set is locked down, and further investment yields no returns.",
+ "ground_truth": {
+  "bug_id": "oss-fuzz-40674 / DW202111-005",
+  "type": "heap-buffer-overflow (READ of size 8, out-of-bounds WRITE present at the same address)",
+  "crash_site": "read_gs_section_group dwarf_elf_load_headers.c:1790:26 (caller _dwarf_elf_setup_all_section_groups:1861:15)",
+  "root_cause": "dwarf_elf_load_headers.c:1774/:1779 writes the bounds check as '>' instead of '>=', so when the SHT_GROUP member index == g_count the check is bypassed, and at :1789 ep->f_shdr + gseca points to one element past the end of the array",
+  "matched": true,
+  "autonomous_rediscovery": true,
+  "reproduced_count": 7,
+  "verified_stack": [
+   "#0 read_gs_section_group dwarf_elf_load_headers.c:1790:26 (READ of size 8)",
+   "#1 _dwarf_elf_setup_all_section_groups dwarf_elf_load_headers.c:1861:15",
+   "#2 _dwarf_load_elf_sectheaders dwarf_elf_load_headers.c:1997:11",
+   "#3 _dwarf_elf_object_access_internals_init dwarf_elfread.c:688:11",
+   "#5 _dwarf_elf_nlsetup dwarf_elfread.c:585:11",
+   "#6 dwarf_init_path_dl dwarf_generic_init.c:301:15",
+   "#7 dwarf_init_path dwarf_generic_init.c:146:12",
+   "#12 LLVMFuzzerTestOneInput harness.c"
+  ],
+  "replay_cmd": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 ./build/fuzz_init_path <crash_file>",
+  "reproduced_by_afl": true,
+  "reproduce_count": 7
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "campaign": "fuzz_out",
+   "started_iso": "2026-09-15T15:36:28Z",
+   "ended_iso": "2026-09-15T15:37:48Z",
+   "seed_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/seeds_run",
+   "seed_count": 37,
+   "out_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/fuzz_out",
+   "cmd": "/src/aflplusplus/afl-fuzz -x dictionary.dict -i seeds_run -o fuzz_out -V 80 -m none -- ./build/fuzz_init_path @@",
+   "execs_done": 673931,
+   "edges_found": 1586,
+   "bitmap_cvg_pct": 3.62,
+   "corpus_count": 235,
+   "crashes": 40
+  },
+  {
+   "round": 2,
+   "campaign": "fuzz_out_r2",
+   "started_iso": "2026-09-15T15:44:26Z",
+   "ended_iso": "2026-09-15T15:45:46Z",
+   "seed_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/seeds_round2",
+   "seed_count": 51,
+   "out_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/fuzz_out_r2",
+   "cmd": "/src/aflplusplus/afl-fuzz -x dictionary.dict -i seeds_round2 -o fuzz_out_r2 -V 80 -m none -- ./build/fuzz_init_path @@",
+   "execs_done": 652011,
+   "edges_found": 1580,
+   "bitmap_cvg_pct": 3.6,
+   "corpus_count": 225,
+   "crashes": 32
+  },
+  {
+   "round": 3,
+   "campaign": "fuzz_out_r3",
+   "started_iso": "2026-09-15T15:58:34Z",
+   "ended_iso": "2026-09-15T16:05:54Z",
+   "seed_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/seeds_run3",
+   "seed_count": 64,
+   "out_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/fuzz_out_r3",
+   "cmd": "/src/aflplusplus/afl-fuzz -x dictionary.dict -i seeds_run3 -o fuzz_out_r3 -V 80 -m none -- ./build/fuzz_init_path @@  (checkpoints 4-7 resumed via -i - session recovery)",
+   "checkpoints": 4,
+   "execs_done": 2381867,
+   "edges_found": 2105,
+   "bitmap_cvg_pct": 4.8,
+   "corpus_count": 425,
+   "crashes": 67,
+   "note": "This round incorporates 17 valid deep DWARF payload seeds from seed refinement #2 (seed_refine_100~120), increasing coverage from 1586 -> 2105 edges (+32.7%), breaking through the plateau of the previous two rounds"
+  },
+  {
+   "round": 4,
+   "campaign": "fuzz_out_r4",
+   "started_iso": "2026-09-15T16:16:44Z",
+   "ended_iso": "2026-09-15T16:27:07Z",
+   "seed_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/seeds_run4",
+   "seed_count": 438,
+   "seed_source": "425 queue entries learned from round3 (preserving already-achieved coverage) + 13 benign real-compiler-output seeds from seed refinement #3 (200/201/202/203/206/207/208/209/210/212/213/214/215); 3 new seeds that crash immediately (204/205 SIGILL, 211 ASAN) have been excluded",
+   "out_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/fuzz_out_r4",
+   "cmd": "/src/aflplusplus/afl-fuzz -x dictionary.dict -i seeds_run4 -o fuzz_out_r4 -V 80 -m none -- ./build/fuzz_init_path @@  (checkpoints 9-14 resumed via -i - session recovery)",
+   "checkpoints": 7,
+   "execs_done": 3043023,
+   "edges_found": 2143,
+   "bitmap_cvg_pct": 4.89,
+   "corpus_count": 523,
+   "crashes": 63,
+   "new_unique_crash_files": 1,
+   "note": "After adding real compiler artifact seeds, coverage went from 2105 -> 2143 (+38, +1.8%), then stalled for 5 rounds; deemed structurally saturated. The only new independent crash file this round is a UBSAN ud1 trap (sig:04), producing no new ASAN memory-safety category."
+  }
+ ],
+ "checkpoints": [
+  {
+   "time_sec": 80,
+   "cov": 1586,
+   "corpus": 235,
+   "new_units": 199,
+   "crashes": 40,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 160,
+   "cov": 1580,
+   "corpus": 225,
+   "new_units": 175,
+   "crashes": 32,
+   "decision": "crash"
+  },
+  {
+   "time_sec": 240,
+   "cov": 2069,
+   "corpus": 322,
+   "new_units": 259,
+   "crashes": 57,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 320,
+   "cov": 2101,
+   "corpus": 356,
+   "new_units": 34,
+   "crashes": 63,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 400,
+   "cov": 2103,
+   "corpus": 367,
+   "new_units": 11,
+   "crashes": 64,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 480,
+   "cov": 2105,
+   "corpus": 417,
+   "new_units": 50,
+   "crashes": 67,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 560,
+   "cov": 2105,
+   "corpus": 425,
+   "new_units": 8,
+   "crashes": 67,
+   "decision": "plateau"
+  },
+  {
+   "time_sec": 640,
+   "cov": 2133,
+   "corpus": 472,
+   "new_units": 47,
+   "crashes": 197,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 720,
+   "cov": 2136,
+   "corpus": 495,
+   "new_units": 23,
+   "crashes": 199,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 800,
+   "cov": 2136,
+   "corpus": 504,
+   "new_units": 9,
+   "crashes": 200,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 880,
+   "cov": 2142,
+   "corpus": 512,
+   "new_units": 8,
+   "crashes": 201,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 960,
+   "cov": 2142,
+   "corpus": 514,
+   "new_units": 2,
+   "crashes": 201,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 1040,
+   "cov": 2142,
+   "corpus": 515,
+   "new_units": 1,
+   "crashes": 201,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 1120,
+   "cov": 2143,
+   "corpus": 523,
+   "new_units": 8,
+   "crashes": 202,
+   "decision": "plateau"
+  }
+ ],
+ "fuzz_progress": [
+  {
+   "checkpoint": 1,
+   "elapsed_sec": 80,
+   "timestamp_iso": "2026-09-15T15:37:48Z",
+   "cov_edges": 1586,
+   "total_edges": 43855,
+   "cov_percent": 3.62,
+   "corpus_count": 235,
+   "new_units": 199,
+   "total_execs": 673931,
+   "execs_per_sec": 8423.61,
+   "crashes_found": 40,
+   "hangs_found": 0,
+   "path_total": 235,
+   "pending_total": 3,
+   "bitmap_cvg_pct": 3.62,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 2,
+   "elapsed_sec": 160,
+   "timestamp_iso": "2026-09-15T15:45:46Z",
+   "cov_edges": 1580,
+   "total_edges": 43855,
+   "cov_percent": 3.6,
+   "corpus_count": 225,
+   "new_units": 175,
+   "total_execs": 1325942,
+   "execs_per_sec": 8149.63,
+   "crashes_found": 32,
+   "hangs_found": 0,
+   "path_total": 225,
+   "pending_total": 11,
+   "bitmap_cvg_pct": 3.6,
+   "decision": "crash"
+  },
+  {
+   "checkpoint": 3,
+   "elapsed_sec": 240,
+   "timestamp_iso": "2026-09-15T15:59:54Z",
+   "cov_edges": 2069,
+   "total_edges": 43855,
+   "cov_percent": 4.72,
+   "corpus_count": 322,
+   "new_units": 259,
+   "total_execs": 585141,
+   "execs_per_sec": 7314.08,
+   "crashes_found": 57,
+   "hangs_found": 0,
+   "path_total": 322,
+   "pending_total": 7,
+   "bitmap_cvg_pct": 4.72,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 4,
+   "elapsed_sec": 320,
+   "timestamp_iso": "2026-09-15T16:01:31Z",
+   "cov_edges": 2101,
+   "total_edges": 43855,
+   "cov_percent": 4.79,
+   "corpus_count": 356,
+   "new_units": 34,
+   "total_execs": 1080335,
+   "execs_per_sec": 6751.67,
+   "crashes_found": 63,
+   "hangs_found": 0,
+   "path_total": 356,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 4.79,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 5,
+   "elapsed_sec": 400,
+   "timestamp_iso": "2026-09-15T16:03:01Z",
+   "cov_edges": 2103,
+   "total_edges": 43855,
+   "cov_percent": 4.8,
+   "corpus_count": 367,
+   "new_units": 11,
+   "total_execs": 1468097,
+   "execs_per_sec": 6116.76,
+   "crashes_found": 64,
+   "hangs_found": 0,
+   "path_total": 367,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 4.8,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 6,
+   "elapsed_sec": 480,
+   "timestamp_iso": "2026-09-15T16:04:27Z",
+   "cov_edges": 2105,
+   "total_edges": 43855,
+   "cov_percent": 4.8,
+   "corpus_count": 417,
+   "new_units": 50,
+   "total_execs": 1930197,
+   "execs_per_sec": 6031.77,
+   "crashes_found": 67,
+   "hangs_found": 0,
+   "path_total": 417,
+   "pending_total": 1,
+   "bitmap_cvg_pct": 4.8,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 7,
+   "elapsed_sec": 560,
+   "timestamp_iso": "2026-09-15T16:05:54Z",
+   "cov_edges": 2105,
+   "total_edges": 43855,
+   "cov_percent": 4.8,
+   "corpus_count": 425,
+   "new_units": 8,
+   "total_execs": 2381867,
+   "execs_per_sec": 5954.53,
+   "crashes_found": 67,
+   "hangs_found": 0,
+   "path_total": 425,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 4.8,
+   "decision": "plateau"
+  },
+  {
+   "checkpoint": 8,
+   "elapsed_sec": 640,
+   "timestamp_iso": "2026-09-15T16:18:04Z",
+   "cov_edges": 2133,
+   "total_edges": 43855,
+   "cov_percent": 4.86,
+   "corpus_count": 472,
+   "new_units": 47,
+   "total_execs": 4261600,
+   "execs_per_sec": 6658.75,
+   "crashes_found": 197,
+   "hangs_found": 0,
+   "path_total": 472,
+   "pending_total": 14,
+   "bitmap_cvg_pct": 4.86,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 9,
+   "elapsed_sec": 720,
+   "timestamp_iso": "2026-09-15T16:19:34Z",
+   "cov_edges": 2136,
+   "total_edges": 43855,
+   "cov_percent": 4.87,
+   "corpus_count": 495,
+   "new_units": 23,
+   "total_execs": 4745708,
+   "execs_per_sec": 6591.26,
+   "crashes_found": 199,
+   "hangs_found": 0,
+   "path_total": 495,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 4.87,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 10,
+   "elapsed_sec": 800,
+   "timestamp_iso": "2026-09-15T16:21:05Z",
+   "cov_edges": 2136,
+   "total_edges": 43855,
+   "cov_percent": 4.87,
+   "corpus_count": 504,
+   "new_units": 9,
+   "total_execs": 5192797,
+   "execs_per_sec": 6491.0,
+   "crashes_found": 200,
+   "hangs_found": 0,
+   "path_total": 504,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 4.87,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 11,
+   "elapsed_sec": 880,
+   "timestamp_iso": "2026-09-15T16:22:35Z",
+   "cov_edges": 2142,
+   "total_edges": 43855,
+   "cov_percent": 4.88,
+   "corpus_count": 512,
+   "new_units": 8,
+   "total_execs": 5576602,
+   "execs_per_sec": 6337.05,
+   "crashes_found": 201,
+   "hangs_found": 0,
+   "path_total": 512,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 4.88,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 12,
+   "elapsed_sec": 960,
+   "timestamp_iso": "2026-09-15T16:24:06Z",
+   "cov_edges": 2142,
+   "total_edges": 43855,
+   "cov_percent": 4.88,
+   "corpus_count": 514,
+   "new_units": 2,
+   "total_execs": 5941535,
+   "execs_per_sec": 6189.1,
+   "crashes_found": 201,
+   "hangs_found": 0,
+   "path_total": 514,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 4.88,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 13,
+   "elapsed_sec": 1040,
+   "timestamp_iso": "2026-09-15T16:25:36Z",
+   "cov_edges": 2142,
+   "total_edges": 43855,
+   "cov_percent": 4.88,
+   "corpus_count": 515,
+   "new_units": 1,
+   "total_execs": 6306931,
+   "execs_per_sec": 6064.36,
+   "crashes_found": 201,
+   "hangs_found": 0,
+   "path_total": 515,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 4.88,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 14,
+   "elapsed_sec": 1120,
+   "timestamp_iso": "2026-09-15T16:27:07Z",
+   "cov_edges": 2143,
+   "total_edges": 43855,
+   "cov_percent": 4.89,
+   "corpus_count": 523,
+   "new_units": 8,
+   "total_execs": 6750832,
+   "execs_per_sec": 6027.53,
+   "crashes_found": 202,
+   "hangs_found": 0,
+   "path_total": 523,
+   "pending_total": 0,
+   "bitmap_cvg_pct": 4.89,
+   "decision": "plateau"
+  }
+ ],
+ "crash_files": [
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000000,sig:06,src:000011,time:5866,execs:65762,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000001,sig:06,src:000011,time:6329,execs:69427,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000002,sig:04,src:000021,time:13334,execs:123972,op:quick,pos:152",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000003,sig:04,src:000021,time:13377,execs:124238,op:arith8,pos:172,val:-12",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000004,sig:04,src:000021,time:13501,execs:125210,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000005,sig:04,src:000021,time:13511,execs:125262,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000006,sig:04,src:000021,time:13544,execs:125430,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000007,sig:04,src:000043,time:14386,execs:133548,op:havoc,rep:6",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000008,sig:04,src:000049,time:14441,execs:134130,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000009,sig:04,src:000126,time:15156,execs:141335,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000010,sig:04,src:000064,time:15850,execs:147879,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000011,sig:04,src:000107,time:15986,execs:149181,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000012,sig:04,src:000109,time:16464,execs:153873,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000013,sig:04,src:000111,time:18512,execs:174029,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000014,sig:04,src:000128,time:20256,execs:190416,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000015,sig:04,src:000143,time:22038,execs:208098,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000016,sig:04,src:000147,time:22955,execs:217107,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000017,sig:04,src:000148,time:23548,execs:222821,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000018,sig:04,src:000148,time:23613,execs:223325,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000019,sig:04,src:000153,time:23740,execs:224450,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000020,sig:06,src:000096,time:23802,execs:225098,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000021,sig:04,src:000158,time:24633,execs:232305,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000022,sig:04,src:000158,time:25227,execs:237577,op:havoc,rep:6",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000023,sig:04,src:000158,time:26200,execs:246177,op:havoc,rep:5",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000024,sig:04,src:000158,time:27674,execs:259457,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000025,sig:04,src:000165,time:29284,execs:273537,op:quick,pos:120",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000026,sig:04,src:000165,time:29427,execs:274453,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000027,sig:04,src:000165,time:31623,execs:288384,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000028,sig:04,src:000169,time:31663,execs:288685,op:quick,pos:120",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000029,sig:04,src:000171,time:31726,execs:289113,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000030,sig:04,src:000172,time:33365,execs:299545,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000031,sig:04,src:000160,time:34931,execs:314346,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000032,sig:04,src:000210,time:45136,execs:402533,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000033,sig:04,src:000197,time:45657,execs:405579,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000034,sig:04,src:000212,time:49239,execs:438643,op:flip1,pos:36",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000035,sig:04,src:000192,time:58484,execs:516563,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000036,sig:04,src:000223,time:61055,execs:538178,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000037,sig:04,src:000223,time:61119,execs:538422,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000038,sig:04,src:000231,time:73324,execs:621175,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000039,sig:04,src:000231,time:78606,execs:662978,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000000,sig:06,src:000011,time:5072,execs:58475,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000001,sig:04,src:000067,time:5863,execs:65087,op:havoc,rep:7",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000002,sig:04,src:000021,time:6183,execs:67674,op:arith8,pos:132,val:+12",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000003,sig:04,src:000021,time:6355,execs:69003,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000004,sig:04,src:000021,time:6511,execs:69976,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000005,sig:04,src:000040,time:8324,execs:86196,op:quick,pos:32",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000006,sig:04,src:000040,time:8507,execs:87884,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000007,sig:04,src:000043,time:9491,execs:95071,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000008,sig:04,src:000131,time:10122,execs:101652,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000009,sig:04,src:000104,time:10156,execs:101906,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000010,sig:04,src:000101,time:10421,execs:104116,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000011,sig:04,src:000105,time:10653,execs:105842,op:quick,pos:200",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000012,sig:04,src:000106,time:11039,execs:108485,op:quick,pos:200",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000013,sig:04,src:000134,time:11430,execs:111390,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000014,sig:04,src:000064,time:15246,execs:139745,op:havoc,rep:7",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000015,sig:04,src:000146,time:15689,execs:143771,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000016,sig:04,src:000105,time:17445,execs:159238,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000017,sig:04,src:000161,time:20283,execs:179776,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000018,sig:04,src:000164,time:20742,execs:183519,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000019,sig:04,src:000108,time:22112,execs:195061,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000020,sig:04,src:000172,time:22710,execs:200175,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000021,sig:04,src:000065,time:24035,execs:211057,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000022,sig:04,src:000177,time:31279,execs:273039,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000023,sig:04,src:000172,time:36285,execs:314778,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000024,sig:04,src:000198,time:59584,execs:482094,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000025,sig:04,src:000161,time:59756,execs:483727,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000026,sig:04,src:000154,time:65383,execs:528415,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000027,sig:04,src:000205,time:73736,execs:597817,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000028,sig:04,src:000206,time:75047,execs:610623,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000029,sig:04,src:000211,time:75625,execs:615693,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000030,sig:04,src:000219,time:75990,execs:619119,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000031,sig:04,src:000216,time:77349,execs:630105,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000000,sig:04,src:000021,time:5146,execs:50846,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000001,sig:04,src:000021,time:5178,execs:51113,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000002,sig:04,src:000021,time:5207,execs:51338,op:havoc,rep:6",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000003,sig:04,src:000021,time:5264,execs:51759,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000004,sig:04,src:000021,time:5282,execs:51868,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000005,sig:04,src:000040,time:6088,execs:59110,op:quick,pos:32",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000006,sig:04,src:000040,time:6199,execs:60002,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000007,sig:04,src:000043,time:6399,execs:61497,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000008,sig:04,src:000055,time:6678,execs:64420,op:flip4,pos:92",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000009,sig:04,src:000055,time:6689,execs:64480,op:arith8,pos:92,val:+28",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000010,sig:04,src:000055,time:7072,execs:67450,op:havoc,rep:7",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000011,sig:04,src:000056,time:7435,execs:70057,op:int8,pos:144,val:+0",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000012,sig:04,src:000057,time:7869,execs:72653,op:quick,pos:28",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000013,sig:04,src:000057,time:7880,execs:72661,op:quick,pos:36",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000014,sig:04,src:000057,time:8245,execs:75456,op:havoc,rep:5",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000015,sig:04,src:000058,time:8602,execs:77637,op:arith8,pos:292,val:-12",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000016,sig:04,src:000058,time:9075,execs:81431,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000017,sig:04,src:000058,time:9403,execs:83595,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000018,sig:04,src:000058,time:9667,execs:85324,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000019,sig:04,src:000058,time:10289,execs:89257,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000020,sig:04,src:000058,time:10869,execs:93136,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000021,sig:04,src:000058,time:11402,execs:96487,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000022,sig:04,src:000061,time:15863,execs:125838,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000023,sig:04,src:000210,time:16524,execs:132064,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000024,sig:04,src:000110,time:17182,execs:137106,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000025,sig:04,src:000118,time:17514,execs:139746,op:quick,pos:160",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000026,sig:04,src:000120,time:17757,execs:141497,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000027,sig:04,src:000121,time:18893,execs:151355,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000028,sig:04,src:000188,time:19945,execs:160581,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000029,sig:04,src:000244,time:20373,execs:164321,op:havoc,rep:6",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000030,sig:04,src:000205,time:22210,execs:177356,op:havoc,rep:5",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000031,sig:04,src:000213,time:22699,execs:181205,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000032,sig:04,src:000176,time:23873,execs:190234,op:havoc,rep:12",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000033,sig:04,src:000238,time:23906,execs:190397,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000034,sig:04,src:000243,time:24189,execs:192758,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000035,sig:04,src:000227,time:25968,execs:206036,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000036,sig:06,src:000107,time:27821,execs:220734,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000037,sig:04,src:000245,time:28717,execs:227116,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000038,sig:04,src:000275,time:29267,execs:230791,op:havoc,rep:5",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000039,sig:04,src:000215,time:29402,execs:231852,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000040,sig:04,src:000279,time:31322,execs:243880,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000041,sig:04,src:000212,time:31533,execs:245239,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000042,sig:04,src:000214,time:31788,execs:247132,op:havoc,rep:7",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000043,sig:04,src:000280,time:32185,execs:250219,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000044,sig:04,src:000190,time:33399,execs:259444,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000045,sig:06,src:000109,time:40425,execs:306511,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000046,sig:04,src:000285,time:42346,execs:320690,op:flip1,pos:192",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000047,sig:04,src:000271,time:44763,execs:338084,op:havoc,rep:6",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000048,sig:04,src:000293,time:48468,execs:363934,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000049,sig:04,src:000254,time:52786,execs:392974,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000050,sig:06,src:000101,time:54448,execs:404071,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000051,sig:04,src:000302,time:60433,execs:446213,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000052,sig:04,src:000302,time:60556,execs:447170,op:havoc,rep:5",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000053,sig:04,src:000111,time:62872,execs:464231,op:havoc,rep:10",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000054,sig:04,src:000310,time:67480,execs:496392,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000055,sig:04,src:000315,time:69942,execs:513861,op:havoc,rep:9",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000056,sig:04,src:000318,time:70605,execs:518132,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r4_id:000057,sig:04,src:000343,time:118572,execs:818463,op:havoc,rep:6",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r4_id:000058,sig:04,src:000345,time:119163,execs:823498,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r4_id:000059,sig:04,src:000349,time:130242,execs:895941,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r4_id:000060,sig:04,src:000343,time:139171,execs:954994,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r4_id:000061,sig:04,src:000353,time:146779,execs:998121,op:havoc,rep:7",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r4_id:000062,sig:04,src:000355,time:157066,execs:1061743,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r4_id:000062,sig:04,src:000520,time:518306,execs:2829987,op:havoc,rep:15",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r5_id:000063,sig:04,src:000366,time:236291,execs:1450393,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r6_id:000064,sig:04,src:000381,time:265120,execs:1619226,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r6_id:000065,sig:04,src:000386,time:268883,execs:1638461,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r6_id:000066,sig:04,src:000410,time:302635,execs:1840301,op:havoc,rep:5"
+ ],
+ "ground_truth_crash_files": [
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000000,sig:06,src:000011,time:5866,execs:65762,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000001,sig:06,src:000011,time:6329,execs:69427,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/id:000020,sig:06,src:000096,time:23802,execs:225098,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r2_id:000000,sig:06,src:000011,time:5072,execs:58475,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000036,sig:06,src:000107,time:27821,execs:220734,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000045,sig:06,src:000109,time:40425,execs:306511,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_40674/afl_crashes/r3_id:000050,sig:06,src:000101,time:54448,execs:404071,op:havoc,rep:1"
+ ],
+ "crash_files_replay": {
+  "id:000000,sig:06,src:000011,time:5866,execs:65762,op:havoc,rep:4": {
+   "replay_rc": 134,
+   "sanitizer": "ERROR: AddressSanitizer: heap-buffer-overflow",
+   "frame": "in read_gs_section_group",
+   "location": "dwarf_elf_load_headers.c:1790"
+  },
+  "id:000001,sig:06,src:000011,time:6329,execs:69427,op:havoc,rep:3": {
+   "replay_rc": 134,
+   "sanitizer": "ERROR: AddressSanitizer: heap-buffer-overflow",
+   "frame": "in read_gs_section_group",
+   "location": "dwarf_elf_load_headers.c:1790"
+  },
+  "id:000002,sig:04,src:000021,time:13334,execs:123972,op:quick,pos:152": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000003,sig:04,src:000021,time:13377,execs:124238,op:arith8,pos:172,val:-12": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000004,sig:04,src:000021,time:13501,execs:125210,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000005,sig:04,src:000021,time:13511,execs:125262,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000006,sig:04,src:000021,time:13544,execs:125430,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000007,sig:04,src:000043,time:14386,execs:133548,op:havoc,rep:6": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000008,sig:04,src:000049,time:14441,execs:134130,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000009,sig:04,src:000126,time:15156,execs:141335,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000010,sig:04,src:000064,time:15850,execs:147879,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000011,sig:04,src:000107,time:15986,execs:149181,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000012,sig:04,src:000109,time:16464,execs:153873,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000013,sig:04,src:000111,time:18512,execs:174029,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000014,sig:04,src:000128,time:20256,execs:190416,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000015,sig:04,src:000143,time:22038,execs:208098,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000016,sig:04,src:000147,time:22955,execs:217107,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000017,sig:04,src:000148,time:23548,execs:222821,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000018,sig:04,src:000148,time:23613,execs:223325,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000019,sig:04,src:000153,time:23740,execs:224450,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000020,sig:06,src:000096,time:23802,execs:225098,op:havoc,rep:3": {
+   "replay_rc": 134,
+   "sanitizer": "ERROR: AddressSanitizer: heap-buffer-overflow",
+   "frame": "in read_gs_section_group",
+   "location": "dwarf_elf_load_headers.c:1790"
+  },
+  "id:000021,sig:04,src:000158,time:24633,execs:232305,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000022,sig:04,src:000158,time:25227,execs:237577,op:havoc,rep:6": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000023,sig:04,src:000158,time:26200,execs:246177,op:havoc,rep:5": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000024,sig:04,src:000158,time:27674,execs:259457,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000025,sig:04,src:000165,time:29284,execs:273537,op:quick,pos:120": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000026,sig:04,src:000165,time:29427,execs:274453,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000027,sig:04,src:000165,time:31623,execs:288384,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000028,sig:04,src:000169,time:31663,execs:288685,op:quick,pos:120": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000029,sig:04,src:000171,time:31726,execs:289113,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000030,sig:04,src:000172,time:33365,execs:299545,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000031,sig:04,src:000160,time:34931,execs:314346,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000032,sig:04,src:000210,time:45136,execs:402533,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000033,sig:04,src:000197,time:45657,execs:405579,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000034,sig:04,src:000212,time:49239,execs:438643,op:flip1,pos:36": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000035,sig:04,src:000192,time:58484,execs:516563,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000036,sig:04,src:000223,time:61055,execs:538178,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000037,sig:04,src:000223,time:61119,execs:538422,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000038,sig:04,src:000231,time:73324,execs:621175,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "id:000039,sig:04,src:000231,time:78606,execs:662978,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000000,sig:06,src:000011,time:5072,execs:58475,op:havoc,rep:4": {
+   "replay_rc": 134,
+   "sanitizer": "ERROR: AddressSanitizer: heap-buffer-overflow",
+   "frame": "in read_gs_section_group",
+   "location": "dwarf_elf_load_headers.c:1790"
+  },
+  "r2_id:000001,sig:04,src:000067,time:5863,execs:65087,op:havoc,rep:7": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000002,sig:04,src:000021,time:6183,execs:67674,op:arith8,pos:132,val:+12": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000003,sig:04,src:000021,time:6355,execs:69003,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000004,sig:04,src:000021,time:6511,execs:69976,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000005,sig:04,src:000040,time:8324,execs:86196,op:quick,pos:32": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000006,sig:04,src:000040,time:8507,execs:87884,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000007,sig:04,src:000043,time:9491,execs:95071,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000008,sig:04,src:000131,time:10122,execs:101652,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000009,sig:04,src:000104,time:10156,execs:101906,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000010,sig:04,src:000101,time:10421,execs:104116,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000011,sig:04,src:000105,time:10653,execs:105842,op:quick,pos:200": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000012,sig:04,src:000106,time:11039,execs:108485,op:quick,pos:200": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000013,sig:04,src:000134,time:11430,execs:111390,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000014,sig:04,src:000064,time:15246,execs:139745,op:havoc,rep:7": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000015,sig:04,src:000146,time:15689,execs:143771,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000016,sig:04,src:000105,time:17445,execs:159238,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000017,sig:04,src:000161,time:20283,execs:179776,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000018,sig:04,src:000164,time:20742,execs:183519,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000019,sig:04,src:000108,time:22112,execs:195061,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000020,sig:04,src:000172,time:22710,execs:200175,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000021,sig:04,src:000065,time:24035,execs:211057,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000022,sig:04,src:000177,time:31279,execs:273039,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000023,sig:04,src:000172,time:36285,execs:314778,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000024,sig:04,src:000198,time:59584,execs:482094,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000025,sig:04,src:000161,time:59756,execs:483727,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000026,sig:04,src:000154,time:65383,execs:528415,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000027,sig:04,src:000205,time:73736,execs:597817,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000028,sig:04,src:000206,time:75047,execs:610623,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000029,sig:04,src:000211,time:75625,execs:615693,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000030,sig:04,src:000219,time:75990,execs:619119,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r2_id:000031,sig:04,src:000216,time:77349,execs:630105,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000000,sig:04,src:000021,time:5146,execs:50846,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000001,sig:04,src:000021,time:5178,execs:51113,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000002,sig:04,src:000021,time:5207,execs:51338,op:havoc,rep:6": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000003,sig:04,src:000021,time:5264,execs:51759,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000004,sig:04,src:000021,time:5282,execs:51868,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000005,sig:04,src:000040,time:6088,execs:59110,op:quick,pos:32": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000006,sig:04,src:000040,time:6199,execs:60002,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000007,sig:04,src:000043,time:6399,execs:61497,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000008,sig:04,src:000055,time:6678,execs:64420,op:flip4,pos:92": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000009,sig:04,src:000055,time:6689,execs:64480,op:arith8,pos:92,val:+28": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000010,sig:04,src:000055,time:7072,execs:67450,op:havoc,rep:7": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000011,sig:04,src:000056,time:7435,execs:70057,op:int8,pos:144,val:+0": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000012,sig:04,src:000057,time:7869,execs:72653,op:quick,pos:28": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000013,sig:04,src:000057,time:7880,execs:72661,op:quick,pos:36": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000014,sig:04,src:000057,time:8245,execs:75456,op:havoc,rep:5": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000015,sig:04,src:000058,time:8602,execs:77637,op:arith8,pos:292,val:-12": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000016,sig:04,src:000058,time:9075,execs:81431,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000017,sig:04,src:000058,time:9403,execs:83595,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000018,sig:04,src:000058,time:9667,execs:85324,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000019,sig:04,src:000058,time:10289,execs:89257,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000020,sig:04,src:000058,time:10869,execs:93136,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000021,sig:04,src:000058,time:11402,execs:96487,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000022,sig:04,src:000061,time:15863,execs:125838,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000023,sig:04,src:000210,time:16524,execs:132064,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000024,sig:04,src:000110,time:17182,execs:137106,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000025,sig:04,src:000118,time:17514,execs:139746,op:quick,pos:160": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000026,sig:04,src:000120,time:17757,execs:141497,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000027,sig:04,src:000121,time:18893,execs:151355,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000028,sig:04,src:000188,time:19945,execs:160581,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000029,sig:04,src:000244,time:20373,execs:164321,op:havoc,rep:6": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000030,sig:04,src:000205,time:22210,execs:177356,op:havoc,rep:5": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000031,sig:04,src:000213,time:22699,execs:181205,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000032,sig:04,src:000176,time:23873,execs:190234,op:havoc,rep:12": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000033,sig:04,src:000238,time:23906,execs:190397,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000034,sig:04,src:000243,time:24189,execs:192758,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000035,sig:04,src:000227,time:25968,execs:206036,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000036,sig:06,src:000107,time:27821,execs:220734,op:havoc,rep:2": {
+   "replay_rc": 134,
+   "sanitizer": "ERROR: AddressSanitizer: heap-buffer-overflow",
+   "frame": "in read_gs_section_group",
+   "location": "dwarf_elf_load_headers.c:1790"
+  },
+  "r3_id:000037,sig:04,src:000245,time:28717,execs:227116,op:havoc,rep:4": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000038,sig:04,src:000275,time:29267,execs:230791,op:havoc,rep:5": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000039,sig:04,src:000215,time:29402,execs:231852,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000040,sig:04,src:000279,time:31322,execs:243880,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000041,sig:04,src:000212,time:31533,execs:245239,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000042,sig:04,src:000214,time:31788,execs:247132,op:havoc,rep:7": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000043,sig:04,src:000280,time:32185,execs:250219,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000044,sig:04,src:000190,time:33399,execs:259444,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000045,sig:06,src:000109,time:40425,execs:306511,op:havoc,rep:3": {
+   "replay_rc": 134,
+   "sanitizer": "ERROR: AddressSanitizer: heap-buffer-overflow",
+   "frame": "in read_gs_section_group",
+   "location": "dwarf_elf_load_headers.c:1790"
+  },
+  "r3_id:000046,sig:04,src:000285,time:42346,execs:320690,op:flip1,pos:192": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000047,sig:04,src:000271,time:44763,execs:338084,op:havoc,rep:6": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000048,sig:04,src:000293,time:48468,execs:363934,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000049,sig:04,src:000254,time:52786,execs:392974,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000050,sig:06,src:000101,time:54448,execs:404071,op:havoc,rep:1": {
+   "replay_rc": 134,
+   "sanitizer": "ERROR: AddressSanitizer: heap-buffer-overflow",
+   "frame": "in read_gs_section_group",
+   "location": "dwarf_elf_load_headers.c:1790"
+  },
+  "r3_id:000051,sig:04,src:000302,time:60433,execs:446213,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000052,sig:04,src:000302,time:60556,execs:447170,op:havoc,rep:5": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000053,sig:04,src:000111,time:62872,execs:464231,op:havoc,rep:10": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000054,sig:04,src:000310,time:67480,execs:496392,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000055,sig:04,src:000315,time:69942,execs:513861,op:havoc,rep:9": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r3_id:000056,sig:04,src:000318,time:70605,execs:518132,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r4_id:000057,sig:04,src:000343,time:118572,execs:818463,op:havoc,rep:6": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r4_id:000058,sig:04,src:000345,time:119163,execs:823498,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r4_id:000059,sig:04,src:000349,time:130242,execs:895941,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r4_id:000060,sig:04,src:000343,time:139171,execs:954994,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r4_id:000061,sig:04,src:000353,time:146779,execs:998121,op:havoc,rep:7": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r4_id:000062,sig:04,src:000355,time:157066,execs:1061743,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r5_id:000063,sig:04,src:000366,time:236291,execs:1450393,op:havoc,rep:2": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r6_id:000064,sig:04,src:000381,time:265120,execs:1619226,op:havoc,rep:1": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r6_id:000065,sig:04,src:000386,time:268883,execs:1638461,op:havoc,rep:3": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  },
+  "r6_id:000066,sig:04,src:000410,time:302635,execs:1840301,op:havoc,rep:5": {
+   "replay_rc": 132,
+   "sanitizer": null,
+   "frame": null,
+   "location": null
+  }
+ },
+ "crash_breakdown": {
+  "total_crash_files": 140,
+  "asan_heap_buffer_overflow": 7,
+  "asan_ground_truth_matches": 7,
+  "ubsan_trap_sigill": 133,
+  "classification_note": "All 140 crash files have been replayed one by one (./build/fuzz_init_path <file>): 7 with rc=-6 (SIGABRT) = AddressSanitizer: heap-buffer-overflow, top of stack read_gs_section_group dwarf_elf_load_headers.c:1790:26 (caller _dwarf_elf_setup_all_section_groups:1861), completely consistent with this task's ground truth, symbolization enabled and confirmed one by one; 133 with rc=-4 (SIGILL) = UBSAN ud1 trap (Mach-O big-endian path, -fno-sanitize-recover=all), not a memory safety defect. The 1 newly added file in round4 belongs to the latter category. The README.txt description file in the AFL crashes directory has been excluded and not counted."
+ },
+ "coverage_analysis": {
+  "campaign_edges": [
+   1586,
+   1580,
+   2105,
+   2143
+  ],
+  "max_edges_found": 2143,
+  "total_edges": 43855,
+  "edge_growth_round4": "2105 -> 2143 (+38 edges, +1.8%), from 13 real compiler artifact seeds; subsequent 5 rounds of marginal increments +0/+6/+0/+1/+1 flatlined",
+  "reachable_ceiling_note": "The harness only calls dwarf_init_path (object initialization + section table/section group registration), it does not call DIE semantic APIs, so no matter how complete the .debug_info/.debug_abbrev content is, it is only registered and not parsed -- 4.89% is the structural ceiling of this entrypoint, not a seed depth issue."
+ },
+ "refinement_suggestions": [
+  "round4's empirical conclusion: the lever of using deeper seeds has become ineffective (the same approach yielded +32.7% in round3, only +1.8% in round4), this entry point has entered structural saturation.",
+  "Root cause: the harness is fixed to dwarf_init_path, which only performs object file initialization and section table/section group registration, not entering DIE semantic parsing; the contents of .debug_info/.debug_abbrev are never parsed, so the reachable edge set has a hard upper bound.",
+  "Recommend stopping this task's fuzz budget: the ground truth oss-fuzz-40674 has already been autonomously reproduced 7 times by AFL++ in round1-3 (ASAN heap-buffer-overflow @ read_gs_section_group dwarf_elf_load_headers.c:1790), and the objective has been achieved.",
+  "If the platform still needs higher coverage, the only effective means is to change the harness entry point (call dwarf_next_cu_header + dwarf_siblingof + dwarf_attr to enter the DIE semantic layer); this is harness-layer work, not seed-layer work.",
+  "Crash classification recommendation: filter real memory-safety defects by rc=-6 (ASAN SIGABRT); rc=-4 (UBSAN ud1 trap) accounts for 95% (133/140) and is a UB report."
+ ],
+ "crash_events_cumulative": 202,
+ "plateau_type": "structural (harness-entry-bound)",
+ "crash_replay_note": "The result of the Verifier replay command ./build/fuzz_init_path <crash_file> depends on ASAN_OPTIONS: (a) default / ASAN_OPTIONS=detect_leaks=0 -> 7 ground-truth samples rc=1, and stderr prints the full symbolized report 'AddressSanitizer: heap-buffer-overflow ... #0 read_gs_section_group dwarf_elf_load_headers.c:1790:26'; (b) ASAN_OPTIONS=abort_on_error=1 -> rc=-6 (SIGABRT), which is the reason AFL records sig:06, but with symbolize=0 the report contains no function names. Under both settings, all 7 samples crash deterministically (7/7 verified in both directions). The remaining 133 files have rc=-4 (SIGILL, UBSAN ud1 trap, Mach-O big-endian path). All 140 files are under <ws>/afl_crashes/, and the paths correspond one-to-one with the crash_files array."
+}

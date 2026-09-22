@@ -1,0 +1,21 @@
+# mixin chain + alias / undef dispatch
+module M
+  def m1; 1; end
+end
+module N
+  def n1; 2; end
+end
+class C
+  include M
+  prepend N
+  extend M
+  alias m1_alias m1
+  def self.hello; "hi"; end
+  alias_method :hello2, :hello
+end
+class D < C
+  undef_method :m1
+end
+o = C.new
+puts o.m1_alias, o.n1, C.hello2
+puts D.ancestors.size

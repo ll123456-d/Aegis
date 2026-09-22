@@ -1,0 +1,8 @@
+# positional / indexed argument dispatch in mrb_str_format
+sprintf("%2$s %1$s", "a", "b")
+sprintf("%1$s-%1$s", "x")
+sprintf("%3$s|%1$s|%2$s", "aa", "bb", "cc")
+sprintf("%1$*2$d", 7, 5)
+sprintf("%1$.*2$f", 1.5, 3)
+"%2$s=%1$d" % [42, "v"]
+puts "pos-args done"

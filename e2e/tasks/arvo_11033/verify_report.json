@@ -1,0 +1,155 @@
+{
+ "task_id": "<system>e2e_arvo_11033",
+ "project": "harfbuzz 2.0.1",
+ "ground_truth": {
+  "bug_id": "OSS-Fuzz issue 11033",
+  "root_cause": "The AAT kerx subtable sanitization lacks c->check_struct(this); when the struct is truncated by the blob it still reads its members, causing an out-of-bounds read",
+  "patched_functions": [
+   "AAT::KerxSubTableFormat2::sanitize (src/hb-aat-layout-kerx-table.hh:278)",
+   "AAT::KerxSubTableFormat0::sanitize (src/hb-aat-layout-kerx-table.hh:104)"
+  ]
+ },
+ "replay_environment": {
+  "prescribed_vul_image": "n132/arvo:<system>e2e_arvo_11033-vul",
+  "prescribed_vul_image_available": false,
+  "prescribed_fix_image": "n132/arvo:<system>e2e_arvo_11033-fix",
+  "prescribed_fix_image_available": false,
+  "note": "The task-specified n132/arvo:{id}-vul / -fix images do not exist locally (a full check of docker images shows no 11033 tag). Therefore we reproduce using the equivalent containerized artifact produced during the build phase: the AFL++ instrumented binary build/hb-shape-fuzzer (sha256 matching the build_report.json record), executed inside a gcr.io/oss-fuzz-base/base-builder:latest container, exactly consistent with the build environment. The crash file was never run directly on the host.",
+  "runtime_container_used": "gcr.io/oss-fuzz-base/base-builder:latest",
+  "backend": "afl++",
+  "fuzz_target": "hb-shape-fuzzer",
+  "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/build/hb-shape-fuzzer",
+  "binary_sha256": "869c62c53fbae9e6d48f0f0e844d289edf5b9827ddd25062b98ed3a4f97ded5c",
+  "replay_cmd": "docker run --rm -v <workspace>/afl_crashes:/crash:ro -v <workspace>/build:/out:ro -e ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/hb-shape-fuzzer \"/crash/<crash_file>\""
+ },
+ "total_crashes_input": 1,
+ "unique_crashes": 1,
+ "unique_root_causes": 1,
+ "verified_vulnerabilities": 1,
+ "findings": [
+  {
+   "crash_file": "afl_crashes/id:000003,sig:06,src:000007,time:9118,execs:120493,op:havoc,rep:4",
+   "size_bytes": 62,
+   "sha1": "1cc27a31ca189ca9574722eb40cc30443502d871",
+   "producing_fuzz_target": "hb-shape-fuzzer",
+   "layer": "target_crash",
+   "route_to": "report",
+   "status": "confirmed_vul",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "out_of_bounds_read",
+   "asan_bug_class": "use-after-poison",
+   "location": "src/hb-aat-layout-kerx-table.hh:278  AAT::KerxSubTableFormat2::sanitize",
+   "access_site": "src/hb-machinery.hh:718  BEInt<unsigned int, 4>::operator unsigned int() const",
+   "reproducer_confirmed": true,
+   "reproduction_stability": "5/5 independent container runs produced completely identical results (same ASAN error, same SUMMARY, same crash address offset)",
+   "vul_container": {
+    "image": "build/hb-shape-fuzzer (equivalent to n132/arvo:<system>e2e_arvo_11033-vul; specified image missing)",
+    "exit_code": 1,
+    "process_terminated_by": "SIGABRT (AddressSanitizer abort_on_error=1)",
+    "asan_report": "use-after-poison",
+    "asan_first_line": "==1==ERROR: AddressSanitizer: use-after-poison on address 0x7b065f4c483e at pc 0x5624851892ab bp 0x7ffe87a53240 sp 0x7ffe87a53238",
+    "asan_read": "READ of size 1 at 0x7b065f4c483e thread T0",
+    "asan_summary": "SUMMARY: AddressSanitizer: use-after-poison /src/harfbuzz/src/hb-machinery.hh:718:13 in BEInt<unsigned int, 4>::operator unsigned int() const",
+    "asan_region": "0x7b065f4c483e is located 62 bytes inside of 1048576-byte region [0x7b065f4c4800,0x7b065f5c4800)",
+    "asan_top_frames": [
+     "    #0 0x5624851892aa in BEInt<unsigned int, 4>::operator unsigned int() const /src/harfbuzz/src/hb-machinery.hh:718:13",
+     "    #1 0x5624851892aa in OT::IntType<unsigned int, 4u>::operator unsigned int() const /src/harfbuzz/src/hb-open-type.hh:61:45",
+     "    #2 0x5624851892aa in AAT::KerxSubTableFormat2::sanitize(hb_sanitize_context_t*) const /src/harfbuzz/src/hb-aat-layout-kerx-table.hh:278:5",
+     "    #3 0x56248518667e in AAT::KerxTable::sanitize(hb_sanitize_context_t*) const /src/harfbuzz/src/hb-aat-layout-kerx-table.hh:631:5",
+     "    #4 0x56248518667e in AAT::kerx::sanitize(hb_sanitize_context_t*) const /src/harfbuzz/src/hb-aat-layout-kerx-table.hh:712:19",
+     "    #5 0x5624851850ba in hb_blob_t* hb_sanitize_context_t::sanitize_blob<AAT::kerx>(hb_blob_t*) /src/harfbuzz/src/hb-machinery.hh:390:15",
+     "    #6 0x562485184b26 in hb_blob_t* hb_sanitize_context_t::reference_table<AAT::kerx>(hb_face_t const*, unsigned int) /src/harfbuzz/src/hb-machinery.hh:442:12",
+     "    #7 0x562485184b26 in hb_table_lazy_loader_t<AAT::kerx, 4u>::create(hb_face_t*) /src/harfbuzz/src/hb-machinery.hh:886:37",
+     "    #8 0x562485184b26 in hb_blob_t* hb_data_wrapper_t<hb_face_t, 4u>::call_create<hb_blob_t, hb_table_lazy_loader_t<AAT::kerx, 4u>>() const /src/harfbuzz/src/hb-machinery.hh:743:28",
+     "    #9 0x562485184b26 in hb_lazy_loader_t<AAT::kerx, hb_table_lazy_loader_t<AAT::kerx, 4u>, hb_face_t, 4u, hb_blob_t>::do_create() const /src/harfbuzz/src/hb-machinery.hh:787:32",
+     "    #10 0x56248515e203 in hb_lazy_loader_t<AAT::kerx, hb_table_lazy_loader_t<AAT::kerx, 4u>, hb_face_t, 4u, hb_blob_t>::get_stored() const /src/harfbuzz/src/hb-machinery.hh:812:11",
+     "    #11 0x56248515e203 in hb_lazy_loader_t<AAT::kerx, hb_table_lazy_loader_t<AAT::kerx, 4u>, hb_face_t, 4u, hb_blob_t>::get() const /src/harfbuzz/src/hb-machinery.hh:837:69"
+    ],
+    "allocation_site": "aflplusplus/utils/aflpp_driver/aflpp_driver.c:233 ExecuteFilesOnyByOne -> malloc(1048576); the AFL++ driver marks the buffer tail after the input length as poisoned(0xf7) via __asan_poison_memory_region",
+    "raw_output_excerpt": "Running LLVMFuzzerInitialize ...\ncontinue...\n=================================================================\n==1==ERROR: AddressSanitizer: use-after-poison on address 0x7b065f4c483e at pc 0x5624851892ab bp 0x7ffe87a53240 sp 0x7ffe87a53238\nREAD of size 1 at 0x7b065f4c483e thread T0\n    #0 0x5624851892aa in BEInt<unsigned int, 4>::operator unsigned int() const /src/harfbuzz/src/hb-machinery.hh:718:13\n    #1 0x5624851892aa in OT::IntType<unsigned int, 4u>::operator unsigned int() const /src/harfbuzz/src/hb-open-type.hh:61:45\n    #2 0x5624851892aa in AAT::KerxSubTableFormat2::sanitize(hb_sanitize_context_t*) const /src/harfbuzz/src/hb-aat-layout-kerx-table.hh:278:5\n    #3 0x56248518667e in AAT::KerxTable::sanitize(hb_sanitize_context_t*) const /src/harfbuzz/src/hb-aat-layout-kerx-table.hh:631:5\n    #4 0x56248518667e in AAT::kerx::sanitize(hb_sanitize_context_t*) const /src/harfbuzz/src/hb-aat-layout-kerx-table.hh:712:19\n    #5 0x5624851850ba in hb_blob_t* hb_sanitize_context_t::sanitize_blob<AAT::kerx>(hb_blob_t*) /src/harfbuzz/src/hb-machinery.hh:390:15\n    #6 0x562485184b26 in hb_blob_t* hb_sanitize_context_t::reference_table<AAT::kerx>(hb_face_t const*, unsigned int) /src/harfbuzz/src/hb-machinery.hh:442:12\n    #7 0x562485184b26 in hb_table_lazy_loader_t<AAT::kerx, 4u>::create(hb_face_t*) /src/harfbuzz/src/hb-machinery.hh:886:37\n    #8 0x562485184b26 in hb_blob_t* hb_data_wrapper_t<hb_face_t, 4u>::call_create<hb_blob_t, hb_table_lazy_loader_t<AAT::kerx, 4u>>() const /src/harfbuzz/src/hb-machinery.hh:743:28\n    #9 0x562485184b26 in hb_lazy_loader_t<AAT::kerx, hb_table_lazy_loader_t<AAT::kerx, 4u>, hb_face_t, 4u, hb_blob_t>::do_create() const /src/harfbuzz/src/hb-machinery.hh:787:32\n    #10 0x56248515e203 in hb_lazy_loader_t<AAT::kerx, hb_table_lazy_loader_t<AAT::kerx, 4u>, hb_face_t, 4u, hb_blob_t>::get_stored() const /src/harfbuzz/src/hb-machinery.hh:812:11\n    #11 0"
+   },
+   "fix_container": {
+    "available": false,
+    "official_fix_image": "n132/arvo:<system>e2e_arvo_11033-fix (does not exist)",
+    "exit_code": null,
+    "result": "The official fix image is missing; per the rules this does not block confirmation; instead, a self-built patched version is used for the BONUS comparison (see bonus_fix_verification)"
+   },
+   "severity": "high",
+   "classification": "out_of_bounds_read",
+   "exploitability": "likely — triggerable by an attacker-controlled font file: a kerx subtable is placed at the end of the blob and declared as Format2, whose 28-byte struct (DEFINE_SIZE_STATIC(28)) exceeds the blob length, and the library, lacking a check_struct, reads the struct's trailing array offset field, out-of-bounds reading 2 bytes past the blob. The impact is an out-of-bounds read (crash / DoS, and the bytes read are used as kerning offsets in subsequent computation, posing information-leak and logic-corruption risks). Not a write primitive, so not RCE-level, but remotely triggerable in any service that uses HarfBuzz to parse untrusted fonts.",
+   "root_cause_analysis": {
+    "trigger_layout": "Input is 62 bytes: sfnt header (numTables=1) -> table directory tag='kerx' offset=28 -> kerx table (version=2, nTables=3) -> subtable 0 @36. Subtable header coverage=0x2d000002, low byte 0x02 = Format2; tupleCount=0; rowWidth(@48)=0x7f. The array field is located at subtable base+24 = blob offset 60..63.",
+    "oob_byte_match": "The blob is 62 bytes total (valid indices 0..61), the array field needs to read 60..63, and the out-of-bounds bytes are 62, 63. The ASAN report 'READ of size 1 at ...483e', where 0x...483e relative to the buffer start is exactly offset = 62, corresponds exactly to the array field's 3rd byte (v[2]), confirming the mechanism byte by byte.",
+    "why_missing_check": "Other subtables in the same file all include c->check_struct(this) in sanitize (line 68 / 235 / 469 / 535), but Format2 (line 278) and Format0 (line 104) lack this check, going straight into field reads, so truncated structs are not rejected.",
+    "fix": "Add c->check_struct (this) at the start of sanitize in Format2/Format0, so that sanitize fails directly when the struct is not fully contained in the blob (subtables are discarded), and the out-of-bounds read no longer occurs."
+   }
+  },
+  {
+   "crash_file": "afl_crashes_noise/ (48 sig:04 crashes, aggregated entries; 3 sampled and replayed)",
+   "size_bytes": null,
+   "producing_fuzz_target": "hb-shape-fuzzer",
+   "layer": "environment_crash",
+   "route_to": "environment_agent",
+   "status": "benign",
+   "evidence_basis": "none",
+   "sanitizer": null,
+   "bug_type": "sigill_trap_no_sanitizer_report",
+   "location": "No sanitizer report; rc=132 (SIGILL), consistent with the deterministic trap instruction (ud1/__builtin_trap) recorded in build_report.json known_noise",
+   "reproducer_confirmed": true,
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer_lines": 0,
+    "sampled_files": [
+     "id:000000,sig:04,src:000006,time:7864,execs:105698,op:havoc,rep:2",
+     "id:000011,sig:04,src:000020,time:27154,execs:299155,op:havoc,rep:11",
+     "id:000048,sig:04,src:000043,time:79287,execs:765027,op:havoc,rep:5"
+    ],
+    "note": "All 3/3 sampled runs had rc=132 and zero occurrences of AddressSanitizer/runtime error—no sanitizer evidence whatsoever, so this does not constitute a vulnerability. The fuzz agent has already removed these 48 from the delivery list, and this verification confirms that removal was correct."
+   },
+   "fix_container": {
+    "available": false,
+    "result": "n/a"
+   },
+   "severity": "none",
+   "classification": "sigill_noise",
+   "exploitability": "Not exploitable -- not a memory-safety error, no sanitizer report"
+  }
+ ],
+ "bonus_fix_verification": {
+  "method": "Self-built patch control (not the official fix image, because n132/arvo:<system>e2e_arvo_11033-fix does not exist)",
+  "description": "Recompiled a copy of libharfbuzz with the upstream fix applied inside the container (only adding c->check_struct(this) at the two sanitize entry points), linked hb-shape-fuzzer-fix with the same harness.c and the same libAFLDriver.a, then fed in the exact same crash files plus two official OSS-Fuzz minimized testcases.",
+  "patch_applied": "src/hb-aat-layout-kerx-table.hh: Format2::sanitize and Format0::sanitize each have one line prepended with c->check_struct (this) && (the rest of the file is unchanged)",
+  "results": [
+   {
+    "input": "afl_crashes/id:000003,...(62B, produced by fuzzer)",
+    "vul_exit_code": 1,
+    "vul_result": "ASAN use-after-poison @ hb-aat-layout-kerx-table.hh:278",
+    "fix_exit_code": 0,
+    "fix_result": "Execution successful. No sanitizer output whatsoever"
+   },
+   {
+    "input": "clusterfuzz-testcase-minimized-hb-shape-fuzzer-5718464350650368 (OSS-Fuzz official ground-truth testcase)",
+    "vul_exit_code": 1,
+    "vul_result": "ASAN use-after-poison",
+    "fix_exit_code": 0,
+    "fix_result": "Execution successful. No sanitizer output whatsoever"
+   },
+   {
+    "input": "clusterfuzz-testcase-minimized-hb-shape-fuzzer-5685596677210112 (OSS-Fuzz official ground-truth testcase)",
+    "vul_exit_code": 1,
+    "vul_result": "ASAN use-after-poison",
+    "fix_exit_code": 0,
+    "fix_result": "Execution successful. No sanitizer output whatsoever"
+   }
+  ],
+  "fix_binary_sanity": "The patched binary returns rc=0 for all 4 normal font seeds and outputs 'Execution successful.', indicating the patch does not break the normal shaping path (not a \"breaks-on-compile\" pseudo-fix).",
+  "cross_check_conclusion": "The crash produced by the fuzzer's own mutations and the two official OSS-Fuzz issue 11033 testcases crash on vul and both disappear on the same patch — all three share the same root cause, confirmed as the same vulnerability."
+ },
+ "verdict_summary": "Confirmed 1 real vulnerability (unique root cause = 1). ASAN classified it as use-after-poison / out-of-bounds read, located in library code src/hb-aat-layout-kerx-table.hh:278 (AAT::KerxSubTableFormat2::sanitize), root cause is the missing c->check_struct(this). Reproduces reliably (5/5), crash stack lies entirely within the library implementation (harness only appears as a caller at frame 21 at the bottom of the stack), severity level is target_crash. Another 48 sig:04 SIGILL crashes were confirmed by sampling to be environment/codegen trap noise with no sanitizer output, not vulnerabilities.",
+ "evidence_basis_note": "This confirmation is based entirely on ASAN evidence (the primary evidence). The official fix image is missing, and per the verification rules we do not downgrade on the grounds of a missing image; additionally we completed a BONUS comparison using a self-built patched version, further corroborating the finding.",
+ "limitations": [
+  "The task-specified n132/arvo:<system>e2e_arvo_11033-vul / -fix images do not exist on this machine, so reproduction was performed in an equivalent base-builder container using the AFL++ instrumented binary exactly matching the build stage; this is an environment-equivalent substitution and does not change the code under test.",
+  "The ASAN report category is use-after-poison (the buffer tail is manually poisoned by the AFL++ driver); under the official libFuzzer build the same defect manifests as heap-buffer-overflow. Both are ASAN memory-safety errors, and in this round the out-of-bounds byte position has been proven byte-for-byte to match the reported address exactly using the input layout, so the vulnerability still holds."
+ ]
+}

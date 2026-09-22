@@ -1,0 +1,18 @@
+{
+ "plateau_detected": true,
+ "current_cov_edges": 301,
+ "current_corpus": 422,
+ "total_execs": 331861,
+ "elapsed_seconds": 1625,
+ "reason": "The 4th iteration still shows no substantial edge growth: the ASAN target fuzzerLocalIj's edges_found only rose from 300 to 301 across the two r4 checkpoints (bitmap_cvg 15.63% -> 15.69%, total 1919), and checkpoint 19 was stopped immediately per the rules after afl-fuzz autonomously hit 1 sig:06 crash; the supplementary campaign for the UBSan variant reported sig:04 within 3 seconds, but that sample could not be reproduced across 5/5 independent replays and afl-showmap, so it was judged a false positive under trap mode rather than a genuine new defect.",
+ "suggestion": "Generate seeds targeting uncovered format handlers or boundary conditions",
+ "details": [
+  "This round (r4) starting corpus is 417 entries = previous round queue(358) ∪ all seeds (including seed_refine_032~043) after dedup, then replayed one by one to remove 9 known PoCs that 'crash on startup' (archived to crash_seed_r4/), avoiding AFL misrecording them as found crashes during startup.",
+  "checkpoint 18 (ASAN, -V 80): execs 9872, corpus 419, edges 300 (on par with r3, first time with zero growth), saved_crashes 0.",
+  "checkpoint 19 (ASAN, resume -i -, -V 80): execs 15352, corpus 422, edges 301 (+1, bitmap 15.69%), afl-fuzz autonomously hit 1 sig:06 crash (id:000000,src:000049,time:117345,execs:12167), replay rc=SIGABRT(-6), SUMMARY is baseCells.c:901 _getBaseCellNeighbor <- localij.c:326 localIjkToCell <- localij.c:568 localIjToCell <- fuzzerLocalIj.c:58, frame-by-frame identical to ARVO 51208 ground truth. Per the rules, the ASAN campaign is stopped immediately.",
+  "checkpoint 20 (UBSan variant fuzzerLocalIj_ubsan, -V 80): execs 133868 (1672.85 execs/s), corpus 265, edges 3/4925 (bitmap 0.06%), reports 1 sig:04 within 3 seconds. That sample replays independently with rc=0 (5/5 times) and afl-showmap rc=0, non-reproducible, so it was excluded from crash_files.",
+  "Key corroborating evidence: when pre-screening the corpus for the UBSan variant, 151 of 417 candidates (36%) immediately triggered SIGILL (the bare ud2 of -fsanitize-trap=undefined), indicating that the signed-integer-overflow UB in coordijk.c is extremely prevalent on this batch of structured inputs; however, trap mode has no diagnostic output and is not stably reproducible, so it cannot serve as submittable crash evidence.",
+  "Conclusion: the reachable edges of fuzzerLocalIj are saturated (~15.7% / 1919); the remaining ~84% belong to other H3 API harnesses outside this E2E target. This round added 1 genuine crash, bringing the task's cumulative total to 12 unique reproducible crash samples.",
+  "Suggestions for the next round: ① To expand the defect surface, switch to running the other fuzz targets not covered in build_report.json (fuzzerPolygonToCells / fuzzerVertexes / fuzzerGridDisk, etc.), whose structured-input reachable edge space is far larger than fuzzerLocalIj; ② If you insist on the UB direction, you need to rebuild the UBSan target in a non-trap manner (remove -fsanitize-trap=undefined, use -fno-sanitize-recover=all + halt_on_error=1 instead) to get a stable, reproducible UB signature."
+ ]
+}

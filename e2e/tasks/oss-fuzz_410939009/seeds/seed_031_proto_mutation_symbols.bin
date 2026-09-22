@@ -1,0 +1,21 @@
+const proto = { greet() { return 'hi'; } };
+const o = Object.create(proto);
+o.__proto__ = { greet() { return 'bye'; } };
+Object.setPrototypeOf(o, proto);
+const sym = Symbol('s');
+o[sym] = 1;
+const it = { *[Symbol.iterator]() { yield 1; yield 2; } };
+const vals = [...it];
+const desc = Object.getOwnPropertyDescriptors(o);
+Object.defineProperties(o, { x: { value: 1, enumerable: true }, y: { value: 2 } });
+const all = Object.assign({}, o);
+let chain = 0;
+let cur = o;
+const LONG = Object.create(null);
+for (let i = 0; i < 1000; i++) { const n = Object.create(LONG); LONG.__proto__ = null; }
+const frozen = Object.freeze({ f: 1 });
+let threw = 0;
+try { 'use strict'; frozen.f = 2; } catch(e) { threw++; }
+const sealed = Object.seal({ s: 1 });
+const ext = Object.preventExtensions({ e: 1 });
+export const r = [o.greet(), vals.join(','), desc.x.value, all.x, threw].join('|');

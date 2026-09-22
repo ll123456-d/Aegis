@@ -1,0 +1,22 @@
+
+import * as os from 'os';
+const res = {};
+try {
+  res.t0 = 0;
+  await new Promise((resolve) => {
+    os.setTimeout(() => { res.t0 = 1; resolve(); }, 0);
+  });
+} catch (e) { res.t0 = e.name; }
+try {
+  let n = 0;
+  await new Promise((resolve) => {
+    const iv = os.setInterval(() => { n++; if (n >= 3) { os.clearInterval(iv); resolve(); } }, 0);
+  });
+  res.interval = n;
+} catch (e) { res.interval = e.name; }
+try {
+  const c1 = os.setTimeout(() => {}, 100000);   // 创建后立即清除, 不等待
+  os.clearTimeout(c1);
+  res.cleared = "ok";
+} catch (e) { res.cleared = e.name; }
+export const out = res;

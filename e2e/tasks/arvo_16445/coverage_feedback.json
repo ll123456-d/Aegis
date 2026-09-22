@@ -1,0 +1,19 @@
+{
+ "plateau_detected": false,
+ "current_cov_edges": 5404,
+ "current_corpus": 5713,
+ "total_edges": 92405,
+ "cov_percent": 5.85,
+ "total_execs": 5269849,
+ "elapsed_seconds": 734,
+ "reason": "Plateau not triggered: at the 10th checkpoint (cumulative 734s) the campaign detected 19 new crash inputs (saved_crashes 23 -> 42, constituting the third independent defect family, legacy v0.1 ZSTD_decompressBlock) and stopped per the CRASH rule. Coverage and corpus kept growing the whole time (this checkpoint +335 edges / +705 units, pending_total=3122), with no sign of saturation.",
+ "suggestion": "Can continue without seed refinement: ground-truth is already hit, and this round added the legacy v0.1 family. If further expanding coverage, prioritize generating targeted seeds for the compressed-block paths (FSE/HUF decode table construction) of lib/legacy/zstd_v01.c ~ v07.c, as well as truncated blocks for the modern frame ZSTD_decompressSequencesLong.",
+ "seed_refinement_requested": false,
+ "crash_files_count": 42,
+ "crash_families": {
+  "asan_stackoverflow_v03_litbuf": 1,
+  "ubsan_trap_zstd_sequencesLong_body": 22,
+  "ubsan_trap_v01_decompressBlock": 19
+ },
+ "stop_reason": "crash"
+}

@@ -1,0 +1,6 @@
+begin; sprintf("%100000f", 1e-127); rescue => e; end
+begin; sprintf("%100000.0f", 1e-127); rescue => e; end
+begin; sprintf("%2147483647f", 1e-127); rescue => e; end
+begin; sprintf("%-2147483647g", 1e-127); rescue => e; end
+begin; sprintf("%.2147483647f", 1e-127); rescue => e; end
+puts 5

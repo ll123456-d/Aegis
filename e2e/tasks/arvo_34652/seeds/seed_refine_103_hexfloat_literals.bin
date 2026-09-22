@@ -1,0 +1,10 @@
+# hex-float literals: lexer numeric branch + strtod p-exponent path
+a = 0x1p-4
+b = 0x1.8p3
+c = 0x.8p1
+d = 0X1P+4
+e = 0x1p-1074
+f = 0x1p1023
+g = 0x0.0000000000001p-1022
+h = 0x1.fffffffffffffp+1023
+puts [a, b, c, d, e, f, g, h].size

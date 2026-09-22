@@ -1,0 +1,135 @@
+# AFL++ dictionary -- libdwarf / arvo_40674 (oss-fuzz-40674 / DW202111-005)
+# harness: fuzz_init_path  (LLVMFuzzerTestOneInput -> dwarf_init_path)
+#
+# Parsing chain:
+#   LLVMFuzzerTestOneInput (harness.c:78)
+#     -> dwarf_init_path (dwarf_generic_init.c:137)
+#        -> dwarf_init_path_dl (:193)
+#           -> dwarf_object_detector_path_dSYM/_b (dwarf_object_detector.c:474) format detection
+#           -> switch(ftype) (:299)
+#              DW_FTYPE_ELF(1)      -> _dwarf_elf_nlsetup (dwarf_elfread.c:568)
+#                 -> _dwarf_load_elf_sectheaders (dwarf_elf_load_headers.c:1964)
+#                    -> _dwarf_elf_setup_all_section_groups (:1834)
+#                       -> read_gs_section_group (:1689)  <-- ground truth root cause
+#                          :1774/:1779 uses '>' rather than '>=' for the check -> when member index == e_shnum
+#                          :1789 ep->f_shdr + gseca out-of-bounds -> :1790 out-of-bounds read / :1797 out-of-bounds write
+#              DW_FTYPE_MACH_O(2)   -> _dwarf_macho_setup   (dwarf_machoread.c:844)
+#              DW_FTYPE_PE(3)       -> _dwarf_pe_setup      (dwarf_peread.c:769)
+#              DW_FTYPE_ARCHIVE(4)  -> not supported by libdwarf (source comment: Archives cannot be read)
+#
+# All \xNN escapes are raw bytes in the file.
+
+# ===== Object format magic (dwarf_object_detector.c:508-534) =====
+elf_magic="\x7fELF"
+macho_magic_32_be="\xfe\xed\xfa\xce"
+macho_magic_32_le="\xce\xfa\xed\xfe"
+macho_magic_64_be="\xfe\xed\xfa\xcf"
+macho_magic_64_le="\xcf\xfa\xed\xfe"
+pe_dos_mz="MZ"
+pe_nt_signature="PE\x00\x00"
+ar_magic="!<arch>\x0a"
+
+# ===== ELF e_ident (fill_in_elf_fields, dwarf_object_detector.c:284) =====
+elf_class32="\x01"
+elf_class64="\x02"
+elf_data_lsb="\x01"
+elf_data_msb="\x02"
+elf_version_current="\x01"
+
+# ===== ELF sh_type (dwarf_elf_defines.h) =====
+sht_null="\x00\x00\x00\x00"
+sht_progbits_le="\x01\x00\x00\x00"
+sht_symtab_le="\x02\x00\x00\x00"
+sht_strtab_le="\x03\x00\x00\x00"
+sht_rela_le="\x04\x00\x00\x00"
+sht_nobits_le="\x08\x00\x00\x00"
+sht_group_le="\x11\x00\x00\x00"
+sht_progbits_be="\x00\x00\x00\x01"
+sht_strtab_be="\x00\x00\x00\x03"
+sht_group_be="\x00\x00\x00\x11"
+
+# ===== SHT_GROUP payload (read_gs_section_group, dwarf_elf_load_headers.c:1689) =====
+group_signature_le="\x01\x00\x00\x00"
+group_signature_be="\x00\x00\x00\x01"
+group_signature_alt="\x00\x00\x00\x01"
+group_entsize_4_le="\x04\x00\x00\x00"
+group_entsize_4_be="\x00\x00\x00\x04"
+group_member_1_le="\x01\x00\x00\x00"
+group_member_3_le="\x03\x00\x00\x00"
+group_member_eq_shnum_le="\x03\x00\x00\x00"
+group_member_swapped_le="\x00\x00\x00\x03"
+group_member_max_le="\xff\xff\xff\xff"
+group_member_max_be="\xff\xff\xff\xff"
+
+# ===== ELF section flags (SHF_GROUP = 1<<9) =====
+elf_shf_group_le="\x00\x02\x00\x00"
+elf_shf_group_be="\x00\x00\x02\x00"
+
+# ===== ELF/DWARF section names (section name string table contents) =====
+secname_shstrtab=".shstrtab"
+secname_strtab=".strtab"
+secname_symtab=".symtab"
+secname_group=".group"
+secname_debug_info=".debug_info"
+secname_debug_abbrev=".debug_abbrev"
+secname_debug_line=".debug_line"
+secname_debug_str=".debug_str"
+secname_debug_aranges=".debug_aranges"
+secname_debug_frame=".debug_frame"
+secname_debug_loc=".debug_loc"
+secname_debug_ranges=".debug_ranges"
+secname_debug_macro=".debug_macro"
+secname_debug_pubnames=".debug_pubnames"
+secname_debug_pubtypes=".debug_pubtypes"
+secname_debug_sup=".debug_sup"
+secname_debug_names=".debug_names"
+secname_dwo_suffix=".dwo"
+secname_dynsym=".dynsym"
+secname_dynstr=".dynstr"
+secname_rel_prefix=".rel."
+secname_rela_prefix=".rela."
+
+# ===== ELF structure constants =====
+elf_ehsize32="\x34\x00"
+elf_ehsize64="\x40\x00"
+elf_shentsize32="\x28\x00"
+elf_shentsize64="\x40\x00"
+elf_shnum_le_3="\x03\x00"
+elf_shnum_le_2="\x02\x00"
+elf_shnum_le_0="\x00\x00"
+elf_shstrndx_le_1="\x01\x00"
+elf_shstrndx_le_0="\x00\x00"
+
+# ===== Mach-O (dwarf_macho_loader.h) =====
+macho_hdr64_magic_le="\xcf\xfa\xed\xfe"
+macho_hdr32_magic_be="\xfe\xed\xfa\xce"
+macho_lc_segment_le="\x01\x00\x00\x00"
+macho_lc_segment64_le="\x19\x00\x00\x00"
+macho_lc_segment_be="\x00\x00\x00\x01"
+macho_lc_uuid_le="\x1b\x00\x00\x00"
+macho_lc_symtab_le="\x02\x00\x00\x00"
+macho_segname_dwarf="__DWARF"
+macho_segname_text="__TEXT"
+macho_sect_debug_info="__debug_info"
+macho_sect_debug_abbrev="__debug_abbrev"
+macho_sect_debug_line="__debug_line"
+macho_sect_debug_str="__debug_str"
+macho_filetype_object_le="\x01\x00\x00\x00"
+macho_cpu_x86_64_le="\x07\x00\x00\x01"
+
+# ===== PE (dwarf_pe_descr.h / dwarf_peread.c) =====
+pe_dos_image_offset_64="\x40\x00\x00\x00"
+pe_image_file_machine_i386="\x4c\x01"
+pe_image_file_machine_amd64="\x64\x86"
+pe_image_file_machine_ia64="\x00\x02"
+pe_optional_magic_pe32="\x0b\x01"
+pe_optional_magic_pe32plus="\x0b\x02"
+pe_section_name_debug_info=".debug_info"
+pe_section_name_debug_abbrev=".debug_abbrev"
+
+# ===== DWARF units/constants (corpus supplement for continued mutation after dedup) =====
+dwarf_cu_magic_32="\xff\xff\xff\xff"
+dwarf_cu_magic_64="\xff\xff\xff\xff\xff\xff\xff\xff"
+dwarf_version_5="\x05\x00"
+dwarf_version_4="\x04\x00"
+dwarf_groupnumber_any="\xff\xff\xff\xff"

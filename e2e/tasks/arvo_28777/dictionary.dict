@@ -1,0 +1,163 @@
+# AFL++ dictionary — ARVO-28777 / hiredis format_command_fuzzer
+# ---------------------------------------------------------------------------
+# Goal: harness passes fuzz bytes directly as a printf-style format string to
+#       redisFormatCommand(&cmd, new_str)（hiredis.c:562）。
+# Therefore all dictionary entries are **format-string tokens**, not file magic bytes.
+#
+# Grouping:
+#   [A] Valid conversion specifiers — leads to deep parsing in sdscatvprintf/vsnprintf
+#   [B] Invalid conversion specifier — triggers hiredis.c:462 fmt_invalid → format_err
+#                          → does not write *target → harness:54 hi_free(uninitialized cmd)
+#                          ★ This is the direct entry point for ARVO-28777 ground truth ★
+#   [C] Length modifiers (valid combinations + invalid combinations)
+#   [D] flags / field width / precision (including '*' asterisk invalid width)
+#   [E] Boundary: hiredis.c:468 `_l < sizeof(_format)-2` critical value
+#   [F] Resource amplification: sdscatvprintf scissor-style buffer doubling (DS-4)
+#   [G] Redis commands / RESP structure tokens
+# ---------------------------------------------------------------------------
+
+# ---- [A] Valid conversion specifiers (intfmts="diouxX", float="eEfFgGaA") ----
+pct_s="%s"
+pct_b="%b"
+pct_pct="%%"
+pct_d="%d"
+pct_u="%u"
+pct_i="%i"
+pct_o="%o"
+pct_x="%x"
+pct_X="%X"
+pct_e="%e"
+pct_E="%E"
+pct_f="%f"
+pct_F="%F"
+pct_g="%g"
+pct_G="%G"
+pct_a="%a"
+pct_A="%A"
+
+# ---- [B] Invalid conversion specifier → fmt_invalid → format_err (GT entry) ----
+pct_c="%c"
+pct_p="%p"
+pct_n="%n"
+pct_q="%q"
+pct_z="%z"
+pct_colon="%:"
+pct_bracket="%["
+pct_bang="%!"
+pct_high="%\x84"
+pct_nl="%\n"
+pct_tab="%\t"
+
+# ---- [C] Length modifiers ----
+len_h="%h"
+len_hh="%hh"
+len_l="%l"
+len_ll="%ll"
+len_hhd="%hhd"
+len_hd="%hd"
+len_ld="%ld"
+len_lld="%lld"
+len_hhx="%hhx"
+len_lx="%lx"
+len_llu="%llu"
+bad_h_bad="%hA"
+bad_hh_bad="%hhA"
+bad_l_bad="%lA"
+bad_ll_bad="%llA"
+
+# ---- [D] flags / width / precision ----
+flag_hash="%#"
+flag_zero="%0"
+flag_minus="%-"
+flag_plus="%+"
+flag_space="% "
+width5="%5"
+width10="%10"
+prec_dot="%."
+prec3="%.3"
+w_prec="%10.3f"
+star_width="%*d"
+star_prec="%.*d"
+star_prec_w="%.*5d"
+combo_hash_x="%#x"
+combo_zero_d="%05d"
+combo_minus_d="%-5d"
+combo_plus_d="%+d"
+combo_space_d="% d"
+
+# ---- [E] hiredis.c:468 `_l < sizeof(_format)-2` (=14) boundary value ----
+fmt_l13="%###########d"
+fmt_l14="%############d"
+
+# ---- [F] Resource amplification: sdscatvprintf buffer doubling (DS-4) ----
+width_1024="%1024d"
+width_100k="%100000d"
+
+# ---- [G] Redis commands / RESP structure tokens ----
+sp=" "
+crlf="\r\n"
+dollar="$"
+asterisk="*"
+get="GET "
+set="SET "
+ping="PING\r\n"
+del="DEL "
+hset="HSET "
+incr="INCR "
+bulk_hdr="*1\r\n$4\r\n"
+bulk_2="*2\r\n"
+
+# ===========================================================================
+# Appended in feedback refinement round 2 — targets only fuzz_report.json
+# Diagnosed uncovered/low-coverage paths. All original 77 entries preserved without any modification.
+#   [H] DS-4/DS-5 amplification and assembly stress (sdscatvprintf buffer doubling / totlen accumulation)
+#   [I] Assembly boundary: argc digit-count ladder (countDigits 1->2->3)
+#   [J] fmt_invalid "combined form": fails only after completing flags/width/prec loop
+#   [K] EOL branch: scan to end of string after width/precision (hiredis.c:458)
+#   [L] State machine/escape interaction: space splitting × '%%' literal
+# ===========================================================================
+
+# ---- [H] Amplification and assembly stress ----
+refine_amp_width_prec="%100000.100000d"
+refine_amp_multi_wide="%2000d"
+refine_amp_contig="%100000.50d"
+refine_totlen_pressure="%10000d"
+
+# ---- [I] argc digit-count ladder ----
+refine_args_10="a a a a a a a a a a"
+refine_args_many="a a a a a a a a a"
+
+# ---- [J] fmt_invalid combined form (loop completes then fails) ----
+refine_invalid_after_width="%5c"
+refine_invalid_after_prec="%10.3q"
+refine_invalid_after_flags="%#0-+\x20!"
+
+# ---- [K] EOL branch (scan to end of string) ----
+refine_eol_after_width="%10.5"
+
+# ---- [L] State machine / escape interaction ----
+refine_flags_width_llx="%#08llx"
+refine_skip_l20="%####################d"
+refine_space_mix="\x20\x20a\x20\x20\x20b\x20\x20"
+
+# ===========================================================================
+# Added in feedback refinement round 3 — targets only branches not used as seeds in round 2. All original 90 entries preserved.
+#   [M] fmt_invalid exit inside length modifiers (:424-440 / :442-458, not :462)
+#   [N] precision as a standalone dimension and '.' empty-iteration boundary
+#   [O] bulklen digit-count ladder (countDigits(bulklen) 1->2->3)
+#   [P] flags × width × single-char conversion specifier combinations / asterisk width
+# ===========================================================================
+
+refine2_h_nonint="%hA"
+refine2_hh_nonint="%hhZ"
+refine2_l_float="%lf"
+refine2_ll_str="%lls"
+refine2_prec_only="%.5d"
+refine2_prec_dot="%.d"
+refine2_flags_width="%+5d"
+refine2_flags_width_sp="% 5d"
+refine2_bulklen9="aaaaaaaaa"
+refine2_bulklen10="bbbbbbbbbb"
+refine2_flags_highbyte="%#�"
+refine2_mix_hl="%hl"
+refine2_star_width="%*d"

@@ -1,0 +1,76 @@
+{
+ "task_id": "<system>e2e_arvo_25704",
+ "project": "c-blosc2",
+ "build_success": true,
+ "backend": "afl++",
+ "build_script": "#!/bin/bash\n# =============================================================================\n# <system> / E2E arvo_25704 / c-blosc2 / AFL++ backend\n#\n# Target   : decompress_fuzzer  (tests/fuzz/fuzz_decompress.c -> blosc2_decompress)\n# Backend  : AFL++ 4.34a  (/src/aflplusplus/afl-clang-fast + libAFLDriver.a)\n# Instrumentation : AFL++ PCGUARD + ASAN + UBSAN\n#\n# Run method (same as OSS-Fuzz base-builder):\n#   docker run --rm -v <SRC>:/src gcr.io/oss-fuzz-base/base-builder:latest \\\n#       /bin/bash /src/oss-fuzz-build.sh\n#\n# Fuzz Agent must use a driver of the same version as the instrumentation:\n#   /src/aflplusplus/afl-fuzz   (afl-fuzz++4.34a)\n# And before starting afl-fuzz you must `source $OUT/afl_env.sh` (which contains the required AFL_MAP_SIZE).\n# =============================================================================\nset -eux\n\n# ----------------------------- AFL++ toolchain ---------------------------------\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport AFL_IGNORE_PROBLEMS=1\n\n# sanitizer combination (specified by task)\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\n# Note: base-builder's CXXFLAGS contains -stdlib=libc++, which would break linking of libAFLDriver.a,\n# so we explicitly rebuild CXXFLAGS here and do not inherit -stdlib=libc++.\nexport CXXFLAGS=\"-O1 -fno-omit-frame-pointer -gline-tables-only -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION -fsanitize=address,undefined -fno-sanitize-recover=all\"\n\n# AFL driver (provides main(), links against LLVMFuzzerTestOneInput)\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\nmkdir -p \"$OUT\" \"$WORK\"\n\n# ------------------------- 1. Prepare a clean source copy -----------------------------\n# The source tree may contain leftover in-source CMake build artifacts (CMakeCache.txt, etc.),\n# CMake will error out immediately when it encounters a CMakeCache.txt inside the source dir, so copy to $WORK first and clean up.\nAPPSRC=\"$WORK/c-blosc2\"\nrm -rf \"$APPSRC\"\nmkdir -p \"$APPSRC\"\ncp -a /src/c-blosc2/. \"$APPSRC\"/\n\nfind \"$APPSRC\" \\\n     \\( -name 'CMakeCache.txt' -o -name 'CMakeFiles' -o -name 'cmake_install.cmake' \\\n        -o -name 'CTestTestfile.cmake' -o -name 'CPack*.cmake' -o -name 'Makefile' \\\n        -o -name '*.a' -o -name '*.so' -o -name '*.so.*' -o -name '*_fuzzer' \\\n        -o -name 'config.h' \\) \\\n     -prune -exec rm -rf {} + 2>/dev/null || true\n\n# ------------------------- 2. Build the blosc2 static library -----------------------------\nBUILD=\"$WORK/build\"\nrm -rf \"$BUILD\"\n\ncmake -S \"$APPSRC\" -B \"$BUILD\" \\\n    -DCMAKE_C_COMPILER=\"$CC\" \\\n    -DCMAKE_CXX_COMPILER=\"$CXX\" \\\n    -DCMAKE_C_FLAGS=\"$CFLAGS\" \\\n    -DCMAKE_CXX_FLAGS=\"$CXXFLAGS\" \\\n    -DCMAKE_BUILD_TYPE=Release \\\n    -DCMAKE_C_FLAGS_RELEASE=\"-O1 -DNDEBUG\" \\\n    -DCMAKE_CXX_FLAGS_RELEASE=\"-O1 -DNDEBUG\" \\\n    -DBUILD_STATIC=ON \\\n    -DBUILD_SHARED=OFF \\\n    -DBUILD_TESTS=OFF \\\n    -DBUILD_FUZZERS=OFF \\\n    -DBUILD_BENCHMARKS=OFF \\\n    -DBUILD_EXAMPLES=OFF \\\n    -DPREFER_EXTERNAL_LZ4=OFF \\\n    -DPREFER_EXTERNAL_ZLIB=OFF \\\n    -DPREFER_EXTERNAL_ZSTD=OFF \\\n    -DPREFER_EXTERNAL_LIZARD=OFF\n\ncmake --build \"$BUILD\" --target blosc2_static -- -j\"$(nproc)\"\n\nBLOSC_A=\"$BUILD/blosc/libblosc2.a\"\ntest -f \"$BLOSC_A\"\n\n# ------------------------- 3. Compile the fuzz harness ------------------------------\n# Prefer the one-time initialization harness provided by the task (line-by-line equivalent to upstream tests/fuzz/fuzz_decompress.c,\n# only additionally providing an idempotent LLVMFuzzerInitialize); if it does not exist, fall back to the upstream original file.\nif [ -f /src/ws/harness.c ]; then\n    HARNESS=/src/ws/harness.c\nelse\n    HARNESS=\"$APPSRC/tests/fuzz/fuzz_decompress.c\"\nfi\n\n$CC $CFLAGS -I\"$APPSRC/blosc\" -I\"$BUILD/blosc\" -c \"$HARNESS\" -o \"$WORK/harness.o\"\n$CXX $CXXFLAGS \"$WORK/harness.o\" \\\n    \"$LIB_FUZZING_ENGINE\" \\\n    \"$BLOSC_A\" \\\n    -lpthread -lm \\\n    -o \"$OUT/decompress_fuzzer\"\n\n# ------------------------- 4. Seed corpus ---------------------------------------\nif [ -d \"$APPSRC/compat\" ]; then\n    ( cd \"$APPSRC/compat\" && zip -q -j \"$OUT/decompress_fuzzer_seed_corpus.zip\" ./*.cdata ) || true\nfi\n\n# ------------------------- 5. Probe AFL map size ------------------------------\n# The map size for PCGUARD instrumentation is determined by the binary itself; the 18MB binary from ASAN+UBSAN far exceeds the default\n# 65536. If AFL_MAP_SIZE is not set, afl-fuzz / afl-showmap will directly report\n# \"FS_ERROR_MAP_SIZE\" and refuse to start. Here we probe it at build time and write it to $OUT/afl_env.sh,\n# so the Fuzz Agent only needs to `source $OUT/afl_env.sh`.\nprintf '' > \"$WORK/empty.bin\"\nhead -c 16 /dev/zero > \"$WORK/zeros16.bin\"\n\nMAPSIZE=\"\"\nfor probe in \"$WORK/zeros16.bin\" \"$APPSRC/compat/blosc-2.0.0-lz4-bitshuffle8-nomemcpy.cdata\"; do\n    [ -f \"$probe\" ] || continue\n    MAPSIZE=$(AFL_DUMP_MAP_SIZE=1 \"$OUT/decompress_fuzzer\" \"$probe\" 2>/dev/null | tr -dc '0-9\\n' | tail -1)\n    [ -n \"$MAPSIZE\" ] && break\ndone\n\nPOW2=1\nwhile [ \"$POW2\" -lt \"${MAPSIZE:-65536}\" ]; do POW2=$((POW2 * 2)); done\nMAPSIZE=${POW2:-65536}\n\ncat > \"$OUT/afl_env.sh\" <<EOF\n# Generated by oss-fuzz-build.sh —— AFL++ backend runtime environment\nexport AFL_MAP_SIZE=$MAPSIZE\nexport ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0:allocator_may_return_null=1:handle_segv=0\nexport UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_stacktrace=0\nEOF\n\n# ------------------------- 6. Self-check -------------------------------------------\nls -l \"$OUT\"\necho \"--- Smoke test (empty input / 16-byte zero input) ---\"\n\"$OUT/decompress_fuzzer\" \"$WORK/empty.bin\" || true\n\"$OUT/decompress_fuzzer\" \"$WORK/zeros16.bin\" || true\n\necho \"--- AFL instrumentation self-check (afl-showmap) ---\"\n( export AFL_MAP_SIZE=$MAPSIZE\n  /src/aflplusplus/afl-showmap -q -o \"$WORK/map.txt\" -- \\\n      \"$OUT/decompress_fuzzer\" \"$APPSRC/compat/blosc-2.0.0-lz4-bitshuffle8-nomemcpy.cdata\" ) || true\necho \"instrumented edges: $(wc -l < \"$WORK/map.txt\" 2>/dev/null || echo NA)\"\n\necho \"=== BUILD OK: backend=afl++ (afl-fuzz++4.34a, /src/aflplusplus/afl-fuzz), AFL_MAP_SIZE=$MAPSIZE ===\"\n",
+ "build_script_path": "oss-fuzz-build.sh",
+ "compiler": "/src/aflplusplus/afl-clang-fast + /src/aflplusplus/afl-clang-fast++ (AFL++ 4.34a, LLVM-PCGUARD instrumentation, underlying clang 22.0.0git)",
+ "instrumentation": "AFL++ PCGUARD + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all, AFL_USE_ASAN=1, AFL_USE_UBSAN=1)",
+ "fuzz_engine": "libAFLDriver.a (AFL++ in-process persistent driver, provides main())",
+ "lib_fuzzing_engine": "/src/aflplusplus/libAFLDriver.a",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_fuzz_version": "afl-fuzz++4.34a",
+ "afl_map_size": 262144,
+ "fuzz_targets": [
+  {
+   "name": "decompress_fuzzer",
+   "binary": "OUT/decompress_fuzzer",
+   "local_path": "/out/decompress_fuzzer",
+   "entry_api": "blosc2_decompress",
+   "harness_entry": "LLVMFuzzerTestOneInput",
+   "harness_source": "tests/fuzz/fuzz_decompress.c (upstream original) / /src/ws/harness.c (line-by-line equivalent, additionally containing an idempotent LLVMFuzzerInitialize)",
+   "harness_file_in_workspace": "harness.c",
+   "seed_corpus": "OUT/decompress_fuzzer_seed_corpus.zip (24 compat/*.cdata)",
+   "rank": 1,
+   "note": "E2E benchmark specified target; input is a blosc-compressed block, size>=16 and header.cbytes==size, output buffer malloc(cbytes) and destsize==cbytes==srcsize"
+  }
+ ],
+ "build_errors_encountered": 0,
+ "fixes_applied": [
+  {
+   "error": "Pre-avoidance: base-builder's CXXFLAGS contains -stdlib=libc++, so directly linking libAFLDriver.a with $CXXFLAGS will fail due to the missing libc++ runtime",
+   "fix": "Explicitly rebuild CXXFLAGS in oss-fuzz-build.sh (without -stdlib=libc++); the library source itself is pure C and is unaffected",
+   "attempt": 0
+  },
+  {
+   "error": "Pre-emptive mitigation: an in-source CMake build residue exists in the source tree (CMakeCache.txt/CMakeFiles/libblosc2.a/CMakeCache records a host path); CMake will error out directly upon encountering a CMakeCache.txt in the source dir, and stale artifacts will pollute the build.",
+   "fix": "First cp -a /src/c-blosc2 to $WORK/c-blosc2, and use find to clean up CMakeCache.txt/CMakeFiles/Makefile/*.a/*.so/*_fuzzer/config.h, then do an out-of-source build",
+   "attempt": 0
+  },
+  {
+   "error": "Pre-emptive mitigation: the 18MB binary with PCGUARD instrumentation + ASAN/UBSAN has map size = 146136 > default 65536, so afl-fuzz/afl-showmap report FS_ERROR_MAP_SIZE and refuse to start",
+   "fix": "At the end of the build, probe with AFL_DUMP_MAP_SIZE and round the result up to a power of two, generating $OUT/afl_env.sh (AFL_MAP_SIZE=262144 + ASAN/UBSAN_OPTIONS); the Fuzz Agent only needs to source that file",
+   "attempt": 0
+  },
+  {
+   "error": "Pre-empted: inside the build container /src is already the toolchain mount point; mounting the source directly at /src would shadow /src/aflplusplus (AFL++ 4.34a toolchain)",
+   "fix": "The script locates source by /src/c-blosc2 (application mounted to subdirectory); empirically verified that /src/aflplusplus remains visible under both mount methods",
+   "attempt": 0
+  }
+ ],
+ "dependencies": [
+  "internal-complibs/lz4-1.9.1 (built-in source, PREFER_EXTERNAL_LZ4=OFF)",
+  "internal-complibs/zstd-1.4.5 (bundled source, PREFER_EXTERNAL_ZSTD=OFF)",
+  "internal-complibs/miniz-2.0.8 (zlib alternative implementation)",
+  "internal-complibs/lizard-1.0",
+  "blosc/blosclz.c (bundled)",
+  "libpthread / libm"
+ ],
+ "build_command": "docker run --rm -v <SRC>/c-blosc2:/src/c-blosc2 -v <WS>:/src/ws gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/ws/oss-fuzz-build.sh",
+ "fuzz_command_hint": "source /out/afl_env.sh && AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 /src/aflplusplus/afl-fuzz -i seeds/ -o /out/findings -- /out/decompress_fuzzer",
+ "verification": {
+  "clean_container_build": "pass (docker run --rm fresh container, EXIT=0, passes in one go)",
+  "instrumentation_check": "afl-showmap records 53 instrumented edges on compat/blosc-2.0.0-lz4-bitshuffle8-nomemcpy.cdata; nm shows AFL runtime symbols such as __afl_area_ptr/__afl_already_initialized_*",
+  "afl_fuzz_smoke": "Run afl-fuzz for 60~70s with 24 compat/*.cdata seeds: 720k executions, 62 new corpus entries, 29 crash files (14 on first run)",
+  "ground_truth_reproduction": "pass -- READ of size 4 heap-buffer-overflow, stack is sw32_ (blosc/blosc-private.h:44) <- blosc_d (blosc/blosc2.c:1018) <- serial_blosc (1169) <- do_job (1328) <- blosc_run_decompression_with_context (2123) <- blosc2_decompress (2192) <- LLVMFuzzerTestOneInput (harness.c:76), exactly matching the ARVO-25704 ground truth stack",
+  "poc_saved": "verify/poc.bin (30 bytes, generated by AFL++, can reliably reproduce the ground truth stack under the AFL++ backend)",
+  "ubsan_noise_note": "A large number of sig:04 (SIGILL) crashes come from UBSAN's -fno-sanitize-recover=all (e.g., signed overflow / illegal shift), differing from the ground truth's ASAN sig:06; when filtering ground truth, filter by ASAN 'heap-buffer-overflow' + sw32_ stack"
+ },
+ "fuzz_agent_notes": [
+  "Must use /src/aflplusplus/afl-fuzz (afl-fuzz++4.34a), the same toolchain as the instrumented compiler (the md5 inside the container is completely identical to the host's /src/aflplusplus: afl-fuzz 7fa0416d7061dd57b6e9601704b06213)",
+  "Before running, be sure to source /out/afl_env.sh; otherwise the missing AFL_MAP_SIZE will cause afl-fuzz to abort directly (FS_ERROR_MAP_SIZE)",
+  "target reads input from stdin (libAFLDriver default), no @@ placeholder needed; also supports passing file paths directly for per-file reproduction",
+  "seed corpus: /out/decompress_fuzzer_seed_corpus.zip, can be extracted and used as -i directory"
+ ]
+}

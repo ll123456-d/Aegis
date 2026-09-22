@@ -1,0 +1,315 @@
+{
+ "task_id": "<system>e2e_arvo_5494",
+ "fuzz_target": "pdf_fuzzer",
+ "backend": "afl++",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "++4.34a",
+ "target_binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/fuzz/pdf_fuzzer",
+ "fuzz_mode": "persistent shmem_testcase (libAFLDriver, @@ passes the file path), AFL++ instrumentation + ASAN",
+ "output_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/fuzz_out_r4",
+ "duration_seconds": 480,
+ "checkpoint_round_sec": 80,
+ "final_cov_edges": 6507,
+ "edges_found": 10179,
+ "total_edges": 102531,
+ "bitmap_cvg_pct": 9.93,
+ "final_corpus_count": 1686,
+ "total_execs": 183438,
+ "execs_per_sec": 382.14,
+ "stability_pct": 98.76,
+ "max_depth": 6,
+ "crashes_found": 14,
+ "crashes_found_this_campaign": 8,
+ "hangs_found": 0,
+ "plateau_detected": false,
+ "seed_refinement_requested": false,
+ "termination_reason": "crash",
+ "checkpoints": [
+  {
+   "checkpoint": 1,
+   "time_sec": 80,
+   "cov": 9456,
+   "corpus": 420,
+   "new_units": 360,
+   "crashes": 0,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 2,
+   "time_sec": 160,
+   "cov": 10009,
+   "corpus": 1266,
+   "new_units": 846,
+   "crashes": 0,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 3,
+   "time_sec": 240,
+   "cov": 10017,
+   "corpus": 1384,
+   "new_units": 118,
+   "crashes": 0,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 4,
+   "time_sec": 320,
+   "cov": 10032,
+   "corpus": 1453,
+   "new_units": 69,
+   "crashes": 0,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 5,
+   "time_sec": 400,
+   "cov": 10127,
+   "corpus": 1566,
+   "new_units": 113,
+   "crashes": 0,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 6,
+   "time_sec": 480,
+   "cov": 10179,
+   "corpus": 1686,
+   "new_units": 120,
+   "crashes": 8,
+   "decision": "crash"
+  }
+ ],
+ "fuzz_progress": [
+  {
+   "checkpoint": 1,
+   "elapsed_sec": 80,
+   "timestamp_iso": "2026-09-10T19:49:06Z",
+   "cov_edges": 9456,
+   "total_edges": 102531,
+   "cov_percent": 9.22,
+   "corpus_count": 420,
+   "new_units": 360,
+   "total_execs": 6807,
+   "execs_per_sec": 84.85,
+   "crashes_found": 0,
+   "hangs_found": 0,
+   "path_total": 420,
+   "pending_total": 412,
+   "bitmap_cvg_pct": 9.22,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 2,
+   "elapsed_sec": 160,
+   "timestamp_iso": "2026-09-10T19:50:34Z",
+   "cov_edges": 10009,
+   "total_edges": 102531,
+   "cov_percent": 9.76,
+   "corpus_count": 1266,
+   "new_units": 846,
+   "total_execs": 36540,
+   "execs_per_sec": 228.35,
+   "crashes_found": 0,
+   "hangs_found": 0,
+   "path_total": 1266,
+   "pending_total": 1256,
+   "bitmap_cvg_pct": 9.76,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 3,
+   "elapsed_sec": 240,
+   "timestamp_iso": "2026-09-10T19:52:01Z",
+   "cov_edges": 10017,
+   "total_edges": 102531,
+   "cov_percent": 9.77,
+   "corpus_count": 1384,
+   "new_units": 118,
+   "total_execs": 79274,
+   "execs_per_sec": 330.29,
+   "crashes_found": 0,
+   "hangs_found": 0,
+   "path_total": 1384,
+   "pending_total": 1367,
+   "bitmap_cvg_pct": 9.77,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 4,
+   "elapsed_sec": 320,
+   "timestamp_iso": "2026-09-10T19:53:26Z",
+   "cov_edges": 10032,
+   "total_edges": 102531,
+   "cov_percent": 9.78,
+   "corpus_count": 1453,
+   "new_units": 69,
+   "total_execs": 122178,
+   "execs_per_sec": 381.8,
+   "crashes_found": 0,
+   "hangs_found": 0,
+   "path_total": 1453,
+   "pending_total": 1410,
+   "bitmap_cvg_pct": 9.78,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 5,
+   "elapsed_sec": 400,
+   "timestamp_iso": "2026-09-10T19:54:51Z",
+   "cov_edges": 10127,
+   "total_edges": 102531,
+   "cov_percent": 9.88,
+   "corpus_count": 1566,
+   "new_units": 113,
+   "total_execs": 151240,
+   "execs_per_sec": 378.08,
+   "crashes_found": 0,
+   "hangs_found": 0,
+   "path_total": 1566,
+   "pending_total": 1522,
+   "bitmap_cvg_pct": 9.88,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 6,
+   "elapsed_sec": 480,
+   "timestamp_iso": "2026-09-10T19:57:10Z",
+   "cov_edges": 10179,
+   "total_edges": 102531,
+   "cov_percent": 9.93,
+   "corpus_count": 1686,
+   "new_units": 120,
+   "total_execs": 183438,
+   "execs_per_sec": 382.14,
+   "crashes_found": 8,
+   "hangs_found": 0,
+   "path_total": 1686,
+   "pending_total": 1635,
+   "bitmap_cvg_pct": 9.93,
+   "decision": "crash"
+  }
+ ],
+ "crash_files": [
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_underflow_hint1_ps_index.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_ps_index_stack_buffer_underflow.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_variant_seed004_shading2.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_variant_seed009_allops.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint2_parse_code_unbounded_recursion.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint2_variant_seed010_deepnest.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/afl_discovered_id000001_heap_uaf.pdf"
+ ],
+ "crash_files_this_campaign": [
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_underflow_hint1_ps_index.pdf"
+ ],
+ "crash_replay_verified": {
+  "method": "Replay each crash individually with ./fuzz/pdf_fuzzer <file> (ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:allocator_may_return_null=1)",
+  "all_reproduce": true,
+  "verified_count": 14,
+  "results": [
+   {
+    "class": "stack-buffer-overflow (READ of size 24) — a new vulnerability discovered by AFL++ itself in this round",
+    "location": "source/pdf/pdf-function.c:1424 pdf_eval_function (inlined from pdf-shade.c:96 pdf_load_function_based_shading)",
+    "count": 7,
+    "exit_code": 134,
+    "files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_01.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_02.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_03.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_04.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_05.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_07.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_overflow_read_pdf_function_1424_08.pdf"
+    ]
+   },
+   {
+    "class": "stack-buffer-underflow -- HINT-1 known vulnerability",
+    "location": "source/pdf/pdf-function.c:321 ps_index",
+    "count": 3,
+    "exit_code": 134,
+    "files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/r4_cp6_stack_underflow_hint1_ps_index.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_ps_index_stack_buffer_underflow.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_variant_seed004_shading2.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint1_variant_seed009_allops.pdf"
+    ]
+   },
+   {
+    "class": "stack-overflow (unbounded recursion) — HINT-2 known vulnerability",
+    "location": "source/pdf/pdf-function.c:776 parse_code",
+    "count": 2,
+    "exit_code": 134,
+    "files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint2_parse_code_unbounded_recursion.pdf",
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/hint2_variant_seed010_deepnest.pdf"
+    ]
+   },
+   {
+    "class": "heap-use-after-free (discovered by AFL++ itself in the previous round)",
+    "location": "fz_drop_stream / source/fitz/stream-open.c:70, previously freed at pdf-xref.c:1487",
+    "count": 1,
+    "exit_code": 134,
+    "files": [
+     "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_5494/afl_crashes/afl_discovered_id000001_heap_uaf.pdf"
+    ]
+   }
+  ]
+ },
+ "new_vulnerability_detail": {
+  "id": "NEW-1 (not HINT-1/HINT-2, discovered by AFL++ itself this round)",
+  "type": "stack-buffer-overflow (out-of-bounds read, measured by ASAN; READ of size 24)",
+  "location": "source/pdf/pdf-function.c:1424 `fakein[i] = in[i];` in pdf_eval_function()",
+  "root_cause": "When inlen < func->m, pdf_eval_function pads the input arguments with `for (i = 0; i < func->m; ++i) fakein[i] = in[i];`, writing the loop upper bound as func->m instead of inlen, which causes an out-of-bounds read from the in buffer passed in by the caller. The local array fv passed in by the caller pdf_load_function_based_shading (pdf-shade.c:96) has only 2 elements (inlen=2), so as long as the function dictionary's /Domain array length > 2 (i.e. func->m > 2) an out-of-bounds access occurs. The correct form should be `for (i = 0; i < inlen; ++i) fakein[i] = in[i];` followed by zero-filling up to func->m.",
+  "call_chain": "LLVMFuzzerTestOneInput(harness.c:127) -> fz_new_pixmap_from_page_number(util.c:261) -> fz_run_page -> fz_run_page_contents -> pdf_run_page_contents_with_usage(pdf-run.c:84) -> pdf_process_contents -> pdf_process_stream(pdf-interpret.c:963) -> pdf_process_keyword(pdf-interpret.c:778, /sh) -> pdf_load_shading -> pdf_load_shading_dict(pdf-shade.c:402) -> pdf_load_function_based_shading(pdf-shade.c:96) -> pdf_eval_function(pdf-function.c:1424) -> __asan_memcpy READ out-of-bounds",
+  "stack_frame_overflowed": "The local array fv in pdf_load_shading_dict (pdf-shade.c:303), at offset 40",
+  "trigger_seed": "seed_refine_018_shading1_fn_type4_grid.bin (the ShadingType 1 + FunctionType 4 seed generated during the seed refinement stage)",
+  "afl_provenance": "src:000048 (queue id:000048 = seed_refine_018) mutated via havoc, hit between execs 156831~181580; additionally there are hits derived from src:001640",
+  "note": "This vulnerability differs from the task-provided HINT-1 (ps_index stack underflow) and HINT-2 (parse_code unbounded recursion) at all three points — different code locations and different root causes — and is an independent defect newly discovered by this refined-seed-driven AFL++ run."
+ },
+ "crash_breakdown": {
+  "new_stack_buffer_overflow_pdf_function_1424": 7,
+  "hint1_stack_buffer_underflow_ps_index": 4,
+  "hint2_stack_overflow_parse_code": 2,
+  "heap_use_after_free": 1
+ },
+ "crash_source_breakdown": {
+  "afl_discovered_this_campaign": 8,
+  "carried_from_previous_campaign": 6
+ },
+ "environment": {
+  "AFL_MAP_SIZE": "430751",
+  "ASAN_OPTIONS": "detect_leaks=0:abort_on_error=1:allocator_may_return_null=1",
+  "AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES": "1",
+  "afl_args": "-i seed_r4 -o fuzz_out_r4 -V 80 -m none -t 8000 -x dictionary.dict -- ./fuzz/pdf_fuzzer @@",
+  "resume_mode": "checkpoint 2+ uses `-i -` to resume from fuzz_out_r4/default/queue, seeds not re-injected"
+ },
+ "refinement_suggestions": [
+  "This round's refined seeds (seed_refine_015..029) took effect markedly: with only 6 checkpoints and 183k executions, a new vulnerability NEW-1 (pdf-function.c:1424 stack out-of-bounds read) was derived from seed_refine_018_shading1_fn_type4_grid.bin. Recommend that the next round continue expanding seeds along the 'Shading dictionary × Function dictionary parameter cross' direction: systematically vary within ShadingType 1/2/3 (function-based) the /Domain dimensionality (1..8 dimensions), /Range dimensionality, and FunctionType 0/2/4 combinations, focusing on covering all combinations where func->m > inlen.",
+  "Add targeted seeds for NEW-1: FunctionType 4 with /Domain of [0 1 0 1 0 1] (3-dimensional) or higher, paired with ShadingType 1 (/Function single function) and ShadingType 2/3, plus a /FunctionType 0 (sampled, large n/out dimensions) variant, to verify whether the out-of-bounds read can escalate to a write or a larger read range.",
+  "AFL++ is still in a high-growth phase (pending_total=1635, max_depth=6, 70~120 new corpus entries per checkpoint, bitmap_cvg 9.93%). It terminated early per the rule due to a real crash hit, without reaching plateau; no seed refinement feedback needs to be triggered. If continuing the run, it is recommended to simply resume with `-i - -o fuzz_out_r4`.",
+  "Known constraint: the local afl-fuzz -G limit is 1048576 (1MB), cannot load the 2.8MB HINT-2 PoC; that seed has been equivalently covered in the corpus by the 900KB seed_010/seed_011 (HINT-2 has already been hit). If the oversized PoC must be included in the fuzz corpus, switch to afl-fuzz's default max length above 1MB (edit config.h and recompile) or trim the PoC.",
+  "The newly added heap-use-after-free and NEW-1 are both additional findings of \"non-task HINT\"; it is recommended that the Verifier independently re-check their reachability and deduplication (especially confirming that NEW-1 does not share the same root cause as HINT-1)."
+ ],
+ "notes": [
+  "This round is an independent campaign (r4) executed with the user-selected AFL++ backend: using the latest seed set produced by the 03:45 refinement, a total of 6 checkpoints × 80s = 480s, 183438 total executions, stopped immediately upon hitting 8 real crashes per the rule, did not enter plateau.",
+  "Strictly use /src/aflplusplus/afl-fuzz (++4.34a), matching the instrumentation version, to drive the binary instrumented by /src/aflplusplus/afl-clang-fast, to avoid false-OOM caused by forkserver protocol incompatibility.",
+  "The 1st checkpoint uses 61 seeds (all of seeds/ minus 1 2.8MB PoC >1MB, because afl-fuzz -G caps at 1048576); checkpoints 2..6 use `-i -` to continue from the output queue, without re-injecting seeds.",
+  "The previous campaign's artifacts have been backed up: fuzz_progress_r3_campaign.jsonl, fuzz_report_r3_campaign.json, afl_crashes_r3/. This round's progress is written to fuzz_progress.jsonl (6 lines = 6 checkpoints), and the fuzz_progress array in fuzz_report.json matches it verbatim.",
+  "coverage_feedback.json not generated: no plateau triggered this round (every checkpoint had new corpus entries), so the seed refinement feedback condition was not met.",
+  "build_report.json has build_success=false and an empty fuzz_targets, which is stale state that was not backfilled into that file; the actual fuzz target binaries exist and are usable: fuzz/pdf_fuzzer (70MB, with debug_info, ASAN+instrumented), and its validity has been verified with a smoke test and 14 reproducible crashes."
+ ]
+}

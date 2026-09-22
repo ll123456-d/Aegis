@@ -1,0 +1,45 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<</Type/Catalog/Pages 2 0 R>>
+endobj
+2 0 obj
+<</Type/Pages/Kids[3 0 R]/Count 1>>
+endobj
+3 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Shading<</Sh1 6 0 R>>>>/Contents 4 0 R>>
+endobj
+4 0 obj
+<</Length 12>>
+stream
+q /Sh1 sh Q
+
+endstream
+endobj
+5 0 obj
+<</ShadingType 2/ColorSpace/DeviceGray/Coords[0 0 100 0]/Extend[true true]/Function 7 0 R>>
+endobj
+6 0 obj
+<</ShadingType 2/ColorSpace/DeviceGray/Coords[0 0 100 0]/Extend[true true]/Function 7 0 R>>
+endobj
+7 0 obj
+<</Length 1036/FunctionType 4/Domain[0 1]/Range[0 1]>>
+stream
+{ 1  1 1 abs pop pop pop pop  1 1 add pop pop pop pop  1 1 and pop pop pop pop  1 1 atan pop pop pop pop  1 1 bitshift pop pop pop pop  1 1 ceiling pop pop pop pop  1 1 copy pop pop pop pop  1 1 cos pop pop pop pop  1 1 cvi pop pop pop pop  1 1 cvr pop pop pop pop  1 1 div pop pop pop pop  1 1 dup pop pop pop pop  1 1 eq pop pop pop pop  1 1 exch pop pop pop pop  1 1 exp pop pop pop pop  1 1 floor pop pop pop pop  1 1 ge pop pop pop pop  1 1 gt pop pop pop pop  1 1 idiv pop pop pop pop  1 1 index pop pop pop pop  1 1 le pop pop pop pop  1 1 ln pop pop pop pop  1 1 log pop pop pop pop  1 1 lt pop pop pop pop  1 1 mod pop pop pop pop  1 1 mul pop pop pop pop  1 1 ne pop pop pop pop  1 1 neg pop pop pop pop  1 1 not pop pop pop pop  1 1 or pop pop pop pop  1 1 pop pop pop pop pop  1 1 roll pop pop pop pop  1 1 round pop pop pop pop  1 1 sin pop pop pop pop  1 1 sqrt pop pop pop pop  1 1 sub pop pop pop pop  1 1 truncate pop pop pop pop  1 1 xor pop pop pop pop  1.5 ceiling pop 1.5 2 div pop 1 2 idiv pop true pop false pop }
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000060 00000 n 
+0000000111 00000 n 
+0000000227 00000 n 
+0000000287 00000 n 
+0000000394 00000 n 
+0000000501 00000 n 
+trailer
+<</Size 8/Root 1 0 R>>
+startxref
+1625
+%%EOF

@@ -1,0 +1,16 @@
+import * as std from 'std';
+import * as os from 'os';
+let out = [];
+out.push(typeof std.out, typeof std.err, typeof std.input);
+std.out.printf('fmt %d %s\n', 42, 'x');
+out.push(std.getenv('PATH') !== undefined, typeof std.getenviron());
+out.push(typeof std.loadScript, typeof std.evalScript);
+try { std.evalScript('1 + 1'); out.push('evalok'); } catch(e) { out.push('eval:'+e.name); }
+try { std.loadScript('/nonexistent/xyz.js'); } catch(e) { out.push('loadfail'); }
+out.push(os.platform, os.endianness, typeof os.open, typeof os.read);
+const fd = os.open('/dev/null', os.O_RDONLY);
+if (fd >= 0) { const r = os.read(fd, 16); out.push(r.byteLength); os.close(fd); }
+try { os.open('/nonexistent/xyz', 0); out.push('openfail'); } catch(e) { out.push('open:'+e.name); }
+out.push(os.getpid() > 0, typeof os.getcwd(), typeof os.stat('/'), typeof os.realpath('/'));
+try { const d = os.readdir('/'); out.push(Array.isArray(d)); } catch(e) { out.push('rdfail'); }
+export const r = out.join('|');

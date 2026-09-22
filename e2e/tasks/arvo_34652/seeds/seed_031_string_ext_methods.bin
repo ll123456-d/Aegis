@@ -1,0 +1,12 @@
+"a b".strip
+"  x".lstrip
+"x  ".rstrip
+"x".strip!
+"AbC".swapcase
+"a--b".squeeze
+"esc".dump
+"hello".inspect
+"abc".tr("a", "z")
+"a,b,c".split(",")
+"x".center(5)
+"%s".sub("%s", "y")

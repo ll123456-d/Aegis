@@ -1,0 +1,24 @@
+{
+ "plateau_detected": false,
+ "round": 3,
+ "reason": "Round 3 showed no plateau: the round2 targeted seeds (cross-chunk-boundary maxChunkSize=1/2/3 + high bytes / illegal UTF-8 mixed in) hit 2 real in-library AddressSanitizer heap-buffer-overflows at the first checkpoint (SAX2.c:2533/2535, via the htmlParseChunk push path). Per the fuzz rule 'Crash detected -> stop immediately', this round is terminated and no further seed refinement is requested.",
+ "current_cov_edges": 20477,
+ "edges_found": 20477,
+ "total_edges": 1617798,
+ "cov_percent": 1.27,
+ "current_corpus": 3755,
+ "bitmap_cvg_pct": 1.27,
+ "total_execs": 1863530,
+ "elapsed_seconds": 1520,
+ "crashes_found": 13,
+ "asan_memory_errors": 2,
+ "harness_oracle_aborts": 11,
+ "hangs_found": 0,
+ "new_crashes_this_round": 2,
+ "new_crash_files": [
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_12_723d65d3d4cb.bin",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_oss-fuzz_398060138/afl_crashes/crash_13_bd8d08a63a22.bin"
+ ],
+ "backend": "afl++",
+ "suggestion": "No need to further refine seeds. The next step should shift to verification and root-cause localization: (1) run afl-tmin minimization on the 2 ASAN crashes and confirm root-cause attribution (current evidence points to a mismatch between the actual sizes of ctxt->nodemem and lastChild->content in xmlSAX2Text of SAX2.c, whose necessary trigger condition is OOM injection failurePos≈28, independent of maxChunkSize/opts); (2) if fuzzing is to continue, it is recommended to scan failurePos exhaustively over 1..200 and focus on the text-node reallocation points in SAX2.c; (3) H1 (htmlParseData integer wraparound) remains unreachable at fuzzing scale, so its priority is lowered."
+}

@@ -1,0 +1,139 @@
+{
+ "task_id": "<system>e2e_arvo_37211",
+ "project": "libexif",
+ "target_harness": "exif_loader_fuzzer",
+ "build_success": true,
+ "backend": "afl++",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a, underlying clang 22.0.0git)",
+ "cxx_compiler": "/src/aflplusplus/afl-clang-fast++",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "afl-fuzz++4.34a",
+ "afl_driver": "/src/aflplusplus/libAFLDriver.a",
+ "lib_fuzzing_engine": "/src/aflplusplus/libAFLDriver.a",
+ "instrumentation": "afl-clang-fast (LLVM PCGUARD) + ASAN + UBSAN (-fno-sanitize-recover=all) + libAFLDriver.a (AFL persistent mode)",
+ "build_script": "#!/bin/bash\n# NOTE: This script is invoked as `bash /out/oss-fuzz-build.sh`, so the shebang does not take effect,\n#       set -e must be set explicitly, otherwise any failure will be ignored (previously caused a false BUILD_OK success).\nset -eo pipefail\n# =============================================================================\n# oss-fuzz-build.sh  --  arvo_37211 / OSS-Fuzz issue 37211  (libexif)\n# Backend: AFL++ 4.34a (afl-clang-fast + libAFLDriver.a) + ASAN + UBSAN\n# Target: exif_loader_fuzzer  (triggers libexif/apple/exif-mnote-data-apple.c's\n#                            heap-buffer-overflow READ)\n#\n# Key environment constraints (lessons learned, must be preserved):\n#   The base-builder image has /src/aflplusplus pre-installed (AFL++ 4.34a).\n#   The host's application source code 【must absolutely not】 be mounted at the /src top level, otherwise it will shadow the image's\n#   /src/aflplusplus toolchain. This script's convention is:\n#       /src/app        <- read-only mounted source tree (host arvo_37211/src)\n#       /src/aflplusplus<- bundled in the image, kept unshadowed\n# =============================================================================\n\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"${CXXFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\nSRC_APP=${SRC_APP:-/src/app}\n\necho \"=== [0/5] Environment ===\"\necho \"CC=$CC\"\necho \"CXX=$CXX\"\necho \"LIB_FUZZING_ENGINE=$LIB_FUZZING_ENGINE\"\necho \"SRC=$SRC OUT=$OUT WORK=$WORK\"\n\necho \"=== [1/5] autotools dependencies (base-builder doesn't include them by default) ===\"\nif ! command -v autoreconf >/dev/null 2>&1 || ! command -v libtoolize >/dev/null 2>&1 \\\n   || ! command -v autopoint >/dev/null 2>&1; then\n  apt-get update -qq\n  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \\\n      autoconf automake libtool libtool-bin gettext autopoint pkg-config || true\nfi\ncommand -v autoreconf\ncommand -v automake\ncommand -v libtoolize\ncommand -v autopoint\n\necho \"=== [2/5] Toolchain self-check ===\"\nls -la \"$CC\" \"$CXX\" \"$LIB_FUZZING_ENGINE\" /src/aflplusplus/afl-fuzz\n\"$CXX\" --version | head -2\n/src/aflplusplus/afl-fuzz --version\n\necho \"=== [3/5] Copy source to a writable directory (keep the original source tree uncontaminated) ===\"\nrm -rf /work/src-copy\nmkdir -p /work/src-copy\ncp -a \"$SRC_APP/.\" /work/src-copy/\nls /work/src-copy/\n\necho \"=== [4/5] autoreconf + configure + make （libexif static library） ===\"\ncd /work/src-copy/libexif\nautoreconf -fiv\n./configure --disable-docs --disable-nls --enable-shared=no --prefix=\"$WORK\"\nmake -j\"$(nproc)\"\nmake install\nls -la \"$WORK/lib/libexif.a\"\nls -la \"$WORK/include/libexif/exif-loader.h\"\n\necho \"=== [5/5] Build fuzz targets (AFL++ driver) ===\"\nmkdir -p \"$OUT\"\nfor fuzzer in $(find /work/src-copy -maxdepth 1 -name '*_fuzzer.cc'); do\n  fuzzer_basename=$(basename -s .cc \"$fuzzer\")\n  echo \"--- building $fuzzer_basename ---\"\n  \"$CXX\" $CXXFLAGS -std=c++11 \\\n      -I\"$WORK/include\" \\\n      \"$fuzzer\" \\\n      -o \"$OUT/$fuzzer_basename\" \\\n      \"$LIB_FUZZING_ENGINE\" \\\n      \"$WORK/lib/libexif.a\"\ndone\n\necho \"=== Artifacts ===\"\nls -la \"$OUT\"\nfor b in \"$OUT\"/*fuzzer*; do\n  echo \"--- $b ---\"\n  file \"$b\" || true\n  echo -n \"afl instrumentation symbols: \"\n  nm \"$b\" 2>/dev/null | grep -c \"__afl_\" || true\ndone\necho \"BUILD_OK\"\n",
+ "build_script_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_37211/oss-fuzz-build.sh",
+ "build_script_copy_in_container_invocation": "docker run --rm -v /root/cge2e/work/arvo_37211/src:/src/app:ro -v <workspace>/build:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /out/oss-fuzz-build.sh",
+ "fuzz_targets": [
+  {
+   "name": "exif_loader_fuzzer",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_37211/build/exif_loader_fuzzer",
+   "binary_in_container": "/out/exif_loader_fuzzer",
+   "entry_api": "LLVMFuzzerTestOneInput -> exif_loader_new / exif_loader_write / exif_loader_get_data",
+   "source": "/root/cge2e/work/arvo_37211/src/exif_loader_fuzzer.cc",
+   "rank": 1,
+   "is_e2e_primary_target": true,
+   "size_bytes": 4693336,
+   "instrumented": true,
+   "afl_symbols": [
+    "__afl_area_ptr",
+    "__afl_prev_loc",
+    "__afl_area_ptr_backup",
+    "__afl_area_ptr_dummy"
+   ],
+   "verified_crash": true
+  },
+  {
+   "name": "exif_from_data_fuzzer",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_37211/build/exif_from_data_fuzzer",
+   "binary_in_container": "/out/exif_from_data_fuzzer",
+   "entry_api": "LLVMFuzzerTestOneInput -> exif_data_new_from_data",
+   "source": "/root/cge2e/work/arvo_37211/src/exif_from_data_fuzzer.cc",
+   "rank": 99,
+   "is_e2e_primary_target": false,
+   "size_bytes": 4693128,
+   "instrumented": true,
+   "verified_crash": false,
+   "note": "A second harness that gets compiled alongside (bundled within the source tree). The E2E benchmark only requires exif_loader_fuzzer; this target is a redundant artifact and need not be used by the Fuzz Agent."
+  }
+ ],
+ "dependencies": [
+  "libexif (in-tree, autoreconf + configure --disable-docs --disable-nls --enable-shared=no -> $WORK/lib/libexif.a)",
+  "autoconf / automake / libtool / gettext / autopoint (missing by default in the base-builder image; installed via apt-get within the build script)"
+ ],
+ "build_errors_encountered": 4,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "autoreconf: running: autopoint --force / Can't exec \"autopoint\": No such file or directory / autoreconf: autopoint is needed because this package uses Gettext",
+   "root_cause": "The base-builder image does not have autotools preinstalled; apt-get install gettext alone does not include autopoint (it is a separate package in Ubuntu), and libexif's configure.ac uses AM_GNU_GETTEXT([external]), so autoreconf must invoke autopoint.",
+   "fix": "In the build script use apt-get install -y autoconf automake libtool libtool-bin gettext autopoint pkg-config, and add autopoint to the existence check condition."
+  },
+  {
+   "attempt": 1,
+   "error": "After autoreconf fails, the script still continues to run make / ls / compilation, and finally prints BUILD_OK (false success)",
+   "root_cause": "Script is invoked as `bash /out/oss-fuzz-build.sh`, shebang `#!/bin/bash -eu` is ignored, -e takes no effect.",
+   "fix": "The script explicitly uses `set -eo pipefail`, and uses `${CFLAGS:-}` to avoid -u erroring on undefined variables."
+  },
+  {
+   "attempt": 1,
+   "error": "Mounting the host source tree to the /src top level will shadow the pre-installed /src/aflplusplus toolchain in the image (known historical pitfall)",
+   "root_cause": "docker run -v <host>:/src will overwrite the image's built-in /src contents.",
+   "fix": "Mount the source read-only to /src/app, and `cp -a /src/app/. /work/src-copy/` to a writable directory inside the container before running autoreconf (while also ensuring zero pollution of the original source tree)."
+  },
+  {
+   "attempt": 1,
+   "error": "afl-fuzz runtime error: PROGRAM ABORT : Custom ASAN_OPTIONS set without abort_on_error=1 - please fix!",
+   "root_cause": "AFL++ 4.34a forcibly requires ASAN_OPTIONS to include abort_on_error=1, otherwise it refuses to start.",
+   "fix": "When Fuzz Agent runs afl-fuzz it must set ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0 (already written into this report's run_command)."
+  }
+ ],
+ "driver_run_command_template": "docker run --rm -v <workspace>/build:/out -v <workspace>/seeds:/seeds -e ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0 -e UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 -e AFL_SKIP_CPUFREQ=1 -e AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 gcr.io/oss-fuzz-base/base-builder:latest /bin/bash -c 'export PATH=/src/aflplusplus:$PATH; export AFL_PATH=/src/aflplusplus; /src/aflplusplus/afl-fuzz -i /seeds/exif_corpus -o /out/fuzz_out -m none -- /out/exif_loader_fuzzer'",
+ "seeds": {
+  "corpus_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_37211/seeds/exif_corpus",
+  "corpus_zip": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_37211/build/exif_seed_corpus.zip",
+  "file_count": 103,
+  "sources": [
+   "src/exif-samples (jpg/tiff)",
+   "src/libexif/test/testdata/*.jpg"
+  ],
+  "poc": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_37211/seeds/poc_arvo_37211.bin"
+ },
+ "verification": {
+  "poc_crash_reproduced": true,
+  "poc_size": 70,
+  "poc_file": "seeds/poc_arvo_37211.bin",
+  "asan_summary": "AddressSanitizer: heap-buffer-overflow READ of size 1 @ libexif/apple/exif-mnote-data-apple.c:74:10 in exif_mnote_data_apple_load",
+  "crash_stack": [
+   "exif_mnote_data_apple_load (libexif/libexif/apple/exif-mnote-data-apple.c:74:10)",
+   "exif_data_load_data (libexif/libexif/exif-data.c:1010:2)",
+   "exif_loader_get_data (libexif/libexif/exif-loader.c:435:2)",
+   "LLVMFuzzerTestOneInput (exif_loader_fuzzer.cc:63:15)",
+   "ExecuteFilesOnyByOne (aflpp_driver.c:267) -> LLVMFuzzerRunDriver -> main"
+  ],
+  "allocation_site": "exif_loader_alloc (exif-loader.c:108) <- exif_loader_copy (exif-loader.c:150) <- exif_loader_write (exif-loader.c:241); 64-byte heap chunk, 2-byte out-of-bounds",
+  "afl_fuzz_smoke_run": {
+   "duration_sec": 25,
+   "execs_done": 139828,
+   "execs_per_sec": 5592.67,
+   "coverage_pct": 22.86,
+   "edges_found": 2460,
+   "total_edges": 10759,
+   "stability": "100.00%",
+   "saved_crashes": 28,
+   "afl_version": "++4.34a",
+   "conclusion": "Instrumentation, libAFLDriver persistent mode, and version matching all work correctly; the ground-truth vulnerability was discovered automatically within 25 seconds (28 crash inputs)."
+  },
+  "toolchain_checks": {
+   "afl_clang_fast": "/src/aflplusplus/afl-clang-fast exists; clang 22.0.0git",
+   "libAFLDriver_a": "/src/aflplusplus/libAFLDriver.a exists (28680 bytes)",
+   "afl_fuzz": "/src/aflplusplus/afl-fuzz exists; --version = afl-fuzz++4.34a"
+  }
+ },
+ "critical_notes_for_fuzz_agent": [
+  "Version match (mandatory): the binary is instrumented by afl-clang-fast from AFL++ 4.34a, so you MUST use the [exact same] driver /src/aflplusplus/afl-fuzz (bundled in the image gcr.io/oss-fuzz-base/base-builder:latest, version afl-fuzz++4.34a). Do not use any other version of afl-fuzz.",
+  "The binary is a dynamically linked ELF (depends on base-builder's glibc 2.31 / libm / libpthread), with the ASAN runtime statically baked in. Run afl-fuzz inside the base-builder container; do not run it directly on the host or from other images.",
+  "Before running, you must export ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0, otherwise afl-fuzz 4.34a directly refuses to start. It is recommended to also export UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1.",
+  "ASAN requires a large address space, afl-fuzz must be run with -m none.",
+  "AFL_SKIP_CPUFREQ=1 and AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 must be set inside the container (the container cannot write core_pattern).",
+  "If the seed directory is [entirely] crash inputs, afl-fuzz will exit with 'We need at least one valid input seed that does not crash' -- use seeds/exif_corpus instead (verified to contain many normal JPEGs).",
+  "Do not use afl-showmap to verify stdio mode: libAFLDriver enters a persistent loop when there is no file argument, and showmap will time out (measured rc=2 / 0 tuples) — this is not instrumentation failure; use an afl-fuzz smoke run instead to see coverage.",
+  "The build script runs apt-get to install autotools on every run (~1-2 minutes); this is expected behavior. For repeated builds, you can docker commit the image to cache it first."
+ ],
+ "artifacts": {
+  "binaries_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_37211/build",
+  "oss_fuzz_build_sh": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_37211/oss-fuzz-build.sh",
+  "build_log": "/tmp/build2.log"
+ },
+ "source_tree_untouched": true
+}

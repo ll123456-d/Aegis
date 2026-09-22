@@ -1,0 +1,9 @@
+a = %q(single)
+b = %Q(double #{1})
+c = %w[one two three]
+d = %W[dyn #{2} words]
+e = %i[sym one two]
+f = %I[dyn #{3} syms]
+g = %r{re+g?ex}
+h = %s(a_symbol)
+i = %x(true)

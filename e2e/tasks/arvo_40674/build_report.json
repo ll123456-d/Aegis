@@ -1,0 +1,87 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "build_script": "oss-fuzz-build.sh",
+ "build_script_content": "#!/bin/bash\n# =============================================================================\n# oss-fuzz-build.sh  --  libdwarf / arvo_40674 (oss-fuzz-40674 / DW202111-005)\n#\n# Goal: inside the gcr.io/oss-fuzz-base/base-builder container, using AFL++ 4.34a's\n#       afl-clang-fast instrumented build of the libdwarf static library, linked against the existing OSS-Fuzz harness\n#       fuzz_init_path (LLVMFuzzerTestOneInput -> dwarf_init_path) produces\n#       A fuzz target drivable by AFL++.\n#\n# Parse chain (ground truth: heap-buffer-overflow in _dwarf_elf_setup_all_section_groups):\n#   LLVMFuzzerTestOneInput (fuzz_init_path.c)\n#     -> dwarf_init_path (dwarf_generic_init.c:137)\n#        -> dwarf_init_path_dl (:193) -> open_a_file(:117)\n#           -> _dwarf_elf_nlsetup (dwarf_elfread.c:569)\n#              -> _dwarf_load_elf_sectheaders (dwarf_elf_load_headers.c:1964)\n#                 -> _dwarf_elf_setup_all_section_groups (:1834)\n#                    -> read_gs_section_group (:1689)  [out-of-bounds READ:1790 / WRITE:1797]\n#\n# How to run (must match the instrumented version):\n#   /src/aflplusplus/afl-fuzz -i <benign seed directory> -o <outdir> -m none -- \\\n#       /out/fuzz_init_path\n#   Note: do not put a PoC that crashes immediately in the seed directory, otherwise afl-fuzz refuses to start.\n#   This repo provides seeds_afl/benign_shtgroup.elf (benign near-crash seed, measured within 60s\n#   afl-fuzz autonomously mutated out 8 crashes, with stacks exactly matching oss-fuzz-40674).\n#\n# Artifacts:\n#   $OUT/fuzz_init_path   (AFL++ PCGUARD instrumentation + ASAN + UBSAN, main() comes from\n#                          /src/aflplusplus/libAFLDriver.a)\n# =============================================================================\nset -eu\n\necho \"=== [1/6] Set up AFL++ toolchain environment ===\"\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\n\n# Keep the $CFLAGS/$CXXFLAGS provided by base-builder (including -O1 -fno-omit-frame-pointer\n# -gline-tables-only -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION), plus sanitizer\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"${CXXFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\n\n# AFL++ driver: provides main() and calls back into LLVMFuzzerTestOneInput / LLVMFuzzerInitialize\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\nexport SRC=\"${SRC:-/src}\"\nexport OUT=\"${OUT:-/out}\"\nexport WORK=\"${WORK:-/work}\"\nmkdir -p \"$OUT\" \"$WORK\"\n\necho \"  CC              = $CC\"\necho \"  CXX             = $CXX\"\necho \"  CFLAGS          = $CFLAGS\"\necho \"  LIB_FUZZING_ENGINE = $LIB_FUZZING_ENGINE\"\necho \"  SRC=$SRC OUT=$OUT WORK=$WORK\"\n\"$CC\" --version | head -2\n\"$CXX\" --version | head -2\nls -l \"$LIB_FUZZING_ENGINE\"\n/src/aflplusplus/afl-fuzz --version | head -1\n\necho \"=== [2/6] Install build dependencies (zlib1g-dev, libelf-dev) ===\"\nneed_apt=0\n[ -f /usr/include/zlib.h ]   || need_apt=1\n[ -f /usr/include/libelf.h ] || need_apt=1\nif [ \"$need_apt\" = \"1\" ]; then\n  echo \"  Missing development header files, running apt-get install ...\"\n  apt-get update -y >/dev/null 2>&1 || true\n  DEBIAN_FRONTEND=noninteractive apt-get install -y zlib1g-dev libelf-dev >/dev/null 2>&1 || true\nfi\nfor h in /usr/include/zlib.h /usr/include/libelf.h /usr/include/gelf.h; do\n  if [ -f \"$h\" ]; then echo \"  OK   $h\"; else echo \"  MISS $h\"; fi\ndone\nls /usr/lib/x86_64-linux-gnu/libz.so* /usr/lib/x86_64-linux-gnu/libelf.so* 2>/dev/null || true\n\necho \"=== [3/6] CMake configure libdwarf (AFL++ instrumentation + ASAN/UBSAN) ===\"\nBUILD_DIR=\"$WORK/libdwarf-build\"\nrm -rf \"$BUILD_DIR\"\nmkdir -p \"$BUILD_DIR\"\ncd \"$BUILD_DIR\"\ncmake \\\n  -DCMAKE_C_COMPILER=\"$CC\" \\\n  -DCMAKE_CXX_COMPILER=\"$CXX\" \\\n  -DCMAKE_C_FLAGS=\"$CFLAGS\" \\\n  -DCMAKE_CXX_FLAGS=\"$CXXFLAGS\" \\\n  -DBUILD_NON_SHARED=ON \\\n  -DBUILD_SHARED=OFF \\\n  -DBUILD_DWARFGEN=OFF \\\n  -DBUILD_DWARFEXAMPLE=OFF \\\n  -DDO_TESTING=OFF \\\n  -DWALL=OFF \\\n  \"$SRC/libdwarf\"\n\necho \"=== [4/6] Building libdwarf static library (dwarf-static) ===\"\nmake -j\"$(nproc)\" dwarf-static\n\necho \"  --- Produced static libraries ---\"\nfind \"$BUILD_DIR\" -name \"*.a\" -exec ls -l {} \\;\nLIBDWARF_A=\"$(find \"$BUILD_DIR/src/lib/libdwarf\" -maxdepth 1 -name 'libdwarf*.a' | head -1)\"\nif [ -z \"$LIBDWARF_A\" ]; then\n  echo \"  !! libdwarf static library not found\" >&2\n  exit 1\nfi\necho \"  LIBDWARF_A = $LIBDWARF_A\"\n\necho \"=== [5/6] Compile fuzz_init_path (AFL++ driver + ASAN + UBSAN) ===\"\nLIBDWARF_INC=\"$SRC/libdwarf/src/lib/libdwarf\"\nHARNESS=\"$SRC/fuzz_init_path.c\"\n[ -f \"$HARNESS\" ] || { echo \"  !! harness not found $HARNESS\" >&2; exit 1; }\n\n# Note: $LIB_FUZZING_ENGINE provides main(); place it after the harness to ensure symbol resolution\n\"$CC\" $CFLAGS -I\"$LIBDWARF_INC\" -I\"$BUILD_DIR\" \\\n   \"$HARNESS\" \\\n   \"$LIB_FUZZING_ENGINE\" \\\n   \"$LIBDWARF_A\" \\\n   -lz -lpthread -o \"$OUT/fuzz_init_path\"\n\necho \"=== [6/6] self-check ===\"\nls -l \"$OUT/fuzz_init_path\"\necho \"  --- key symbols ---\"\nnm \"$OUT/fuzz_init_path\" 2>/dev/null | grep -Ei \"LLVMFuzzerTestOneInput|LLVMFuzzerInitialize|__afl_area_ptr|__afl_persistent_loop\" | head -10 || true\nprintf \"  ASAN-instrumented symbol count: \"\nnm \"$OUT/fuzz_init_path\" 2>/dev/null | grep -c \"asan\" || true\necho \"  --- benign input smoke test (when afl-fuzz is absent, libAFLDriver reads files from argv) ---\"\nmkdir -p \"$WORK/smoke\"\nprintf '\\x7fELF\\x01\\x01\\x01' > \"$WORK/smoke/probe.elf\"\nif ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 \\\n     \"$OUT/fuzz_init_path\" \"$WORK/smoke/probe.elf\" >/dev/null 2>&1; then\n  echo \"  benign input exit=0 OK\"\nelse\n  echo \"  !! Benign input execution abnormal (exit=$?)\" >&2\n  exit 1\nfi\n\necho \"=== BUILD DONE: $OUT/fuzz_init_path ===\"\necho \"FUZZ DRIVER (version must match): /src/aflplusplus/afl-fuzz  (AFL++ 4.34a)\"\n",
+ "compiler": "/src/aflplusplus/afl-clang-fast (bundled with AFL++ 4.34a as the afl-cc wrapper, underlying clang 22.0.0git)",
+ "instrumentation": "AFL++ 4.34a LLVM-PCGUARD (afl-clang-fast) + libAFLDriver.a (/src/aflplusplus/libAFLDriver.a) + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all, AFL_USE_ASAN=1 AFL_USE_UBSAN=1)",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "afl-fuzz++4.34a",
+ "version_match_note": "The binary is instrumented by AFL++ 4.34a's afl-clang-fast; the Fuzz Agent must drive it with the same /src/aflplusplus/afl-fuzz (4.34a); do not use any other afl-fuzz from the system.",
+ "lib_fuzzing_engine": "/src/aflplusplus/libAFLDriver.a",
+ "dependencies": [
+  "zlib (zlib1g-dev, -lz)",
+  "libelf (libelf-dev, cmake find_package(LibElf) REQUIRED)",
+  "pthread"
+ ],
+ "fuzz_targets": [
+  {
+   "name": "fuzz_init_path",
+   "binary": "OUT/fuzz_init_path",
+   "local_binary": "build/fuzz_init_path",
+   "local_binary_size": 7193432,
+   "entry_api": "dwarf_init_path",
+   "harness": "src/fuzz_init_path.c (existing upstream OSS-Fuzz harness, reused verbatim, unmodified)",
+   "entry_signature": "int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)",
+   "crash_site": "read_gs_section_group / _dwarf_elf_setup_all_section_groups (src/lib/libdwarf/dwarf_elf_load_headers.c:1790)",
+   "instrumented": true
+  }
+ ],
+ "build_errors_encountered": 4,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "The base-builder image has no /usr/include/zlib.h or /usr/include/libelf.h, so cmake's HAVE_ZLIB probe and find_package(LibElf REQUIRED) will fail",
+   "fix": "Build script step 2 conditionally runs apt-get install -y zlib1g-dev libelf-dev (measured: image has network access, install succeeded)"
+  },
+  {
+   "attempt": 1,
+   "error": "docker run -v <source>:/src mounts the host directory at the /src top level, shadowing the image's preinstalled /src/aflplusplus, causing AFL_PATH/afl-clang-fast to be lost",
+   "fix": "In the same docker run, append a nested mount -v /root/<system>-runtime/aflplusplus:/src/aflplusplus (nested bind mount verified to work; /src/aflplusplus is available inside the container and is version 4.34a)"
+  },
+  {
+   "attempt": 2,
+   "error": "In step 6 of the initial script, `./fuzz_init_path -runs=0` is used as a smoke test; in an environment without afl-fuzz, libAFLDriver treats -runs=0 as a filename, fails to open it, and Aborts (sig 6), producing the misleading output 'Aborted'",
+   "fix": "Switched to libAFLDriver argv file mode: generate a benign 7-byte probe.elf and pass it in, expect exit=0; script ultimately exits 0 overall"
+  },
+  {
+   "attempt": 2,
+   "error": "On the first afl-fuzz validation run, seeds/ (containing a 228B PoC that crashes immediately) was used as the -i directory; afl-fuzz reported 'the program crashed with one of the test cases provided' during the dry-run phase and aborted, producing no statistics",
+   "fix": "Added seeds_afl/benign_shtgroup.elf (same structure but with the SHT_GROUP member index changed to the legal value 2), as the initial seed for afl-fuzz; in testing, afl-fuzz autonomously mutated 8 crashes within 60s"
+  }
+ ],
+ "verification": {
+  "build_exit_code": 0,
+  "self_check": "nm shows T LLVMFuzzerTestOneInput / D __afl_area_ptr / T __afl_persistent_loop present; 720 ASAN-related symbols; benign input exit=0",
+  "instrumentation_check": "afl-showmap -m none -- /out/fuzz_init_path probe.bin => Captured 102 tuples (map size 43855)",
+  "poc_reproduce": {
+   "cmd": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 ./fuzz_init_path seeds/ossfuzz40674_shtgroup.elf",
+   "result": "AddressSanitizer: heap-buffer-overflow READ of size 8 at dwarf_elf_load_headers.c:1790:26 in read_gs_section_group, top frames #1 _dwarf_elf_setup_all_section_groups:1861 -> #2 _dwarf_load_elf_sectheaders:1997 -> ... -> dwarf_init_path:146 -> LLVMFuzzerTestOneInput",
+   "matches_ground_truth": true
+  },
+  "afl_fuzz_smoke": {
+   "cmd": "AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 afl-fuzz -i seeds_afl -o <out> -m none -V 60 -- ./fuzz_init_path",
+   "result": "101 new corpus items, 2.01% coverage, 8 crashes saved, total runtime 60s, exec_us≈108-142 (≈7000 exec/s)",
+   "crash_stack_confirmed": "The id:000000 crash stack autonomously found by AFL = heap-buffer-overflow in read_gs_section_group dwarf_elf_load_headers.c:1790 / _dwarf_elf_setup_all_section_groups:1861, exactly matching the task ground truth"
+  }
+ },
+ "fuzz_agent_instructions": {
+  "run_cmd": "AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=0 /src/aflplusplus/afl-fuzz -i <SEEDS> -o <OUTDIR> -m none -- /out/fuzz_init_path",
+  "seeds_dir": "seeds_afl/ (benign near-crash seed benign_shtgroup.elf, already verified that afl-fuzz starts normally and produces 8 crashes within 60s)",
+  "do_not_use_as_seeds": "seeds/ossfuzz40674_shtgroup.elf crashes immediately; putting it into afl-fuzz's -i directory causes 'PROGRAM ABORT: We need at least one valid input seed that does not crash!'; this PoC is only used for direct reproduction verification",
+  "repro_cmd": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 ./fuzz_init_path seeds/ossfuzz40674_shtgroup.elf",
+  "notes": [
+   "-m none is required (ASAN needs a large address space)",
+   "The harness writes each input to /tmp/libfuzzer.<pid> before handing it to dwarf_init_path, which is existing upstream behavior",
+   "harness passes errp=NULL, stderr will spew 'libdwarf is unable to record error NNN ...' which is normal noise and does not affect the verdict",
+   "UBSAN is configured with -fno-sanitize-recover=all, so besides heap-buffer-overflow, runtime error class sig:04 crashes may also occur; when triaging, prioritize the ASAN heap-buffer-overflow stack."
+  ]
+ },
+ "artifacts": {
+  "binary": "build/fuzz_init_path (and fuzz/fuzz_init_path copy)",
+  "build_script": "oss-fuzz-build.sh (the same copy exists in the source tree at /root/cge2e/work/arvo_40674/src/oss-fuzz-build.sh)",
+  "seeds_benign": "seeds_afl/benign_shtgroup.elf",
+  "seeds_repro": "seeds/ossfuzz40674_shtgroup.elf",
+  "afl_crashes_found": "crashes_afl/ (8, autonomously discovered by afl-fuzz in 60s)"
+ }
+}

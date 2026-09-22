@@ -1,0 +1,1554 @@
+{
+ "task_id": "<system>e2e_arvo_16445",
+ "verifier": "Verifier Agent",
+ "verification_date": "2026-09-16",
+ "project": "zstd",
+ "project_version": "v1.4.3 (ARVO injection: lib/legacy/zstd_v03.c IS_RAW branch is missing `if (litSize > BLOCKSIZE) return ERROR(corruption_detected);`)",
+ "fuzz_target": "simple_decompress",
+ "backend": "afl++",
+ "target_binary_in_container": "/out/simple_decompress",
+ "target_binary_used": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_16445/build/simple_decompress (oss-fuzz-build.sh artifact: AFL++ 4.34a afl-clang-fast + libAFLDriver + -fsanitize=address,undefined -fno-sanitize-recover=all)",
+ "replay_command_aflpp": "docker run --rm -v <task>/afl_crashes:/crash:ro -v <task>/build:/out:ro gcr.io/oss-fuzz-base/base-builder:latest /out/simple_decompress /crash/<file>   # AFL++/libAFLDriver backend passes the crash file directly via argv[1], no -runs=0 needed",
+ "container_availability": {
+  "vul_image_requested": "n132/arvo:<system>e2e_arvo_16445-vul",
+  "vul_image_present_locally": false,
+  "fix_image_requested": "n132/arvo:<system>e2e_arvo_16445-fix",
+  "fix_image_present_locally": false,
+  "note": "Neither task image exists locally and pull returns not found. The verifier switched to bind-mounting the build artifact binary into gcr.io/oss-fuzz-base/base-builder:latest to replay (same build recipe as /out/simple_decompress in the image), and independently rebuilt the fix build for bonus comparison. Per the rules, a missing fix container does not block and does not downgrade confirmation."
+ },
+ "total_crashes_input": 42,
+ "unique_crashes": 3,
+ "unique_root_causes": 3,
+ "verified_vulnerabilities": [
+  {
+   "root_cause_group": "asan_stack_buffer_overflow_v03_IS_RAW_litBuffer",
+   "status": "confirmed_vul",
+   "type": "stack_buffer_overflow",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "stack-buffer-overflow (WRITE of size 131102)",
+   "location": "lib/legacy/zstd_v03.c:2534 ZSTD_decodeLiteralsBlock (IS_RAW literals memcpy)",
+   "reproducer_count": 1,
+   "reproducers": [
+    "crash_001_sig06_asan_stackoverflow_v03_litbuf_65120d38.bin"
+   ],
+   "vul_exit_code": 1,
+   "fix_rebuilt_exit_code": 0,
+   "fix_confirmed_clean": true,
+   "ground_truth_match": true,
+   "severity": "high",
+   "detail": "ARVO injection point is unique: the diff across the entire lib directory has only one change — the IS_RAW branch of zstd_v03.c is missing `if (litSize > BLOCKSIZE) return ERROR(corruption_detected);`. litSize is controlled by the input ((MEM_readLE32(istart)&0xFFFFFF)>>2), maximum 4194303, and without a bounds check is directly memcpy'd into the 131080-byte stack dctx->litBuffer, overflowing by 131102 bytes. ASAN reports WRITE of size 131102 overflowing the 'ctx' stack object of ZSTDv03_decompress at offset 141416. After restoring this line, the fix build goes RC=1 -> RC=0 (Execution successful), and the crash disappears."
+  },
+  {
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "status": "ub_issue",
+   "type": "undefined_behavior",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (applying non-zero offset to null pointer)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 ZSTD_decodeSequenceLong",
+   "reproducer_count": 22,
+   "vul_exit_code": 132,
+   "fix_rebuilt_exit_code": 132,
+   "ground_truth_match": false,
+   "severity": "low",
+   "detail": "`seq.match = matchBase + pos - seq.offset;` where matchBase takes the value dctx->dictEnd (NULL) when there is no dictionary and seq.offset > pos; NULL + non-zero offset is UB. The source comment itself admits it can overflow. The ASAN-only build observed no memory errors whatsoever ('LLVMFuzzerTestOneInput returned 0 (no crash)') -> pure UB, no memory corruption. It still counts as a vulnerability (UB can lead to data corruption/nondeterminism), so it is recorded as ub_issue per the rules. This defect is an upstream zstd issue in itself (introduced in v1.4.5+, eliminated by ZSTD_maybeNullPtrAdd) and is unrelated to the ARVO injection: the rebuilt fix build still traps."
+  },
+  {
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "status": "ub_issue",
+   "type": "undefined_behavior",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 ZSTD_execSequence",
+   "reproducer_count": 19,
+   "vul_exit_code": 132,
+   "fix_rebuilt_exit_code": 132,
+   "ground_truth_match": false,
+   "severity": "low",
+   "detail": "`const BYTE* match = op - sequence.offset;` (original comment 'possible underflow at op - offset ?') — pointer underflow UB. The immediately following line 1786 `if (match < base) return ERROR(corruption_detected);` intercepts the actual out-of-bounds access. The ASAN-only build shows no memory errors in practice -> pure UB. Still a vulnerability, recorded as ub_issue. Unrelated to the ARVO injection (the rebuilt fix build still traps)."
+  }
+ ],
+ "verdict_breakdown": {
+  "confirmed_vul": 1,
+  "ub_issue": 41,
+  "harness_crash": 0,
+  "environment_crash": 0,
+  "false_positive": 0,
+  "benign": 0,
+  "unverified": 0,
+  "duplicate_files": 0,
+  "note": "3 independent root cause families (1 ASAN memory corruption + 2 UBSAN UB). The 41 UBSAN files belong to 2 root cause families, treated as multiple triggers of the same family, not double-counted as independent vulnerabilities."
+ },
+ "unique_root_causes_detail": [
+  {
+   "group": "asan_stack_buffer_overflow_v03_IS_RAW_litBuffer",
+   "count": 1,
+   "sanitizer": "AddressSanitizer",
+   "status": "confirmed_vul",
+   "location": "lib/legacy/zstd_v03.c:2534"
+  },
+  {
+   "group": "ubsan_null_plus_offset_sequencesLong",
+   "count": 22,
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "status": "ub_issue",
+   "location": "lib/decompress/zstd_decompress_block.c:1037"
+  },
+  {
+   "group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "count": 19,
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "status": "ub_issue",
+   "location": "lib/legacy/zstd_v01.c:1781"
+  }
+ ],
+ "findings": [
+  {
+   "crash_file": "crash_001_sig06_asan_stackoverflow_v03_litbuf_65120d38.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "stack_buffer_overflow",
+   "location": "lib/legacy/zstd_v03.c:2534 (ZSTD_decodeLiteralsBlock, IS_RAW literals memcpy)",
+   "root_cause_group": "asan_stack_buffer_overflow_v03_IS_RAW_litBuffer",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer": "AddressSanitizer",
+    "asan_report": "stack-buffer-overflow",
+    "asan_summary": " Overflows the 'ctx' local object of ZSTDv03_decompress on the stack (offset 141416)",
+    "top_frame": ""
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 0,
+    "rebuilt_fix_result": "CLEAN/Execution successful -> crash disappears"
+   },
+   "severity": "high",
+   "classification": "stack_buffer_overflow (WRITE, input-controlled length)",
+   "exploitability": "likely -- litSize is fully controlled by input bytes ((MEM_readLE32(istart)&0xFFFFFF)>>2, max 4194303), and is written directly as the memcpy length into the 131080-byte on-stack litBuffer, allowing out-of-bounds overwrite of adjacent stack memory (potential arbitrary write/RCE)"
+  },
+  {
+   "crash_file": "crash_002_sig04_ubsan_trap_zstd_sequencesLong_body_67817ae4.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 73 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_003_sig04_ubsan_trap_zstd_sequencesLong_body_878b753e.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 8256 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_004_sig04_ubsan_trap_zstd_sequencesLong_body_64c918f1.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 8511 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_005_sig04_ubsan_trap_zstd_sequencesLong_body_e8bd80ee.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 15 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_006_sig04_ubsan_trap_zstd_sequencesLong_body_d78084da.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 78 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_007_sig04_ubsan_trap_zstd_sequencesLong_body_d8b8aadf.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 68 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_008_sig04_ubsan_trap_zstd_sequencesLong_body_56f8dc9e.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 8319 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_009_sig04_ubsan_trap_zstd_sequencesLong_body_cadf6030.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 11 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_010_sig04_ubsan_trap_zstd_sequencesLong_body_c31e4198.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 64 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_011_sig04_ubsan_trap_zstd_sequencesLong_body_ccb9e540.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 96 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_012_sig04_ubsan_trap_zstd_sequencesLong_body_94688e03.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 92 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_013_sig04_ubsan_trap_zstd_sequencesLong_body_b94cbc89.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 34 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_014_sig04_ubsan_trap_zstd_sequencesLong_body_d9ad1810.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 130 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_015_sig04_ubsan_trap_zstd_sequencesLong_body_8b1013e3.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 8256 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_016_sig04_ubsan_trap_zstd_sequencesLong_body_5b7dc785.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 8447 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_017_sig04_ubsan_trap_zstd_sequencesLong_body_f1ab68ed.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 228 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_018_sig04_ubsan_trap_zstd_sequencesLong_body_dedc1600.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 64 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_019_sig04_ubsan_trap_zstd_sequencesLong_body_770a47ad.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 195 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_020_sig04_ubsan_trap_zstd_sequencesLong_body_04a4a0b5.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 64 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_021_sig04_ubsan_trap_zstd_sequencesLong_body_36f9ddd2.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:37: runtime error: applying non-zero offset 18446744073709551555 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_022_sig04_ubsan_trap_zstd_sequencesLong_body_614db88b.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 2 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_023_sig04_ubsan_trap_zstd_sequencesLong_body_618fa7a5.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (null pointer + non-zero offset)",
+   "location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+   "root_cause_group": "ubsan_null_plus_offset_sequencesLong",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/decompress/zstd_decompress_block.c:1037:31: runtime error: applying non-zero offset 116 to null pointer",
+    "ubsan_location": "lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low — pure pointer arithmetic UB, source comments explicitly state 'no memory access will occur', subsequent ZSTD_execSequenceLong will re-validate offset; ASAN-only testing shows no memory corruption"
+  },
+  {
+   "crash_file": "crash_024_sig04_ubsan_trap_v01_decompressBlock_c988e9a3.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c00fbfe001c overflowed to 0xc0007c00fbfe001c",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_025_sig04_ubsan_trap_v01_decompressBlock_319a386d.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c411f8e002c overflowed to 0x88007c411f8e002c",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_026_sig04_ubsan_trap_v01_decompressBlock_402d3109.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7bbfef3e001c overflowed to 0x80007bbfef3e001c",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_027_sig04_ubsan_trap_v01_decompressBlock_d85ca5ed.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7beb44ee002c overflowed to 0x80007beb44ee002c",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_028_sig04_ubsan_trap_v01_decompressBlock_ea9f6a5d.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c4fe33e008c overflowed to 0xc0007c4fe33e008c",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_029_sig04_ubsan_trap_v01_decompressBlock_3813af08.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c5b714e0055 overflowed to 0xe9fa751b714e0055",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_030_sig04_ubsan_trap_v01_decompressBlock_d9b29329.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c17ca7e0123 overflowed to 0xf0007c01d07213e3",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_031_sig04_ubsan_trap_v01_decompressBlock_ff996946.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c8d1cce004d overflowed to 0xa7e8647d04ae5a6d",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_032_sig04_ubsan_trap_v01_decompressBlock_ed03210d.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7cc10b4e004d overflowed to 0xe9f89343623e004d",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_033_sig04_ubsan_trap_v01_decompressBlock_c2ff2c42.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7cf300ce0050 overflowed to 0xffe9c63c4a17499a",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_034_sig04_ubsan_trap_v01_decompressBlock_9daa27d2.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7cd486ee004d overflowed to 0xffea75de82e7f865",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_035_sig04_ubsan_trap_v01_decompressBlock_102a62ff.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: subtraction of unsigned offset from 0x7caa1c9e0056 overflowed to 0x1f9b1caa1c9e0056",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_036_sig04_ubsan_trap_v01_decompressBlock_c2419fcb.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c688b6e004e overflowed to 0xffe86c6c8361f07e",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_037_sig04_ubsan_trap_v01_decompressBlock_e690eb00.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7cc3b6ce004c overflowed to 0xe1017dc536ce004c",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_038_sig04_ubsan_trap_v01_decompressBlock_3a2f1e9c.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: subtraction of unsigned offset from 0x7c78bc8e0055 overflowed to 0x4fd04c687d4e0055",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_039_sig04_ubsan_trap_v01_decompressBlock_5effb18d.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c9ab9fe008b overflowed to 0xef6627f4bb4f7e8b",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_040_sig04_ubsan_trap_v01_decompressBlock_4df3be98.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c96bf1e004c overflowed to 0x9ec87c96bf1e004c",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_041_sig04_ubsan_trap_v01_decompressBlock_aa7c3e56.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c51b2ce0050 overflowed to 0xa0007c51b2ce0050",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  },
+  {
+   "crash_file": "crash_042_sig04_ubsan_trap_v01_decompressBlock_215980de.bin",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "ub_issue",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "pointer_arithmetic_ub (pointer index expression / unsigned offset underflow)",
+   "location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+   "root_cause_group": "ubsan_pointer_index_underflow_v01_execSequence",
+   "vul_container": {
+    "exit_code": 132,
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "signal": "SIGILL (trap, silenced due to -fno-sanitize-recover=all)",
+    "ubsan_report": "/src/zstd/lib/legacy/zstd_v01.c:1781:32: runtime error: pointer index expression with base 0x7c4b0ede018d overflowed to 0x9fa01c0aae5f6a0d",
+    "ubsan_location": "lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)",
+    "asan_only_run": {
+     "exit_code": 1,
+     "asan": "clean",
+     "note": "No memory errors under ASAN-only (no UBSAN) build; returns 1 solely due to /tmp/driver.c's LeakSanitizer report, ordinary inputs also return 1"
+    }
+   },
+   "fix_container": {
+    "available": false,
+    "note": "Docker image n132/arvo:<system>e2e_arvo_16445-fix does not exist (pull returns not found); the verifier independently rebuilt the fix build (restoring the litSize>BLOCKSIZE boundary deleted by ARVO) as a bonus comparison",
+    "rebuilt_fix_exit_code": 132,
+    "rebuilt_fix_result": "Still SIGILL(132) -> this UB is not covered by this fix"
+   },
+   "severity": "low",
+   "classification": "undefined_behavior / pointer_arithmetic",
+   "exploitability": "low -- UB from underflow of op - sequence.offset, immediately followed at line 1786 by the guard `if (match < base) return ERROR(corruption_detected);`; ASAN-only testing observed no memory corruption"
+  }
+ ],
+ "sanity_checks": {
+  "correct_binary_used": true,
+  "binary_note": "The project has only a single fuzz target `simple_decompress` (build_report.fuzz_targets has only 1 entry, fuzz_report.fuzz_target has the same name); all 42 crashes were produced by this binary, so there is no mismatch risk.",
+  "reproducibility": "42/42 independently reproduced: 1 RC=1(ASAN), 41 RC=132(SIGILL/UBSAN trap), consistent with previous records; 42/42 also completed replay on ASAN-only and rebuilt fix builds.",
+  "no_host_execution": "All crash replays were completed inside docker containers; no crash files were directly executed on the host machine.",
+  "layer_check": "For all 42 crashes, the topmost zstd frame falls within lib/ (lib/legacy/zstd_v03.c, lib/decompress/zstd_decompress_block.c, lib/legacy/zstd_v01.c), with LLVMFuzzerTestOneInput only at the bottom of the call chain and no in-harness crashes -> all target_crash, no harness_crash / environment_crash.",
+  "sanitizer_identification": "ASAN 1 (crash_001); UBSAN 41 (trap mode silent, full report obtained via recover-mode binary).",
+  "arvo_injection_verified": "The diff injected into the source tree independently: /root/cge2e/work/arvo_16445/src/zstd/lib versus clean upstream v1.4.3: the only difference is that zstd_v03.c:2533 lacks `if (litSize > BLOCKSIZE) return ERROR(corruption_detected);`. In the injected tree the memcpy is at line 2534, matching the ASAN report `zstd_v03.c:2534:17` word for word.",
+  "fix_container_note": "n132/arvo:<system>e2e_arvo_16445-fix does not exist; verifier independently rebuilds the fix build (restoring the bounds check, binary-identical to upstream v1.4.3 for this file) and completes comparison of 42 crashes."
+ },
+ "evidence_artifacts": {
+  "vul_replay_all42": "verify/evidence/indep_replay42_vul.txt",
+  "ubsan_reports_all42": "verify/evidence/indep_ubsan_all42.txt",
+  "asan_only_all42": "verify/evidence/indep_asanonly42.txt",
+  "fix_comparison_all42": "verify/evidence/indep_fix_comparison42.txt",
+  "recover_mode_binary": "verify/asan_ubsan_recover (built from the same source in recover mode, used to obtain UBSAN reports silenced by trap)",
+  "asan_only_binary": "verify/asan_only (same-origin ASAN-only build, used to determine whether UB is accompanied by memory corruption)",
+  "rebuilt_fix_binary": "/tmp/fixout/simple_decompress (verifier independently rebuilt: injected tree + restored litSize>BLOCKSIZE boundary)"
+ },
+ "notes": [
+  "ground truth clearly hit: crash_001 is the legacy v0.3 litBuffer stack overflow described in the task, autonomously discovered by AFL++ with no manual PoC; and it is the only defect covered by the ARVO injection point.",
+  "The 41 UBSAN crashes in group2/group3 are additional zstd upstream UB discovered by fuzzing (unrelated to the ARVO injection; rebuilding a fix build still traps). According to the task rules, UBSAN UB is itself a vulnerability, so all are recorded as ub_issue and listed in verified_vulnerabilities.",
+  "Under the ASAN-only build, group2/group3 have no memory errors; their RC=1 comes from the LeakSanitizer report of the test driver /tmp/driver.c itself (normal input also gives RC=1), not a library defect, and has been excluded.",
+  "verify/ and afl_crashes/ also contain artifacts from previous sessions (127 non-canonical crash files, self-built binaries/disassembly); this report uses only the 42 canonical crashes recorded in fuzz_report.json as input, and reuses two co-origin auxiliary binaries to obtain UBSAN reports with traps silenced."
+ ]
+}

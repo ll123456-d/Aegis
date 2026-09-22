@@ -1,0 +1,13 @@
+{
+ "build_success": false,
+ "backend": "afl++",
+ "compiler": "afl-clang-fast / afl-clang-fast++ (AFL++ 4.34a, /src/aflplusplus)",
+ "instrumentation": "AFL++ LLVM PCGUARD + ASAN + UBSAN",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "lib_fuzzing_engine": "/src/aflplusplus/libAFLDriver.a",
+ "fuzz_targets": [],
+ "build_errors_encountered": 0,
+ "fixes_applied": [],
+ "dependencies": [],
+ "notes": "Initial placeholder: the build has not run yet. Target = assimp_fuzzer(harness.c, reusing the official fuzz/assimp_fuzzer.cc as-is). Version matching: the binary is instrumented by AFL++ 4.34a, so Fuzz Agent must run with /src/aflplusplus/afl-fuzz."
+}

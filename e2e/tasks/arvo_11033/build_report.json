@@ -1,0 +1,98 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "fuzz_driver": "/src/aflplusplus/afl-fuzz",
+ "fuzz_driver_version": "AFL++ 4.34a (afl-fuzz++4.34a)",
+ "compiler": "afl-clang-fast / afl-clang-fast++ (AFL++ 4.34a, /src/aflplusplus, container clang 22)",
+ "instrumentation": "AFL++ PCGUARD instrumentation (afl-clang-fast/afl-clang-fast++) + libAFLDriver.a driver + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all)",
+ "build_script_path": "oss-fuzz-build.sh",
+ "build_script": "#!/bin/bash\n# =============================================================================\n#  harfbuzz 2.0.1 (arvo-11033) —— AFL++ build script (runs inside the base-builder container)\n#\n#  Backend: AFL++ 4.34a (/src/aflplusplus, bundled with the image, matches the container's clang 22)\n#    Compilers: afl-clang-fast / afl-clang-fast++\n#    Driver : /src/aflplusplus/libAFLDriver.a (provides main(), calls\n#            LLVMFuzzerInitialize / LLVMFuzzerTestOneInput)\n#    Sanitizers: ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all)\n#\n#  fuzz target: hb-shape-fuzzer (rank-1, E2E_TARGET.txt)\n#   harness source: $SRC/harness.c — statement-by-statement reuse of upstream test/fuzzing/hb-shape-fuzzer.cc\n#    Vulnerability: OSS-Fuzz issue 11033 —— AAT kerx subtable sanitize missing c->check_struct(this)\n#          -> get_kerning out-of-bounds read (src/hb-aat-layout-kerx-table.hh Format0/Format2)\n#\n#  How to run (Fuzz Agent must use the same driver version):\n#    /src/aflplusplus/afl-fuzz -i <seeds> -o <out> -m none -- $OUT/hb-shape-fuzzer\n#\n#  Call example:\n#    docker run --rm \\\n#      -v /root/cge2e/work/arvo_11033/src/harfbuzz:/src/harfbuzz \\\n#      -v <workspace>/harness.c:/src/harness.c \\\n#      -v <workspace>/oss-fuzz-build.sh:/src/oss-fuzz-build.sh \\\n#      -v <workspace>/build:/out -v /tmp/hbwork:/work \\\n#      -e OUT=/out -e WORK=/work \\\n#      gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /src/oss-fuzz-build.sh\n# =============================================================================\n\n# When invoked as `/bin/bash <script>` the shebang arguments do not take effect, so set -e must be explicit\nset -eux\n\n# ------------------------- 0. environment variables --------------------------------------\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\n\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport AFL_QUIET=1\n\n# OSS-Fuzz default value fallback (CFLAGS may be empty when running docker directly)\n: \"${CFLAGS:=-O1 -fno-omit-frame-pointer -gline-tables-only -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION}\"\n: \"${CXXFLAGS:=$CFLAGS}\"\n\nexport CFLAGS=\"$CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\n\n: \"${SRC:=/src}\"\n: \"${OUT:=/out}\"\n: \"${WORK:=/work}\"\nmkdir -p \"$OUT\" \"$WORK\"\n\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\nif [ ! -f \"$LIB_FUZZING_ENGINE\" ]; then\n  echo \"FATAL: $LIB_FUZZING_ENGINE does not exist —— AFL++ driver missing\" >&2\n  exit 1\nfi\n\nHB_SRC=\"$SRC/harfbuzz\"\nHB_BUILD=\"$WORK/hbbuild\"\n\n# ------------------------- 1. Build libharfbuzz.a (AFL++ instrumentation) ----------------\n# harfbuzz is a C++ library based on template headers: all .cc files must be compiled with afl-clang-fast++,\n# otherwise code inside the library is uninstrumented (coverage missing).\nrm -rf \"$HB_BUILD\"\ncmake -S \"$HB_SRC\" -B \"$HB_BUILD\" \\\n  -DCMAKE_BUILD_TYPE=RelWithDebInfo \\\n  -DBUILD_SHARED_LIBS=OFF \\\n  -DHB_BUILD_UTILS=OFF \\\n  -DHB_HAVE_FREETYPE=OFF \\\n  -DHB_HAVE_GLIB=OFF \\\n  -DHB_HAVE_ICU=OFF \\\n  -DHB_HAVE_GRAPHITE2=OFF \\\n  -DHB_HAVE_GOBJECT=OFF \\\n  -DHB_HAVE_INTROSPECTION=OFF \\\n  -DCMAKE_C_COMPILER=\"$CC\" \\\n  -DCMAKE_CXX_COMPILER=\"$CXX\" \\\n  -DCMAKE_C_FLAGS=\"$CFLAGS\" \\\n  -DCMAKE_CXX_FLAGS=\"$CXXFLAGS\"\n\ncmake --build \"$HB_BUILD\" --target harfbuzz -j\"$(nproc)\"\n\nLIBHB=\"$(find \"$HB_BUILD\" -name 'libharfbuzz*.a' | head -1)\"\nif [ -z \"$LIBHB\" ]; then\n  echo \"FATAL: libharfbuzz*.a not found\" >&2\n  find \"$HB_BUILD\" -maxdepth 3 | head -50 >&2\n  exit 1\nfi\necho \"libharfbuzz: $LIBHB\"\n\n# ------------------------- 2. compile and link fuzz targets ------------------------\n# harness.c is written to be both C/C++ compatible; libharfbuzz is C++, so it is compiled with afl-clang-fast++\n# (clang++ treats .c as C++; explicit -x c++ to disambiguate).\nbuild_fuzzer () {\n  local name=\"$1\" src=\"$2\"\n  \"$CXX\" $CXXFLAGS -x c++ \\\n    -I\"$HB_SRC/src\" \\\n    \"$src\" -x none \\\n    -o \"$OUT/$name\" \\\n    \"$LIB_FUZZING_ENGINE\" \\\n    \"$LIBHB\" \\\n    -lpthread -lm\n}\n\nbuild_fuzzer hb-shape-fuzzer \"$SRC/harness.c\"\n\n# ------------------------- 3. verify artifacts --------------------------------------\ntest -x \"$OUT/hb-shape-fuzzer\" || { echo \"FATAL: $OUT/hb-shape-fuzzer missing\" >&2; exit 1; }\n\necho \"=== AFL++ instrumentation symbol verification ===\"\nstrings \"$OUT/hb-shape-fuzzer\" | grep -c \"__afl_area_ptr\" || true\necho \"=== Artifact list ===\"\nls -la \"$OUT\"\necho \"BUILD_SUCCESS\"\n",
+ "build_env": {
+  "container": "gcr.io/oss-fuzz-base/base-builder:latest",
+  "SRC": "/src",
+  "OUT": "/out",
+  "WORK": "/work",
+  "AFL_PATH": "/src/aflplusplus",
+  "CC": "/src/aflplusplus/afl-clang-fast",
+  "CXX": "/src/aflplusplus/afl-clang-fast++",
+  "LIB_FUZZING_ENGINE": "/src/aflplusplus/libAFLDriver.a",
+  "AFL_USE_ASAN": "1",
+  "AFL_USE_UBSAN": "1"
+ },
+ "fuzz_targets": [
+  {
+   "name": "hb-shape-fuzzer",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11033/build/hb-shape-fuzzer",
+   "binary_in_container": "/out/hb-shape-fuzzer",
+   "entry_api": "LLVMFuzzerTestOneInput",
+   "harness_source": "harness.c (workspace) -> mounted as /src/harness.c",
+   "harness_upstream": "test/fuzzing/hb-shape-fuzzer.cc",
+   "binary_size_bytes": 12431984,
+   "binary_sha256": "869c62c53fbae9e6d48f0f0e844d289edf5b9827ddd25062b98ed3a4f97ded5c",
+   "afl_instrumented": true,
+   "afl_symbol_check": "__afl_area_ptr symbol hit 9 times (strings verification passed)"
+  }
+ ],
+ "dependencies": [
+  "harfbuzz 2.0.1 (builds libharfbuzz.a from source, no external dependencies)",
+  "-lpthread -lm",
+  "libAFLDriver.a (AFL++ driver, provides main())"
+ ],
+ "build_errors_encountered": 0,
+ "fixes_applied": [],
+ "build_iterations": 1,
+ "status": "success",
+ "verification": {
+  "build_exit_code": 0,
+  "build_log_tail": "BUILD_SUCCESS",
+  "ground_truth_reproduced": true,
+  "ground_truth_detail": {
+   "bug": "OSS-Fuzz issue 11033 —— AAT kerx subtable sanitize is missing c->check_struct(this) -> out-of-bounds read in get_kerning",
+   "crash_type": "AddressSanitizer: use-after-poison (out-of-bounds READ)",
+   "crash_site": "src/hb-aat-layout-kerx-table.hh:278 (AAT::KerxSubTableFormat2::sanitize)",
+   "call_chain": "LLVMFuzzerTestOneInput(harness.c:69) -> hb_shape -> hb_shape_full -> hb_shape_plan_create_cached2 -> hb_ot_shape_planner_t::compile(hb-ot-shape.cc:100) -> hb_aat_layout_has_positioning(hb-aat-layout.cc:208) -> _get_kerx -> kerx::sanitize -> KerxTable::sanitize -> KerxSubTableFormat2::sanitize",
+   "triggering_seeds": [
+    "seeds_crash/clusterfuzz-testcase-minimized-hb-shape-fuzzer-5718464350650368 (41 B)",
+    "seeds_crash/clusterfuzz-testcase-minimized-hb-shape-fuzzer-5685596677210112 (58 B)"
+   ],
+   "reproduce_cmd": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 ./build/hb-shape-fuzzer seeds_crash/clusterfuzz-testcase-minimized-hb-shape-fuzzer-5718464350650368",
+   "reproduce_result": "rc=134 (SIGABRT, ASAN abort_on_error), ERROR: AddressSanitizer: use-after-poison @ hb-aat-layout-kerx-table.hh:278"
+  },
+  "afl_fuzz_smoke": {
+   "cmd": "AFL_PATH=/src/aflplusplus PATH=/src/aflplusplus:$PATH ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=0 /src/aflplusplus/afl-fuzz -V 30 -m none -t 2000 -i seeds -o <out> -- ./build/hb-shape-fuzzer",
+   "known_good_result": "exit 0; run_time=30s; execs_done=189784; execs_per_sec=6320; edges_found=11701; corpus_count=965; no dry-run abort",
+   "note": "0 'results in a crash, skipping' warnings at startup -- seeds/ has already filtered out all known crashing samples"
+  },
+  "seed_corpus": {
+   "seeds": "128 non-crashing font seeds (full 136 in test/fuzzing/fonts/ minus 8 known crashing samples)",
+   "seeds_crash": "8 known crash samples: 2 target kerx bugs (ASAN use-after-poison) + 6 known-noise SIGILL traps",
+   "seed_corpus_dir": "seeds/",
+   "crash_corpus_dir": "seeds_crash/"
+  }
+ },
+ "known_noise": {
+  "type": "SIGILL (rc=132 / sig:04), no sanitizer report",
+  "root_cause": "Deterministic trap instruction reached by target code under abnormal input (ud1, __builtin_trap/unreachable codegen), not introduced by this build configuration",
+  "evidence": "Reproducible under all four configurations: ASAN-only / ASAN+UBSAN / -O2(RelWithDebInfo) / -O1(Debug), so it cannot be eliminated via compiler options",
+  "affected_seeds": [
+   "clusterfuzz-testcase-6107935408390144",
+   "clusterfuzz-testcase-hb-fuzzer-5662671558934528",
+   "clusterfuzz-testcase-minimized-hb-fuzzer-4595692015190016",
+   "clusterfuzz-testcase-minimized-hb-fuzzer-5700697074958336",
+   "clusterfuzz-testcase-minimized-hb-fuzzer-6624904746106880",
+   "clusterfuzz-testcase-minimized-hb-shape-fuzzer-5733166795456512"
+  ],
+  "guidance_for_fuzz_agent": "When determining target vulnerabilities, rely on the ASAN report (heap-buffer-overflow / use-after-poison at hb-aat-layout-kerx-table.hh), and ignore crashes of the sig:04 (SIGILL) type that have no sanitizer output"
+ },
+ "runtime_requirements_for_fuzz_agent": [
+  "Must use the same-version driver: /src/aflplusplus/afl-fuzz (AFL++ 4.34a), consistent with the instrumenting compiler afl-clang-fast version",
+  "ASAN_OPTIONS must include abort_on_error=1, otherwise afl-fuzz aborts with 'Custom ASAN_OPTIONS set without abort_on_error=1'",
+  "ASAN_OPTIONS recommends detect_leaks=0",
+  "Memory limit requires -m none (high overhead under ASAN + libc++)",
+  "When using afl-showmap standalone, you first need to obtain the map size: AFL_DUMP_MAP_SIZE=1 ./build/hb-shape-fuzzer <seed> -> 71608, then export AFL_MAP_SIZE=71608",
+  "afl-fuzz will automatically skip already-crashing seeds in the corpus (removed from seeds/); the target vulnerability samples are placed in seeds_crash/ for direct reproduction"
+ ],
+ "source_tree_modified": false,
+ "reproduction_notes": "harness.c reuses the upstream test/fuzzing/hb-shape-fuzzer.cc call sequence statement by statement; the source tree (/root/cge2e/work/arvo_11033/src/harfbuzz) is mounted read-only and was not modified, all build artifacts live in $WORK and $OUT"
+}

@@ -1,0 +1,56 @@
+const order = [];
+const push = (x) => { order.push(x); };
+async function stage(x) {
+  push("a" + x);
+  const r = await Promise.resolve(x * 2);
+  push("b" + x);
+  return r;
+}
+/* thenable assimilation: object literal with .then */
+const thenable = {
+  then(res, rej) { push("then-call"); res(1); res(2); rej(new Error("ignored")); }
+};
+async function consumeThenable() {
+  const v = await thenable;
+  push("got" + v);
+}
+/* Promise resolving to a thenable (nested assimilation) */
+const p1 = new Promise((res) => { res({ then(r) { push("p-then"); r("x"); } }); });
+p1.then((v) => push("p-got" + v));
+/* resolve-once semantics: later resolve/reject ignored */
+const p2 = new Promise((res, rej) => { res("first"); res("second"); rej(new Error("no")); });
+p2.then((v) => push("q" + v));
+const p3 = new Promise((res) => { rej_early: { } });
+const p3b = new Promise((res, rej) => { rej(new Error("r1")); res("late"); });
+p3b.then((v) => push("p3" + v), (e) => push("p3rej"));
+/* reject -> catch -> recover -> then */
+const p4 = Promise.reject(new Error("e1"));
+p4.catch((e) => { push("caught"); return "recovered"; }).then((v) => push("rec" + v));
+/* then on thenable that throws synchronously */
+const badThenable = { get then() { throw new TypeError("getter-throw"); } };
+Promise.resolve(badThenable).then((v) => push("bt-ok"), (e) => push("bt-rej"));
+/* async throw propagation across await + finally ordering */
+async function boom() { throw new RangeError("boom"); }
+async function recover() {
+  try { await boom(); } catch (e) { push("boom-caught"); }
+}
+async function chain(n) {
+  try { await stage(n); } finally { push("fin" + n); }
+}
+/* nested promise chains and microtask interleaving */
+async function fanout() {
+  const vals = await Promise.all([stage(10), stage(20), Promise.resolve(3)]);
+  const r = await Promise.race([stage(30), Promise.reject(new Error("lose"))]);
+  push("fan" + vals.length + r);
+}
+async function main() {
+  await recover();
+  await chain(1);
+  await chain(2);
+  await consumeThenable();
+  await fanout().catch((e) => push("fanrej"));
+  await new Promise((res) => res());
+  push("done");
+}
+await main();
+order.length;

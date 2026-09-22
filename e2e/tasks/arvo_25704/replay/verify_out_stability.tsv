@@ -1,0 +1,15 @@
+crash_0001_heap_buffer_overflow.bin	run1	ec=1	ERROR: AddressSanitizer: heap-buffer-overflow	DEDUP_TOKEN: sw32_--blosc_d--serial_blosc
+crash_0001_heap_buffer_overflow.bin	run2	ec=1	ERROR: AddressSanitizer: heap-buffer-overflow	DEDUP_TOKEN: sw32_--blosc_d--serial_blosc
+crash_0001_heap_buffer_overflow.bin	run3	ec=1	ERROR: AddressSanitizer: heap-buffer-overflow	DEDUP_TOKEN: sw32_--blosc_d--serial_blosc
+crash_0017_othersig6.bin	run1	ec=1	ERROR: AddressSanitizer: use-after-poison	DEDUP_TOKEN: sw32_--blosc_d--serial_blosc
+crash_0017_othersig6.bin	run2	ec=1	ERROR: AddressSanitizer: use-after-poison	DEDUP_TOKEN: sw32_--blosc_d--serial_blosc
+crash_0017_othersig6.bin	run3	ec=1	ERROR: AddressSanitizer: use-after-poison	DEDUP_TOKEN: sw32_--blosc_d--serial_blosc
+crash_0016_othersig4.bin	run1	ec=1		DEDUP_TOKEN: blosc_d--serial_blosc--do_job
+crash_0016_othersig4.bin	run2	ec=1		DEDUP_TOKEN: blosc_d--serial_blosc--do_job
+crash_0016_othersig4.bin	run3	ec=1		DEDUP_TOKEN: blosc_d--serial_blosc--do_job
+crash_0019_othersig4.bin	run1	ec=1		DEDUP_TOKEN: __clang_trap_msg$Undefined Behavior Sanitizer$Function called with mismatched signature--unshuffle--pipeline_d
+crash_0019_othersig4.bin	run2	ec=1		DEDUP_TOKEN: __clang_trap_msg$Undefined Behavior Sanitizer$Function called with mismatched signature--unshuffle--pipeline_d
+crash_0019_othersig4.bin	run3	ec=1		DEDUP_TOKEN: __clang_trap_msg$Undefined Behavior Sanitizer$Function called with mismatched signature--unshuffle--pipeline_d
+crash_0097_othersig6.bin	run1	ec=1	ERROR: AddressSanitizer: use-after-poison	DEDUP_TOKEN: LZ4_wildCopy8--LZ4_decompress_generic--LZ4_decompress_safe
+crash_0097_othersig6.bin	run2	ec=1	ERROR: AddressSanitizer: use-after-poison	DEDUP_TOKEN: LZ4_wildCopy8--LZ4_decompress_generic--LZ4_decompress_safe
+crash_0097_othersig6.bin	run3	ec=1	ERROR: AddressSanitizer: use-after-poison	DEDUP_TOKEN: LZ4_wildCopy8--LZ4_decompress_generic--LZ4_decompress_safe

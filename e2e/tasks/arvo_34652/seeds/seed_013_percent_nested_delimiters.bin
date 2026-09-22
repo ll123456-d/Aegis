@@ -1,0 +1,5 @@
+a = %(paren(inner(deep)nest)end)
+b = %w[brack[a[b]]racket]
+c = %q<angle<nested<deep>>end>
+d = %{brace{b{r}a}ce}
+e = %Q(unclosed nest(

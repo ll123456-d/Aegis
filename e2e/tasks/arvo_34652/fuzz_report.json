@@ -1,0 +1,164 @@
+{
+ "task_id": "<system>e2e_arvo_34652",
+ "fuzz_target": "mruby_fuzzer",
+ "backend": "afl++",
+ "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/build/mruby_fuzzer",
+ "afl_fuzz": "/src/aflplusplus/afl-fuzz (afl-fuzz++4.34a, strictly matching the afl-clang-fast instrumenter version; the incompatible /usr/bin/afl-fuzz was not used)",
+ "input_file_arg": "@@",
+ "instrumentation": "afl-clang-fast (LLVM-PCGUARD) + /src/aflplusplus/libAFLDriver.a + ASAN + UBSAN; the libmruby.a body itself is also fully rebuilt and instrumented with afl-clang-fast",
+ "target_mode": "persistent shmem_testcase deferred",
+ "seed_input_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/fuzz/seeds_in_r1",
+ "afl_output_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/fuzz/afl_out",
+ "afl_run_logs": [
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/fuzz/afl_r1.log",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/fuzz/afl_r2.log"
+ ],
+ "dictionary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/dictionary.dict",
+ "initial_seed_count": 216,
+ "seed_selection_note": "All 237 candidate inputs under seeds/ were individually tested: 21 directly trigger the ASAN abort (including the ground-truth PoC seed_000) and have been moved into fuzz/known_crashers as known reproducer cases, retaining only the 216 seeds measured not to crash as the initial corpus, to avoid reporting crashes during the dry-run calibration phase and thereby masking the fuzzer's own ability to discover defects via mutation. The retained corpus covers the sprintf formatting branches, the %f exponent threshold (seed_036 is only 1 byte away from triggering), width/prec boundaries, percent literals, heredoc, interpolation, eval, pack/Math/String#ext, etc.",
+ "duration_seconds": 160,
+ "checkpoint_seconds": 80,
+ "rounds_run": 2,
+ "final_cov_edges": 17526,
+ "final_edges_found": 17526,
+ "final_cov_edges_note": "final_cov_edges is taken from the real edges_found=17526 in afl fuzzer_stats (consistent with bitmap_cvg 24.50% x total_edges 71536). Estimated by the approximate formula 'bitmap_cvg/100*65536', it would be 16056; the discrepancy is only because the actual AFL map size for this binary is 71536 rather than 65536.",
+ "final_corpus_count": 953,
+ "total_execs": 52198,
+ "execs_per_sec": 326.22,
+ "stability_pct": 100.0,
+ "crashes_found": 9,
+ "hangs_found": 0,
+ "plateau_detected": false,
+ "seed_refinement_requested": false,
+ "crash_files": [
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000000,sig:06,src:000069,time:80364,execs:21428,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000001,sig:06,src:000069,time:83128,execs:22461,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000002,sig:06,src:000069,time:88117,execs:24258,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000003,sig:06,src:000069,time:92300,execs:25901,op:havoc,rep:2",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000004,sig:06,src:000069,time:93830,execs:26489,op:havoc,rep:3",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000005,sig:06,src:000069,time:95925,execs:27285,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000006,sig:06,src:000069,time:107049,execs:31474,op:havoc,rep:1",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000007,sig:06,src:000069,time:108367,execs:31968,op:havoc,rep:4",
+  "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_34652/afl_crashes/id:000008,sig:06,src:000069,time:111685,execs:33231,op:havoc,rep:2"
+ ],
+ "crash_reproduction": [
+  {
+   "file": "id:000000,sig:06,src:000069,time:80364,execs:21428,op:havoc,rep:1",
+   "input": "sprintf(\"%002f\", 1e-127)\n",
+   "replay_rc": 134
+  },
+  {
+   "file": "id:000001,sig:06,src:000069,time:83128,execs:22461,op:havoc,rep:1",
+   "input": "sprintf(\"%0f\", 1e-127)\n",
+   "replay_rc": 134
+  },
+  {
+   "file": "id:000002,sig:06,src:000069,time:88117,execs:24258,op:havoc,rep:1",
+   "input": "sprintf(\"%f\", 1e-127)\n",
+   "replay_rc": 134
+  },
+  {
+   "file": "id:000003,sig:06,src:000069,time:92300,execs:25901,op:havoc,rep:2",
+   "input": "sprintf(\"B% ff\", 1e-127)\n",
+   "replay_rc": 134
+  },
+  {
+   "file": "id:000004,sig:06,src:000069,time:93830,execs:26489,op:havoc,rep:3",
+   "input": "sprintf(\"C%00f\",81e-127)\n",
+   "replay_rc": 134
+  },
+  {
+   "file": "id:000005,sig:06,src:000069,time:95925,execs:27285,op:havoc,rep:1",
+   "input": "sprintf(\"%20000000000000f\", 1e-127)\n",
+   "replay_rc": 134
+  },
+  {
+   "file": "id:000006,sig:06,src:000069,time:107049,execs:31474,op:havoc,rep:1",
+   "input": "sprintf(\"%.20f\", 1e-127)\n",
+   "replay_rc": 134
+  },
+  {
+   "file": "id:000007,sig:06,src:000069,time:108367,execs:31968,op:havoc,rep:4",
+   "input": "sprintf(\"%# frozen_stYing_li�eral: true2o0f\", 1e-127)\n",
+   "replay_rc": 134
+  },
+  {
+   "file": "id:000008,sig:06,src:000069,time:111685,execs:33231,op:havoc,rep:2",
+   "input": "sprintf(\"%+-0f\", 1e-127)\n",
+   "replay_rc": 134
+  }
+ ],
+ "crash_analysis": {
+  "signals": {
+   "SIGABRT(sig:06)": 9,
+   "triggered by ASAN/UBSAN abort": 9
+  },
+  "ground_truth": "8/9 crash files stably hit the ARVO 34652 ground truth: AddressSanitizer heap-buffer-overflow, top of stack mrb_format_float /work/mruby/src/fmt_fp.c:200:16, via fmt_float → mrb_str_format → mrb_f_sprintf → mrb_vm_exec → mrb_vm_load... → mrb_load_exec(parse.y:6867) → LLVMFuzzerTestOneInput(harness.c:88), fully consistent with the official crash.log and the DS-1 trigger model in seed_plan.",
+  "secondary": "1/9 crashes (id:000005, input sprintf(\"%20000000000000f\", 1e-127)) is an AddressSanitizer allocation-size-too-big: in the sprintf.c:1157 CHECK loop, bsiz is pushed up to 0x1e0000000001 by the 14-digit width, and mrb_str_resize -> resize_capa(gc.c:229) -> mrb_realloc requests an over-limit allocation (>0x100000000000) and aborts. This is an independent DoS-class defect on the same sprintf formatting path, not the ground truth.",
+  "discovery": "All 9 crashes were produced by AFL++'s own mutations (op:havoc / arith8 / ext_UO), with source corpus from queue id:000069, not by directly seeding a known PoC — all 21 known crash seeds were removed from the initial corpus."
+ },
+ "stop_reason": "CRASH —— within checkpoint 2 (the 2nd 80s round), AFL++ saved 9 unique crashes (the first appearing at run_time≈80s / execs=21428); per the rule \"Crash detected -> stop immediately, do not continue fuzzing\" the campaign was terminated immediately and did not enter round 3.",
+ "checkpoints": [
+  {
+   "time_sec": 80,
+   "cov": 16783,
+   "corpus": 537,
+   "new_units": 321,
+   "execs": 21306,
+   "crashes": 0,
+   "decision": "continue"
+  },
+  {
+   "time_sec": 160,
+   "cov": 17526,
+   "corpus": 953,
+   "new_units": 416,
+   "execs": 52198,
+   "crashes": 9,
+   "decision": "crash"
+  }
+ ],
+ "fuzz_progress": [
+  {
+   "checkpoint": 1,
+   "elapsed_sec": 80,
+   "timestamp_iso": "2026-09-10T10:10:56Z",
+   "cov_edges": 16783,
+   "total_edges": 71536,
+   "cov_percent": 23.46,
+   "corpus_count": 537,
+   "new_units": 321,
+   "total_execs": 21306,
+   "execs_per_sec": 266.26,
+   "crashes_found": 0,
+   "hangs_found": 0,
+   "path_total": 537,
+   "pending_total": 536,
+   "bitmap_cvg_pct": 23.46,
+   "decision": "continue"
+  },
+  {
+   "checkpoint": 2,
+   "elapsed_sec": 160,
+   "timestamp_iso": "2026-09-10T10:12:40Z",
+   "cov_edges": 17526,
+   "total_edges": 71536,
+   "cov_percent": 24.5,
+   "corpus_count": 953,
+   "new_units": 416,
+   "total_execs": 52198,
+   "execs_per_sec": 326.22,
+   "crashes_found": 9,
+   "hangs_found": 0,
+   "path_total": 953,
+   "pending_total": 944,
+   "bitmap_cvg_pct": 24.5,
+   "decision": "crash"
+  }
+ ],
+ "refinement_suggestions": [
+  "This campaign did not enter PLATEAU (a crash was hit in round 2 and it stopped immediately), so coverage_feedback.json was not written.",
+  "If continuing, it is recommended to use fuzz/afl_out/default/queue directly as the corpus in the next round (-i - to resume), and to include these 9 crash files in the known crash set to avoid double counting.",
+  "The seed_plan's DS-1 boundary model has been independently validated by the fuzzer: the mutants sprintf(\"%f\",1e-127) / \"%0f\" / \"%+-0f\" / \"%002f\" / \"%.20f\" all hit fmt_fp.c:200:16, showing that the trigger surface for e>=120 and need<120 is very broad on %f with tiny subnormal doubles. Subsequent seeds can pivot to other sprintf conversion specifiers (%a/%A hex float, named positional parameters %<name>s, * width/precision) and mruby-pack's format string parsing."
+ ]
+}

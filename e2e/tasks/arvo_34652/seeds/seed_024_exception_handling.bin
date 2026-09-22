@@ -1,0 +1,27 @@
+begin
+  raise ArgumentError, "boom"
+rescue ArgumentError => e
+  e.message
+rescue TypeError, NameError => e2
+  nil
+rescue => e3
+  nil
+else
+  nil
+ensure
+  nil
+end
+class MyErr < StandardError; end
+def risky
+  raise MyErr.new("x")
+end
+begin
+  risky
+rescue MyErr
+  nil
+end
+begin
+  raise
+rescue RuntimeError => e
+  nil
+end

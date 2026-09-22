@@ -1,0 +1,5 @@
+Defaults>root sudoedit
+Defaults!/bin/ls
+Defaults!sudoedit
+Defaults>bob,/bin/sh
+Defaults!sudoedit, /usr/bin/vi

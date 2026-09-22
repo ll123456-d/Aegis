@@ -1,0 +1,6 @@
+user6 ALL = /bin/ls \
+    /bin/cat
+Defaults env_keep += \
+    "LC_ALL"
+user7 ALL = CWD=/tmp \
+    /bin/pwd

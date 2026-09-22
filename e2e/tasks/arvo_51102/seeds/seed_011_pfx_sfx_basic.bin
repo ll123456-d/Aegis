@@ -1,0 +1,73 @@
+reundodoSET ISO8859-1
+PFX A Y 2
+PFX A 0 re .
+PFX A 0 un .
+SFX B Y 2
+SFX B 0 ing .
+SFX B 0 ed .
+4
+do/A
+do/B
+undo/A
+redo/A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

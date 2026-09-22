@@ -1,0 +1,990 @@
+{
+ "task_id": "<system>e2e_arvo_51208",
+ "report_language": "zh-CN",
+ "agent": "verifier",
+ "target_project": "h3 (Uber H3, OSS-Fuzz issue 51208)",
+ "fuzz_target": "fuzzerLocalIj",
+ "backend": "afl++",
+ "replay_environment": {
+  "vul_image": "n132/arvo:<system>e2e_arvo_51208-vul —— this local docker does not have this image, and docker.io also returns not found; cannot pull",
+  "fix_image": "n132/arvo:<system>e2e_arvo_51208-fix —— also does not exist (docker.io not found)",
+  "actual_replay": "Replay the build artifact of this task, /out/fuzzerLocalIj (AFL++ libAFLDriver entry point, ASAN-instrumented), inside gcr.io/oss-fuzz-base/base-builder:latest (the same OSS-Fuzz base image used during the build)",
+  "fix_container_available": false,
+  "consequence": "No fix container to compare against (BONUS item missing); all conclusions are independently confirmed based on sanitizer evidence, and are not downgraded or marked unverified because of this"
+ },
+ "sanitizers_configured": "address (main target fuzzerLocalIj, ASAN-only); address,undefined (fuzzerLocalIj_ubsan, -fsanitize-trap=undefined -> bare SIGILL with no diagnostics); address,undefined text mode (this independent rebuild /work/fuzzerLocalIj_ubtext, -fno-sanitize-trap=all, used to obtain UBSan text evidence)",
+ "total_crashes_input": 14,
+ "unique_crash_files": 13,
+ "unique_crashes": 1,
+ "unique_root_causes": 2,
+ "verified_vulnerabilities": 2,
+ "layer_summary": {
+  "harness_crash": 0,
+  "environment_crash": 0,
+  "target_crash": 12,
+  "non_reproducible_false_positive": 1
+ },
+ "crash_dedup": "There are 14 crash files on disk in total (afl_crashes/ 7 + afl_crashes_r2/ 4 + afl_crashes_r3/ 1 + afl_crashes_r4/ 1 + afl_crashes_r4_ub/ 1; among them afl_crashes/r4_id:000000 and afl_crashes_r4/id:000000 have completely identical contents, SHA256=9403d944c283a314…) → deduplicated by SHA256 to 13 unique files (verify/v3_stage/c000–c012.bin). Of the 13, 12 stably reproduce with frame-by-frame identical ASAN signatures (same crash_function, same access point, same global object, same access size) → judged to be 1 unique crash; c012 returned rc=0 on both replays and was excluded as a false positive.",
+ "ground_truth_match": true,
+ "ground_truth_note": "ARVO 51208 expected signature = AddressSanitizer: global-buffer-overflow READ in _getBaseCellNeighbor (baseCells.c), 0 bytes to the right of global 'baseCellNeighbors', stack frames _getBaseCellNeighbor <- localIjkToCell(localij.c:326) <- localIjToCell(localij.c:568) <- LLVMFuzzerTestOneInput(fuzzerLocalIj.c:58) -- this independent replay matches frame by frame.",
+ "findings": [
+  {
+   "crash_file": "c000.bin",
+   "original_afl_path": "afl_crashes/id:000000,sig:06,src:000000,time:13842,execs:858,op:havoc,rep:9",
+   "crash_file_sha256": "efb28fcaa2682781d0d61b411fe4f9942f02f111e6acdc85c99d1668e68e88e6",
+   "crash_file_size": 41,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c000.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x5596f41f67d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x5596f41f5a80) of size 3416",
+    "verbatim_head": "=================================================================\n==9==ERROR: AddressSanitizer: global-buffer-overflow on address 0x5596f41f67d8 at pc 0x5596f41b7e2e bp 0x7ffc29de94a0 sp 0x7ffc29de9498\nREAD of size 4 at 0x5596f41f67d8 thread T0\n    #0 0x5596f41b7e2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x5596f41b53a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x5596f41b640c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x5596f41b3af1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x5596f41dd979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x5596f41dd779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x5596f41dd31b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7fa573ee6082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x5596f40cd58d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x5596f41f67d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x5596f41f5a80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x5596f41f6500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5596f41f6580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5596f41f6600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5596f41f6680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5596f41f6700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x5596f41f6780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c000.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c000.asan.run2.log",
+    "ubtext": "verify/v3_logs/c000.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:232:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x55acd738766b in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:225:14\n    #1 0x55acd73824bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x55acd737fa6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x55acd7380285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7f4a7b3ec082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x55acd729944d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:225:14 \n/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x55acd7387795 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:226:14\n    #1 0x55acd73824bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x55acd737fa6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x55acd7380285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c001.bin",
+   "original_afl_path": "afl_crashes/id:000001,sig:06,src:000000,time:60207,execs:6597,op:havoc,rep:8",
+   "crash_file_sha256": "d68944e9a565dfb2bbc69634800843c351e192c21023c3583ec7f2288e5dc60b",
+   "crash_file_size": 44,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c001.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x55eee46487d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55eee4647a80) of size 3416",
+    "verbatim_head": "=================================================================\n==14==ERROR: AddressSanitizer: global-buffer-overflow on address 0x55eee46487d8 at pc 0x55eee4609e2e bp 0x7fffc6031d80 sp 0x7fffc6031d78\nREAD of size 4 at 0x55eee46487d8 thread T0\n    #0 0x55eee4609e2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x55eee46073a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x55eee460840c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x55eee4605af1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x55eee462f979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x55eee462f779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x55eee462f31b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7f9f9178b082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x55eee451f58d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x55eee46487d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55eee4647a80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x55eee4648500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55eee4648580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55eee4648600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55eee4648680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55eee4648700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x55eee4648780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c001.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c001.asan.run2.log",
+    "ubtext": "verify/v3_logs/c001.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 1 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:232:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 1 - -2147483648 cannot be represented in type 'int'\n    #0 0x55b9d044166b in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:225:14\n    #1 0x55b9d043c4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x55b9d0439a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x55b9d043a285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7f70f73d8082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x55b9d035344d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:225:14 \n/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x55b9d0441795 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:226:14\n    #1 0x55b9d043c4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x55b9d0439a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x55b9d043a285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c002.bin",
+   "original_afl_path": "afl_crashes/id:000002,sig:06,src:000000,time:77117,execs:8203,op:havoc,rep:16",
+   "crash_file_sha256": "bf23a32799fd1ac372a1e64c11cce2efb8cd16a55453db62a6cb67c5363469ec",
+   "crash_file_size": 42,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c002.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x5585edf0a7d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x5585edf09a80) of size 3416",
+    "verbatim_head": "=================================================================\n==19==ERROR: AddressSanitizer: global-buffer-overflow on address 0x5585edf0a7d8 at pc 0x5585edecbe2e bp 0x7ffea0029ae0 sp 0x7ffea0029ad8\nREAD of size 4 at 0x5585edf0a7d8 thread T0\n    #0 0x5585edecbe2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x5585edec93a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x5585edeca40c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x5585edec7af1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x5585edef1979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x5585edef1779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x5585edef131b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7fbc021cc082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x5585edde158d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x5585edf0a7d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x5585edf09a80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x5585edf0a500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5585edf0a580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5585edf0a600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5585edf0a680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5585edf0a700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x5585edf0a780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c002.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c002.asan.run2.log",
+    "ubtext": "verify/v3_logs/c002.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:220:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:231:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:232:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:220:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x56477ff1a4de in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:220:14\n    #1 0x56477ff154bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x56477ff12a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x56477ff13285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7fcf37229082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x56477fe2c44d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:220:14 \n/work/h3/src/h3lib/lib/coordijk.c:231:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x56477ff1a958 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:231:14\n    #1 0x56477ff154bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x56477ff12a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x56477ff13285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c003.bin",
+   "original_afl_path": "afl_crashes/id:000003,sig:06,src:000146,time:142691,execs:13418,op:havoc,rep:14",
+   "crash_file_sha256": "b7c1a3fb78691f03eab450ce69d5765bcf4ec47ac2223ca1894f7bfc0abb92d8",
+   "crash_file_size": 103,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c003.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x55fd9edd97d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55fd9edd8a80) of size 3416",
+    "verbatim_head": "=================================================================\n==24==ERROR: AddressSanitizer: global-buffer-overflow on address 0x55fd9edd97d8 at pc 0x55fd9ed9ae2e bp 0x7ffcc7908840 sp 0x7ffcc7908838\nREAD of size 4 at 0x55fd9edd97d8 thread T0\n    #0 0x55fd9ed9ae2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x55fd9ed983a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x55fd9ed9940c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x55fd9ed96af1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x55fd9edc0979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x55fd9edc0779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x55fd9edc031b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7fec83352082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x55fd9ecb058d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x55fd9edd97d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55fd9edd8a80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x55fd9edd9500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55fd9edd9580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55fd9edd9600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55fd9edd9680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55fd9edd9700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x55fd9edd9780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c003.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c003.asan.run2.log",
+    "ubtext": "verify/v3_logs/c003.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:219:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:220:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:219:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x563c472593fc in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:219:14\n    #1 0x563c472544bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x563c47251a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x563c47252285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7f5236092082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x563c4716b44d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:219:14 \n/work/h3/src/h3lib/lib/coordijk.c:220:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x563c472594de in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:220:14\n    #1 0x563c472544bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x563c47251a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x563c47252285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c004.bin",
+   "original_afl_path": "afl_crashes/id:000004,sig:06,src:000180,time:203832,execs:22218,op:havoc,rep:11",
+   "crash_file_sha256": "22092c8aa4b39263fded15464e4fd0b488cbcb11f4228feecea9cd7775d4d362",
+   "crash_file_size": 59,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c004.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x55e975b137d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55e975b12a80) of size 3416",
+    "verbatim_head": "=================================================================\n==29==ERROR: AddressSanitizer: global-buffer-overflow on address 0x55e975b137d8 at pc 0x55e975ad4e2e bp 0x7fffc9ea21a0 sp 0x7fffc9ea2198\nREAD of size 4 at 0x55e975b137d8 thread T0\n    #0 0x55e975ad4e2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x55e975ad23a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x55e975ad340c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x55e975ad0af1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x55e975afa979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x55e975afa779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x55e975afa31b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7f17aa69e082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x55e9759ea58d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x55e975b137d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55e975b12a80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x55e975b13500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55e975b13580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55e975b13600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55e975b13680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55e975b13700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x55e975b13780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c004.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c004.asan.run2.log",
+    "ubtext": "verify/v3_logs/c004.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 14671840 - -2132811808 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:231:14: runtime error: signed integer overflow: 2132811808 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:232:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 14671840 - -2132811808 cannot be represented in type 'int'\n    #0 0x55843590f795 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:226:14\n    #1 0x55843590a4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x558435907a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x558435908285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7fe056331082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x55843582144d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:226:14 \n/work/h3/src/h3lib/lib/coordijk.c:231:14: runtime error: signed integer overflow: 2132811808 - -2147483648 cannot be represented in type 'int'\n    #0 0x55843590f958 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:231:14\n    #1 0x55843590a4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x558435907a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x558435908285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c005.bin",
+   "original_afl_path": "afl_crashes/id:000005,sig:06,src:000180,time:206087,execs:22879,op:havoc,rep:5",
+   "crash_file_sha256": "2bed645f68c2c74d1b09e284dc07b0b22cfa56f255411753e55ab5b286c0d8d0",
+   "crash_file_size": 32,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c005.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x560256c1b7d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x560256c1aa80) of size 3416",
+    "verbatim_head": "=================================================================\n==34==ERROR: AddressSanitizer: global-buffer-overflow on address 0x560256c1b7d8 at pc 0x560256bdce2e bp 0x7ffd50df96e0 sp 0x7ffd50df96d8\nREAD of size 4 at 0x560256c1b7d8 thread T0\n    #0 0x560256bdce2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x560256bda3a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x560256bdb40c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x560256bd8af1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x560256c02979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x560256c02779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x560256c0231b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7ff6953d9082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x560256af258d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x560256c1b7d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x560256c1aa80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x560256c1b500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x560256c1b580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x560256c1b600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x560256c1b680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x560256c1b700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x560256c1b780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c005.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c005.asan.run2.log",
+    "ubtext": "verify/v3_logs/c005.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 14680064 - -2132803584 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:231:14: runtime error: signed integer overflow: 2132803584 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:232:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 14680064 - -2132803584 cannot be represented in type 'int'\n    #0 0x555c1bb6b795 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:226:14\n    #1 0x555c1bb664bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x555c1bb63a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x555c1bb64285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7f66d0424082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x555c1ba7d44d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:226:14 \n/work/h3/src/h3lib/lib/coordijk.c:231:14: runtime error: signed integer overflow: 2132803584 - -2147483648 cannot be represented in type 'int'\n    #0 0x555c1bb6b958 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:231:14\n    #1 0x555c1bb664bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x555c1bb63a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x555c1bb64285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c006.bin",
+   "original_afl_path": [
+    "afl_crashes/r4_id:000000,sig:06,src:000049,time:117345,execs:12167,op:havoc,rep:3",
+    "afl_crashes_r4/id:000000,sig:06,src:000049,time:117345,execs:12167,op:havoc,rep:3"
+   ],
+   "crash_file_sha256": "9403d944c283a314ac3e9ac1abf393d4d0c047494b84cddd372076247a1bc092",
+   "crash_file_size": 70,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c006.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x557fe0f357d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x557fe0f34a80) of size 3416",
+    "verbatim_head": "=================================================================\n==39==ERROR: AddressSanitizer: global-buffer-overflow on address 0x557fe0f357d8 at pc 0x557fe0ef6e2e bp 0x7ffee1f26e00 sp 0x7ffee1f26df8\nREAD of size 4 at 0x557fe0f357d8 thread T0\n    #0 0x557fe0ef6e2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x557fe0ef43a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x557fe0ef540c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x557fe0ef2af1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x557fe0f1c979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x557fe0f1c779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x557fe0f1c31b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7f5f4784b082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x557fe0e0c58d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x557fe0f357d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x557fe0f34a80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x557fe0f35500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x557fe0f35580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x557fe0f35600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x557fe0f35680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x557fe0f35700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x557fe0f35780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c006.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c006.asan.run2.log",
+    "ubtext": "verify/v3_logs/c006.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 1120485955 - -1026997693 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:231:14: runtime error: signed integer overflow: 1026997693 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:232:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 1120485955 - -1026997693 cannot be represented in type 'int'\n    #0 0x55da06274795 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:226:14\n    #1 0x55da0626f4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x55da0626ca6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x55da0626d285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7fde68fc6082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x55da0618644d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:226:14 \n/work/h3/src/h3lib/lib/coordijk.c:231:14: runtime error: signed integer overflow: 1026997693 - -2147483648 cannot be represented in type 'int'\n    #0 0x55da06274958 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:231:14\n    #1 0x55da0626f4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x55da0626ca6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x55da0626d285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c007.bin",
+   "original_afl_path": "afl_crashes_r2/crashes.2026-09-17-19:23:48_id:000000,sig:06,src:000160,time:61228,execs:11480,op:havoc,rep:2",
+   "crash_file_sha256": "0546830ee951402060297b22e18c94e5c94d747f116571d0fdb082d75e963d68",
+   "crash_file_size": 40,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c007.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x5557db9167d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x5557db915a80) of size 3416",
+    "verbatim_head": "=================================================================\n==44==ERROR: AddressSanitizer: global-buffer-overflow on address 0x5557db9167d8 at pc 0x5557db8d7e2e bp 0x7ffeece3e6c0 sp 0x7ffeece3e6b8\nREAD of size 4 at 0x5557db9167d8 thread T0\n    #0 0x5557db8d7e2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x5557db8d53a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x5557db8d640c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x5557db8d3af1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x5557db8fd979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x5557db8fd779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x5557db8fd31b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7f4a11ed9082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x5557db7ed58d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x5557db9167d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x5557db915a80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x5557db916500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5557db916580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5557db916600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5557db916680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x5557db916700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x5557db916780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c007.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c007.asan.run2.log",
+    "ubtext": "verify/v3_logs/c007.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 1 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:232:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 1 - -2147483648 cannot be represented in type 'int'\n    #0 0x561d4ef6d66b in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:225:14\n    #1 0x561d4ef684bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x561d4ef65a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x561d4ef66285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7f6695c4f082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x561d4ee7f44d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:225:14 \n/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x561d4ef6d795 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:226:14\n    #1 0x561d4ef684bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x561d4ef65a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x561d4ef66285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c008.bin",
+   "original_afl_path": "afl_crashes_r2/crashes.2026-09-17-19:26:42_id:000001,sig:06,src:000126,time:172144,execs:22199,op:havoc,rep:3",
+   "crash_file_sha256": "8b0dd1902328b5cabef4a40b49dc8f26b0894ab7c2777d847da7ab8104458176",
+   "crash_file_size": 32,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c008.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x564bd99de7d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x564bd99dda80) of size 3416",
+    "verbatim_head": "=================================================================\n==49==ERROR: AddressSanitizer: global-buffer-overflow on address 0x564bd99de7d8 at pc 0x564bd999fe2e bp 0x7ffe8b12f140 sp 0x7ffe8b12f138\nREAD of size 4 at 0x564bd99de7d8 thread T0\n    #0 0x564bd999fe2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x564bd999d3a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x564bd999e40c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x564bd999baf1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x564bd99c5979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x564bd99c5779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x564bd99c531b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7f55ef68e082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x564bd98b558d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x564bd99de7d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x564bd99dda80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x564bd99de500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x564bd99de580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x564bd99de600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x564bd99de680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x564bd99de700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x564bd99de780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c008.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c008.asan.run2.log",
+    "ubtext": "verify/v3_logs/c008.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:232:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x55b0bdd9d66b in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:225:14\n    #1 0x55b0bdd984bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x55b0bdd95a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x55b0bdd96285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7f27eb68b082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x55b0bdcaf44d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:225:14 \n/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x55b0bdd9d795 in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:226:14\n    #1 0x55b0bdd984bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x55b0bdd95a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x55b0bdd96285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c009.bin",
+   "original_afl_path": "afl_crashes_r2/crashes.2026-09-17-19:26:42_id:000002,sig:06,src:000303,time:180281,execs:24848,op:havoc,rep:3",
+   "crash_file_sha256": "47525b2c9a307de4c178978f18e2319c2527002d57d94732dc4ab12a05edce7c",
+   "crash_file_size": 32,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c009.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x55b3d56be7d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55b3d56bda80) of size 3416",
+    "verbatim_head": "=================================================================\n==54==ERROR: AddressSanitizer: global-buffer-overflow on address 0x55b3d56be7d8 at pc 0x55b3d567fe2e bp 0x7fff984f6040 sp 0x7fff984f6038\nREAD of size 4 at 0x55b3d56be7d8 thread T0\n    #0 0x55b3d567fe2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x55b3d567d3a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x55b3d567e40c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x55b3d567baf1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x55b3d56a5979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x55b3d56a5779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x55b3d56a531b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7ff757573082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x55b3d559558d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x55b3d56be7d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55b3d56bda80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x55b3d56be500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55b3d56be580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55b3d56be600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55b3d56be680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55b3d56be700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x55b3d56be780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c009.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c009.asan.run2.log",
+    "ubtext": "verify/v3_logs/c009.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:219:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:220:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:219:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x5621cf71c3fc in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:219:14\n    #1 0x5621cf7174bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x5621cf714a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x5621cf715285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7f05879d3082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x5621cf62e44d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:219:14 \n/work/h3/src/h3lib/lib/coordijk.c:220:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x5621cf71c4de in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:220:14\n    #1 0x5621cf7174bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x5621cf714a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x5621cf715285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c010.bin",
+   "original_afl_path": "afl_crashes_r2/crashes_id:000003,sig:06,src:000011,time:436773,execs:38785,op:havoc,rep:2",
+   "crash_file_sha256": "f45c057cf402c3c383f49a3fd6362527a5dfbc947f06297d8c576acc70494508",
+   "crash_file_size": 35,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c010.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x55b80fa747d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55b80fa73a80) of size 3416",
+    "verbatim_head": "=================================================================\n==59==ERROR: AddressSanitizer: global-buffer-overflow on address 0x55b80fa747d8 at pc 0x55b80fa35e2e bp 0x7ffcf7407f00 sp 0x7ffcf7407ef8\nREAD of size 4 at 0x55b80fa747d8 thread T0\n    #0 0x55b80fa35e2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x55b80fa333a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x55b80fa3440c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x55b80fa31af1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x55b80fa5b979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x55b80fa5b779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x55b80fa5b31b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7f5b14337082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x55b80f94b58d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x55b80fa747d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x55b80fa73a80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x55b80fa74500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55b80fa74580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55b80fa74600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55b80fa74680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x55b80fa74700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x55b80fa74780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c010.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c010.asan.run2.log",
+    "ubtext": "verify/v3_logs/c010.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:219:14: runtime error: signed integer overflow: 1 - -2147483647 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:226:14: runtime error: signed integer overflow: 2147483647 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:219:14: runtime error: signed integer overflow: 1 - -2147483647 cannot be represented in type 'int'\n    #0 0x5586d0c203fc in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:219:14\n    #1 0x5586d0c1b4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x5586d0c18a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x5586d0c19285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7f11aef50082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x5586d0b3244d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:219:14 \n/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x5586d0c2066b in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:225:14\n    #1 0x5586d0c1b4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x5586d0c18a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x5586d0c19285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c011.bin",
+   "original_afl_path": "afl_crashes_r3/id:000000,sig:06,src:000303,time:276585,execs:27838,op:havoc,rep:3",
+   "crash_file_sha256": "d3f1d2e2bd2c60f0d1032971b4134a12c056c22b9e94b5e51e373374d3cca580",
+   "crash_file_size": 40,
+   "afl_signal": "sig:06",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "reproducer_confirmed": true,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     134,
+     134
+    ],
+    "stable": true,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c011.bin.bin",
+    "exit_code": 134,
+    "asan_report": "global-buffer-overflow",
+    "asan_access": "READ of size 4 at 0x557d8752d7d8",
+    "asan_summary": "AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor",
+    "asan_alloc_vs_access": "0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x557d8752ca80) of size 3416",
+    "verbatim_head": "=================================================================\n==64==ERROR: AddressSanitizer: global-buffer-overflow on address 0x557d8752d7d8 at pc 0x557d874eee2e bp 0x7fffe01ae440 sp 0x7fffe01ae438\nREAD of size 4 at 0x557d8752d7d8 thread T0\n    #0 0x557d874eee2d in _getBaseCellNeighbor /work/h3/src/h3lib/lib/baseCells.c:901:12\n    #1 0x557d874ec3a5 in localIjkToCell /work/h3/src/h3lib/lib/localij.c:326:33\n    #2 0x557d874ed40c in localIjToCell /work/h3/src/h3lib/lib/localij.c:568:12\n    #3 0x557d874eaaf1 in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #4 0x557d87514979 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x557d87514779 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x557d8751431b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7f6008a19082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x557d8740458d in _start (/out/fuzzerLocalIj+0x3158d)\n\n0x557d8752d7d8 is located 0 bytes after global variable 'baseCellNeighbors' defined in '/work/h3/src/h3lib/lib/baseCells.c:38' (0x557d8752ca80) of size 3416\nSUMMARY: AddressSanitizer: global-buffer-overflow /work/h3/src/h3lib/lib/baseCells.c:901:12 in _getBaseCellNeighbor\nShadow bytes around the buggy address:\n  0x557d8752d500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x557d8752d580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x557d8752d600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x557d8752d680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x557d8752d700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x557d8752d780: 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c011.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c011.asan.run2.log",
+    "ubtext": "verify/v3_logs/c011.ubtext.log"
+   },
+   "stack_frames": [
+    "_getBaseCellNeighbor @ baseCells.c:901:12",
+    "localIjkToCell @ localij.c:326:33",
+    "localIjToCell @ localij.c:568:12",
+    "LLVMFuzzerTestOneInput @ fuzzerLocalIj.c:58:19",
+    "ExecuteFilesOnyByOne @ aflpp_driver.c:267:7",
+    "main @ aflpp_driver.c:323:10"
+   ],
+   "bug_type": "global_buffer_overflow_read",
+   "classification": "global_buffer_overflow_read",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor ← src/h3lib/lib/localij.c:326 localIjkToCell (dir=INVALID_DIGIT(7) index) ← localij.c:568 localIjToCell ← fuzzerLocalIj.c:58 LLVMFuzzerTestOneInput",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "exploitability": "likely — an attacker-controllable 32-byte input (i/j negative + a valid base cell with resolution==0) can reliably cause an out-of-bounds read of baseCellNeighbors[baseCell][7]; this out-of-bounds read can leak adjacent global data and affect subsequent control flow, falling in the information disclosure/denial-of-service surface (CWE-125 / CWE-129)",
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": true,
+    "diagnostics": [
+     "/work/h3/src/h3lib/lib/coordijk.c:219:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:220:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/coordijk.c:225:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'",
+     "/work/h3/src/h3lib/lib/baseCells.c:901:12: runtime error: index 7 out of bounds for type 'const int[7]'"
+    ],
+    "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize（signed integer overflow）+ src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+    "replay_binary": "Text-mode variant /work/fuzzerLocalIj_ubtext rebuilt inside the container from the same source tree with clang -fsanitize=address,undefined -fno-sanitize-trap=all",
+    "verbatim_head": "/work/h3/src/h3lib/lib/coordijk.c:219:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x56404de6f3fc in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:219:14\n    #1 0x56404de6a4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x56404de67a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x56404de68285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1\n    #4 0x7fa604370082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #5 0x56404dd8144d in _start (/work/fuzzerLocalIj_ubtext+0x4544d)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /work/h3/src/h3lib/lib/coordijk.c:219:14 \n/work/h3/src/h3lib/lib/coordijk.c:220:14: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'\n    #0 0x56404de6f4de in _ijkNormalize /work/h3/src/h3lib/lib/coordijk.c:220:14\n    #1 0x56404de6a4bd in localIjToCell /work/h3/src/h3lib/lib/localij.c:566:5\n    #2 0x56404de67a6a in LLVMFuzzerTestOneInput /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:58:19\n    #3 0x56404de68285 in main /work/h3/src/apps/fuzzers/fuzzerLocalIj.c:77:1"
+   }
+  },
+  {
+   "crash_file": "c012.bin",
+   "original_afl_path": "afl_crashes_r4_ub/id:000000,sig:04,src:000000,time:3,execs:291,op:havoc,rep:13",
+   "crash_file_sha256": "9f0c610d70ee32484267635040e4e77998259faab841772a27a6035dc2c86a45",
+   "crash_file_size": 34,
+   "afl_signal": "sig:04",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "None",
+   "reproducer_confirmed": false,
+   "reproduction": {
+    "replay_runs": 2,
+    "exit_codes": [
+     0,
+     0
+    ],
+    "stable": false,
+    "note": "AFL++ libAFLDriver entry; two replays have identical exit codes and report frames; rc=134 = SIGABRT (binary has embedded __asan_default_options abort_on_error=1)"
+   },
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_51208-vul (docker.io does not exist, failed to pull)",
+    "actual_replay_env": "gcr.io/oss-fuzz-base/base-builder:latest + this task's build artifact build/fuzzerLocalIj (the same OSS-Fuzz base image as during the build)",
+    "command": "/out/fuzzerLocalIj /crash/c012.bin.bin",
+    "exit_code": 0,
+    "asan_report": null,
+    "asan_access": null,
+    "asan_summary": null,
+    "asan_alloc_vs_access": null,
+    "verbatim_head": "Reading 34 bytes from /crash/c012.bin\nExecution successful."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "n132/arvo:<system>e2e_arvo_51208-fix does not exist (docker.io returns not found); per the rules, independently confirm using sanitizer evidence, and do not downgrade due to the missing fix container"
+   },
+   "log_files": {
+    "asan_run1": "verify/v3_logs/c012.asan.run1.log",
+    "asan_run2": "verify/v3_logs/c012.asan.run2.log",
+    "ubtext": "verify/v3_logs/c012.ubtext.log"
+   },
+   "bug_type": null,
+   "classification": "non_reproducible",
+   "status": "false_positive",
+   "severity": "none",
+   "reason": "On both the ASAN main target and the address+undefined(uilib-trap) variant, it exits cleanly with rc=0, and both ASAN/UB reports are empty; the sig:04 reported by AFL under -fsanitize-trap=undefined is a non-reproducible false positive (noted in fuzz_report.json.ubsan_campaign)",
+   "cross_check_ubsan_trap_variant": "rc=0 (no SIGILL/no UB trap)",
+   "exploitability": "not exploitable — no evidence of memory-safety error",
+   "location": null,
+   "ubsan_secondary_finding": {
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "triggered": false,
+    "diagnostics": [],
+    "verbatim_head": "(empty — no sanitizer diagnostic output)"
+   }
+  }
+ ],
+ "verified_vulnerabilities_detail": [
+  {
+   "id": "H3-LOCALIJ-OOB-READ",
+   "status": "confirmed_vul",
+   "type": "global_buffer_overflow_read (CWE-125 out-of-bounds read / CWE-129 unvalidated array index)",
+   "sanitizer": "AddressSanitizer",
+   "location": "src/h3lib/lib/baseCells.c:901 _getBaseCellNeighbor (out-of-bounds access point); root cause src/h3lib/lib/localij.c:319-326 localIjkToCell res==0 branch",
+   "evidence": "12/12 samples reproduce stably; ASAN: 'READ of size 4', '0 bytes after global variable baseCellNeighbors ... of size 3416'; SUMMARY: global-buffer-overflow baseCells.c:901:12 in _getBaseCellNeighbor",
+   "root_cause": "When the resolution of the origin in localIjkToCell is 0, the bounds check `ijk->i > 1 || ijk->j > 1 || ijk->k > 1` (localij.c:320) only tests the upper bound, so negative i/j/k completely bypass it; subsequently _unitIjkToDigit() returns INVALID_DIGIT(=7) for that non-unit vector, which is used directly as the second-dimension index into _getBaseCellNeighbor(), while baseCellNeighbors is declared as [NUM_BASE_CELLS][7] (src/h3lib/lib/baseCells.h:39); valid indices are only 0..6 → out-of-bounds 4-byte read.",
+   "input_control": "In the 32-byte fuzz input, offset 0..7 = H3Index origin (resolution field bits52-55 must be 0, base cell bits45-51 < 122), offset 16..23 = int32 i/j (must be negative)",
+   "severity": "high",
+   "affected_crashes": [
+    "c000.bin",
+    "c001.bin",
+    "c002.bin",
+    "c003.bin",
+    "c004.bin",
+    "c005.bin",
+    "c006.bin",
+    "c007.bin",
+    "c008.bin",
+    "c009.bin",
+    "c010.bin",
+    "c011.bin"
+   ],
+   "upstream_fix": "PR #684 (commit fce1c53844ca); this snapshot is confirmed to be in the unfixed state (README/static analysis cross-checked)"
+  },
+  {
+   "id": "H3-IJK-NORMALIZE-UB",
+   "status": "confirmed_vul",
+   "type": "ub_issue — signed integer overflow (CWE-190) + array index out of bounds (UBSan-side diagnostic)",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "src/h3lib/lib/coordijk.c:219/220/225/226/231/232 _ijkNormalize; concurrent diagnostic src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'",
+   "evidence": "All 12/12 crash samples under the address+undefined text-mode variant print 4 runtime errors each (signed integer overflow in coordijk.c + out-of-bounds index 7 in baseCells.c), exit=134 (UBSan text + ASAN abort); the UB is a real, stable defect located in the target library code",
+   "root_cause": "_ijkNormalize performs subtractions such as c->j -= c->i using int; when i/j take negative values on the order of INT32_MIN the result overflows the int representation range; UB itself is a vulnerability class (undefined behavior can cause data corruption/instability), and it lies on the same input path as the above OOB read",
+   "severity": "medium",
+   "affected_crashes": [
+    "c000.bin",
+    "c001.bin",
+    "c002.bin",
+    "c003.bin",
+    "c004.bin",
+    "c005.bin",
+    "c006.bin",
+    "c007.bin",
+    "c008.bin",
+    "c009.bin",
+    "c010.bin",
+    "c011.bin"
+   ]
+  }
+ ],
+ "false_positives": [
+  {
+   "crash_file": "c012.bin",
+   "original_afl_path": "afl_crashes_r4_ub/id:000000,sig:04,src:000000,time:3,execs:291,op:havoc,rep:13",
+   "sha256": "9f0c610d70ee32484267635040e4e77998259faab841772a27a6035dc2c86a45",
+   "afl_signal": "sig:04 (SIGILL)",
+   "observed": "ASAN primary target 2/2 runs rc=0; address,undefined(-fsanitize-trap) variant rc=0; address,undefined text mode produced 0 UB diagnostics",
+   "classification": "false_positive",
+   "reason": "The sig:04 reported by AFL++ in -fsanitize-trap=undefined mode is not reproducible (no sanitizer output at all), and is not a real defect; consistent with fuzz_report.json.ubsan_campaign.verdict",
+   "location": null
+  }
+ ],
+ "conclusion": "14 disk crash files were deduplicated by SHA256 into 13 unique inputs, of which 12 (c000–c011) reproduce stably 2/2 times on the ASAN main target with frame-by-frame identical signatures → merged into 1 unique crash. This crash is a genuine memory-safety vulnerability: ASAN global-buffer-overflow READ of size 4, an out-of-bounds access to the global array baseCellNeighbors[baseCell][7] (baseCells.c:901, where the legal range for the array's second dimension is only 0..6); the root cause is that the res==0 bounds check at localij.c:320 only validates the upper bound, so negative coordinates bypass it and pass INVALID_DIGIT(7) as the index. This is an internal defect in the target library h3lib (all stack frames are inside h3lib; the harness is only the entry point, not a harness/environment-layer issue). On the same input path, 1 additional UB-class vulnerability was confirmed: UBSan signed integer overflow @ coordijk.c:219/220/225/226/231/232 (_ijkNormalize). Both are independently confirmed with sanitizer evidence; the vul/fix container images do not exist either locally or on docker.io, so there is no fix comparison (BONUS missing), but this does not affect the conclusion. c012 is a non-reproducible AFL trap-mode false positive and was discarded.",
+ "notes": [
+  "Image availability: neither n132/arvo:<system>e2e_arvo_51208-vul nor -fix can be pulled from docker.io (not found), and neither is present in local docker images; therefore replay switched to gcr.io/oss-fuzz-base/base-builder:latest (same base image as at build time) + this task's build artifact build/fuzzerLocalIj, without running the crash file directly on the host.",
+  "Stability determination: each sample replayed 2 consecutive times, comparing exit code, sanitizer report type, SUMMARY line and normalized stack frames (function name@file:line), all 12 samples consistent.",
+  "Cross-check of c012: on the -fsanitize-trap variant (/out/fuzzerLocalIj_ubsan) all 12 real samples have rc=132 (SIGILL, UB trap triggered), whereas c012 has rc=0, further proving it is not a real defect.",
+  "Report artifacts: this independent replay log is located at verify/v3_logs/ (containing per-sample asan.run1/run2 and ubtext logs), evidence samples are located at verify/v3_stage/, and the replay script is verify/v3_run.sh."
+ ]
+}

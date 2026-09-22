@@ -1,0 +1,23 @@
+# global vars ($g) + class vars (@@cv) + iv
+$g = 1
+$g += 2
+class G
+  @@cv = 10
+  def initialize
+    @iv = $g
+  end
+  def bump
+    @@cv += 1
+  end
+  def cv
+    @@cv
+  end
+  def self.gv
+    @@cv
+  end
+end
+a = G.new
+b = G.new
+a.bump
+b.bump
+puts $g, a.iv, b.cv, G.gv

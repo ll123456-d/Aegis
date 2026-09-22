@@ -1,0 +1,26 @@
+
+const res = {};
+const o1 = { [Symbol.toPrimitive](hint) { return hint === 'number' ? 1 : 'str'; } };
+res.num = +o1;               // hint number
+res.str = o1 + '';           // hint default -> string 分支
+res.tpl = `${o1}`;           // hint string
+// 返回非原始值 -> TypeError
+const o2 = { [Symbol.toPrimitive]() { return {}; } };
+try { res.bad = +o2; } catch (e) { res.bad = e.name; }
+// Date: hint default 实为 string
+const d = new Date(0);
+res.date = (d + '') === d.toString();
+// 无 @@toPrimitive 时 toString/valueOf 顺序
+const v = { toString() { return 'T'; }, valueOf() { return 3; } };
+res.vAdd = v + 1;            // default: valueOf -> 4
+res.vStr = '' + v;           // string hint: toString -> T
+res.vNum = +v;               // number: valueOf -> 3
+// 无任何转换钩子
+const np = Object.create(null);
+try { res.np = np + 1; } catch (e) { res.np = e.name; }
+// Symbol 对象不可隐式转 string
+try { res.sym = Symbol('x') + ''; } catch (e) { res.sym = e.name; }
+// 相等比较中的 default hint
+const o3 = { [Symbol.toPrimitive](h) { return h === 'default' ? 42 : 7; }, valueOf() { return 1; } };
+res.eq = o3 == 42;
+export const out = res;

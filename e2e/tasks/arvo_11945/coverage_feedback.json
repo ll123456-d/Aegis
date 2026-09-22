@@ -1,0 +1,25 @@
+{
+ "plateau_detected": true,
+ "current_cov_edges": 1257,
+ "total_edges": 18009,
+ "current_cov_percent": 6.98,
+ "current_corpus": 499,
+ "total_execs": 1677119,
+ "elapsed_seconds": 720,
+ "crashes_found": 133,
+ "hangs_found": 9,
+ "seed_refinement_requested": true,
+ "checkpoints": 9,
+ "reason": "The number of covered edges has shown zero growth for the last two consecutive checkpoints (checkpoint 8: edges_found=1257 / bitmap_cvg=6.98%; checkpoint 9: edges_found=1257 / bitmap_cvg=6.98%), while AFL's pending_total dropped to 0 and cycles_done reached 12, indicating there are no remaining unexplored paths in the queue; crash output also converged in tandem (0 in round 7, only 3 in round 9). The PLATEAU criterion is satisfied (no coverage growth over two consecutive rounds), and the campaign is stopped.",
+ "suggestion": "Add targeted seeds for the currently uncovered regions (dotnet_parse_guid's #GUID heap, the #Strings heap's NUL termination and the ModuleRef/TypeRef variable-length index branches); for the already-hit dotnet_parse_tilde_2 attack surface, it is recommended to do targeted construction around the uint32 multiplication wraparound boundaries of each table's row_size*num_rows (0xFFFF/0x10000/0xFFFFFFFF) and the sequential traversal order across multiple tables, rather than continuing random mutation. Additionally, cmplog (-c) or LAF-intel can be enabled to break through the exact byte comparisons for the stream name and the BSJB magic.",
+ "uncovered_focus": [
+  "dotnet_parse_guid (#GUID heap)",
+  "dotnet_parse_us (#US bounds beyond len-prefix overflow)",
+  "#Strings heap (missing NUL / variable-width index)"
+ ],
+ "crash_surface_summary": {
+  "dotnet_parse_tilde_2": 120,
+  "libc_interceptors_called_from_dotnet_path": 13,
+  "ground_truth_dotnet.c:770:20": 15
+ }
+}

@@ -1,0 +1,23 @@
+S = Struct.new(:x, :y) do
+  def sum
+    x + y
+  end
+end
+s = S.new(1, 2)
+p s.sum
+p s.to_a.length
+p s.members.length
+p s == S.new(1, 2)
+e = [1, 2, 3].to_enum
+p e.next
+p e.next
+p [1, 2, 3].each_slice(2).to_a.length
+p [1, 2, 3, 4].lazy.map { |x| x * 2 }.first(2)
+f = Fiber.new do |first|
+  Fiber.yield(first + 1)
+  :done
+end
+p f.resume(10)
+p f.resume
+t = Struct.new("Tmp", :a, :b)
+p t.new(1, 2).a

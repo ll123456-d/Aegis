@@ -1,0 +1,11 @@
+const obj = {};
+for (let i = 0; i < 2000; i++) obj['k' + i] = { a: i, b: 'v' + i, c: [i, i+1, i+2] };
+const s = JSON.stringify(obj);
+const back = JSON.parse(s);
+const deep = JSON.parse('{"a":{"b":{"c":[1,[2,[3,[4]]]]}}}');
+const cyc = {}; cyc.self = cyc;
+let threw = 0; try { JSON.stringify(cyc); } catch(e) { threw = 1; }
+const bigNum = JSON.parse('123456789012345678901234567890');
+const esc = JSON.parse('"\\u0000\\ud83d\\ude00\\n\\t"');
+const j5 = JSON.parse('{ "a": 1, }');
+export const r = [s.length, Object.keys(back).length, threw, bigNum, esc.length].join('|');

@@ -1,0 +1,18 @@
+module M
+  class C
+    attr_accessor :x
+    def initialize(v)
+      @x = v
+    end
+    def m(a, b = 2, *c, &blk)
+      yield a if block_given?
+      [a, b, c]
+    end
+  end
+  class D < C
+    def m(*args)
+      super
+    end
+  end
+end
+M::C.new(1).m(2) { |v| v }

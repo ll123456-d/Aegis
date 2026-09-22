@@ -1,0 +1,12 @@
+function fact(n) { return n <= 1 ? 1 : n * fact(n - 1); }
+function fib(n) { return n < 2 ? n : fib(n-1) + fib(n-2); }
+function nested(n) { function inner(m) { return m ? inner(m-1)+1 : 0; } return inner(n); }
+function mutualA(n){ return n ? mutualB(n-1) : 0; }
+function mutualB(n){ return n ? mutualA(n-1)+1 : 1; }
+let out = [];
+try { out.push(fact(40000)); } catch(e) { out.push('fact:'+e.name); }
+try { out.push(nested(30000)); } catch(e) { out.push('nested:'+e.name); }
+try { out.push(mutualA(30000)); } catch(e) { out.push('mutual:'+e.name); }
+try { const big = new Array(100000); for (let i=0;i<100000;i++) big[i]=fact(20); out.push(big[0]); } catch(e) { out.push('x:'+e.name); }
+try { out.push(fib(30)); } catch(e) { out.push('fib:'+e.name); }
+export const r = out.join('|');

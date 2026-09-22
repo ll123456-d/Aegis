@@ -1,0 +1,19 @@
+# eval re-entry into the compiler pipeline + binding
+eval "1 + 2"
+eval("x = 5; x * 2")
+s = "def dyn; 42; end"
+eval(s)
+puts dyn
+instance_eval { 1 }
+class B
+  def initialize
+    @v = 1
+  end
+  def go
+    binding
+  end
+end
+b = B.new
+b.instance_eval { @v + 1 }
+Kernel.eval("2 + 3")
+puts "eval done"

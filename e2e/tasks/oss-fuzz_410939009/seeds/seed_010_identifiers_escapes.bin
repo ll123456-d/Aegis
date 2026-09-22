@@ -1,0 +1,8 @@
+export const \u0061bc = 1;   // escaped 'a' -> abc
+export const \u{41}xyz = 2;  // braced escape -> Axyz
+export const café = 3;    // raw non-ascii ident
+export const \u0041\u0042 = 4;   // AB
+export const _a0 = 5, $b = 6;
+export const \u0066oo = 7;   // escaped 'f' -> foo
+const 变量 = 8;          // CJK ident
+export { 变量 as \u0078 };   // re-export as 'x'

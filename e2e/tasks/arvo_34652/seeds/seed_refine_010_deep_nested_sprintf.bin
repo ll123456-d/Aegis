@@ -1,0 +1,8 @@
+begin; a = sprintf("%s", sprintf("%s", sprintf("%s", sprintf("%f", 1e-127)))); rescue => e; end
+begin; b = sprintf("%s-%s", sprintf("%f", 1e-127), sprintf("%f", 1e-127)); rescue => e; end
+def wrap(v)
+  sprintf("%s", v)
+end
+begin; c = 8.times.inject(sprintf("%f", 1e-127)) { |acc, i| wrap(acc) }; rescue => e; end
+begin; d = sprintf("%s", sprintf("%s", sprintf("%s", sprintf("%s", sprintf("%s", sprintf("%f", 1e-127)))))); rescue => e; end
+begin; puts [a.length, b.length, c.length, d.length].join(","); rescue => e; end

@@ -1,0 +1,21 @@
+class Ghost
+  def method_missing(name, *args, &blk)
+    "missing:" + name.to_s + ":" + args.length.to_s
+  end
+  def respond_to_missing?(name, include_private = false)
+    true
+  end
+end
+g = Ghost.new
+p g.anything(1, 2)
+p g.respond_to?(:whatever)
+begin
+  nil.no_such_method
+rescue NoMethodError => e
+  p e.class
+end
+begin
+  42.undefined_here
+rescue NoMethodError
+  p :caught
+end

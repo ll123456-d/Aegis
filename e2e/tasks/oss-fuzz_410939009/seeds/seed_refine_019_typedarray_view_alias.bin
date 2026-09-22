@@ -1,0 +1,29 @@
+
+const res = {};
+try {
+  const ab = new ArrayBuffer(16);
+  const u8 = new Uint8Array(ab);
+  const u16 = new Uint16Array(ab);
+  const u32 = new Uint32Array(ab);
+  const dv = new DataView(ab);
+  u8.set([1, 0, 0, 0, 2, 0, 0, 0]);
+  res.u16le = u16[0];
+  res.u32le = u32[0];
+  res.dv8 = dv.getUint8(4);
+  dv.setUint32(0, 0x12345678, true);
+  res.u8le = u8[0];
+  const sub = u8.subarray(4, 8);
+  sub[0] = 0xAA;
+  res.abShared = u8[4] === 0xAA;
+  const dv1 = new DataView(ab, 1);
+  res.dv1 = dv1.getUint8(0) === u8[1];
+  const dv2 = new DataView(ab, 3, 4);
+  res.dv2len = dv2.byteLength;
+  res.unalign = (function(){ try { new Uint16Array(ab, 1); return false; } catch (e) { return e instanceof RangeError; } })();
+  try { dv.getUint32(15); res.oob = false; } catch (e) { res.oob = e instanceof RangeError; }
+  res.little = dv.getUint16(0, true);
+  res.big = dv.getUint16(0, false);
+  res.badOffset = (function(){ try { new DataView(ab, 100); return false; } catch (e) { return e instanceof RangeError; } })();
+} catch (e) { res.err = String(e); }
+res.all = [res.u16le,res.u32le,res.dv8,res.u8le,res.abShared,res.dv1,res.dv2len,res.unalign,res.oob,res.little,res.big,res.badOffset,res.err||'ok'].join(',');
+export const r19 = res.all;

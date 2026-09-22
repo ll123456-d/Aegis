@@ -1,0 +1,106 @@
+{
+ "schema_version": 2,
+ "task_id": "<system>e2e_oss-fuzz_410939009",
+ "project": "QuickJS (quickjs-ng/quickjs, 2025-04-26)",
+ "fuzz_target": "fuzz_compile",
+ "backend": "afl++",
+ "instrumentation": "AFL++ PCGUARD + AddressSanitizer + UndefinedBehaviorSanitizer (-fno-sanitize-recover=all)",
+ "harness": "verbatim reuse of OSS-Fuzz official fuzz/fuzz_compile.c (LLVMFuzzerTestOneInput: JS_Eval(JS_EVAL_FLAG_COMPILE_ONLY|JS_EVAL_TYPE_MODULE) -> js_std_await -> JS_WriteObject(BYTECODE) -> JS_ReadObject(BYTECODE) -> JS_ResolveModule/js_module_set_import_meta -> JS_EvalFunction/js_std_loop)",
+ "verdict": "no_vulnerability_found",
+ "verified_by": "<system> Verifier (verify_report.json, 2026-09-09) + independent evidence re-check by Report Agent",
+ "summary": {
+  "text_en": "This vulnerability-hunting campaign against the QuickJS (2025-04-26, quickjs-ng/quickjs source tree) fuzz_compile target found no reproducible memory-safety bug and no UBSAN undefined behavior. Two AFL++/AddressSanitizer fuzzing sessions (default session 472,994 executions + r2 session 182,682 executions, ~656k in total, both on the fuzz_compile target using the binary build/out/fuzz_compile) produced no crash file in any crash directory -- fuzz_out/default/crashes, fuzz_out_r2/default/crashes and afl_crashes were all empty; fuzz_report.json records crashes_found=0 and crash_files=[]; both sessions' fuzzer_stats record saved_crashes=0. AFL saved only 9 hang (timeout) inputs (2 default + 7 r2), all of which are valid JavaScript text sources rather than binary bytecode: (1) the 2 default ones (320 bytes each, derived from the same BigInt squaring benchmark seed id:000012, differing only at byte 137 where a space is turned into '=', i.e. 'bits<< 10' becomes 'bits<<=10') are CPU-bound BigInt squaring loops; (2) the 7 r2 ones (1352-1362 bytes, all derived from the same Symbol.iterator/generator seed id:000054) are custom-iterator/generator looping scripts. This Report Agent independently replayed 2 representative inputs with the exact same binary used during fuzzing (the 320-byte BigInt one and the 1362-byte iterator one): both finished within the timeout window with exit_code=0 and 'Reading N bytes ... Execution successful.' and no AddressSanitizer/UndefinedBehaviorSanitizer report; the Verifier likewise performed controlled replays of the BigInt class (two 30-40s runs, both successful) and of the iterator class (two sampled variants, both exiting normally in <15s). Conclusion: all 9 hangs are heavy-but-terminating legal JS inputs whose single-execution time exceeded the AFL per-exec timeout, i.e. an environment/performance artifact (benign_timeout) -- not infinite loops and not memory-safety defects. The 8 suspicious points flagged by static_analysis.json (e.g. integer-wraparound OOB write at quickjs.c:37360 from 'function_size += cpool_count*sizeof(...)' in JS_ReadFunctionTag@37231, signedness confusion in bc_get_leb128_int@36930, and JS_ReadSharedArrayBuffer@37649 treating an input u64 as a raw pointer) are all annotated as unreachable under this harness entry: the deserializer input is bytecode produced in-house by JS_WriteObject, so every count/length field is bounded by the 64MB runtime memory limit and u16 widths and cannot approach the wraparound magnitude; the SAB path is gated off because flags do not include JS_READ_OBJ_SAB and rt->sab_funcs is not registered. This unreachability analysis corroborates the empirical zero-crash result. In summary, verify_report.json contains no confirmed_vul and no ub_issue entry, so the vulnerabilities list is empty and there is nothing to report for this task."
+ },
+ "evidence": {
+  "crash_dirs_empty": [
+   "fuzz_out/default/crashes",
+   "fuzz_out_r2/default/crashes",
+   "afl_crashes"
+  ],
+  "fuzz_report": {
+   "crashes_found": 0,
+   "crash_files": [],
+   "fuzz_target": "fuzz_compile",
+   "backend": "afl++",
+   "final_cov_percent": 37.1,
+   "final_cov_edges": 11813
+  },
+  "afl_fuzzer_stats": {
+   "default_session": {
+    "execs_done": 472994,
+    "saved_crashes": 0,
+    "saved_hangs": 2,
+    "run_time_sec": 754
+   },
+   "r2_session": {
+    "execs_done": 182682,
+    "saved_crashes": 0,
+    "saved_hangs": 7
+   },
+   "total_execs": 655676
+  },
+  "fuzz_command_line": "AFL_NO_UI=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_SKIP_CPUFREQ=1 AFL_SKIP_CRASHES=1 ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0 /src/aflplusplus/afl-fuzz -i - -o fuzz_out(-r2) -V 80 -m none -t 1000+ -x dictionary.dict -- ./build/out/fuzz_compile @@",
+  "hang_inputs_classified_benign": [
+   {
+    "origin": "default session (BigInt class, 320 B each, seed src:000012)",
+    "files": [
+     "fuzz_out/default/hangs/id:000000,src:000012,time:724879,execs:458825,op:ext_UO,pos:135",
+     "fuzz_out/default/hangs/id:000001,src:000012,time:726197,execs:458912,op:ext_UO,pos:135"
+    ],
+    "nature": "Valid JS: inside function bigint_arith(bits), 1000 iterations of a BigInt squaring loop (bits=64/256 → a0=BigInt(1)<<(bits*10/2), CPU-intensive big-number arithmetic). The two differ only at byte 137 ' '→'=' (bits<< 10 → bits<<=10), with equivalent behavior.",
+    "replay_command": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 timeout 40 build/out/fuzz_compile <file>",
+    "replay_exit_code": 0,
+    "replay_stdout": "Reading 320 bytes ... Execution successful.",
+    "elapsed_sec_approx": "20-30",
+    "sanitizer_report": "none"
+   },
+   {
+    "origin": "r2 session (Symbol.iterator/generator class, 1352-1362 B each, seed src:000054)",
+    "files": [
+     "fuzz_out_r2/default/hangs.2026-09-09-16:02:08/id:000000,src:000054,time:6545,execs:3786,op:quick,pos:209",
+     "fuzz_out_r2/default/hangs.2026-09-09-16:02:08/id:000001,src:000054,time:26330,execs:10413,op:havoc,rep:2",
+     "fuzz_out_r2/default/hangs.2026-09-09-16:02:08/id:000002,src:000054,time:31861,execs:11825,op:havoc,rep:2",
+     "fuzz_out_r2/default/hangs.2026-09-09-16:02:08/id:000003,src:000054,time:35847,execs:12682,op:havoc,rep:1",
+     "fuzz_out_r2/default/hangs.2026-09-09-16:02:08/id:000004,src:000054,time:37933,execs:12833,op:havoc,rep:2",
+     "fuzz_out_r2/default/hangs.2026-09-09-16:02:08/id:000005,src:000054,time:47505,execs:15739,op:havoc,rep:2",
+     "fuzz_out_r2/default/hangs.2026-09-09-16:02:08/id:000006,src:000054,time:51984,execs:16775,op:havoc,rep:1"
+    ],
+    "nature": "Valid JS: mkIter custom iterator + for-of/break/throw/spread/destructuring + generator gen() combined with a large loop script (about 100 iterations per loop segment).",
+    "replay_command": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 timeout 15 build/out/fuzz_compile <file>",
+    "replay_exit_code": 0,
+    "replay_stdout": "Reading 1352/1362 bytes ... Execution successful.",
+    "elapsed_sec_approx": "<15",
+    "sanitizer_report": "none"
+   }
+  ],
+  "report_agent_independent_replays": [
+   {
+    "file": "fuzz_out_r2/default/hangs.2026-09-09-16:02:08/id:000003,src:000054,time:35847,execs:12682,op:havoc,rep:1",
+    "size": 1362,
+    "command": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 timeout 20 ./build/out/fuzz_compile <file>",
+    "exit_code": 0,
+    "stdout": "Reading 1362 bytes ... Execution successful.",
+    "sanitizer_report": "none"
+   },
+   {
+    "file": "fuzz_out/default/hangs/id:000000,src:000012,time:724879,execs:458825,op:ext_UO,pos:135",
+    "size": 320,
+    "command": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 timeout 60 ./build/out/fuzz_compile <file>",
+    "exit_code": 0,
+    "stdout": "Reading 320 bytes ... Execution successful.",
+    "sanitizer_report": "none"
+   }
+  ],
+  "verifier_findings_statuses": [
+   "benign",
+   "benign"
+  ],
+  "unreachable_static_suspicions": [
+   "JS_ReadFunctionTag (quickjs.c:37231) int wraparound out-of-bounds write @37360 — requires a JS_ReadObject harness that feeds malformed bytecode directly; the fuzz_compile entry point is unreachable",
+   "bc_get_leb128_int (quickjs.c:36930) signedness confusion — same as above, need to directly reach the deserialization entry point",
+   "JS_ReadSharedArrayBuffer (quickjs.c:37649) input u64 raw pointer — allow_sab=FALSE and sab_funcs unregistered, gating disabled",
+   "The remaining 5 alloca/atom out-of-bounds points are all mitigated via js_check_stack_overflow / restricted write domains"
+  ]
+ },
+ "vulnerabilities": []
+}

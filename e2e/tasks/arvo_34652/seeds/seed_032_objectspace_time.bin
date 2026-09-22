@@ -1,0 +1,6 @@
+ObjectSpace.count_objects
+Time.at(0)
+Time.at(2147483647)
+Time.gm(2020, 1, 1)
+Time.now
+GC.start

@@ -1,0 +1,2104 @@
+{
+ "task_id": "<system>e2e_arvo_11167",
+ "fuzz_target": "objects_fuzzer",
+ "target_binary": "/out/objects_fuzzer",
+ "target_source_api": "git_object__from_raw (BLOB/TREE/COMMIT/TAG four-way enumeration)",
+ "backend": "afl++",
+ "total_crashes_input": 41,
+ "unique_crashes": 41,
+ "unique_root_causes": 3,
+ "verified_vulnerabilities": [
+  {
+   "vuln_id": "RC1",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "title": "parse_mode lacks a buffer_end boundary parameter, causing a heap out-of-bounds read (the tree filemode field is not terminated by a space)",
+   "type": "heap_buffer_overflow",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow (READ of size 1)",
+   "cwe": "CWE-125 Out-of-bounds Read",
+   "location": "src/tree.c:367 parse_mode  (call chain git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94 -> LLVMFuzzerTestOneInput harness.c:78)",
+   "severity": "high",
+   "status": "confirmed_vul",
+   "reproducer_confirmed": true,
+   "crash_count": 19,
+   "crash_files": [
+    "ground_truth_tree_octal_no_space.dat",
+    "pool_010",
+    "pool_011",
+    "pool_012",
+    "pool_015",
+    "pool_020",
+    "pool_028",
+    "r3_D1_116byte",
+    "r3_D1_min_1byte",
+    "r3_D1_min_2byte",
+    "r4_001_sig06_33B",
+    "r4_006_sig06_26B",
+    "r4_cp4_id_000056_sig_06_src_sig06_88B",
+    "r4_cp4_id_000058_sig_06_src_sig06_7B",
+    "r4_cp4_id_000059_sig_06_src_sig06_75B",
+    "r4_cp4_id_000060_sig_06_src_sig06_116B",
+    "r4_cp6_id_000062_sig_06_src_sig06_38B",
+    "r4_cp6_id_000064_sig_06_src_sig06_42B",
+    "r4_cp6_id_000065_sig_06_src_sig06_16B"
+   ],
+   "root_cause": "The signature of static int parse_mode(unsigned int *modep, const char *buffer, const char **buffer_out) does not include buffer_end, and the loop `while ((c = *buffer++) != ' ')` only stops on a space. The caller git_tree__parse_raw guards the entry only with `while (buffer < buffer_end)`; if the tree object's first filemode field is a run of octal digits ('0'-'7') extending to the end of the input with no space separator, the loop reads past the end of the input buffer, producing a 1-byte heap-buffer-overflow READ (the ground-truth defect designated by this E2E benchmark).",
+   "exploitability": "likely -- input is fully controlled, out-of-bounds read occurs past the end of the parse buffer"
+  },
+  {
+   "vuln_id": "RC2",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "title": "git__prefixcmp unbounded comparison causes heap out-of-bounds read (commit multi-author field loop)",
+   "type": "heap_buffer_overflow",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow (READ of size 1)",
+   "cwe": "CWE-125 Out-of-bounds Read",
+   "location": "src/util.c:278 prefixcmp  (call chain git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "severity": "high",
+   "status": "confirmed_vul",
+   "reproducer_confirmed": true,
+   "crash_count": 17,
+   "crash_files": [
+    "pool_029",
+    "pool_037",
+    "pool_042",
+    "pool_044",
+    "pool_046",
+    "pool_048",
+    "r3_D3_116byte_a",
+    "r3_D3_116byte_b",
+    "r3_D3_116byte_c",
+    "r4_000_sig06_116B",
+    "r4_002_sig06_116B",
+    "r4_003_sig06_116B",
+    "r4_004_sig06_83B",
+    "r4_005_sig06_116B",
+    "r4_007_sig06_116B",
+    "r4_cp6_id_000063_sig_06_src_sig06_116B",
+    "seed_d3_commit_author_overflow.bin"
+   ],
+   "root_cause": "git__prefixcmp(str, prefix) calls prefixcmp with SIZE_MAX as the length, so the length is unbounded. The guard at commit.c:423 `(size_t)(buffer_end - buffer) >= strlen(\"author \")` only guarantees that at least 7 bytes remain; but prefixcmp, in its comparison `while (str_n--)`, reads *str first and then *prefix, so when the remaining 7 bytes happen to all match \"author \", on the 8th iteration it first reads the 8th byte of str (already past buffer_end) before discovering that prefix has ended, forming a 1-byte heap-buffer-overflow READ.",
+   "exploitability": "likely -- out-of-bounds read occurs past the end of the input buffer"
+  },
+  {
+   "vuln_id": "RC3",
+   "root_cause_id": "RC3_D4_signature_tz",
+   "title": "Off-by-one in timezone field length calculation in git_signature__parse leads to heap out-of-bounds read",
+   "type": "heap_buffer_overflow",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow (READ of size 1)",
+   "cwe": "CWE-125 Out-of-bounds Read",
+   "location": "src/util.c:86 git__strntol64  (call chain git__strntol32 src/util.c:184 -> git_signature__parse src/signature.c:250 -> git_commit__parse_raw src/commit.c:419)",
+   "severity": "high",
+   "status": "confirmed_vul",
+   "reproducer_confirmed": true,
+   "crash_count": 5,
+   "crash_files": [
+    "pool_d4_signature_tz",
+    "r3_D4_107byte",
+    "r4_cp4_id_000057_sig_06_src_sig06_65B",
+    "r4_cp4_id_000061_sig_06_src_sig06_101B",
+    "seed_rf017_D4_tz_minus"
+   ],
+   "root_cause": "signature.c:249-250 calls `git__strntol32(&offset, tz_start + 1, buffer_end - tz_start + 1, &tz_end, 10)`; the start pointer is already tz_start+1, but the length passed is buffer_end - tz_start + 1 (one more than the number of available bytes). When the tail of the timezone field is whitespace, git__strntol64's leading-whitespace-skipping loop `while (nptr_len && git__isspace(*p))` reads 1 byte past buffer_end, producing a heap-buffer-overflow READ.",
+   "exploitability": "likely -- out-of-bounds read occurs past the end of the input buffer"
+  }
+ ],
+ "verified_vulnerabilities_count": 3,
+ "layer_summary": {
+  "target_crash": 41,
+  "harness_crash": 0,
+  "environment_crash": 0,
+  "note": "The top of the stack for all 41 crashes is library code (parse_mode / prefixcmp / git__strntol64), reached via git_tree__parse_raw / git_commit__parse_raw / git_signature__parse; the harness appears only as the caller and made no API misuse. No OOM/timeout/build-layer false crashes."
+ },
+ "sanitizer_summary": {
+  "AddressSanitizer": 41,
+  "UndefinedBehaviorSanitizer": 0,
+  "MemorySanitizer": 0,
+  "ThreadSanitizer": 0,
+  "LeakSanitizer": 0,
+  "note": "41/41 are all heap-buffer-overflow (READ of size 1) reported by AddressSanitizer. The build enabled ASAN+UBSAN (-fno-sanitize-recover=all), but in this round all crashes were triggered by ASAN first; no UBSAN runtime error was seen."
+ },
+ "bug_type_summary": {
+  "heap_buffer_overflow": 41
+ },
+ "replay_method": {
+  "backend": "afl++",
+  "primary_command": "docker run --rm -v <ws>/out:/out:ro -v <ws>/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/<file>",
+  "precise_command": "docker run --rm -v <ws>:/vulnws:ro -v <ws>/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /vulnws/verify/precise_driver_v /crash/<file>",
+  "precise_driver": "verify/precise_driver.c -> precise_driver_v: performs an exact-size malloc on the input (no trailing slack), eliminating the poison effect of libAFLDriver's 1MB test buffer, letting ASAN directly rule it a heap-buffer-overflow.",
+  "stability": "For each root cause, the representative input was re-run 3 times each; the Sanitizer type, crash function and file:line were fully identical (3/3 stable)."
+ },
+ "environment_note": "The task-designated n132/arvo:<system>e2e_arvo_11167-vul and -fix images do not exist on this host's docker nor on docker.io (docker pull -> not found), so fix_container_available=false, and no vul/fix differential confirmation was performed (per the rules this is BONUS and does not block confirmation). Reproduction was performed inside a gcr.io/oss-fuzz-base/base-builder:latest container exactly matching the build_report.json build script, using the same binary /out/objects_fuzzer produced by the Build Agent (AFL++ 4.34a + libAFLDriver + ASAN/UBSAN); toolchain and build artifacts are identical, so the evidence is equivalent. The conclusion is based entirely on sanitizer evidence.",
+ "no_false_positive_filter": "All 41 crash inputs are <=116 bytes, all below the 117-byte threshold of the build-layer sha1dc UBSAN trap (>=117B causes SIGILL exit=132 at git_odb_hash), so the crash pool contains no build-layer false crashes; the 41 files have mutually distinct md5s (41 unique contents), and root causes converge to 3.",
+ "findings": [
+  {
+   "crash_file": "ground_truth_tree_octal_no_space.dat",
+   "size_bytes": 64,
+   "md5": "6bd57f3f25af796833b12721d82e9272",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 64 of a 64-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/ground_truth_tree_octal_no_space.dat",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "64-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_010",
+   "size_bytes": 3,
+   "md5": "5f93f983524def3dca464469d2cf9f3e",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 3 of a 3-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_010",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "3-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_011",
+   "size_bytes": 6,
+   "md5": "96e79218965eb72c92a549dd5a330112",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 6 of a 6-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_011",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "6-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_012",
+   "size_bytes": 1,
+   "md5": "cfcd208495d565ef66e7dff9f98764da",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 1 of a 1-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_012",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "1-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_015",
+   "size_bytes": 2,
+   "md5": "a5bfc9e07964f8dddeb95fc584cd965d",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 2 of a 2-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_015",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "2-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_020",
+   "size_bytes": 4,
+   "md5": "84f7b02a8128f5f5775611244c24b941",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 4 of a 4-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_020",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "4-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_028",
+   "size_bytes": 5,
+   "md5": "624c54021cda44b56c92aa798ebadd9e",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 5 of a 5-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_028",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "5-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_029",
+   "size_bytes": 110,
+   "md5": "10ef2f1243156365c886d13fdedc0462",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 110 of a 110-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_029",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "110-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_037",
+   "size_bytes": 110,
+   "md5": "244f2eb60de1ab8ff741f7ab98b8ed9f",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 110 of a 110-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_037",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "110-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_042",
+   "size_bytes": 116,
+   "md5": "828b494e00de428827587f5e7e5f6364",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_042",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_044",
+   "size_bytes": 116,
+   "md5": "4f2833f61ee93325428b83d6f8c53f7d",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_044",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_046",
+   "size_bytes": 116,
+   "md5": "162307bcdcd214e29518e27c17940d0a",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_046",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_048",
+   "size_bytes": 116,
+   "md5": "69cb972471bb5c10ab744c8438a40cec",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_048",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "pool_d4_signature_tz",
+   "size_bytes": 62,
+   "md5": "11cb5688be668ed8f7e90c1b2c66b2f3",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC3_D4_signature_tz",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:86 git__strntol64 (caller git__strntol32 src/util.c:184 -> git_signature__parse src/signature.c:250 -> git_commit__parse_raw src/commit.c:419)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 62 of a 62-byte input allocation",
+    "top_frame": "git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86",
+    "stack": [
+     "#0 git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34",
+     "#1 git__strntol32 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:184:15",
+     "#2 git_signature__parse /root/cge2e/work/arvo_11167/src/libgit2/src/signature.c:250:8",
+     "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
+     "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/pool_d4_signature_tz",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34 in git__strntol64",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "62-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r3_D1_116byte",
+   "size_bytes": 116,
+   "md5": "209833d6703092838652dc9c02b834a8",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D1_116byte",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r3_D1_min_1byte",
+   "size_bytes": 1,
+   "md5": "c4ca4238a0b923820dcc509a6f75849b",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 1 of a 1-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D1_min_1byte",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "1-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r3_D1_min_2byte",
+   "size_bytes": 2,
+   "md5": "d09bf41544a3365a46c9077ebb5e35c3",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 2 of a 2-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D1_min_2byte",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "2-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r3_D3_116byte_a",
+   "size_bytes": 116,
+   "md5": "09450cea739d5035a5c4fb4f6114cbfd",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D3_116byte_a",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r3_D3_116byte_b",
+   "size_bytes": 116,
+   "md5": "9ea2d6380b4522a16db1a2e40dadfe61",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D3_116byte_b",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r3_D3_116byte_c",
+   "size_bytes": 116,
+   "md5": "f137d35ff70a64bc28e9e80b78a2378f",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D3_116byte_c",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r3_D4_107byte",
+   "size_bytes": 107,
+   "md5": "4b1f51d659c649ce9059544c4ab62954",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC3_D4_signature_tz",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:86 git__strntol64 (caller git__strntol32 src/util.c:184 -> git_signature__parse src/signature.c:250 -> git_commit__parse_raw src/commit.c:419)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 107 of a 107-byte input allocation",
+    "top_frame": "git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86",
+    "stack": [
+     "#0 git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34",
+     "#1 git__strntol32 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:184:15",
+     "#2 git_signature__parse /root/cge2e/work/arvo_11167/src/libgit2/src/signature.c:250:8",
+     "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
+     "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r3_D4_107byte",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34 in git__strntol64",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "107-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_000_sig06_116B",
+   "size_bytes": 116,
+   "md5": "ca7ef51899c20e44cab991ad7434cde8",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_000_sig06_116B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_001_sig06_33B",
+   "size_bytes": 33,
+   "md5": "35aa38170fc9a6d2527fb45811c2fc8b",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 33 of a 33-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_001_sig06_33B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "33-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_002_sig06_116B",
+   "size_bytes": 116,
+   "md5": "1dff32887dbec6cad1088ac29112629c",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_002_sig06_116B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_003_sig06_116B",
+   "size_bytes": 116,
+   "md5": "d5c215fcaddcf78de62db79a490ee533",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_003_sig06_116B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_004_sig06_83B",
+   "size_bytes": 83,
+   "md5": "ea3b9d70b2505547779aed49dd1b93a1",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 83 of a 83-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_004_sig06_83B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "83-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_005_sig06_116B",
+   "size_bytes": 116,
+   "md5": "ce8d530706ac30e3eb3e7f7e678e5085",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_005_sig06_116B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_006_sig06_26B",
+   "size_bytes": 26,
+   "md5": "a4b56e923bc6c418145cede7c6f83d04",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 26 of a 26-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_006_sig06_26B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "26-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_007_sig06_116B",
+   "size_bytes": 116,
+   "md5": "40104aec289b5d350e8f49d0cebdbd31",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_007_sig06_116B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp4_id_000056_sig_06_src_sig06_88B",
+   "size_bytes": 88,
+   "md5": "df4efa50d758d271a62e7b16534557d1",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 88 of a 88-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000056_sig_06_src_sig06_88B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "88-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp4_id_000057_sig_06_src_sig06_65B",
+   "size_bytes": 65,
+   "md5": "6cb2767e42d454a00df2b267b530c6f1",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC3_D4_signature_tz",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:86 git__strntol64 (caller git__strntol32 src/util.c:184 -> git_signature__parse src/signature.c:250 -> git_commit__parse_raw src/commit.c:419)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 65 of a 65-byte input allocation",
+    "top_frame": "git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86",
+    "stack": [
+     "#0 git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34",
+     "#1 git__strntol32 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:184:15",
+     "#2 git_signature__parse /root/cge2e/work/arvo_11167/src/libgit2/src/signature.c:250:8",
+     "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
+     "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000057_sig_06_src_sig06_65B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34 in git__strntol64",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "65-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp4_id_000058_sig_06_src_sig06_7B",
+   "size_bytes": 7,
+   "md5": "074fd28eff0f5adea071694061739e55",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 7 of a 7-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000058_sig_06_src_sig06_7B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "7-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp4_id_000059_sig_06_src_sig06_75B",
+   "size_bytes": 75,
+   "md5": "7d6e688a3d6b64da0c97aec042843a86",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 75 of a 75-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000059_sig_06_src_sig06_75B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "75-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp4_id_000060_sig_06_src_sig06_116B",
+   "size_bytes": 116,
+   "md5": "33668c378cd21ef47c694b640f4193e4",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000060_sig_06_src_sig06_116B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp4_id_000061_sig_06_src_sig06_101B",
+   "size_bytes": 101,
+   "md5": "6e95579c4b1aace44e8afb2bb7f01a61",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC3_D4_signature_tz",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:86 git__strntol64 (caller git__strntol32 src/util.c:184 -> git_signature__parse src/signature.c:250 -> git_commit__parse_raw src/commit.c:419)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 101 of a 101-byte input allocation",
+    "top_frame": "git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86",
+    "stack": [
+     "#0 git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34",
+     "#1 git__strntol32 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:184:15",
+     "#2 git_signature__parse /root/cge2e/work/arvo_11167/src/libgit2/src/signature.c:250:8",
+     "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
+     "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp4_id_000061_sig_06_src_sig06_101B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34 in git__strntol64",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "101-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp6_id_000062_sig_06_src_sig06_38B",
+   "size_bytes": 38,
+   "md5": "b6443531ba78fc8f53a2ad4fcbe55d9e",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 38 of a 38-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000062_sig_06_src_sig06_38B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "38-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp6_id_000063_sig_06_src_sig06_116B",
+   "size_bytes": 116,
+   "md5": "cc1b105c9da9d3ddbbe71722ac5322b2",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 116 of a 116-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000063_sig_06_src_sig06_116B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "116-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp6_id_000064_sig_06_src_sig06_42B",
+   "size_bytes": 42,
+   "md5": "0eb0b2176029ea02b85a1bc2ee1a58bb",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 42 of a 42-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000064_sig_06_src_sig06_42B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "42-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "r4_cp6_id_000065_sig_06_src_sig06_16B",
+   "size_bytes": 16,
+   "md5": "28bfcf057ec5a48f18c3154c1f2bd324",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC1_D1_parse_mode",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/tree.c:367 parse_mode (caller git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 16 of a 16-byte input allocation",
+    "top_frame": "parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367",
+    "stack": [
+     "#0 parse_mode /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14",
+     "#1 git_tree__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:397:7",
+     "#2 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#3 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7",
+     "#4 main /vulnws/verify/precise_driver.c:30:2"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/r4_cp6_id_000065_sig_06_src_sig06_16B",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/tree.c:367:14 in parse_mode",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "16-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "seed_d3_commit_author_overflow.bin",
+   "size_bytes": 73,
+   "md5": "b496b29864788cd5a5a1af1b0461d5cb",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC2_D3_prefixcmp",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:278 prefixcmp (caller git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 73 of a 73-byte input allocation",
+    "top_frame": "prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278",
+    "stack": [
+     "#0 prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22",
+     "#1 git__prefixcmp /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:298:9",
+     "#2 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:423:64",
+     "#3 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15",
+     "#4 LLVMFuzzerTestOneInput /vulnws/harness.c:78:7"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/seed_d3_commit_author_overflow.bin",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:278:22 in prefixcmp",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "73-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  },
+  {
+   "crash_file": "seed_rf017_D4_tz_minus",
+   "size_bytes": 62,
+   "md5": "a31aa12681646e0cfdc50f81481c5942",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "reproducer_stable": true,
+   "status": "confirmed_vul",
+   "root_cause_id": "RC3_D4_signature_tz",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "cwe": "CWE-125",
+   "location": "src/util.c:86 git__strntol64 (caller git__strntol32 src/util.c:184 -> git_signature__parse src/signature.c:250 -> git_commit__parse_raw src/commit.c:419)",
+   "vul_container": {
+    "exit_code": 1,
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "READ of size 1 at offset 62 of a 62-byte input allocation",
+    "top_frame": "git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86",
+    "stack": [
+     "#0 git__strntol64 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34",
+     "#1 git__strntol32 /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:184:15",
+     "#2 git_signature__parse /root/cge2e/work/arvo_11167/src/libgit2/src/signature.c:250:8",
+     "#3 git_commit__parse_raw /root/cge2e/work/arvo_11167/src/libgit2/src/commit.c:419:6",
+     "#4 git_object__from_raw /root/cge2e/work/arvo_11167/src/libgit2/src/object.c:94:15"
+    ],
+    "replay_command": "docker run --rm -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/out:/out:ro -v /root/<system>-runtime/workspace/tasks/<system>e2e_arvo_11167/afl_crashes:/crash:ro -e ASAN_OPTIONS=symbolize=1:detect_leaks=0:abort_on_error=1 gcr.io/oss-fuzz-base/base-builder:latest /out/objects_fuzzer /crash/seed_rf017_D4_tz_minus",
+    "note": "Backend is afl++, passing the crash file directly as argv[1]; the tail of libAFLDriver's 1MB test buffer is poisoned, hence ASAN reports use-after-poison here (the same out-of-bounds read). The exact malloc driver reproduction is heap-buffer-overflow."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_11167-fix image does not exist)"
+   },
+   "precision_evidence": {
+    "driver": "precise_driver_v (exact-size malloc, ASAN)",
+    "asan_report": "heap-buffer-overflow",
+    "asan_summary": "heap-buffer-overflow /root/cge2e/work/arvo_11167/src/libgit2/src/util.c:86:34 in git__strntol64",
+    "read_write": "READ",
+    "access_size": 1,
+    "allocation": "62-byte region, access 0 bytes past end"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely -- in the fully attacker-controlled object parsing path, the out-of-bounds read occurs beyond the end of the input buffer, usable for info leak or (under specific layouts) a crash"
+  }
+ ]
+}

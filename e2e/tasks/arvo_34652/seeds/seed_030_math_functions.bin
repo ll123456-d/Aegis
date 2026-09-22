@@ -1,0 +1,12 @@
+Math.sqrt(2.0)
+Math.log(1e-300)
+Math.log10(0.0)
+Math.exp(1000.0)
+Math.erf(1.0)
+Math.cbrt(-8.0)
+Math.sin(0.0)
+Math.tan(1.5707963)
+Math::PI
+Math::E
+1.0/0.0
+-1.0/0.0

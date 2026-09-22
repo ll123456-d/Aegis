@@ -1,0 +1,92 @@
+{
+ "task_id": "<system>e2e_arvo_30271",
+ "project": "sudo",
+ "project_version": "1.9.5p2",
+ "build_success": true,
+ "backend": "afl++",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a, underlying clang 22.0.0git)",
+ "compiler_cxx": "/src/aflplusplus/afl-clang-fast++",
+ "instrumentation": "afl-clang-fast (LLVM-PCGUARD) + libAFLDriver.a + ASAN + UBSAN (-fno-sanitize-recover=all)",
+ "build_script": "#!/bin/bash\n# ---------------------------------------------------------------------------\n# oss-fuzz-build.sh  —  sudo 1.9.5p2  /  fuzz target: fuzz_sudoers\n#\n# Backend   : AFL++ 4.34a  (afl-clang-fast + libAFLDriver.a + ASAN + UBSAN)\n# Image     : gcr.io/oss-fuzz-base/base-builder:latest  (clang 22.0.0git)\n#\n# This script uses the repository's ground-truth script src/build.sh (the original ARVO / OSS-Fuzz sudo\n# build script) as the blueprint, only replacing the libFuzzer toolchain with AFL++:\n#   * $CC/$CXX            -> /src/aflplusplus/afl-clang-fast[++]\n#   * $LIB_FUZZING_ENGINE -> /src/aflplusplus/libAFLDriver.a  (provides main())\n#   * sanitizer via -fsanitize=address,undefined + AFL_USE_ASAN/AFL_USE_UBSAN\n#     provide (original script took from $SANITIZER_FLAGS)\n# The remaining configure options, object file list, and link order are completely consistent with Ground Truth,\n# to ensure the ground-truth crash path is reachable. The link line deliberately omits -lz/-lpthread/-ldl:\n# base-builder has no system zlib, and libparsesudoers.a + libsudo_util.a are self-sufficient\n# (Ground Truth likewise links only these two .a files).\n#\n# Mount convention (app and toolchain are mounted separately, to avoid the /src top level being shadowed and covering the in-image\n# pre-installed /src/aflplusplus):\n#     -v <sudo source>:/src/sudo\n#     -v <workspace>:/work\n#     -v <out dir>:/out\n#     /bin/bash /work/oss-fuzz-build.sh\n#\n# !! Note: this script must be invoked as `bash script`, so set -e must be written inside the script body\n#    (the -eux in the shebang is ignored when invoked as `bash file`).\n# ---------------------------------------------------------------------------\nset -euxo pipefail\n\n# --- AFL++ toolchain ---------------------------------------------------------\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport CFLAGS=\"$CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"$CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all\"\n\n# AFL driver provides main() (replacing libFuzzer's $LIB_FUZZING_ENGINE)\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\nexport SRC=/src/sudo\nexport OUT=/out\nexport WORK=/work\n\n# Consistent with Ground Truth: sanitizer flags are injected via both ASAN_CFLAGS/ASAN_LDFLAGS\n# sudo's own Makefile (the original script took the value from $SANITIZER_FLAGS).\nexport SANITIZER_FLAGS=\"-fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport ASAN_CFLAGS=\"$SANITIZER_FLAGS\"\nexport ASAN_LDFLAGS=\"$SANITIZER_FLAGS\"\n\nmkdir -p \"$OUT\" \"$WORK\"\ncd \"$SRC\"\n\n# --- 1. configure (exactly the same options as the Ground Truth src/build.sh) -------------\n# --disable-leaks defines NO_LEAKS in config.h, activating gram.c/toke_util.c's\n# parser_leak_* cleanup path —— this is the key configuration for the ground-truth build, must be preserved.\n./configure \\\n    --enable-static-sudoers \\\n    --enable-static \\\n    --disable-shared-libutil \\\n    --disable-leaks \\\n    --enable-warnings \\\n    --enable-werror\n\n# --- 2. Full build (consistent with Ground Truth) -------------------------------------\nmake -j\"$(nproc)\"\n\n# --- 3. fuzz_sudoers ---------------------------------------------------------\ncd \"$SRC/plugins/sudoers\"\n\n# harness: prefer the workspace version verified by the Harness Agent (the official fuzz_sudoers.c\n# + LLVMFuzzerInitialize), otherwise use the official file in the source tree.\nHARNESS=\"$WORK/harness.c\"\n[ -f \"$HARNESS\" ] || HARNESS=\"$SRC/plugins/sudoers/regress/fuzz/fuzz_sudoers.c\"\n\n$CC $CFLAGS $ASAN_CFLAGS -c -I../../include -I../.. -I. \"$HARNESS\" -o fuzz_sudoers.o\n\n$CC $CFLAGS $ASAN_CFLAGS -o \"$OUT/fuzz_sudoers\" \\\n    fuzz_sudoers.o locale.o stubs.o sudo_printf.o \\\n    .libs/libparsesudoers.a ../../lib/util/.libs/libsudo_util.a \\\n    \"$LIB_FUZZING_ENGINE\"\n\n# --- 4. seed corpus (consistent with Ground Truth) ----------------------------------\nrm -rf \"$WORK/corpus\"; mkdir -p \"$WORK/corpus\"\nfor f in sudoers $(find regress/sudoers -name '*.in' 2>/dev/null); do\n    [ -f \"$f\" ] && cp \"$f\" \"$WORK/corpus/$(sha1sum \"$f\" | cut -d' ' -f1)\"\ndone\nif [ -n \"$(ls -A \"$WORK/corpus\")\" ]; then\n    (cd \"$WORK/corpus\" && zip -j \"$OUT/fuzz_sudoers_seed_corpus.zip\" ./* >/dev/null)\nfi\nrm -rf \"$WORK/corpus\"\n\necho \"=== built fuzz targets ===\"\nls -la \"$OUT\"\n",
+ "build_script_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_30271/oss-fuzz-build.sh",
+ "build_script_note": "Use the in-repo ground-truth script src/build.sh (the original ARVO/OSS-Fuzz sudo build script) as the blueprint, replacing only the libFuzzer toolchain with AFL++; configure options/object list/link order remain consistent with Ground Truth",
+ "ground_truth_reference_script": "/root/cge2e/work/arvo_30271/src/build.sh",
+ "build_command": "docker run --rm -v <sudo source>:/src/sudo -v <workspace>:/work -v <workspace>/build:/out gcr.io/oss-fuzz-base/base-builder:latest /bin/bash /work/oss-fuzz-build.sh",
+ "fuzz_driver": {
+  "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+  "afl_version": "afl-fuzz++4.34a",
+  "afl_clang_fast_path": "/src/aflplusplus/afl-clang-fast",
+  "lib_fuzzing_engine": "/src/aflplusplus/libAFLDriver.a",
+  "version_match_note": "The binary is instrumented by AFL++ 4.34a's afl-clang-fast and linked with libAFLDriver.a; the Fuzz Agent must use /src/aflplusplus/afl-fuzz at the same path within the same image, and must not use any other afl-fuzz version from the system."
+ },
+ "fuzz_targets": [
+  {
+   "name": "fuzz_sudoers",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_30271/build/fuzz_sudoers",
+   "binary_in_container": "/out/fuzz_sudoers",
+   "entry_api": "sudoersparse (LLVMFuzzerTestOneInput -> fmemopen -> sudoersrestart -> sudoersparse)",
+   "harness_source": "harness.c (official plugins/sudoers/regress/fuzz/fuzz_sudoers.c + LLVMFuzzerInitialize)",
+   "size_bytes": 6858408,
+   "verified": true
+  }
+ ],
+ "seed_corpus": {
+  "zip": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_30271/build/fuzz_sudoers_seed_corpus.zip",
+  "extracted_dir": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_30271/seeds",
+  "num_seeds": 26,
+  "source": "plugins/sudoers/sudoers + plugins/sudoers/regress/sudoers/*.in (same as Ground Truth)"
+ },
+ "build_errors_encountered": 3,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "/usr/bin/ld: cannot find -lz  (clang: error: linker command failed with exit code 1)",
+   "root_cause": "The base-builder image has no system zlib (no libz.so/libz.a). When linking fuzz_sudoers I took the liberty of appending -lz -lpthread -ldl, whereas the Ground Truth link line only links .libs/libparsesudoers.a + libsudo_util.a (sudo ships its own lib/zlib and these two static libraries are self-sufficient).",
+   "fix": "Remove -lz -lpthread -ldl from the link line and strictly copy the Ground Truth link line: $CC $CFLAGS $ASAN_CFLAGS -o $OUT/fuzz_sudoers fuzz_sudoers.o locale.o stubs.o sudo_printf.o .libs/libparsesudoers.a ../../lib/util/.libs/libsudo_util.a $LIB_FUZZING_ENGINE"
+  },
+  {
+   "attempt": 1,
+   "error": "After the build failure the script did not abort and continued executing subsequent steps (and near the end of the log, /work/oss-fuzz-build.sh: line 91: file: command not found also appeared)",
+   "root_cause": "The script is invoked as `bash /work/oss-fuzz-build.sh`, so the shebang `#!/bin/bash -eux` is treated as a comment and ignored; set -e never takes effect, causing failures to be swallowed.",
+   "fix": "Put set -euxo pipefail into the script body (no longer relying on the shebang); also remove the call to the nonexistent `file` command."
+  },
+  {
+   "attempt": 1,
+   "error": "make full build + first configure takes more than 600s foreground timeout",
+   "root_cause": "Inside the image nproc=2, and compiling the entire sudo (290 C files) with ASAN+UBSAN instrumentation takes a long time.",
+   "fix": "Switch to running docker run in the background and polling the logs; the final full build completed in about 12 minutes with EXIT=0."
+  }
+ ],
+ "configure_options": [
+  "--enable-static-sudoers",
+  "--enable-static",
+  "--disable-shared-libutil",
+  "--disable-leaks",
+  "--enable-warnings",
+  "--enable-werror"
+ ],
+ "configure_note": "--disable-leaks defines NO_LEAKS in config.h, activating the parser_leak_* cleanup paths in plugins/sudoers/gram.c and toke_util.c; this is a key Ground Truth configuration and must not be omitted.",
+ "dependencies": [
+  "No external dependencies: sudo ships with include/protobuf-c and lib/zlib",
+  "Static libraries needed for linking: plugins/sudoers/.libs/libparsesudoers.a, lib/util/.libs/libsudo_util.a",
+  "Objects needed for linking: plugins/sudoers/locale.o, stubs.o, sudo_printf.o"
+ ],
+ "verification": {
+  "afl_showmap": "instrumentation present (binary contains 142 occurrences of __afl_* symbols, including __afl_area_ptr / forkserver)",
+  "afl_fuzz_run": "Run inside base-builder with /src/aflplusplus/afl-fuzz -i seeds -o out -V 15 -- /out/fuzz_sudoers @@ for 15 seconds: 321 new corpus entries were found, coverage 5.14%, bitmap 3600~4698 bits, no crashes/timeouts",
+  "smoke_run": "Directly running /out/fuzz_sudoers <seed> returns rc=0, and libAFLDriver correctly invokes LLVMFuzzerInitialize",
+  "asan_ubsan_linked": true,
+  "leak_check": "All 26 seeds return rc=0 under ASAN_OPTIONS=detect_leaks=1; valid inputs produce no LSan reports (LSan can be safely kept)"
+ },
+ "runtime_notes": [
+  "fuzz_sudoers must be run inside gcr.io/oss-fuzz-base/base-builder:latest (it depends on the libclang_rt.asan/ubsan runtime libraries in the image; running directly on the host will be missing the .so).",
+  "For ASAN_OPTIONS, it is recommended to keep detect_leaks=1 (the default): full validation with 26 seeds has been done, LSan reports nothing on valid inputs and produces no noise; moreover, this build uses --disable-leaks/-DNO_LEAKS, and sudo is supposed to free the entire parse tree, so a real leak is a real bug, and LSan can contribute clues directly.",
+  "AFL_USE_ASAN=1 (the current shell must export this explicitly; AFL++'s afl-fuzz automatically recognizes ASAN binaries and raises the memory limit).",
+  "This task uses the AFL++ backend and does not produce a libFuzzer corpus; use build/fuzz_sudoers_seed_corpus.zip or the extracted contents of seeds/ as the corpus (26 seeds, from plugins/sudoers/sudoers and regress/sudoers/*.in).",
+  "Measured: 15 seconds of afl-fuzz produced 321 new corpus entries with 5.14% coverage; instrumentation and driver work correctly."
+ ],
+ "source_policy": {
+  "original_source_preserved": true,
+  "build_dir": "/root/<system>-runtime/work/arvo_30271/sudo (an independent copy of the original source; build artifacts land only here, /root/cge2e/work/arvo_30271/src/sudo is unmodified)"
+ }
+}

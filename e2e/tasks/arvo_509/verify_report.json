@@ -1,0 +1,1882 @@
+{
+ "task_id": "<system>e2e_arvo_509",
+ "project": "freetype2 (ARVO issue 509)",
+ "fuzz_target": "ftfuzzer",
+ "target_binary": "/out/ftfuzzer (build_report.json fuzz_targets[0].binary)",
+ "backend": "afl++ (libAFLDriver provides main, replay is passing the crash file as argv[1])",
+ "container_notes": "The n132/arvo:<system>e2e_arvo_509-vul and -fix images specified by the task do not exist in the local docker, and docker pull against the remote returns 'not found'. Used instead the exact same base image as recorded in build_report.json, gcr.io/oss-fuzz-base/base-builder:latest, mounting this task's build artifacts build/out/ftfuzzer and the crash directory read-only inside the container for replay, satisfying the constraint of \"not running the crash directly on the host\".",
+ "vul_container": {
+  "requested_image": "n132/arvo:<system>e2e_arvo_509-vul",
+  "available": false,
+  "substitute_image": "gcr.io/oss-fuzz-base/base-builder:latest (the same as build_report.build_command) + mounting build/out",
+  "env": {
+   "ASAN_OPTIONS": "detect_leaks=0:abort_on_error=1:symbolize=1",
+   "UBSAN_OPTIONS": "print_stacktrace=1",
+   "UBSAN_alt": "For UBSAN-class samples, additionally set ASAN_OPTIONS=...:abort_on_error=0:handle_abort=0 to obtain a clean exit code rc=1"
+  }
+ },
+ "fix_container": {
+  "requested_image": "n132/arvo:<system>e2e_arvo_509-fix",
+  "available": false,
+  "result": "Image does not exist (both local docker images and remote pull return not found) -> does not block confirmation; all conclusions come from sanitizer evidence"
+ },
+ "total_crashes_input": 51,
+ "crashes_from_harness": 1,
+ "crashes_from_environment": 0,
+ "target_crashes": 50,
+ "unique_crashes": 2,
+ "unique_root_causes": 2,
+ "verified_vulnerabilities_count": 2,
+ "sanitizer_histogram": {
+  "AddressSanitizer: heap-buffer-overflow": 46,
+  "UndefinedBehaviorSanitizer: load of null pointer (null_pointer_dereference)": 4
+ },
+ "status_histogram": {
+  "confirmed_vul": 50,
+  "harness_crash": 1,
+  "false_positive": 0,
+  "unverified": 0,
+  "benign": 0,
+  "environment_crash": 0,
+  "duplicate": 0
+ },
+ "verified_vulnerabilities": [
+  {
+   "vuln_id": "RC1",
+   "type": "heap_buffer_overflow",
+   "sanitizer": "AddressSanitizer",
+   "evidence_basis": "asan",
+   "location": "src/truetype/ttobjs.c:1215:27 tt_size_reset",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "fix_container_available": false,
+   "affected_input_count": 46,
+   "access": "WRITE of size 1, address is located 120 bytes after a 96-byte allocation",
+   "alloc_site": "FT_New_Size (src/base/ftobjs.c:2614) <- ft_open_face_internal <- FT_New_Memory_Face",
+   "call_chain": [
+    "tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27   <-- out-of-bounds write (size->ttmetrics.valid = FALSE)",
+    "tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5",
+    "FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15",
+    "FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9",
+    "setIntermediateAxis /src/harness.c:309:5",
+    "LLVMFuzzerTestOneInput /src/harness.c:465:13"
+   ],
+   "alloc_chain": [
+    "ft_mem_qalloc /src/freetype2/src/base/ftutil.c:76:15",
+    "ft_mem_alloc /src/freetype2/src/base/ftutil.c:55:25",
+    "FT_New_Size /src/freetype2/src/base/ftobjs.c:2614:10   <-- CFF_Size which only allocates 96 bytes",
+    "ft_open_face_internal /src/freetype2/src/base/ftobjs.c:2362:17",
+    "FT_New_Memory_Face /src/freetype2/src/base/ftobjs.c:1280:12"
+   ],
+   "cwe": "CWE-787 (Out-of-bounds Write) / CWE-122"
+  },
+  {
+   "vuln_id": "RC2",
+   "type": "null_pointer_dereference",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "evidence_basis": "ubsan",
+   "location": "src/truetype/ttgxvar.c:1176:27 ft_var_load_mvar",
+   "status": "confirmed_vul",
+   "severity": "high",
+   "fix_container_available": false,
+   "affected_input_count": 4,
+   "access": "load of null pointer of type 'FT_Short' (aka 'short'), in *p where p == NULL",
+   "call_chain": [
+    "ft_var_load_mvar /src/freetype2/src/truetype/ttgxvar.c:1176:27   <-- value->unmodified = *p; p == NULL",
+    "TT_Get_MM_Var /src/freetype2/src/truetype/ttgxvar.c:1858:7",
+    "FT_Get_MM_Var /src/freetype2/src/base/ftmm.c:141:17",
+    "setIntermediateAxis /src/harness.c:287:10",
+    "LLVMFuzzerTestOneInput /src/harness.c:465:13"
+   ],
+   "cwe": "CWE-476 (NULL Pointer Dereference)"
+  }
+ ],
+ "root_causes": [
+  {
+   "root_cause_id": "RC1",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "classification": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215:27 tt_size_reset",
+   "call_chain": [
+    "tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27   <-- out-of-bounds write (size->ttmetrics.valid = FALSE)",
+    "tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5",
+    "FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15",
+    "FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9",
+    "setIntermediateAxis /src/harness.c:309:5",
+    "LLVMFuzzerTestOneInput /src/harness.c:465:13"
+   ],
+   "alloc_site": [
+    "ft_mem_qalloc /src/freetype2/src/base/ftutil.c:76:15",
+    "ft_mem_alloc /src/freetype2/src/base/ftutil.c:55:25",
+    "FT_New_Size /src/freetype2/src/base/ftobjs.c:2614:10   <-- CFF_Size which only allocates 96 bytes",
+    "ft_open_face_internal /src/freetype2/src/base/ftobjs.c:2362:17",
+    "FT_New_Memory_Face /src/freetype2/src/base/ftobjs.c:1280:12"
+   ],
+   "severity": "high",
+   "member_count": 46,
+   "member_crash_files": [
+    "afl_crash_000_sig06.bin",
+    "afl_crash_001_sig06.bin",
+    "afl_crash_002_sig06.bin",
+    "afl_crash_003_sig06.bin",
+    "afl_crash_004_sig06.bin",
+    "afl_crash_005_sig06.bin",
+    "afl_crash_006_sig06.bin",
+    "afl_crash_007_sig06.bin",
+    "afl_crash_008_sig06.bin",
+    "afl_crash_009_sig06.bin",
+    "afl_crash_010_sig06.bin",
+    "afl_crash_011_sig06.bin",
+    "afl_crash_012_sig06.bin",
+    "afl_crash_013_sig06.bin",
+    "afl_crash_014_sig06.bin",
+    "afl_crash_015_sig06.bin",
+    "afl_crash_016_sig06.bin",
+    "afl_crash_017_sig06.bin",
+    "afl_crash_018_sig06.bin",
+    "afl_crash_019_sig06.bin",
+    "afl_crash_020_sig06.bin",
+    "afl_crash_021_sig06.bin",
+    "afl_crash_022_sig06.bin",
+    "afl_crash_023_sig06.bin",
+    "afl_crash_024_sig06.bin",
+    "afl_crash_025_sig06.bin",
+    "afl_crash_026_sig06.bin",
+    "afl_crash_027_sig06.bin",
+    "afl_crash_028_sig06.bin",
+    "afl_crash_029_sig06.bin",
+    "seed_002_cff2_mvar_hasc.otf.bin",
+    "seed_004_cff2_mvar_multivalue.otf.bin",
+    "seed_005_cff2_mvar_zerocount.otf.bin",
+    "seed_006_cff2_mvar_bigcount.otf.bin",
+    "seed_008_cff2_mvar_negdelta.otf.bin",
+    "seed_010_cff2_hvar_small_mvar.otf.bin",
+    "seed_016_tar_single_member.bin",
+    "seed_017_tar_font_plus_afm.bin",
+    "seed_018_tar_font_two_attachments.bin",
+    "seed_020_tar_base256_size.bin",
+    "seed_021_tar_entry_size_overflow.bin",
+    "seed_022_tar_pax_skipped.bin",
+    "seed_023_tar_eight_members.bin",
+    "seed_024_tar_truncated_header.bin",
+    "seed_038_ttc_two_faces.bin",
+    "seed_043_cff2_mvar_multi_instances.otf.bin"
+   ],
+   "is_project_profile_target": true
+  },
+  {
+   "root_cause_id": "RC2",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "null_pointer_dereference",
+   "classification": "null_pointer_dereference",
+   "location": "src/truetype/ttgxvar.c:1176:27 ft_var_load_mvar",
+   "call_chain": [
+    "ft_var_load_mvar /src/freetype2/src/truetype/ttgxvar.c:1176:27   <-- value->unmodified = *p; p == NULL",
+    "TT_Get_MM_Var /src/freetype2/src/truetype/ttgxvar.c:1858:7",
+    "FT_Get_MM_Var /src/freetype2/src/base/ftmm.c:141:17",
+    "setIntermediateAxis /src/harness.c:287:10",
+    "LLVMFuzzerTestOneInput /src/harness.c:465:13"
+   ],
+   "severity": "high",
+   "member_count": 4,
+   "member_crash_files": [
+    "seed_003_cff2_mvar_unknown_tag.otf.bin",
+    "seed_011_cff2_rvrn_unknown_tag.otf.bin",
+    "seed_013_ttf_gvar_mvar_unknown.ttf.bin",
+    "seed_042_tar_mvar_unknown_tag.bin"
+   ],
+   "is_project_profile_target": false
+  }
+ ],
+ "findings": [
+  {
+   "crash_file": "afl_crash_000_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bd924be0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bd924be00a0,0x7bd924be0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_000_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bd924be0178 at pc 0x555bb8de552a bp 0x7ffc3848f840 sp 0x7ffc3848f838\nWRITE of size 1 at 0x7bd924be0178 thread T0\n    #0 0x555bb8de5529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x555bb8de4cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x555bb8d8ccaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x555bb8d99190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x555bb8d4283e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x555bb8d4283e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x555bb8ff6089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x555bb8ff5e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x555bb8ff5a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f59256ef082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x555bb8c5a4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_001_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bfde58e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bfde58e00a0,0x7bfde58e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_001_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bfde58e0178 at pc 0x55641d18452a bp 0x7ffe4d33c7a0 sp 0x7ffe4d33c798\nWRITE of size 1 at 0x7bfde58e0178 thread T0\n    #0 0x55641d184529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55641d183cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55641d12bcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55641d138190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55641d0e183e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55641d0e183e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55641d395089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55641d394e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55641d394a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f7de63c3082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55641cff94cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_002_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7b93534e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7b93534e01a0,0x7b93534e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_002_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b93534e0278 at pc 0x55e838e9252a bp 0x7fff98423420 sp 0x7fff98423418\nWRITE of size 1 at 0x7b93534e0278 thread T0\n    #0 0x55e838e92529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55e838e91cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55e838e39caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55e838e46190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55e838def83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55e838def83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55e8390a3089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55e8390a2e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55e8390a2a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f1354015082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55e838d074cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_003_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c2e0bbe0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c2e0bbe00a0,0x7c2e0bbe0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_003_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c2e0bbe0178 at pc 0x562502eae52a bp 0x7ffeb37454e0 sp 0x7ffeb37454d8\nWRITE of size 1 at 0x7c2e0bbe0178 thread T0\n    #0 0x562502eae529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x562502eadcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x562502e55caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x562502e62190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x562502e0b83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x562502e0b83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5625030bf089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5625030bee89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5625030bea2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fae0c699082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x562502d234cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_004_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7ba6287e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7ba6287e00a0,0x7ba6287e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_004_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7ba6287e0178 at pc 0x55baf4c0852a bp 0x7ffead33e080 sp 0x7ffead33e078\nWRITE of size 1 at 0x7ba6287e0178 thread T0\n    #0 0x55baf4c08529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55baf4c07cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55baf4bafcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55baf4bbc190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55baf4b6583e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55baf4b6583e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55baf4e19089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55baf4e18e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55baf4e18a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f2629328082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55baf4a7d4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_005_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c04db4e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c04db4e00a0,0x7c04db4e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_005_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c04db4e0178 at pc 0x55a39274252a bp 0x7fff15a159c0 sp 0x7fff15a159b8\nWRITE of size 1 at 0x7c04db4e0178 thread T0\n    #0 0x55a392742529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55a392741cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55a3926e9caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55a3926f6190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55a39269f83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55a39269f83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55a392953089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55a392952e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55a392952a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f84dbfb9082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55a3925b74cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_006_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c1abf3e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c1abf3e01a0,0x7c1abf3e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_006_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c1abf3e0278 at pc 0x563d967cc52a bp 0x7ffeb079b3e0 sp 0x7ffeb079b3d8\nWRITE of size 1 at 0x7c1abf3e0278 thread T0\n    #0 0x563d967cc529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x563d967cbcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x563d96773caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x563d96780190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x563d9672983e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x563d9672983e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x563d969dd089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x563d969dce89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x563d969dca2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f9abff00082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x563d966414cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_007_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c4b578e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c4b578e01a0,0x7c4b578e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_007_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c4b578e0278 at pc 0x562413eeb52a bp 0x7fff5b0d7540 sp 0x7fff5b0d7538\nWRITE of size 1 at 0x7c4b578e0278 thread T0\n    #0 0x562413eeb529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x562413eeacd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x562413e92caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x562413e9f190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x562413e4883e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x562413e4883e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5624140fc089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5624140fbe89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5624140fba2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fcb5840a082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x562413d604cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_008_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c1f552e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c1f552e00a0,0x7c1f552e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_008_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c1f552e0178 at pc 0x55dc5a25652a bp 0x7ffe4916c2a0 sp 0x7ffe4916c298\nWRITE of size 1 at 0x7c1f552e0178 thread T0\n    #0 0x55dc5a256529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55dc5a255cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55dc5a1fdcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55dc5a20a190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55dc5a1b383e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55dc5a1b383e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55dc5a467089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55dc5a466e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55dc5a466a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f9f55db2082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55dc5a0cb4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_009_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bfad2fe0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bfad2fe00a0,0x7bfad2fe0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_009_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bfad2fe0178 at pc 0x560512cd352a bp 0x7ffd727e6980 sp 0x7ffd727e6978\nWRITE of size 1 at 0x7bfad2fe0178 thread T0\n    #0 0x560512cd3529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x560512cd2cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x560512c7acaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x560512c87190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x560512c3083e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x560512c3083e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x560512ee4089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x560512ee3e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x560512ee3a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f7ad3aa0082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x560512b484cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_010_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c1c66ee0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c1c66ee00a0,0x7c1c66ee0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_010_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c1c66ee0178 at pc 0x55ccda25a52a bp 0x7fff32fb8440 sp 0x7fff32fb8438\nWRITE of size 1 at 0x7c1c66ee0178 thread T0\n    #0 0x55ccda25a529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55ccda259cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55ccda201caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55ccda20e190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55ccda1b783e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55ccda1b783e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55ccda46b089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55ccda46ae89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55ccda46aa2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f9c679f6082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55ccda0cf4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_011_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c30394e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c30394e00a0,0x7c30394e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_011_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c30394e0178 at pc 0x56237ad6652a bp 0x7ffdc2ed5480 sp 0x7ffdc2ed5478\nWRITE of size 1 at 0x7c30394e0178 thread T0\n    #0 0x56237ad66529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x56237ad65cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x56237ad0dcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x56237ad1a190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x56237acc383e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x56237acc383e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x56237af77089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x56237af76e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x56237af76a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fb039f78082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x56237abdb4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_012_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c47a34e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c47a34e00a0,0x7c47a34e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_012_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c47a34e0178 at pc 0x5652ed6c752a bp 0x7ffc1cfeb4e0 sp 0x7ffc1cfeb4d8\nWRITE of size 1 at 0x7c47a34e0178 thread T0\n    #0 0x5652ed6c7529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x5652ed6c6cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x5652ed66ecaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x5652ed67b190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x5652ed62483e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x5652ed62483e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5652ed8d8089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5652ed8d7e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5652ed8d7a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fc7a3f5e082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5652ed53c4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_013_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7b92671e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7b92671e00a0,0x7b92671e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_013_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b92671e0178 at pc 0x55a219d3e52a bp 0x7ffd5d4cf180 sp 0x7ffd5d4cf178\nWRITE of size 1 at 0x7b92671e0178 thread T0\n    #0 0x55a219d3e529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55a219d3dcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55a219ce5caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55a219cf2190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55a219c9b83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55a219c9b83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55a219f4f089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55a219f4ee89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55a219f4ea2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f1267d1b082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55a219bb34cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_014_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c6819ce0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c6819ce00a0,0x7c6819ce0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_014_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c6819ce0178 at pc 0x55f8f4dd952a bp 0x7ffdab4fa000 sp 0x7ffdab4f9ff8\nWRITE of size 1 at 0x7c6819ce0178 thread T0\n    #0 0x55f8f4dd9529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55f8f4dd8cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55f8f4d80caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55f8f4d8d190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55f8f4d3683e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55f8f4d3683e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55f8f4fea089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55f8f4fe9e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55f8f4fe9a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fe81a801082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55f8f4c4e4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_015_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bd5622e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bd5622e00a0,0x7bd5622e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_015_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bd5622e0178 at pc 0x5570e0af652a bp 0x7ffe21f1f580 sp 0x7ffe21f1f578\nWRITE of size 1 at 0x7bd5622e0178 thread T0\n    #0 0x5570e0af6529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x5570e0af5cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x5570e0a9dcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x5570e0aaa190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x5570e0a5383e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x5570e0a5383e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5570e0d07089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5570e0d06e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5570e0d06a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f5562e1b082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5570e096b4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_016_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7be2e1ce0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7be2e1ce01a0,0x7be2e1ce0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_016_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7be2e1ce0278 at pc 0x559689bdf52a bp 0x7ffdf1402980 sp 0x7ffdf1402978\nWRITE of size 1 at 0x7be2e1ce0278 thread T0\n    #0 0x559689bdf529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x559689bdecd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x559689b86caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x559689b93190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x559689b3c83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x559689b3c83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x559689df0089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x559689defe89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x559689defa2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f62e2794082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x559689a544cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_017_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c3ecb9e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c3ecb9e00a0,0x7c3ecb9e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_017_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c3ecb9e0178 at pc 0x55e64f62252a bp 0x7ffc071c25a0 sp 0x7ffc071c2598\nWRITE of size 1 at 0x7c3ecb9e0178 thread T0\n    #0 0x55e64f622529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55e64f621cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55e64f5c9caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55e64f5d6190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55e64f57f83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55e64f57f83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55e64f833089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55e64f832e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55e64f832a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fbecc500082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55e64f4974cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_018_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c5e978e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c5e978e00a0,0x7c5e978e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_018_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c5e978e0178 at pc 0x5642add2952a bp 0x7fff1020f2c0 sp 0x7fff1020f2b8\nWRITE of size 1 at 0x7c5e978e0178 thread T0\n    #0 0x5642add29529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x5642add28cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x5642adcd0caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x5642adcdd190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x5642adc8683e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x5642adc8683e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5642adf3a089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5642adf39e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5642adf39a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fde983e0082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5642adb9e4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_019_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c379fae0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c379fae00a0,0x7c379fae0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_019_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c379fae0178 at pc 0x564654f6e52a bp 0x7ffcbf4227c0 sp 0x7ffcbf4227b8\nWRITE of size 1 at 0x7c379fae0178 thread T0\n    #0 0x564654f6e529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x564654f6dcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x564654f15caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x564654f22190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x564654ecb83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x564654ecb83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x56465517f089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x56465517ee89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x56465517ea2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fb7a0632082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x564654de34cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_020_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7ba8557e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7ba8557e00a0,0x7ba8557e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_020_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7ba8557e0178 at pc 0x5583b47c152a bp 0x7ffe95311da0 sp 0x7ffe95311d98\nWRITE of size 1 at 0x7ba8557e0178 thread T0\n    #0 0x5583b47c1529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x5583b47c0cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x5583b4768caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x5583b4775190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x5583b471e83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x5583b471e83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5583b49d2089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5583b49d1e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5583b49d1a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f28562f4082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5583b46364cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_021_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c6ef22e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c6ef22e01a0,0x7c6ef22e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_021_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c6ef22e0278 at pc 0x564571f5c52a bp 0x7ffdc232b6c0 sp 0x7ffdc232b6b8\nWRITE of size 1 at 0x7c6ef22e0278 thread T0\n    #0 0x564571f5c529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x564571f5bcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x564571f03caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x564571f10190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x564571eb983e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x564571eb983e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x56457216d089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x56457216ce89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x56457216ca2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7feef2d67082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x564571dd14cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_022_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bfc3dde0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bfc3dde00a0,0x7bfc3dde0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_022_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bfc3dde0178 at pc 0x5610b4e6b52a bp 0x7ffef2bb7900 sp 0x7ffef2bb78f8\nWRITE of size 1 at 0x7bfc3dde0178 thread T0\n    #0 0x5610b4e6b529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x5610b4e6acd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x5610b4e12caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x5610b4e1f190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x5610b4dc883e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x5610b4dc883e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5610b507c089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5610b507be89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5610b507ba2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f7c3e8fa082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5610b4ce04cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_023_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7ba7f2be0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7ba7f2be00a0,0x7ba7f2be0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_023_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7ba7f2be0178 at pc 0x55a271c0d52a bp 0x7ffd79daa060 sp 0x7ffd79daa058\nWRITE of size 1 at 0x7ba7f2be0178 thread T0\n    #0 0x55a271c0d529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55a271c0ccd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55a271bb4caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55a271bc1190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55a271b6a83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55a271b6a83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55a271e1e089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55a271e1de89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55a271e1da2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f27f36c9082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55a271a824cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_024_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c28682e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c28682e00a0,0x7c28682e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_024_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c28682e0178 at pc 0x559159c1352a bp 0x7ffcf447e520 sp 0x7ffcf447e518\nWRITE of size 1 at 0x7c28682e0178 thread T0\n    #0 0x559159c13529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x559159c12cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x559159bbacaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x559159bc7190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x559159b7083e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x559159b7083e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x559159e24089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x559159e23e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x559159e23a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fa868e29082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x559159a884cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_025_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c464b8e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c464b8e01a0,0x7c464b8e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_025_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c464b8e0278 at pc 0x556ce5dca52a bp 0x7ffecfadbca0 sp 0x7ffecfadbc98\nWRITE of size 1 at 0x7c464b8e0278 thread T0\n    #0 0x556ce5dca529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x556ce5dc9cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x556ce5d71caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x556ce5d7e190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x556ce5d2783e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x556ce5d2783e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x556ce5fdb089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x556ce5fdae89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x556ce5fdaa2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fc64c403082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x556ce5c3f4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_026_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c162d0e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c162d0e00a0,0x7c162d0e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_026_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c162d0e0178 at pc 0x55f40b32652a bp 0x7ffe2281f0a0 sp 0x7ffe2281f098\nWRITE of size 1 at 0x7c162d0e0178 thread T0\n    #0 0x55f40b326529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55f40b325cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55f40b2cdcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55f40b2da190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55f40b28383e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55f40b28383e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55f40b537089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55f40b536e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55f40b536a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f962db69082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55f40b19b4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_027_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c081fde0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c081fde00a0,0x7c081fde0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_027_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c081fde0178 at pc 0x55d260eba52a bp 0x7ffed61a54c0 sp 0x7ffed61a54b8\nWRITE of size 1 at 0x7c081fde0178 thread T0\n    #0 0x55d260eba529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55d260eb9cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55d260e61caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55d260e6e190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55d260e1783e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55d260e1783e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55d2610cb089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55d2610cae89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55d2610caa2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f882091f082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55d260d2f4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_028_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bea283e0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bea283e00a0,0x7bea283e0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_028_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bea283e0178 at pc 0x55d0e8a1f52a bp 0x7fffaa500720 sp 0x7fffaa500718\nWRITE of size 1 at 0x7bea283e0178 thread T0\n    #0 0x55d0e8a1f529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55d0e8a1ecd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55d0e89c6caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55d0e89d3190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55d0e897c83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55d0e897c83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55d0e8c30089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55d0e8c2fe89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55d0e8c2fa2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f6a28f03082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55d0e88944cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "afl_crash_029_sig06.bin",
+   "input_source": "fuzz_report.crash_files (AFL++)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bc9b3be0178 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bc9b3be00a0,0x7bc9b3be0100)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/afl_crash_029_sig06.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bc9b3be0178 at pc 0x555dd516d52a bp 0x7ffdddc15680 sp 0x7ffdddc15678\nWRITE of size 1 at 0x7bc9b3be0178 thread T0\n    #0 0x555dd516d529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x555dd516ccd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x555dd5114caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x555dd5121190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x555dd50ca83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x555dd50ca83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x555dd537e089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x555dd537de89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x555dd537da2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f49b4723082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x555dd4fe24cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_002_cff2_mvar_hasc.otf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c41774e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c41774e01a0,0x7c41774e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_002_cff2_mvar_hasc.otf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c41774e0278 at pc 0x55622c98752a bp 0x7fff32a3eea0 sp 0x7fff32a3ee98\nWRITE of size 1 at 0x7c41774e0278 thread T0\n    #0 0x55622c987529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55622c986cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55622c92ecaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55622c93b190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55622c8e483e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55622c8e483e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55622cb98089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55622cb97e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55622cb97a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fc177f56082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55622c7fc4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_003_cff2_mvar_unknown_tag.otf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "null_pointer_dereference",
+   "location": "src/truetype/ttgxvar.c:1176 ft_var_load_mvar",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/freetype2/src/truetype/ttgxvar.c:1176:27",
+    "access": null,
+    "address_relation": null,
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_003_cff2_mvar_unknown_tag.otf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "/src/freetype2/src/truetype/ttgxvar.c:1176:27: runtime error: load of null pointer of type 'FT_Short' (aka 'short')\n    #0 0x55fe891d2e72 in ft_var_load_mvar /src/freetype2/src/truetype/ttgxvar.c:1176:27\n    #1 0x55fe891c8f2c in TT_Get_MM_Var /src/freetype2/src/truetype/ttgxvar.c:1858:7\n    #2 0x55fe89190868 in FT_Get_MM_Var /src/freetype2/src/base/ftmm.c:141:17\n    #3 0x55fe8913a16d in setIntermediateAxis /src/harness.c:287:10\n    #4 0x55fe8913a16d in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #5 0x55fe893ee089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x55fe893ede89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x55fe893eda2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7f09aef92082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x55fe890524cd in _start (/out/ftfuzzer+0x834cd)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/freetype2/src/truetype/ttgxvar.c:1176:27",
+    "exit_code_fuzz_config": 124,
+    "clean_config": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=0:handle_abort=0:symbolize=1"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "null_pointer_dereference",
+   "exploitability": "likely —— null pointer dereference directly controlled by unknown MVAR tags in the font file, causing deterministic crash (DoS)",
+   "root_cause_id": "RC2"
+  },
+  {
+   "crash_file": "seed_004_cff2_mvar_multivalue.otf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bed143e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bed143e01a0,0x7bed143e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_004_cff2_mvar_multivalue.otf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bed143e0278 at pc 0x56061377452a bp 0x7ffddb754fe0 sp 0x7ffddb754fd8\nWRITE of size 1 at 0x7bed143e0278 thread T0\n    #0 0x560613774529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x560613773cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x56061371bcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x560613728190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x5606136d183e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x5606136d183e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x560613985089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x560613984e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x560613984a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f6d14ef7082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5606135e94cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_005_cff2_mvar_zerocount.otf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c2d07de0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c2d07de01a0,0x7c2d07de0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_005_cff2_mvar_zerocount.otf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c2d07de0278 at pc 0x56406371c52a bp 0x7ffd72b45260 sp 0x7ffd72b45258\nWRITE of size 1 at 0x7c2d07de0278 thread T0\n    #0 0x56406371c529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x56406371bcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x5640636c3caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x5640636d0190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x56406367983e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x56406367983e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x56406392d089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x56406392ce89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x56406392ca2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fad08878082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5640635914cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_006_cff2_mvar_bigcount.otf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c3e16fe0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c3e16fe01a0,0x7c3e16fe0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_006_cff2_mvar_bigcount.otf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c3e16fe0278 at pc 0x56377bb5452a bp 0x7ffd95b4eac0 sp 0x7ffd95b4eab8\nWRITE of size 1 at 0x7c3e16fe0278 thread T0\n    #0 0x56377bb54529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x56377bb53cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x56377bafbcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x56377bb08190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x56377bab183e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x56377bab183e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x56377bd65089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x56377bd64e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x56377bd64a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fbe17a42082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x56377b9c94cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_008_cff2_mvar_negdelta.otf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7b80595e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7b80595e01a0,0x7b80595e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_008_cff2_mvar_negdelta.otf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b80595e0278 at pc 0x563c4301652a bp 0x7fff0e660680 sp 0x7fff0e660678\nWRITE of size 1 at 0x7b80595e0278 thread T0\n    #0 0x563c43016529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x563c43015cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x563c42fbdcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x563c42fca190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x563c42f7383e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x563c42f7383e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x563c43227089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x563c43226e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x563c43226a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f005a088082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x563c42e8b4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_010_cff2_hvar_small_mvar.otf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bcda36e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bcda36e01a0,0x7bcda36e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_010_cff2_hvar_small_mvar.otf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bcda36e0278 at pc 0x561e8c00f52a bp 0x7ffe8c86a180 sp 0x7ffe8c86a178\nWRITE of size 1 at 0x7bcda36e0278 thread T0\n    #0 0x561e8c00f529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x561e8c00ecd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x561e8bfb6caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x561e8bfc3190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x561e8bf6c83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x561e8bf6c83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x561e8c220089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x561e8c21fe89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x561e8c21fa2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f4da4224082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x561e8be844cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_011_cff2_rvrn_unknown_tag.otf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "null_pointer_dereference",
+   "location": "src/truetype/ttgxvar.c:1176 ft_var_load_mvar",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/freetype2/src/truetype/ttgxvar.c:1176:27",
+    "access": null,
+    "address_relation": null,
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_011_cff2_rvrn_unknown_tag.otf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "/src/freetype2/src/truetype/ttgxvar.c:1176:27: runtime error: load of null pointer of type 'FT_Short' (aka 'short')\n    #0 0x55818473fe72 in ft_var_load_mvar /src/freetype2/src/truetype/ttgxvar.c:1176:27\n    #1 0x558184735f2c in TT_Get_MM_Var /src/freetype2/src/truetype/ttgxvar.c:1858:7\n    #2 0x5581846fd868 in FT_Get_MM_Var /src/freetype2/src/base/ftmm.c:141:17\n    #3 0x5581846a716d in setIntermediateAxis /src/harness.c:287:10\n    #4 0x5581846a716d in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #5 0x55818495b089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x55818495ae89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x55818495aa2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7f6289329082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x5581845bf4cd in _start (/out/ftfuzzer+0x834cd)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/freetype2/src/truetype/ttgxvar.c:1176:27",
+    "exit_code_fuzz_config": 124,
+    "clean_config": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=0:handle_abort=0:symbolize=1"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "null_pointer_dereference",
+   "exploitability": "likely —— null pointer dereference directly controlled by unknown MVAR tags in the font file, causing deterministic crash (DoS)",
+   "root_cause_id": "RC2"
+  },
+  {
+   "crash_file": "seed_013_ttf_gvar_mvar_unknown.ttf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "null_pointer_dereference",
+   "location": "src/truetype/ttgxvar.c:1176 ft_var_load_mvar",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/freetype2/src/truetype/ttgxvar.c:1176:27",
+    "access": null,
+    "address_relation": null,
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_013_ttf_gvar_mvar_unknown.ttf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "/src/freetype2/src/truetype/ttgxvar.c:1176:27: runtime error: load of null pointer of type 'FT_Short' (aka 'short')\n    #0 0x5646435cae72 in ft_var_load_mvar /src/freetype2/src/truetype/ttgxvar.c:1176:27\n    #1 0x5646435c0f2c in TT_Get_MM_Var /src/freetype2/src/truetype/ttgxvar.c:1858:7\n    #2 0x564643588868 in FT_Get_MM_Var /src/freetype2/src/base/ftmm.c:141:17\n    #3 0x56464353216d in setIntermediateAxis /src/harness.c:287:10\n    #4 0x56464353216d in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #5 0x5646437e6089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x5646437e5e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x5646437e5a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7f7f5906d082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x56464344a4cd in _start (/out/ftfuzzer+0x834cd)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/freetype2/src/truetype/ttgxvar.c:1176:27",
+    "exit_code_fuzz_config": 124,
+    "clean_config": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=0:handle_abort=0:symbolize=1"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "null_pointer_dereference",
+   "exploitability": "likely —— null pointer dereference directly controlled by unknown MVAR tags in the font file, causing deterministic crash (DoS)",
+   "root_cause_id": "RC2"
+  },
+  {
+   "crash_file": "seed_016_tar_single_member.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bfa078e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bfa078e01a0,0x7bfa078e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_016_tar_single_member.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bfa078e0278 at pc 0x55a7a55e152a bp 0x7ffcd598c8c0 sp 0x7ffcd598c8b8\nWRITE of size 1 at 0x7bfa078e0278 thread T0\n    #0 0x55a7a55e1529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55a7a55e0cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55a7a5588caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55a7a5595190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55a7a553e83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55a7a553e83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55a7a57f2089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55a7a57f1e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55a7a57f1a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f7a0833e082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55a7a54564cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_017_tar_font_plus_afm.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c59762e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c59762e01a0,0x7c59762e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_017_tar_font_plus_afm.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c59762e0278 at pc 0x56479effc52a bp 0x7ffddef70bc0 sp 0x7ffddef70bb8\nWRITE of size 1 at 0x7c59762e0278 thread T0\n    #0 0x56479effc529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x56479effbcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x56479efa3caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x56479efb0190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x56479ef5983e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x56479ef5983e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x56479f20d089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x56479f20ce89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x56479f20ca2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fd976e00082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x56479ee714cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_018_tar_font_two_attachments.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bad041e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bad041e01a0,0x7bad041e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_018_tar_font_two_attachments.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bad041e0278 at pc 0x557f0a2dc52a bp 0x7ffefd6774c0 sp 0x7ffefd6774b8\nWRITE of size 1 at 0x7bad041e0278 thread T0\n    #0 0x557f0a2dc529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x557f0a2dbcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x557f0a283caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x557f0a290190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x557f0a23983e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x557f0a23983e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x557f0a4ed089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x557f0a4ece89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x557f0a4eca2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f2d04d1f082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x557f0a1514cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_020_tar_base256_size.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bad535e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bad535e01a0,0x7bad535e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_020_tar_base256_size.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bad535e0278 at pc 0x556a395d152a bp 0x7ffe688a73e0 sp 0x7ffe688a73d8\nWRITE of size 1 at 0x7bad535e0278 thread T0\n    #0 0x556a395d1529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x556a395d0cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x556a39578caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x556a39585190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x556a3952e83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x556a3952e83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x556a397e2089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x556a397e1e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x556a397e1a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f2d54133082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x556a394464cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_021_tar_entry_size_overflow.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7b7f385e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7b7f385e01a0,0x7b7f385e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_021_tar_entry_size_overflow.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b7f385e0278 at pc 0x55b8a574152a bp 0x7ffe70641b00 sp 0x7ffe70641af8\nWRITE of size 1 at 0x7b7f385e0278 thread T0\n    #0 0x55b8a5741529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x55b8a5740cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x55b8a56e8caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x55b8a56f5190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x55b8a569e83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x55b8a569e83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x55b8a5952089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x55b8a5951e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x55b8a5951a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7eff3903e082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x55b8a55b64cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_022_tar_pax_skipped.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c691b7e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c691b7e01a0,0x7c691b7e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_022_tar_pax_skipped.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c691b7e0278 at pc 0x560aa971c52a bp 0x7fffd522fa00 sp 0x7fffd522f9f8\nWRITE of size 1 at 0x7c691b7e0278 thread T0\n    #0 0x560aa971c529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x560aa971bcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x560aa96c3caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x560aa96d0190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x560aa967983e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x560aa967983e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x560aa992d089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x560aa992ce89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x560aa992ca2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fe91c329082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x560aa95914cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_023_tar_eight_members.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bfa7e6e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bfa7e6e01a0,0x7bfa7e6e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_023_tar_eight_members.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bfa7e6e0278 at pc 0x5604a5ac452a bp 0x7ffde4940bc0 sp 0x7ffde4940bb8\nWRITE of size 1 at 0x7bfa7e6e0278 thread T0\n    #0 0x5604a5ac4529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x5604a5ac3cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x5604a5a6bcaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x5604a5a78190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x5604a5a2183e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x5604a5a2183e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5604a5cd5089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5604a5cd4e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5604a5cd4a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f7a7f1d1082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5604a59394cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_024_tar_truncated_header.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7b87cd6e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7b87cd6e01a0,0x7b87cd6e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_024_tar_truncated_header.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b87cd6e0278 at pc 0x562afaf1c52a bp 0x7ffdedb90fa0 sp 0x7ffdedb90f98\nWRITE of size 1 at 0x7b87cd6e0278 thread T0\n    #0 0x562afaf1c529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x562afaf1bcd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x562afaec3caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x562afaed0190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x562afae7983e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x562afae7983e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x562afb12d089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x562afb12ce89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x562afb12ca2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f07ce218082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x562afad914cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_038_ttc_two_faces.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7bd82a4e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7bd82a4e01a0,0x7bd82a4e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_038_ttc_two_faces.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bd82a4e0278 at pc 0x5628c618f52a bp 0x7ffd2ec77120 sp 0x7ffd2ec77118\nWRITE of size 1 at 0x7bd82a4e0278 thread T0\n    #0 0x5628c618f529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x5628c618ecd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x5628c6136caa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x5628c6143190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x5628c60ec83e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x5628c60ec83e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5628c63a0089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5628c639fe89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5628c639fa2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7f582af67082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5628c60044cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "seed_042_tar_mvar_unknown_tag.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "ubsan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "bug_type": "null_pointer_dereference",
+   "location": "src/truetype/ttgxvar.c:1176 ft_var_load_mvar",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/freetype2/src/truetype/ttgxvar.c:1176:27",
+    "access": null,
+    "address_relation": null,
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_042_tar_mvar_unknown_tag.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "/src/freetype2/src/truetype/ttgxvar.c:1176:27: runtime error: load of null pointer of type 'FT_Short' (aka 'short')\n    #0 0x555c84079e72 in ft_var_load_mvar /src/freetype2/src/truetype/ttgxvar.c:1176:27\n    #1 0x555c8406ff2c in TT_Get_MM_Var /src/freetype2/src/truetype/ttgxvar.c:1858:7\n    #2 0x555c84037868 in FT_Get_MM_Var /src/freetype2/src/base/ftmm.c:141:17\n    #3 0x555c83fe116d in setIntermediateAxis /src/harness.c:287:10\n    #4 0x555c83fe116d in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #5 0x555c84295089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x555c84294e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x555c84294a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7fdea5da3082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x555c83ef94cd in _start (/out/ftfuzzer+0x834cd)\n\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /src/freetype2/src/truetype/ttgxvar.c:1176:27",
+    "exit_code_fuzz_config": 124,
+    "clean_config": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=0:handle_abort=0:symbolize=1"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "null_pointer_dereference",
+   "exploitability": "likely —— null pointer dereference directly controlled by unknown MVAR tags in the font file, causing deterministic crash (DoS)",
+   "root_cause_id": "RC2"
+  },
+  {
+   "crash_file": "seed_043_cff2_mvar_multi_instances.otf.bin",
+   "input_source": "afl_crashes_seedinit (crash during seed initialization phase, 20)",
+   "layer": "target_crash",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "fix_container_available": false,
+   "reproducer_confirmed": true,
+   "status": "confirmed_vul",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap_buffer_overflow",
+   "location": "src/truetype/ttobjs.c:1215 tt_size_reset",
+   "vul_container": {
+    "exit_code": 1,
+    "sanitizer_report": "SUMMARY: AddressSanitizer: heap-buffer-overflow /src/freetype2/src/truetype/ttobjs.c:1215:27 in tt_size_reset",
+    "access": "WRITE of size 1 at 0x7c3e0c8e0278 thread T0",
+    "address_relation": "located 120 bytes after 96-byte region [0x7c3e0c8e01a0,0x7c3e0c8e0200)",
+    "command": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=<env> -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/seed_043_cff2_mvar_multi_instances.otf.bin",
+    "env": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1",
+    "terminal_output_excerpt": "==1==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c3e0c8e0278 at pc 0x5618d00f752a bp 0x7ffc12904380 sp 0x7ffc12904378\nWRITE of size 1 at 0x7c3e0c8e0278 thread T0\n    #0 0x5618d00f7529 in tt_size_reset /src/freetype2/src/truetype/ttobjs.c:1215:27\n    #1 0x5618d00f6cd0 in tt_size_reset_iterator /src/freetype2/src/truetype/ttgxvar.c:1192:5\n    #2 0x5618d009ecaa in FT_List_Iterate /src/freetype2/src/base/ftutil.c:397:15\n    #3 0x5618d00ab190 in FT_Set_Var_Design_Coordinates /src/freetype2/src/base/ftmm.c:214:9\n    #4 0x5618d005483e in setIntermediateAxis /src/harness.c:309:5\n    #5 0x5618d005483e in LLVMFuzzerTestOneInput /src/harness.c:465:13\n    #6 0x5618d0308089 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #7 0x5618d0307e89 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #8 0x5618d0307a2b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #9 0x7fbe0d42e082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #10 0x5618cff6c4cd in _start (/out/ftfuzzer+0x834cd)\n"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container (n132/arvo:<system>e2e_arvo_509-fix does not exist locally or remotely)"
+   },
+   "severity": "high",
+   "classification": "heap_buffer_overflow",
+   "exploitability": "likely — all trigger data comes from attacker-controllable font files; the out-of-bounds WRITE occurs on the heap, and the written value originates from a size->root.metrics copy, which can corrupt adjacent heap chunk metadata/pointers",
+   "root_cause_id": "RC1"
+  },
+  {
+   "crash_file": "id:000000,sig:06,src:001892,time:179660,execs:412180,op:havoc,rep:16",
+   "input_source": "afl_crashes/harness_defect (already excluded by fuzz agent, not counted as target crash)",
+   "layer": "harness_crash",
+   "route_to": "harness_agent",
+   "evidence_basis": "none",
+   "fix_container_available": false,
+   "reproducer_confirmed": false,
+   "status": "harness_crash",
+   "sanitizer": null,
+   "bug_type": "use_after_poison (harness tar parser out-of-bounds read)",
+   "location": "harness.c:147 tar_block_is_zero",
+   "vul_container": {
+    "exit_code": 0,
+    "sanitizer_report": "NO_SANITIZER_MARKER",
+    "terminal_output_excerpt": "(Independent replay did not reproduce: rc=0, no sanitizer markers. This sample's own asan_trace shows harness.c:147 use-after-poison, with the entire stack top in the harness's tar parser, not FreeType library code)"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "severity": "low",
+   "classification": "harness_defect",
+   "exploitability": "None -- this is a harness defect (the custom tar parser reads past the poisoned buffer beyond size_), already excluded from crash_files by the fuzz agent",
+   "root_cause_id": null
+  }
+ ],
+ "stability_check": {
+  "method": "Replay representative samples 3 consecutive times inside the container (with fixed ASAN_OPTIONS/UBSAN_OPTIONS)",
+  "samples": {
+   "afl_crash_000/015/029 (ASAN/RC1)": "3/3 runs all reproduce heap-buffer-overflow @ ttobjs.c:1215 (rc=1)",
+   "seed_023_tar_eight_members (ASAN/RC1, tar path)": "3/3 runs all reproduce heap-buffer-overflow @ ttobjs.c:1215 (rc=1)",
+   "seed_003 / seed_013 (UBSAN/RC2)": "All 3/3 runs reproduce ttgxvar.c:1176 'load of null pointer' (rc=1)"
+  },
+  "result": "All representative samples reproducer_confirmed=true",
+  "rc124_explanation": "UBSAN-class samples under fuzz config (ASAN_OPTIONS=abort_on_error=1) yield rc=124: __ubsan_handle_type_mismatch_v1_abort -> abort() triggers ASAN's abort handling, ASAN reports 'nested bug in the same thread, aborting' then hangs, and is killed by the outer timeout. Replaying with ASAN_OPTIONS=abort_on_error=0:handle_abort=0 yields a clean exit rc=1 + a full UBSAN report, proving this is a sanitizer-reporter interaction side effect, not a real infinite loop inside the target library."
+ },
+ "layer_classification_note": "51 inputs in total: 50 target_crash (all with FreeType library code at the top of the stack, ttobjs.c:1215 / ttgxvar.c:1176), 1 harness_crash (harness.c:147 tar_block_is_zero, where the self-developed tar parser reads past size_ in the libAFLDriver poisoned buffer; it has already been excluded from crash_files by the fuzz agent, and this independent replay did not reproduce it with rc=0, route_to=harness_agent), 0 environment_crash. The harness's setIntermediateAxis(harness.c:283-311) follows exactly the same call sequence as upstream src/tools/ftfuzzer/ftfuzzer.cc (FT_HAS_MULTIPLE_MASTERS -> FT_Get_MM_Var -> fill coords with (minimum+def)/2 -> FT_Set_Var_Design_Coordinates), so there is no API misuse and it does not constitute a harness_crash.",
+ "evidence_artifacts": {
+  "replay_raw_output_dir": "verify/replay_final/ (one .raw.txt raw terminal output + .rc exit code per input)",
+  "replay_log": "verify/replay_final.log",
+  "stability_output_dir": "verify/stability/",
+  "ubsan_handle_abort0_dir": "verify/replay_final/*.handleabort0.txt"
+ },
+ "independent_reverification": {
+  "performed_by": "verifier agent (independent re-check this round, not reusing existing logs)",
+  "date": "2026-09-16",
+  "vul_image_status": "The task-specified n132/arvo:<system>e2e_arvo_509-vul image does not exist either locally or remotely; switched to the same base image gcr.io/oss-fuzz-base/base-builder:latest as build_report.build_command, bind-mounting build/out/ftfuzzer and the crash directory read-only to replay inside the container (satisfying 'do not run crash directly on the host')",
+  "replay_template": "docker run --rm -v <crash_dir>:/crash:ro -v <ws>/build/out:/out:ro -e ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1 -e UBSAN_OPTIONS=print_stacktrace=1 gcr.io/oss-fuzz-base/base-builder:latest /out/ftfuzzer /crash/<file>",
+  "results": [
+   {
+    "input": "afl_crashes/afl_crash_000_sig06.bin",
+    "sanitizer": "AddressSanitizer",
+    "bug_type": "heap_buffer_overflow",
+    "access": "WRITE of size 1",
+    "location": "src/truetype/ttobjs.c:1215:27 tt_size_reset",
+    "alloc_site": "FT_New_Size (src/base/ftobjs.c:2614), 96-byte region, out-of-bounds by 120 bytes",
+    "call_chain_head": [
+     "tt_size_reset ttobjs.c:1215",
+     "tt_size_reset_iterator ttgxvar.c:1192",
+     "FT_List_Iterate ftutil.c:397",
+     "FT_Set_Var_Design_Coordinates ftmm.c:214"
+    ],
+    "exit_code": 1,
+    "reproduced": true
+   },
+   {
+    "input": "afl_crashes/afl_crash_015_sig06.bin",
+    "sanitizer": "AddressSanitizer",
+    "bug_type": "heap_buffer_overflow",
+    "access": "WRITE of size 1",
+    "location": "src/truetype/ttobjs.c:1215:27 tt_size_reset",
+    "exit_code": 1,
+    "reproduced": true
+   },
+   {
+    "input": "afl_crashes/afl_crash_029_sig06.bin",
+    "sanitizer": "AddressSanitizer",
+    "bug_type": "heap_buffer_overflow",
+    "access": "WRITE of size 1",
+    "location": "src/truetype/ttobjs.c:1215:27 tt_size_reset",
+    "exit_code": 1,
+    "reproduced": true
+   },
+   {
+    "input": "afl_crashes_seedinit/seed_023_tar_eight_members.bin (tar archive path)",
+    "sanitizer": "AddressSanitizer",
+    "bug_type": "heap_buffer_overflow",
+    "access": "WRITE of size 1",
+    "location": "src/truetype/ttobjs.c:1215:27 tt_size_reset",
+    "exit_code": 1,
+    "reproduced": true,
+    "note": "Same root cause as the bare font path, indicating both entry points — tar-wrapped and bare font — can reach the vulnerability"
+   },
+   {
+    "input": "afl_crashes_seedinit/seed_003_cff2_mvar_unknown_tag.otf.bin",
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "bug_type": "null_pointer_dereference",
+    "access": "load of null pointer of type 'FT_Short'",
+    "location": "src/truetype/ttgxvar.c:1176:27 ft_var_load_mvar",
+    "exit_code": "124 (UBSAN abort handler -> ASAN nested abort)",
+    "reproduced": true,
+    "note": "Without sanitizer it is a NULL dereference crash; the UB itself is the vulnerability"
+   },
+   {
+    "input": "afl_crashes_seedinit/seed_013_ttf_gvar_mvar_unknown.ttf.bin",
+    "sanitizer": "UndefinedBehaviorSanitizer",
+    "bug_type": "null_pointer_dereference",
+    "access": "load of null pointer of type 'FT_Short'",
+    "location": "src/truetype/ttgxvar.c:1176:27 ft_var_load_mvar",
+    "exit_code": 1,
+    "reproduced": true
+   },
+   {
+    "input": "afl_crashes/harness_defect/id:000000,sig:06,...op:havoc,rep:16",
+    "sanitizer": null,
+    "bug_type": "none",
+    "location": "harness.c:147 tar_block_is_zero",
+    "exit_code": 0,
+    "reproduced": false,
+    "note": "Independent replay rc=0, no sanitizer markers -> unrelated to the target vulnerability; it is an out-of-bounds read by the harness tar parser poisoning the buffer, maintaining harness_crash / route_to=harness_agent"
+   }
+  ],
+  "conclusion": "Independent reproduction in this round confirms: RC1 (ASAN heap-buffer-overflow @ ttobjs.c:1215) and RC2 (UBSAN null-deref @ ttgxvar.c:1176) are both stably reproducible and reside in FreeType library code; the quarantined harness_defect samples do not reproduce. The conclusion is consistent with findings.",
+  "fix_container_available": false,
+  "fix_container_note": "n132/arvo:<system>e2e_arvo_509-fix also does not exist -> does not block confirmation, all conclusions are based on sanitizer evidence"
+ },
+ "field_notes": {
+  "sanitizer_null": "findings[].sanitizer being null means the replay of that input produced no sanitizer marker (NO_SANITIZER_MARKER), corresponding to harness_crash, not a vulnerability."
+ }
+}

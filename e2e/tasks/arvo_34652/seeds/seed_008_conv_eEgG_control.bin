@@ -1,0 +1,5 @@
+sprintf("%e", 1e-127)
+sprintf("%E", 1e-127)
+sprintf("%g", 1e-127)
+sprintf("%G", 1e-127)
+sprintf("%G", 1e-127)

@@ -1,0 +1,23 @@
+
+const res = {};
+const cases = {
+  dupParam:   "'use strict'; function f(a, a) {}",
+  withStmt:   "'use strict'; with ({}) {}",
+  deleteId:   "'use strict'; var x = 1; delete x;",
+  octalLit:   "'use strict'; var o = 010;",
+  evalAsId:   "'use strict'; var eval = 1;",
+  argAsId:    "'use strict'; var arguments = 1;",
+  callee:     "'use strict'; (function () { arguments.callee; })",
+  fwdResWord: "'use strict'; var implements = 1;",
+  letResWord: "'use strict'; var let = 1;",
+  staticCont: "'use strict'; function f() { function package() {} }",
+  deleteFunc: "'use strict'; function g() {} delete g;",
+  assignToUnd: "'use strict'; undefined = 1;",
+};
+for (const k of Object.keys(cases)) {
+  try { new Function(cases[k]); res[k] = 'ok'; }
+  catch (e) { res[k] = e.name; }   // 期望全为 SyntaxError
+}
+// 严格模式下仍合法的动态编译 (对照)
+try { res.ok = new Function('"use strict"; return (function(a){ return a*2; })(21);')(); } catch (e) { res.ok = e.name; }
+export const out = res;

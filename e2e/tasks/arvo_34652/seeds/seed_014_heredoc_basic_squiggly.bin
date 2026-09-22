@@ -1,0 +1,8 @@
+x = <<~EOS
+  hello
+  world
+EOS
+y = <<-DASH
+  body
+  DASH
+z = x + y

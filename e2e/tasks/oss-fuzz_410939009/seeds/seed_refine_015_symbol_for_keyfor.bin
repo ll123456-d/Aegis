@@ -1,0 +1,22 @@
+
+const res = {};
+res.same = Symbol.for('k1') === Symbol.for('k1');
+const a = Symbol.for('uniq-xyz');
+const b = Symbol.for('uniq-xyz');
+res.reg = a === b;
+res.key = Symbol.keyFor(a);
+const loc = Symbol('uniq-xyz');
+res.locKey = Symbol.keyFor(loc);
+res.desc = String(a);
+const w1 = Symbol.iterator;
+res.wk = Symbol.keyFor(w1);
+let cnt = 0;
+for (let i = 0; i < 1000; i++) { Symbol.for('bulk' + i); cnt++; }
+res.bulk = cnt;
+const obj = { [Symbol.for('k2')]: 1 };
+res.propGet = obj[Symbol.for('k2')];
+res.propHas = Object.getOwnPropertySymbols(obj).length;
+const o2 = { [Symbol.toPrimitive]: () => 's' };
+res.hint = '' + o2;
+res.all = [res.same,res.reg,res.key,res.locKey===undefined,res.wk===undefined,res.bulk,res.propGet,res.propHas,res.hint].join(',');
+export const r15 = res.all;

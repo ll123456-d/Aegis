@@ -1,0 +1,10 @@
+a = "\u00e9"
+b = "\x41\x42"
+c = "\101\102"
+d = "tab\there"
+e = "nul\0end"
+f = "braces{}[]()"
+g = '\single'
+h = "meta\\.\\*"
+i = "\r\n\f\v\a\b\e"
+j = "#{}"

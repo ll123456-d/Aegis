@@ -1,0 +1,31 @@
+
+const res = {};
+// 1) getOwnPropertyDescriptor: 不可扩展目标上对存在属性返回 undefined -> TypeError
+const t1 = Object.preventExtensions({ a: 1 });
+const p1 = new Proxy(t1, { getOwnPropertyDescriptor() { return undefined; } });
+try { Object.getOwnPropertyDescriptor(p1, 'a'); res.i1 = 'missed'; } catch (e) { res.i1 = e.name; }
+// 2) get trap: 不可写不可配置数据属性返回不一致值 -> TypeError
+const t2 = Object.defineProperty({}, 'x', { value: 1, writable: false, configurable: false });
+const p2 = new Proxy(t2, { get() { return 99; } });
+try { res.i2 = p2.x; } catch (e) { res.i2 = e.name; }
+// 3) set trap: 目标不可写属性声称成功 -> TypeError
+const p3 = new Proxy(t2, { set() { return true; } });
+try { p3.x = 5; res.i3 = 'missed'; } catch (e) { res.i3 = e.name; }
+// 4) preventExtensions 返回 false 但目标仍 extensible -> TypeError
+const p4 = new Proxy({}, { preventExtensions() { return false; } });
+try { Object.preventExtensions(p4); res.i4 = 'missed'; } catch (e) { res.i4 = e.name; }
+// 5) defineProperty 对不可配置目标声称成功 -> TypeError
+const p5 = new Proxy(Object.freeze({}), { defineProperty() { return true; } });
+try { Object.defineProperty(p5, 'z', { value: 1 }); res.i5 = 'missed'; } catch (e) { res.i5 = e.name; }
+// 6) has trap 对不可配置自有属性返回 false -> TypeError
+const t6 = Object.defineProperty({}, 'k', { value: 1, configurable: false });
+const p6 = new Proxy(t6, { has() { return false; } });
+try { res.i6 = 'k' in p6; } catch (e) { res.i6 = e.name; }
+// 7) ownKeys 缺失/多余不可配置 key -> TypeError
+const p7 = new Proxy(Object.freeze({ a: 1 }), { ownKeys() { return ['b']; } });
+try { Reflect.ownKeys(p7); res.i7 = 'missed'; } catch (e) { res.i7 = e.name; }
+// 8) getPrototypeOf 与目标 [[Prototype]] 不一致(不可扩展) -> TypeError
+const t8 = Object.preventExtensions({});
+const p8 = new Proxy(t8, { getPrototypeOf() { return Array.prototype; } });
+try { Object.getPrototypeOf(p8); res.i8 = 'missed'; } catch (e) { res.i8 = e.name; }
+export const out = res;

@@ -1,0 +1,76 @@
+const out = [];
+/* higher-order callbacks receive (value, index, array) with full args */
+function cb(v, i, a) { out.push(v + ":" + i + ":" + a.length); return v * 2; }
+const arr1 = [1, 2, 3, 4];
+const m1 = arr1.map(cb);
+out.push(m1.join(","));
+/* thisArg binding in callbacks */
+const bound = { factor: 10 };
+const m2 = [1, 2].map(function (v) { return v * this.factor; }, bound);
+out.push(m2.join(","));
+/* sparse arrays: holes are skipped by map/filter/forEach, visited as undefined by find */
+const sparse = [1, , 3, , 5];
+const m3 = sparse.map((v) => (v === undefined ? -1 : v));
+out.push(String(m3.length) + ":" + (1 in m3));
+sparse.forEach((v, i) => out.push("fe" + i + "=" + v));
+const found = sparse.find((v) => v === undefined);
+const fndIdx = sparse.findIndex((v) => v === 5);
+out.push("find" + (found === undefined) + ":" + fndIdx);
+/* filter does not compact weirdly; every/some over holes */
+out.push(String(sparse.filter((x) => x % 2 === 1).length));
+out.push(String(sparse.every((x) => x !== 0)) + String(sparse.some((x) => x === 3)));
+/* reduce visits indices with values only (holes skipped) */
+const redSum = sparse.reduce((acc, v, i) => acc + i, 0);
+const redR = sparse.reduceRight((acc, v, i) => acc + "[" + i + "]", "");
+out.push(String(redSum) + ":" + redR);
+/* reduce on empty / single with no initial value -> TypeError */
+try { [].reduce((a, b) => a + b); } catch (e) { out.push("red-empty-throw"); }
+/* reduce with explicit undefined initial */
+out.push(String([1].reduce((a, b) => a + b, undefined)));
+/* in-callback mutation of the array */
+const mut = [1, 2, 3, 4, 5];
+const seen = [];
+mut.forEach((v, i, a) => {
+  seen.push(v);
+  if (i === 0) { a.push(6); a[2] = 20; }   /* push beyond cached length ignored, write visible */
+  if (i === 1) { a.length = 1; }            /* truncation affects later visits */
+});
+out.push(seen.join(",") + "|" + mut.join(","));
+/* sort with numeric vs default lexicographic; unstable-ish patterns */
+const u1 = [3, 1, 2, 10]; u1.sort((x, y) => x - y);
+const u2 = [3, 1, 2, 10]; u2.sort();
+const u3 = [10, 9, 8]; u3.sort((x, y) => 0);   /* comparator 0: spec-stable */
+const u4 = ["b", "a", "ba", "A"]; u4.sort();
+out.push(u1.join(",") + "|" + u2.join(",") + "|" + u3.length + "|" + u4.join(","));
+/* sort comparator throwing -> abort with exception */
+try { [3, 1, 2].sort(() => { throw new Error("cmp"); }); } catch (e) { out.push("sort-throw"); }
+/* array-like objects via Array.prototype calls */
+const fake = { 0: "a", 1: "b", length: 2 };
+out.push(Array.prototype.map.call(fake, (x) => x.toUpperCase()).join(""));
+Array.prototype.push.call(fake, "c");
+out.push(fake.length + ":" + fake[2]);
+out.push(Array.prototype.join.call({ 0: "x", length: 1 }, "-"));
+out.push(String(Array.prototype.slice.call({ 0: "a", 1: "b", length: 2 }).length));
+/* array holes via length set back and forth */
+const h = [1, 2, 3];
+h.length = 1;
+h.length = 3;         /* back-fill with holes */
+out.push(String(1 in h) + String(2 in h) + ":" + h.join("|"));
+/* concat / flat / flatMap with holes and arrays */
+const cat = [0].concat([1, 2], [3, , 4], 5);
+out.push(String(cat.length) + ":" + String(1 in cat));
+const flat1 = [[1], [2, [3]]].flat(1);
+const flat2 = [1, 2].flatMap((x) => [x, x * 2]);
+out.push(flat1.join(",") + "|" + flat2.join(","));
+/* keys/values/entries iteration over sparse */
+let kc = 0, vc = 0;
+for (const k of [10, , 20].keys()) kc++;
+for (const v of [10, , 20].values()) vc++;
+out.push(String(kc) + ":" + String(vc));
+/* findLast / findLastIndex (ES2023) on sparse */
+const fl = [1, 2, 3, 2].findLast((x) => x === 2);
+out.push(String(fl) + ":" + String([1, 2, 3].findLastIndex((x) => x === 1)));
+/* indexOf/lastIndexOf/includes with NaN and holes */
+out.push(String([NaN].indexOf(NaN)) + String([, ,].includes(undefined)));
+out.push(String([1, 2, 3].lastIndexOf(2, 1)) + String([1, 2, 3].indexOf(2, -2)));
+out.push(out.length);

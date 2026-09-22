@@ -1,0 +1,11 @@
+#!/usr/bin/env qjs
+// single line comment
+/* block comment spanning
+   two lines */
+/* second block */ export const a = 1;
+export const b = 2;  // trailing comment
+export const c = 3;  /* trailing block */
+/**
+ * doc-style comment
+ */
+export const d = 4;

@@ -1,0 +1,162 @@
+# AFL++ dictionary for sudoers parser (fuzz_sudoers / vigile2e_arvo_30271)
+# Source: Phase 1 line-by-line analysis of plugins/sudoers/toke.l + gram.y + toke_util.c
+# Format: name="value"   (\xNN is a hex byte, \\ is a single backslash, \" is a double quote)
+
+# ---- @include family (toke.l:298/310/322/338) ----
+inc_at="@include"
+inc_atdir="@includedir"
+inc_hash="#include"
+inc_hashdir="#includedir"
+
+# ---- Fatal trigger sequence: expand_include olen-=2 unsigned underflow (toke.l:1021) ----
+inj_quote_word="\x22\x5c\x22\x22"
+inj_quote_word_nl="\x22\x5c\x22\x22\x0a"
+inj_hexfold_word="\x5cx22"
+inj_single_quote="\x22"
+inj_escaped_quote="\x5c\x22"
+
+# ---- Defaults scope prefixes (toke.l:354) ----
+kw_defaults="Defaults"
+kw_defaults_host="Defaults@"
+kw_defaults_user="Defaults:"
+kw_defaults_runas="Defaults>"
+kw_defaults_cmnd="Defaults!"
+
+# ---- Alias keyword (toke.l:392) ----
+kw_user_alias="User_Alias"
+kw_host_alias="Host_Alias"
+kw_cmnd_alias="Cmnd_Alias"
+kw_cmd_alias="Cmd_Alias"
+kw_runas_alias="Runas_Alias"
+
+# ---- reserved words ----
+kw_all="ALL"
+kw_sudoedit="sudoedit"
+
+# ---- cmndtag all 14 entries (toke.l:406-500 / gram.y:864) ----
+tag_nopasswd="NOPASSWD:"
+tag_passwd="PASSWD:"
+tag_noexec="NOEXEC:"
+tag_exec="EXEC:"
+tag_setenv="SETENV:"
+tag_nosetenv="NOSETENV:"
+tag_log_input="LOG_INPUT:"
+tag_nolog_input="NOLOG_INPUT:"
+tag_log_output="LOG_OUTPUT:"
+tag_nolog_output="NOLOG_OUTPUT:"
+tag_mail="MAIL:"
+tag_nomail="NOMAIL:"
+tag_follow="FOLLOW:"
+tag_nofollow="NOFOLLOW:"
+
+# ---- options modifiers (toke.l:560/577 / gram.y:791) ----
+opt_cwd="CWD="
+opt_chroot="CHROOT="
+opt_timeout="TIMEOUT="
+opt_notbefore="NOTBEFORE="
+opt_notafter="NOTAFTER="
+opt_role="ROLE="
+opt_type="TYPE="
+opt_privs="PRIVS="
+opt_limitprivs="LIMITPRIVS="
+
+# ---- digest prefix (toke.l:643) ----
+dg_sha224="sha224:"
+dg_sha256="sha256:"
+dg_sha384="sha384:"
+dg_sha512="sha512:"
+
+# ---- Member prefixes (toke.l:503/511/519) ----
+pfx_group="%"
+pfx_group_colon="%:"
+pfx_netgroup="+"
+pfx_uid="#0"
+pfx_uid_neg="#-1"
+pfx_host_escape="%h"
+
+# ---- Paths and commands (toke.l:687 {PATH}) ----
+path_bin="/bin/"
+path_usr_bin="/usr/bin/"
+path_usr_sbin="/usr/sbin/"
+path_etc_sudoers="/etc/sudoers"
+path_etc_sudoers_d="/etc/sudoers.d/"
+path_shell="/bin/sh"
+path_sudoedit="/usr/bin/sudoedit"
+
+# ---- Network addresses (toke.l:519 {IPV4ADDR} / {IPV6ADDR}) ----
+net_ipv4="10.0.0.1"
+net_ipv4_mask="10.0.0.0/255.255.255.0"
+net_ipv4_cidr="10.0.0.0/24"
+net_ipv6="fe80::1"
+net_ipv6_any="::1"
+net_ipv6_cidr="2001:db8::/32"
+
+# ---- operators and separators ----
+op_eq="="
+op_plus_eq="+="
+op_minus_eq="-="
+op_colon=":"
+op_comma=","
+op_bang="!"
+op_plus="+"
+op_minus="-"
+op_lparen="("
+op_rparen=")"
+op_slash="/"
+op_star="*"
+op_quest="?"
+op_lbracket="["
+op_rbracket="]"
+
+# ---- Escape folding (toke_util.c:47 copy_string / toke.l:232-241 GOTCMND) ----
+esc_comma="\x5c,"
+esc_colon="\x5c:"
+esc_eq="\x5c="
+esc_space="\x5c "
+esc_backslash="\x5c\x5c"
+esc_glob_star="\x5c*"
+esc_glob_quest="\x5c?"
+esc_glob_lbr="\x5c["
+esc_glob_rbr="\x5c]"
+esc_glob_bang="\x5c!"
+esc_hex_00="\x5cx00"
+esc_hex_09="\x5cx09"
+esc_hex_22="\x5cx22"
+esc_hex_41="\x5cx41"
+esc_hex_ff="\x5cxFF"
+
+# ---- Line structure (toke.l:769/783, toke.l:1272 sudoers_input) ----
+nl="\x0a"
+nl_crlf="\x0d\x0a"
+continuation="\x5c\x0a"
+comment="#"
+blank_comment="# \x0a"
+quote="\x22"
+
+# ---- Time values (gram.y options: notbeforespec/notafterspec/timeoutspec) ----
+val_notbefore="20240101120000Z"
+val_notafter="20340101120000Z"
+val_timeout="30"
+val_timeout_str="2d8h10m59s"
+
+# ---- [Round 3 feedback-refinement additions] EOF-in-state truncation form ----
+# Based on coverage_feedback.json (plateau, 17/17 refine seeds with 0 new edges):
+# Among the existing 69 seeds, only 2 have a final byte != 0x0a, giving zero coverage of the 'keyword/operator immediately followed by EOF' pattern.
+# The following tokens are all 'bare keywords' (no trailing spaces/newlines), to improve mutator generation
+# Probability of the "keyword immediately adjacent to EOF" input; not a regular syntax fragment.
+kw_include_bare="@include"
+kw_includedir_bare="@includedir"
+kw_hashincludedir_bare="#includedir"
+kw_digest_bare="sha256:"
+kw_alias_bare="User_Alias"
+
+# ---- [Round 3] Multi-line state interleaving template: increasing the probability of cross-line reduction sequences being concatenated ----
+# AFL's splice requires sufficiently long available tokens to concatenate two syntax fragments into a multi-line structure;
+# Here the two interleaved sequences of "alias definition + reference" and "Defaults + include" are encoded as tokens.
+seq_multistate_alias="User_Alias A = u1\x0aA ALL = NOPASSWD: "
+seq_multistate_defaults_inc="Defaults env_keep += \"LC_ALL\"\x0a@includedir "
+
+# ---- [Round 3] Truncated prefixes: used to aid EOF convergence after removing trailing newlines ----
+trunc_instr_open="\"abc"
+trunc_gotcmnd=" /bin/ls -a"
+trunc_netaddr_cidr="10.0.0.1/"

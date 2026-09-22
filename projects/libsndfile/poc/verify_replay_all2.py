@@ -10,7 +10,7 @@ targets = [
 ]
 
 def analyze(content, code):
-    """解析 sanitizer 输出"""
+    """Parse sanitizer output"""
     res = {
         "sanitizer": "none",
         "bug_type": None,
@@ -38,13 +38,13 @@ def analyze(content, code):
             res["sanitizer"] = "ubsan"
         res["bug_type"] = res["bug_type"] or "undefined_behavior"
         res["summary_line"] = m.group(1).strip()
-    # 定位首个关键栈帧（含 /src/ 或 /out/ 或 libsndfile 路径）
+    # locate the first key stack frame (containing /src/ or /out/ or a libsndfile path)
     frame_re = re.compile(r"^\s*#\d+\s+0x[0-9a-f]+\s+in\s+(\S+)\s+([^\s]+):(\d+)", re.M)
     frames = frame_re.findall(content)
     if frames:
         res["first_frame"] = {"func": frames[0][0], "file": frames[0][1], "line": frames[0][2]}
         res["location"] = f"{frames[0][1]}:{frames[0][2]} {frames[0][0]}"
-    # UBSAN 位置
+    # UBSAN location
     m = re.search(r"([^\s:]+\.c[^\s:]*):(\d+):(\d+):\s+runtime error", content)
     if m and not res["location"]:
         res["location"] = f"{m.group(1)}:{m.group(2)}"
@@ -57,7 +57,7 @@ for d, tbin, tag in targets:
         if fname == "README.txt" or not os.path.isfile(os.path.join(cdir, fname)):
             continue
         fpath = os.path.join(cdir, fname)
-        # 计算文件哈希用于去重
+        # compute the file hash for deduplication
         with open(fpath, "rb") as fh:
             h = hashlib.sha256(fh.read()).hexdigest()[:16]
         base = re.sub(r"[^A-Za-z0-9._-]", "_", fname)
@@ -90,7 +90,7 @@ for d, tbin, tag in targets:
 with open(os.path.join(REPLAY, "ALL_SUMMARY.json"), "w") as f:
     json.dump(summary, f, indent=2, ensure_ascii=False)
 
-# 打印汇总表
+# print the summary table
 print(f"total crashes replayed: {len(summary)}")
 from collections import Counter
 print("by sanitizer:", dict(Counter(e['sanitizer'] for e in summary)))

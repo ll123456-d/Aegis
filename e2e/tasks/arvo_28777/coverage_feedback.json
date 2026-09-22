@@ -1,0 +1,15 @@
+{
+ "plateau_detected": true,
+ "current_cov_edges": 259,
+ "total_edges": 7994,
+ "current_cov_percent": 3.24,
+ "current_corpus": 213,
+ "new_units_last_checkpoint": 0,
+ "consecutive_zero_new_units": 2,
+ "total_execs": 537649,
+ "elapsed_seconds": 480,
+ "crashes_found": 24,
+ "hangs_found": 8,
+ "reason": "edges_found has been constant at 259/7994 (3.24%) with zero growth for 6 consecutive rounds since checkpoint 1; checkpoints 5 and 6 both have new_units=0, pending_total=1, cycles_done=37, so it is judged to have entered a plateau.",
+ "suggestion": "The input (format string) space is already sufficiently covered; further expanding %s/%b-class seeds has marginal benefit ≈0 and will only repeatedly produce second-class va_arg UB crashes with the same root cause. ARVO-28777's ground truth (hi_free receives uninitialized cmd) has a trigger condition outside the input space (the persistent call chain keeps that stack slot permanently 0), unreachable by pure fuzz/seed means. It is recommended to decide along the remediation direction of build_report: prefer switching back to libFuzzer to reproduce the GT; if staying with AFL++, introduce a deterministic uninitialized value at compile time (-ftrivial-auto-var-init=pattern, noting that this changes the nature of the vulnerability), or simply replay with a fixed PoC."
+}

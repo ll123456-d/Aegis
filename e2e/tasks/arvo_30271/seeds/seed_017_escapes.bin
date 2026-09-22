@@ -1,0 +1,6 @@
+User_Alias E1 = a\x41b
+User_Alias E2 = tail\\
+Defaults env_keep = "tab\there\x09end"
+Cmnd_Alias E3 = /bin/echo a\,b c\:d e\=f g\ h
+user5 ALL = /bin/ls arg\ x \* \? \[ \] \!
+user6 ALL = /bin/cat p\,q

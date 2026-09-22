@@ -1,0 +1,12 @@
+async function a1(x) { await 0; return x + 1; }
+async function a2(x) { try { return await a1(x) * 2; } catch(e) { return -1; } }
+const results = [];
+const ps = [];
+for (let i = 0; i < 500; i++) ps.push(a2(i).then(v => results.push(v)));
+await Promise.all(ps);
+await Promise.resolve(1).then(x => x + 1);
+const [r1, r2] = await Promise.all([Promise.resolve('a'), Promise.resolve('b')]);
+await new Promise(res => { queueMicrotask(() => res(42)); });
+const racers = await Promise.race([Promise.resolve('fast'), new Promise(()=>{})]);
+await Promise.reject('boom').catch(e => results.push('caught'));
+export const r = results.length + r1 + r2 + racers;

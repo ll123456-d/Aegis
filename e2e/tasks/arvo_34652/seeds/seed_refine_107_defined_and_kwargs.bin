@@ -1,0 +1,16 @@
+# OP_DEFINED + __method__/__LINE__ + full kwargs OP_ENTER table
+puts defined?(x)
+puts defined?(String)
+puts defined?(@iv)
+puts defined?(puts)
+class K
+  def t
+    __method__
+  end
+end
+puts K.new.t
+puts __LINE__ > 0
+def kw_test(a, b: 2, *rest, **opts, &blk)
+  [a, b, rest, opts, blk]
+end
+p kw_test(1, b: 3, c: 4)

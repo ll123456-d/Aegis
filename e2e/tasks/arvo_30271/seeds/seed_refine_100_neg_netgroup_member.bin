@@ -1,0 +1,4 @@
+!+wheelnet ALL = ALL
+user1 ALL = !+netgroup1, +netgroup2
+Runas_Alias N1 = !+rnet, +oknet
+user2 ALL = (N1) /bin/ls

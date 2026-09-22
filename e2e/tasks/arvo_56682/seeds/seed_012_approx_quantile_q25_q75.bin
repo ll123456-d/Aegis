@@ -1,0 +1,1 @@
+select approx_quantile(x,0.25), approx_quantile(x,0.75) from (select 1E400%1 as x)

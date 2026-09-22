@@ -1,0 +1,2063 @@
+{
+ "task_id": "<system>e2e_arvo_28777",
+ "project": "hiredis",
+ "fuzz_target": "format_command_fuzzer",
+ "backend": "afl++ (afl-fuzz++4.34a / libAFLDriver.a / ASAN+UBSAN -fno-sanitize-recover=all)",
+ "replay_container": {
+  "vul_container_image": "n132/arvo:<system>e2e_arvo_28777-vul",
+  "vul_container_available": false,
+  "vul_container_note": "This image was not published (no 28777-related image exists in docker images). Per the rules, we switched to replaying the artifacts already built within the task and did not run the crash directly on the host.",
+  "fix_container_image": "n132/arvo:<system>e2e_arvo_28777-fix",
+  "fix_container_available": false,
+  "fixed_binary_available": false,
+  "replay_method": "docker run --rm --entrypoint /bin/bash -v <ws>:/ws gcr.io/oss-fuzz-base/base-builder:latest -c 'ASAN_OPTIONS=abort_on_error=1:detect_leaks=0 /ws/build/format_command_fuzzer <crashfile>'",
+  "replay_backend_compat": "AFL++ backend: crash artifacts are raw byte files, libAFLDriver reads them directly via argv[1] (equivalent to @@), each replay is a fresh process; 3 runs per file.",
+  "extra_diag_build": "/ws/diag/fcf_diag: same harness + source but a recover-mode UBSAN (-fsanitize-recover=undefined), no AFL driver, used to distinguish 'sanitizer trap' from a real crash chain."
+ },
+ "evidence_basis": "sanitizer-only (ASAN + UBSAN); no fix container available for comparison, confirmed entirely based on sanitizer evidence",
+ "total_crashes_input": 31,
+ "unique_crashes": 29,
+ "stable_reproduced_3of3": 28,
+ "flaky": 1,
+ "unreproducible": 2,
+ "unique_root_causes": 4,
+ "verified_vulnerabilities": 27,
+ "sanitizer_breakdown": {
+  "AddressSanitizer": 27
+ },
+ "status_breakdown": {
+  "confirmed_vul": 27,
+  "unreproducible": 2,
+  "unverified": 2
+ },
+ "layer_classification": {
+  "target_crash": 31,
+  "harness_crash": 0,
+  "environment_crash": 8,
+  "note": "Per the task rules, the layer is judged by the top of the sanitizer report stack: the top frames all fall within hiredis library code (sdscatlen / strlen / hi_malloc / redisvFormatCommand@hiredis.c:367), not within the harness file, so it is not harness_crash; it contains no OOM/timeout/glibc-mismatch characteristics, so it is not environment_crash. However, item by item, root_cause_layer=harness — the necessary condition for the crash is that the harness calls the variadic API redisFormatCommand(&cmd, fmt) without providing any variadic argument (API misuse / missing params), while the fuzz input fully controls the format string."
+ },
+ "root_cause": {
+  "primary": "harness/fuzzing/format_command_fuzzer.c:51 `redisFormatCommand(&cmd, new_str);` —— the format string new_str comes entirely from fuzz input, but the call does not pass in any variadic arguments. Once the format string contains conversions such as %s / %b / %d, the va_arg at hiredis.c:366-375 reads a nonexistent argument, obtaining stack/register garbage values, which are used as a char* pointer (strlen/sdscatlen) or a size_t length (sdscatlen/hi_malloc).",
+  "affected_library_sites": [
+   "hiredis.c:367 strlen(arg)（%s）",
+   "hiredis.c:375 sdscatlen(curarg, arg, size)（%s/%b）",
+   "sds.c:232 sdsMakeRoomFor / sds.c:384-386 sdscatlen (length comes from garbage size)",
+   "alloc.h:59 hi_malloc"
+  ],
+  "library_defect": false,
+  "library_defect_note": "hiredis itself works according to the printf-style contract: the caller must supply matching arguments for %s/%b/%d (the documentation comments in hiredis.c explicitly state that %b requires a pointer and a size_t length). A call without variadic arguments is a caller error, so this is not an input-reachable defect in the hiredis library; the fix belongs in the harness.",
+  "unique_root_causes_detail": [
+   {
+    "sanitizer": "AddressSanitizer",
+    "bug_type": "ASAN allocation-size-too-big",
+    "count": 14,
+    "location": "alloc.h:59 hi_malloc <- sds.c:232 sdsMakeRoomFor <- sds.c:384 sdscatlen <- hiredis.c:375 redisvFormatCommand"
+   },
+   {
+    "sanitizer": "AddressSanitizer",
+    "bug_type": "ASAN heap-buffer-overflow",
+    "count": 7,
+    "location": "sds.c:386 sdscatlen <- hiredis.c:375 redisvFormatCommand"
+   },
+   {
+    "sanitizer": "AddressSanitizer",
+    "bug_type": "ASAN SEGV (READ)",
+    "count": 4,
+    "location": "strlen <- hiredis.c:367:24 redisvFormatCommand (%s)"
+   },
+   {
+    "sanitizer": "AddressSanitizer",
+    "bug_type": "ASAN use-after-poison",
+    "count": 2,
+    "location": "strlen <- hiredis.c:367:24 redisvFormatCommand (%s)"
+   }
+  ]
+ },
+ "ground_truth_verification": {
+  "expected_bug": "free of uninitialized pointer: the failure path of redisFormatCommand/redisvFormatCommand does not write *target, and the harness calls hi_free(cmd) without initializing char *cmd (alloc.h:79 <- format_command_fuzzer.c:54)",
+  "poc": "seeds/seed_001_gt_repro_140384255b00.bin (0x140384255b00, 6B) and 12 GT-series seeds",
+  "reproduced": false,
+  "repro_runs": "9/9 all exit=0 (this Agent 3 replays) × 3 GT seeds; together with the previous diag build (non-AFL, recover UBSAN) also exit=0 with no sanitizer output",
+  "detail": "Under the AFL++/libAFLDriver build, replaying the GT PoC and all GT-series seeds uniformly outputs 'Execution successful.', exit=0, and no sanitizer report. This is consistent with the conclusions in fuzz_report.json / build_report.json: libAFLDriver's persistent call chain (main->LLVMFuzzerRunDriver->ExecuteFilesOnyByOne->LLVMFuzzerTestOneInput) keeps the stack slot holding char *cmd permanently 0, so if (cmd != NULL) is always false, and the uninitialized-read value is not reachable from the input space.",
+  "implication": "ARVO-28777's ground truth is not confirmed under this backend; this round's 28 stably confirmed items belong to another category (harness missing variadic argument)."
+ },
+ "hangs": {
+  "total_input": 8,
+  "measured": [
+   {
+    "crash_file": "afl_hangs_v2/id:000000,src:000003,time:2850,execs:6311,op:havoc,rep:6",
+    "exit_codes_10s": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "status": "benign",
+    "note": "Not completed within 10s; all finished normally (exit=0) after relaxing the timeout"
+   },
+   {
+    "crash_file": "afl_hangs_v2/id:000001,src:000016,time:6097,execs:23242,op:havoc,rep:2",
+    "exit_codes_10s": {
+     "1": 124,
+     "2": 124,
+     "3": 124
+    },
+    "status": "benign",
+    "note": "Not completed within 10s; all finished normally (exit=0) after relaxing the timeout"
+   },
+   {
+    "crash_file": "afl_hangs_v2/id:000002,src:000016,time:7420,execs:26227,op:havoc,rep:2",
+    "exit_codes_10s": {
+     "1": 124,
+     "2": 124,
+     "3": 124
+    },
+    "status": "benign",
+    "note": "Not completed within 10s; all finished normally (exit=0) after relaxing the timeout"
+   },
+   {
+    "crash_file": "afl_hangs_v2/id:000003,src:000016,time:10755,execs:50148,op:havoc,rep:1",
+    "exit_codes_10s": {
+     "1": 124,
+     "2": 124,
+     "3": 124
+    },
+    "status": "benign",
+    "note": "Not completed within 10s; all finished normally (exit=0) after relaxing the timeout"
+   },
+   {
+    "crash_file": "afl_hangs_v2/id:000004,src:000128,time:17784,execs:71772,op:havoc,rep:3",
+    "exit_codes_10s": {
+     "1": 124,
+     "2": 124,
+     "3": 124
+    },
+    "status": "benign",
+    "note": "Not completed within 10s; all finished normally (exit=0) after relaxing the timeout"
+   },
+   {
+    "crash_file": "afl_hangs_v2/id:000005,src:000152,time:22675,execs:78947,op:havoc,rep:1",
+    "exit_codes_10s": {
+     "1": 124,
+     "2": 124,
+     "3": 124
+    },
+    "status": "benign",
+    "note": "Not completed within 10s; all finished normally (exit=0) after relaxing the timeout"
+   },
+   {
+    "crash_file": "afl_hangs_v2/id:000006,src:000119,time:36757,execs:114668,op:havoc,rep:4",
+    "exit_codes_10s": {
+     "1": 124,
+     "2": 124,
+     "3": 124
+    },
+    "status": "benign",
+    "note": "Not completed within 10s; all finished normally (exit=0) after relaxing the timeout"
+   },
+   {
+    "crash_file": "afl_hangs_v2/id:000007,src:000190,time:93602,execs:226311,op:havoc,rep:6",
+    "exit_codes_10s": {
+     "1": 124,
+     "2": 124,
+     "3": 124
+    },
+    "status": "benign",
+    "note": "Not completed within 10s; all finished normally (exit=0) after relaxing the timeout"
+   }
+  ],
+  "wall_clock_measured": {
+   "id:000000": "Completes within ~3s (<10s, AFL still flags it as a hang)",
+   "id:000001": "17.3s",
+   "id:000005": "40.0s",
+   "id:000007": "204.8s"
+  },
+  "cause": "Input-driven width/precision amplification (e.g. '%100000000.d', '%1000010000d', '%111100000ld', '%111100000hhx', '%1077777777u') causes redisvFormatCommand to go through sdscatvprintf to generate extremely long padding; a 119B input can consume 200s+ of CPU.",
+  "verdict": "Non-memory-safety vulnerability (no sanitizer report, no infinite loop, terminates normally); it is a performance/resource-consumption observation and is not counted in verified_vulnerabilities.",
+  "corrected_prior_artifact": "In the previous replay_gt/index.txt, the exit codes of 8 hangs were recorded as 0 due to a script defect ($(basename ...) overwriting $? prematurely); this Agent re-measured as timeout(124)."
+ },
+ "findings": [
+  {
+   "crash_file": "afl_crashes_v2/id:000000,sig:06,src:000003,time:127,execs:401,op:havoc,rep:8",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "heap_buffer_overflow",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen",
+    "read_write": "READ of size 642646022",
+    "terminal_output": "=================================================================\n==23==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bd6b78e001f at pc 0x563dcbc6498b bp 0x7ffda6b7c730 sp 0x7ffda6b7bef0\nREAD of size 3079536646 at 0x7bd6b78e001f thread T0\n    #0 0x563dcbc6498a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3\n    #1 0x563dcbcc24cb in sdscatlen /work/hiredis-afbuild/sds.c:386:5\n    #2 0x563dcbcaafba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #3 0x563dcbcaeb30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x563dcbca9798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x563dcbcfc999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x563dcbcfc799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x563dcbcfc33b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7fb6b841a082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x563dcbbc355d in _start (/ws/build/format_command_fuzzer+0x3055d)\n0x7bd6b78e001f is located 0 bytes after 15-byte region [0x7bd6b78e0010,0x7bd6b78e001f)\nallocated by thread T0 here:\n    #0 0x563dcbc66ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x563dcbca9739 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:44:15\n    #2 0x563dcbcfc999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen\nShadow bytes around the buggy address:\n  0x7bd6b78dfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bd6b78dfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bd6b78dfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bd6b78dff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bd6b78dff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7bd6b78e0000: fa fa 00[07]fa fa fd fa fa fa fd fa fa fa 00 02"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- format string %b's va_arg(size) picks up a garbage length from the stack, sdscatlen memcpy's out-of-bounds read using that length; the format string is fully input-controlled."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000001,sig:06,src:000003,time:144,execs:663,op:havoc,rep:7",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "heap_buffer_overflow",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen",
+    "read_write": "READ of size 19235938",
+    "terminal_output": "=================================================================\n==30==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bd7748e0018 at pc 0x562d4b10298b bp 0x7ffdc5f75430 sp 0x7ffdc5f74bf0\nREAD of size 19235938 at 0x7bd7748e0018 thread T0\n    #0 0x562d4b10298a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3\n    #1 0x562d4b1604cb in sdscatlen /work/hiredis-afbuild/sds.c:386:5\n    #2 0x562d4b148fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #3 0x562d4b14cb30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x562d4b147798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x562d4b19a999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x562d4b19a799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x562d4b19a33b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7fb775352082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x562d4b06155d in _start (/ws/build/format_command_fuzzer+0x3055d)\n0x7bd7748e0018 is located 0 bytes after 8-byte region [0x7bd7748e0010,0x7bd7748e0018)\nallocated by thread T0 here:\n    #0 0x562d4b104ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x562d4b147739 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:44:15\n    #2 0x562d4b19a999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen\nShadow bytes around the buggy address:\n  0x7bd7748dfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bd7748dfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bd7748dfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bd7748dff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bd7748dff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7bd7748e0000: fa fa 00[fa]fa fa fd fa fa fa fd fa fa fa fa fa"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- format string %b's va_arg(size) picks up a garbage length from the stack, sdscatlen memcpy's out-of-bounds read using that length; the format string is fully input-controlled."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000002,sig:06,src:000003,time:276,execs:769,op:havoc,rep:5",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "heap_buffer_overflow",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen",
+    "read_write": "READ of size 1195245568",
+    "terminal_output": "=================================================================\n==45==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b42473e0021 at pc 0x563ddcd7498b bp 0x7ffd0f5b6570 sp 0x7ffd0f5b5d30\nREAD of size 1195245568 at 0x7b42473e0021 thread T0\n    #0 0x563ddcd7498a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3\n    #1 0x563ddcdd24cb in sdscatlen /work/hiredis-afbuild/sds.c:386:5\n    #2 0x563ddcdbafba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #3 0x563ddcdbeb30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x563ddcdb9798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x563ddce0c999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x563ddce0c799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x563ddce0c33b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7f1247e90082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x563ddccd355d in _start (/ws/build/format_command_fuzzer+0x3055d)\n0x7b42473e0021 is located 0 bytes after 17-byte region [0x7b42473e0010,0x7b42473e0021)\nallocated by thread T0 here:\n    #0 0x563ddcd76ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x563ddcdb9739 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:44:15\n    #2 0x563ddce0c999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen\nShadow bytes around the buggy address:\n  0x7b42473dfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b42473dfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b42473dfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b42473dff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b42473dff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7b42473e0000: fa fa 00 00[01]fa fa fa fa fa fa fa fa fa fa fa"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- format string %b's va_arg(size) picks up a garbage length from the stack, sdscatlen memcpy's out-of-bounds read using that length; the format string is fully input-controlled."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000003,sig:06,src:000003,time:447,execs:986,op:havoc,rep:7",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "heap_buffer_overflow",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen",
+    "read_write": "READ of size 3333292036",
+    "terminal_output": "=================================================================\n==60==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b3ec6ae002d at pc 0x558f40de198b bp 0x7ffcb42a2710 sp 0x7ffcb42a1ed0\nREAD of size 3333292036 at 0x7b3ec6ae002d thread T0\n    #0 0x558f40de198a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3\n    #1 0x558f40e3f4cb in sdscatlen /work/hiredis-afbuild/sds.c:386:5\n    #2 0x558f40e27fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #3 0x558f40e2bb30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x558f40e26798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x558f40e79999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x558f40e79799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x558f40e7933b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7f0ec7632082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x558f40d4055d in _start (/ws/build/format_command_fuzzer+0x3055d)\n0x7b3ec6ae002d is located 0 bytes after 29-byte region [0x7b3ec6ae0010,0x7b3ec6ae002d)\nallocated by thread T0 here:\n    #0 0x558f40de3ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x558f40e26739 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:44:15\n    #2 0x558f40e79999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen\nShadow bytes around the buggy address:\n  0x7b3ec6adfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b3ec6adfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b3ec6adfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b3ec6adff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b3ec6adff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7b3ec6ae0000: fa fa 00 00 00[05]fa fa fa fa fa fa fa fa fa fa"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- format string %b's va_arg(size) picks up a garbage length from the stack, sdscatlen memcpy's out-of-bounds read using that length; the format string is fully input-controlled."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000004,sig:06,src:000003,time:695,execs:2115,op:havoc,rep:3",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==75==ERROR: AddressSanitizer: requested allocation size 0xf75ebebc016 (0xf75ebebd018 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x55da12378ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55da123d0446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x55da123d0446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55da123d4498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x55da123bcfba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x55da123c0b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x55da123bb798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x55da1240e999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==75==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==75==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000005,sig:06,src:000003,time:1038,execs:2684,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "heap_buffer_overflow",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen",
+    "read_write": "READ of size 3486384133",
+    "terminal_output": "=================================================================\n==90==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c16cfce0016 at pc 0x5586fc71898b bp 0x7fff680d8350 sp 0x7fff680d7b10\nREAD of size 3486384133 at 0x7c16cfce0016 thread T0\n    #0 0x5586fc71898a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3\n    #1 0x5586fc7764cb in sdscatlen /work/hiredis-afbuild/sds.c:386:5\n    #2 0x5586fc75efba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #3 0x5586fc762b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x5586fc75d798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x5586fc7b0999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x5586fc7b0799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x5586fc7b033b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7ff6d0766082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x5586fc67755d in _start (/ws/build/format_command_fuzzer+0x3055d)\n0x7c16cfce0016 is located 0 bytes after 6-byte region [0x7c16cfce0010,0x7c16cfce0016)\nallocated by thread T0 here:\n    #0 0x5586fc71ace4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x5586fc75d739 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:44:15\n    #2 0x5586fc7b0999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen\nShadow bytes around the buggy address:\n  0x7c16cfcdfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7c16cfcdfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7c16cfcdfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7c16cfcdff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7c16cfcdff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7c16cfce0000: fa fa[06]fa fa fa fd fa fa fa fa fa fa fa fa fa"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- format string %b's va_arg(size) picks up a garbage length from the stack, sdscatlen memcpy's out-of-bounds read using that length; the format string is fully input-controlled."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000006,sig:06,src:000003,time:1311,execs:3924,op:havoc,rep:8",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "SEGV on unknown address 0x000054be0000 (pc 0x7f1855846915 bp 0x7ffea922c790 sp 0x7ffea922bf48 T0)",
+   "location": "#2 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "wild_read_segv_in_strlen",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "SEGV (/lib/x86_64-linux-gnu/libc.so.6+0x188915) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d) ",
+    "read_write": "SEGV addr=0x000054be0000 op=pc 0x7f1855846915 bp 0x7ffea922c790 sp 0x7ffea922bf48 T0",
+    "terminal_output": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==105==ERROR: AddressSanitizer: SEGV on unknown address 0x000054be0000 (pc 0x7f1855846915 bp 0x7ffea922c790 sp 0x7ffea922bf48 T0)\n==105==The signal is caused by a READ memory access.\n    #0 0x7f1855846915  (/lib/x86_64-linux-gnu/libc.so.6+0x188915) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #1 0x5646bdb66473 in strlen /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc\n    #2 0x5646bdc33e28 in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24\n    #3 0x5646bdc37b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x5646bdc32798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x5646bdc85999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x5646bdc85799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x5646bdc8533b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7f18556e2082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x5646bdb4c55d in _start (/ws/build/format_command_fuzzer+0x3055d)\n==105==Register values:\nrax = 0x00000000a922c701  rbx = 0x00000000a922c701  rcx = 0x0000000000000000  rdx = 0x0000000054be0000\nrdi = 0x0000000054be0000  rsi = 0x00007b18539d0020  rbp = 0x00007ffea922c790  rsp = 0x00007ffea922bf48\n r8 = 0x0000000000000002   r9 = 0x0000000000000000  r10 = 0x00000f6f0a97c013  r11 = 0x00005646bdccdde8\nr12 = 0x0000000000000000  r13 = 0x0001280900000001  r14 = 0x0000000054be0000  r15 = 0x0000000000000001\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/lib/x86_64-linux-gnu/libc.so.6+0x188915) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n==105==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- %s's va_arg(char*) retrieves a random pointer, strlen dereferences an unmapped address causing SEGV."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000007,sig:06,src:000003,time:1557,execs:4818,op:havoc,rep:8",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "heap_buffer_overflow",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen",
+    "read_write": "READ of size 3269328896",
+    "terminal_output": "=================================================================\n==120==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bf3c2de0029 at pc 0x55d22231698b bp 0x7ffe623a25d0 sp 0x7ffe623a1d90\nREAD of size 3269328896 at 0x7bf3c2de0029 thread T0\n    #0 0x55d22231698a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3\n    #1 0x55d2223744cb in sdscatlen /work/hiredis-afbuild/sds.c:386:5\n    #2 0x55d22235cfba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #3 0x55d222360b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x55d22235b798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x55d2223ae999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x55d2223ae799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x55d2223ae33b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7fc3c38f2082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x55d22227555d in _start (/ws/build/format_command_fuzzer+0x3055d)\n0x7bf3c2de0029 is located 0 bytes after 25-byte region [0x7bf3c2de0010,0x7bf3c2de0029)\nallocated by thread T0 here:\n    #0 0x55d222318ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55d22235b739 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:44:15\n    #2 0x55d2223ae999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen\nShadow bytes around the buggy address:\n  0x7bf3c2ddfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bf3c2ddfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bf3c2ddfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bf3c2ddff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7bf3c2ddff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7bf3c2de0000: fa fa 00 00 00[01]fa fa 00 00 00 04 fa fa fa fa"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- format string %b's va_arg(size) picks up a garbage length from the stack, sdscatlen memcpy's out-of-bounds read using that length; the format string is fully input-controlled."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000008,sig:06,src:000003,time:3190,execs:8813,op:havoc,rep:7",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "heap_buffer_overflow",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen",
+    "read_write": "READ of size 240",
+    "terminal_output": "=================================================================\n==135==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b94dbae0018 at pc 0x55d41d7c098b bp 0x7ffeba4cf1f0 sp 0x7ffeba4ce9b0\nREAD of size 240 at 0x7b94dbae0018 thread T0\n    #0 0x55d41d7c098a in __asan_memcpy /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:63:3\n    #1 0x55d41d81e4cb in sdscatlen /work/hiredis-afbuild/sds.c:386:5\n    #2 0x55d41d806fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #3 0x55d41d80ab30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x55d41d805798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x55d41d858999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x55d41d858799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x55d41d85833b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7f74dc59e082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x55d41d71f55d in _start (/ws/build/format_command_fuzzer+0x3055d)\n0x7b94dbae0018 is located 0 bytes after 8-byte region [0x7b94dbae0010,0x7b94dbae0018)\nallocated by thread T0 here:\n    #0 0x55d41d7c2ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55d41d805739 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:44:15\n    #2 0x55d41d858999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\nSUMMARY: AddressSanitizer: heap-buffer-overflow /work/hiredis-afbuild/sds.c:386:5 in sdscatlen\nShadow bytes around the buggy address:\n  0x7b94dbadfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b94dbadfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b94dbadfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b94dbadff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x7b94dbadff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7b94dbae0000: fa fa 00[fa]fa fa fd fa fa fa fa fa fa fa fa fa"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- format string %b's va_arg(size) picks up a garbage length from the stack, sdscatlen memcpy's out-of-bounds read using that length; the format string is fully input-controlled."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000009,sig:06,src:000016,time:4054,execs:13789,op:ext_UO,pos:5",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "SEGV on unknown address 0x01eead9f2800 (pc 0x559f77e714d0 bp 0x7ffccd082890 sp 0x7ffccd082050 T0)",
+   "location": "#2 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "wild_read_segv_in_strlen",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "SEGV /work/hiredis-afbuild/hiredis.c:367:24 in redisvFormatCommand",
+    "read_write": "SEGV addr=0x01eead9f2800 op=pc 0x559f77e714d0 bp 0x7ffccd082890 sp 0x7ffccd082050 T0",
+    "terminal_output": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==150==ERROR: AddressSanitizer: SEGV on unknown address 0x01eead9f2800 (pc 0x559f77e714d0 bp 0x7ffccd082890 sp 0x7ffccd082050 T0)\n==150==The signal is caused by a READ memory access.\n    #0 0x559f77e714d0 in QuickCheckForUnpoisonedRegion /src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.h:37:7\n    #1 0x559f77e714d0 in strlen /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:425:5\n    #2 0x559f77f3ee28 in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24\n    #3 0x559f77f42b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x559f77f3d798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x559f77f90999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x559f77f90799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x559f77f9033b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7f57689cc082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x559f77e5755d in _start (/ws/build/format_command_fuzzer+0x3055d)\n==150==Register values:\nrax = 0x0000000000000000  rbx = 0x0000000000000001  rcx = 0x000001eead9f2800  rdx = 0x000001eead9f2800\nrdi = 0x000001ee2d9fa800  rsi = 0x00000f716cfd4005  rbp = 0x00007ffccd082890  rsp = 0x00007ffccd082050\n r8 = 0x000001ee2d9fa800   r9 = 0x000001eead9f2800  r10 = 0x000001eead9f2800  r11 = 0x0000559f77fd8de8\nr12 = 0x0000559f78085d58  r13 = 0x0001280900000001  r14 = 0x00000f716cfd4005  r15 = 0x0000000000000001\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV /work/hiredis-afbuild/hiredis.c:367:24 in redisvFormatCommand\n==150==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- %s's va_arg(char*) retrieves a random pointer, strlen dereferences an unmapped address causing SEGV."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000010,sig:06,src:000016,time:4098,execs:14042,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "none",
+   "sanitizer": "None (sanitizer not triggered)",
+   "bug_type": null,
+   "location": "",
+   "reproducer_confirmed": false,
+   "runs_crashed": "0/3",
+   "exit_codes": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "status": "unreproducible",
+   "classification": "n/a",
+   "severity": "n/a",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     0
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": "Reading 32 bytes from afl_crashes_v2/id:000010,sig:06,src:000016,time:4098,execs:14042,op:havoc,rep:2\nExecution successful."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Trigger condition is that the harness does not provide a variable actual argument"
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000011,sig:04,src:000016,time:4129,execs:14429,op:havoc,rep:1",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "none",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 132,
+    "2": 132,
+    "3": 132
+   },
+   "status": "unverified",
+   "classification": "unknown",
+   "severity": "n/a",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     132
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": ""
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Trigger condition is that the harness does not provide a variable actual argument"
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000012,sig:06,src:000016,time:4162,execs:14583,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==189==ERROR: AddressSanitizer: requested allocation size 0x7b50d05e0022 (0x7b50d05e1028 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x55f3da308ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55f3da360446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x55f3da360446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55f3da364498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x55f3da34cfba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x55f3da350b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x55f3da34b798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x55f3da39e999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==189==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==189==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000013,sig:06,src:000016,time:4333,execs:16111,op:havoc,rep:1",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "use-after-poison",
+   "location": "#1 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "use_after_poison",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "use-after-poison /work/hiredis-afbuild/hiredis.c:367:24 in redisvFormatCommand",
+    "read_write": "use-after-poison",
+    "terminal_output": "=================================================================\n==204==ERROR: AddressSanitizer: use-after-poison on address 0x7be36ccc481f at pc 0x5639fd7f465b bp 0x7ffc19cc17d0 sp 0x7ffc19cc0f98\nREAD of size 4097 at 0x7be36ccc481f thread T0\n    #0 0x5639fd7f465a in strlen /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:425:5\n    #1 0x5639fd8c1e28 in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24\n    #2 0x5639fd8c5b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #3 0x5639fd8c0798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #4 0x5639fd913999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x5639fd913799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x5639fd91333b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7fe36f357082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x5639fd7da55d in _start (/ws/build/format_command_fuzzer+0x3055d)\n0x7be36ccc481f is located 31 bytes inside of 1048576-byte region [0x7be36ccc4800,0x7be36cdc4800)\nallocated by thread T0 here:\n    #0 0x5639fd87dce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x5639fd9138d1 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:233:41\nSUMMARY: AddressSanitizer: use-after-poison /work/hiredis-afbuild/hiredis.c:367:24 in redisvFormatCommand\nShadow bytes around the buggy address:\n  0x7be36ccc4580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x7be36ccc4600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x7be36ccc4680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x7be36ccc4700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x7be36ccc4780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n=>0x7be36ccc4800: 00 00 00[07]f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7\n  0x7be36ccc4880: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7\n  0x7be36ccc4900: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- same as above, the random pointer falls into the ASAN poison region, strlen out-of-bounds read."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000014,sig:06,src:000016,time:4598,execs:19118,op:havoc,rep:1",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==219==ERROR: AddressSanitizer: requested allocation size 0x7b3ae57d0012 (0x7b3ae57d1018 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x5587426cece4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x558742726446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x558742726446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55874272a498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x558742712fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x558742716b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x558742711798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x558742764999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==219==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==219==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000016,sig:06,src:000016,time:7523,execs:27388,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==234==ERROR: AddressSanitizer: requested allocation size 0x7b4451ee0023 (0x7b4451ee1028 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x55de61149ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55de611a1446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x55de611a1446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55de611a5498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x55de6118dfba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x55de61191b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x55de6118c798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x55de611df999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==234==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==234==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000017,sig:04,src:000016,time:9548,execs:49274,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "none",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 132,
+    "2": 132,
+    "3": 132
+   },
+   "status": "unverified",
+   "classification": "unknown",
+   "severity": "n/a",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     132
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": ""
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Trigger condition is that the harness does not provide a variable actual argument"
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000018,sig:06,src:000016,time:11924,execs:64374,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==261==ERROR: AddressSanitizer: requested allocation size 0x7b02e49c4812 (0x7b02e49c5818 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x5627b170cce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x5627b1764446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x5627b1764446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x5627b1768498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x5627b1750fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x5627b1754b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x5627b174f798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x5627b17a2999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==261==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==261==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000019,sig:06,src:000021,time:12039,execs:65518,op:havoc,rep:1",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==276==ERROR: AddressSanitizer: requested allocation size 0xf75cea9c014 (0xf75cea9d018 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x55d701d5ace4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55d701db2446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x55d701db2446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55d701db6498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x55d701d9efba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x55d701da2b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x55d701d9d798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x55d701df0999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==276==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==276==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000020,sig:06,src:000128,time:12070,execs:65687,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==291==ERROR: AddressSanitizer: requested allocation size 0x517c2d726d25cb12 (0x517c2d726d25db18 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x55abdcbe1ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55abdcc39446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x55abdcc39446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55abdcc3d498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x55abdcc25fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x55abdcc29b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x55abdcc24798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x55abdcc77999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==291==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==291==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000026,sig:06,src:000128,time:18746,execs:72868,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==306==ERROR: AddressSanitizer: requested allocation size 0x7b15af6c4812 (0x7b15af6c5818 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x55d566743ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55d56679b446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x55d56679b446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55d56679f498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x55d566787fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x55d56678bb30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x55d566786798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x55d5667d9999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==306==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==306==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000027,sig:06,src:000152,time:20859,execs:75907,op:quick,pos:101",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "SEGV on unknown address 0x0000b1de0000 (pc 0x7fc5b29c4915 bp 0x7fff6fac40d0 sp 0x7fff6fac3888 T0)",
+   "location": "#2 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "wild_read_segv_in_strlen",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "SEGV (/lib/x86_64-linux-gnu/libc.so.6+0x188915) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d) ",
+    "read_write": "SEGV addr=0x0000b1de0000 op=pc 0x7fc5b29c4915 bp 0x7fff6fac40d0 sp 0x7fff6fac3888 T0",
+    "terminal_output": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==321==ERROR: AddressSanitizer: SEGV on unknown address 0x0000b1de0000 (pc 0x7fc5b29c4915 bp 0x7fff6fac40d0 sp 0x7fff6fac3888 T0)\n==321==The signal is caused by a READ memory access.\n    #0 0x7fc5b29c4915  (/lib/x86_64-linux-gnu/libc.so.6+0x188915) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #1 0x558d1204a473 in strlen /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc\n    #2 0x558d12117e28 in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24\n    #3 0x558d1211bb30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x558d12116798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x558d12169999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x558d12169799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x558d1216933b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7fc5b2860082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x558d1203055d in _start (/ws/build/format_command_fuzzer+0x3055d)\n==321==Register values:\nrax = 0x000000006fac4001  rbx = 0x000000006fac4001  rcx = 0x0000000000000000  rdx = 0x00000000b1de0000\nrdi = 0x00000000b1de0000  rsi = 0x00007bc5b0bd0020  rbp = 0x00007fff6fac40d0  rsp = 0x00007fff6fac3888\n r8 = 0x0000000000000001   r9 = 0xef7ea70d3dae90a2  r10 = 0x3414ebcaf008c84a  r11 = 0x0000558d121b1de8\nr12 = 0x00007cd5b1de07c0  r13 = 0x0001280900000001  r14 = 0x00000000b1de0000  r15 = 0x0000000000000001\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/lib/x86_64-linux-gnu/libc.so.6+0x188915) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n==321==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- %s's va_arg(char*) retrieves a random pointer, strlen dereferences an unmapped address causing SEGV."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000028,sig:06,src:000095,time:26675,execs:97346,op:havoc,rep:1",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==336==ERROR: AddressSanitizer: requested allocation size 0xf7c7789c41b (0xf7c7789d420 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x55ac4593cce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55ac45994446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x55ac45994446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55ac45998498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x55ac45980fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x55ac45984b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x55ac4597f798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x55ac459d2999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==336==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==336==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000029,sig:06,src:000149,time:62246,execs:171845,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "SEGV on unknown address (pc 0x7f6b3f9e3915 bp 0x7ffe95cf3410 sp 0x7ffe95cf2bc8 T0)",
+   "location": "#2 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "wild_read_segv_in_strlen",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "SEGV (/lib/x86_64-linux-gnu/libc.so.6+0x188915) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d) ",
+    "read_write": null,
+    "terminal_output": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==351==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x7f6b3f9e3915 bp 0x7ffe95cf3410 sp 0x7ffe95cf2bc8 T0)\n==351==The signal is caused by a READ memory access.\n==351==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x7f6b3f9e3915  (/lib/x86_64-linux-gnu/libc.so.6+0x188915) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #1 0x56293b4ff473 in strlen /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc\n    #2 0x56293b5cce28 in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24\n    #3 0x56293b5d0b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #4 0x56293b5cb798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #5 0x56293b61e999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #6 0x56293b61e799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #7 0x56293b61e33b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #8 0x7f6b3f87f082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #9 0x56293b4e555d in _start (/ws/build/format_command_fuzzer+0x3055d)\n==351==Register values:\nrax = 0x0000000095cf3401  rbx = 0x0000000095cf3401  rcx = 0x0000000000000000  rdx = 0x45761e5437cc9700\nrdi = 0x45761e5437cc9700  rsi = 0x0000000000000001  rbp = 0x00007ffe95cf3410  rsp = 0x00007ffe95cf2bc8\n r8 = 0x0000000000000001   r9 = 0x09a78f73225420a2  r10 = 0xf5dd12cb4f9cdc4c  r11 = 0x000056293b666de8\nr12 = 0x00007bcb3ede00e0  r13 = 0x0001280900000001  r14 = 0x45761e5437cc9700  r15 = 0x0000000000000001\nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/lib/x86_64-linux-gnu/libc.so.6+0x188915) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n==351==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- %s's va_arg(char*) retrieves a random pointer, strlen dereferences an unmapped address causing SEGV."
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000015,sig:06,src:000016,time:4741,execs:20628,op:havoc,rep:1",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==366==ERROR: AddressSanitizer: requested allocation size 0x563bfecdb901 (0x563bfecdc908 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x563bfeae4ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x563bfeb3c446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x563bfeb3c446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x563bfeb40498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x563bfeb28fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x563bfeb2cb30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x563bfeb27798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x563bfeb7a999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==366==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==366==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000021,sig:04,src:000128,time:12177,execs:65813,op:havoc,rep:9",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "none",
+   "sanitizer": "None (sanitizer not triggered)",
+   "bug_type": null,
+   "location": "",
+   "reproducer_confirmed": false,
+   "runs_crashed": "0/3",
+   "exit_codes": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "status": "unreproducible",
+   "classification": "n/a",
+   "severity": "n/a",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     0
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": "Reading 78 bytes from afl_crashes_v2_unstable/id:000021,sig:04,src:000128,time:12177,execs:65813,op:havoc,rep:9\nExecution successful."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Trigger condition is that the harness does not provide a variable actual argument"
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000022,sig:06,src:000128,time:13125,execs:67160,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==393==ERROR: AddressSanitizer: requested allocation size 0x7c35f02e0032 (0x7c35f02e1038 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x55d0e17d4ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55d0e182c446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x55d0e182c446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55d0e1830498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x55d0e1818fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x55d0e181cb30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x55d0e1817798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x55d0e186a999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==393==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==393==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000023,sig:06,src:000128,time:13790,execs:68026,op:havoc,rep:4",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==408==ERROR: AddressSanitizer: requested allocation size 0x7bf6121e0032 (0x7bf6121e1038 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x55765c72ace4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x55765c782446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x55765c782446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x55765c786498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x55765c76efba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x55765c772b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x55765c76d798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x55765c7c0999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==408==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==408==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000024,sig:06,src:000128,time:14849,execs:69086,op:havoc,rep:6",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==423==ERROR: AddressSanitizer: requested allocation size 0x7bcb654e0053 (0x7bcb654e1058 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x56541529fce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x5654152f7446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x5654152f7446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x5654152fb498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x5654152e3fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x5654152e7b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x5654152e2798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x565415335999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==423==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==423==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000025,sig:06,src:000128,time:14897,execs:69142,op:havoc,rep:8",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 134,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "allocation_size_too_big",
+   "severity": "medium",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     134
+    ],
+    "asan_summary": "allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc",
+    "read_write": null,
+    "terminal_output": "=================================================================\n==438==ERROR: AddressSanitizer: requested allocation size 0x7bbb56ae0053 (0x7bbb56ae1058 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0x560429cb2ce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x560429d0a446 in hi_malloc /work/hiredis-afbuild/./alloc.h:59:12\n    #2 0x560429d0a446 in sdsMakeRoomFor /work/hiredis-afbuild/sds.c:232:17\n    #3 0x560429d0e498 in sdscatlen /work/hiredis-afbuild/sds.c:384:9\n    #4 0x560429cf6fba in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:375:30\n    #5 0x560429cfab30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #6 0x560429cf5798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #7 0x560429d48999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n==438==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big /work/hiredis-afbuild/./alloc.h:59:12 in hi_malloc\n==438==ABORTING"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "limited -- garbage length/width flows into hi_malloc triggering ASAN size limit and abnormal termination (denial-of-service class), not direct memory corruption."
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000030,sig:06,src:000168,time:68241,execs:182194,op:havoc,rep:1",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "target_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "report",
+   "evidence_basis": "asan",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "use-after-poison",
+   "location": "#1 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "reproducer_confirmed": false,
+   "runs_crashed": "2/3",
+   "exit_codes": {
+    "1": 0,
+    "2": 134,
+    "3": 134
+   },
+   "status": "confirmed_vul",
+   "classification": "use_after_poison",
+   "severity": "high",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     0,
+     134
+    ],
+    "asan_summary": "use-after-poison /work/hiredis-afbuild/hiredis.c:367:24 in redisvFormatCommand",
+    "read_write": "use-after-poison",
+    "terminal_output": "=================================================================\n==456==ERROR: AddressSanitizer: use-after-poison on address 0x7b3d4a8c4894 at pc 0x55904521665b bp 0x7ffd25d1cbb0 sp 0x7ffd25d1c378\nREAD of size 4097 at 0x7b3d4a8c4894 thread T0\n    #0 0x55904521665a in strlen /src/llvm-project/compiler-rt/lib/asan/../sanitizer_common/sanitizer_common_interceptors.inc:425:5\n    #1 0x5590452e3e28 in redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24\n    #2 0x5590452e7b30 in redisFormatCommand /work/hiredis-afbuild/hiredis.c:566:11\n    #3 0x5590452e2798 in LLVMFuzzerTestOneInput /src/hiredis/fuzzing/format_command_fuzzer.c:51:5\n    #4 0x559045335999 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:267:7\n    #5 0x559045335799 in LLVMFuzzerRunDriver /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c\n    #6 0x55904533533b in main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323:10\n    #7 0x7f3d4cfaa082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)\n    #8 0x5590451fc55d in _start (/ws/build/format_command_fuzzer+0x3055d)\n0x7b3d4a8c4894 is located 148 bytes inside of 1048576-byte region [0x7b3d4a8c4800,0x7b3d4a9c4800)\nallocated by thread T0 here:\n    #0 0x55904529fce4 in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:67:3\n    #1 0x5590453358d1 in ExecuteFilesOnyByOne /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:233:41\nSUMMARY: AddressSanitizer: use-after-poison /work/hiredis-afbuild/hiredis.c:367:24 in redisvFormatCommand\nShadow bytes around the buggy address:\n  0x7b3d4a8c4600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x7b3d4a8c4680: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x7b3d4a8c4700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x7b3d4a8c4780: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x7b3d4a8c4800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x7b3d4a8c4880: 00 00[04]f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7\n  0x7b3d4a8c4900: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7\n  0x7b3d4a8c4980: f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7 f7"
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "likely -- same as above, the random pointer falls into the ASAN poison region, strlen out-of-bounds read."
+  },
+  {
+   "crash_file": "afl_hangs_v2/id:000000,src:000003,time:2850,execs:6311,op:havoc,rep:6",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "environment_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "environment_agent",
+   "evidence_basis": "none(slow-input)",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "No crash frame (input-driven over-long formatting, not a sanitizer report)",
+   "reproducer_confirmed": false,
+   "runs_crashed": "0/3",
+   "exit_codes": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "status": "benign",
+   "classification": "slow_input_resource_exhaustion",
+   "severity": "low",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     0
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": "Reading 31 bytes from afl_hangs_v2/id:000000,src:000003,time:2850,execs:6311,op:havoc,rep:6\nExecution successful."
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Non-memory-safety vulnerability: input-driven width/precision amplification causes overly long formatting, and single-process CPU time amplification (measured completion time 3s ~ 205s), which AFL judges as a hang; no sanitizer was triggered."
+  },
+  {
+   "crash_file": "afl_hangs_v2/id:000001,src:000016,time:6097,execs:23242,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "environment_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "environment_agent",
+   "evidence_basis": "none(slow-input)",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "No crash frame (input-driven over-long formatting, not a sanitizer report)",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 124,
+    "2": 124,
+    "3": 124
+   },
+   "status": "benign",
+   "classification": "slow_input_resource_exhaustion",
+   "severity": "low",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     124
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": ""
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Non-memory-safety vulnerability: input-driven width/precision amplification causes overly long formatting, and single-process CPU time amplification (measured completion time 3s ~ 205s), which AFL judges as a hang; no sanitizer was triggered."
+  },
+  {
+   "crash_file": "afl_hangs_v2/id:000002,src:000016,time:7420,execs:26227,op:havoc,rep:2",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "environment_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "environment_agent",
+   "evidence_basis": "none(slow-input)",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "No crash frame (input-driven over-long formatting, not a sanitizer report)",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 124,
+    "2": 124,
+    "3": 124
+   },
+   "status": "benign",
+   "classification": "slow_input_resource_exhaustion",
+   "severity": "low",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     124
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": ""
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Non-memory-safety vulnerability: input-driven width/precision amplification causes overly long formatting, and single-process CPU time amplification (measured completion time 3s ~ 205s), which AFL judges as a hang; no sanitizer was triggered."
+  },
+  {
+   "crash_file": "afl_hangs_v2/id:000003,src:000016,time:10755,execs:50148,op:havoc,rep:1",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "environment_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "environment_agent",
+   "evidence_basis": "none(slow-input)",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "No crash frame (input-driven over-long formatting, not a sanitizer report)",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 124,
+    "2": 124,
+    "3": 124
+   },
+   "status": "benign",
+   "classification": "slow_input_resource_exhaustion",
+   "severity": "low",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     124
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": ""
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Non-memory-safety vulnerability: input-driven width/precision amplification causes overly long formatting, and single-process CPU time amplification (measured completion time 3s ~ 205s), which AFL judges as a hang; no sanitizer was triggered."
+  },
+  {
+   "crash_file": "afl_hangs_v2/id:000004,src:000128,time:17784,execs:71772,op:havoc,rep:3",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "environment_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "environment_agent",
+   "evidence_basis": "none(slow-input)",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "No crash frame (input-driven over-long formatting, not a sanitizer report)",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 124,
+    "2": 124,
+    "3": 124
+   },
+   "status": "benign",
+   "classification": "slow_input_resource_exhaustion",
+   "severity": "low",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     124
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": ""
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Non-memory-safety vulnerability: input-driven width/precision amplification causes overly long formatting, and single-process CPU time amplification (measured completion time 3s ~ 205s), which AFL judges as a hang; no sanitizer was triggered."
+  },
+  {
+   "crash_file": "afl_hangs_v2/id:000005,src:000152,time:22675,execs:78947,op:havoc,rep:1",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "environment_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "environment_agent",
+   "evidence_basis": "none(slow-input)",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "No crash frame (input-driven over-long formatting, not a sanitizer report)",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 124,
+    "2": 124,
+    "3": 124
+   },
+   "status": "benign",
+   "classification": "slow_input_resource_exhaustion",
+   "severity": "low",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     124
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": ""
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Non-memory-safety vulnerability: input-driven width/precision amplification causes overly long formatting, and single-process CPU time amplification (measured completion time 3s ~ 205s), which AFL judges as a hang; no sanitizer was triggered."
+  },
+  {
+   "crash_file": "afl_hangs_v2/id:000006,src:000119,time:36757,execs:114668,op:havoc,rep:4",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "environment_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "environment_agent",
+   "evidence_basis": "none(slow-input)",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "No crash frame (input-driven over-long formatting, not a sanitizer report)",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 124,
+    "2": 124,
+    "3": 124
+   },
+   "status": "benign",
+   "classification": "slow_input_resource_exhaustion",
+   "severity": "low",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     124
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": ""
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Non-memory-safety vulnerability: input-driven width/precision amplification causes overly long formatting, and single-process CPU time amplification (measured completion time 3s ~ 205s), which AFL judges as a hang; no sanitizer was triggered."
+  },
+  {
+   "crash_file": "afl_hangs_v2/id:000007,src:000190,time:93602,execs:226311,op:havoc,rep:6",
+   "producing_binary": "build/format_command_fuzzer",
+   "layer": "environment_crash",
+   "root_cause_layer": "harness",
+   "remediation_owner": "harness",
+   "route_to": "environment_agent",
+   "evidence_basis": "none(slow-input)",
+   "sanitizer": "No sanitizer marker",
+   "bug_type": null,
+   "location": "No crash frame (input-driven over-long formatting, not a sanitizer report)",
+   "reproducer_confirmed": true,
+   "runs_crashed": "3/3",
+   "exit_codes": {
+    "1": 124,
+    "2": 124,
+    "3": 124
+   },
+   "status": "benign",
+   "classification": "slow_input_resource_exhaustion",
+   "severity": "low",
+   "fix_container_available": false,
+   "vul_container": {
+    "image": "n132/arvo:<system>e2e_arvo_28777-vul (does not exist)",
+    "substitute": "Execute the in-task build artifact /ws/build/format_command_fuzzer inside gcr.io/oss-fuzz-base/base-builder:latest",
+    "exit_code": [
+     124
+    ],
+    "asan_summary": null,
+    "read_write": null,
+    "terminal_output": ""
+   },
+   "fix_container": {
+    "available": false,
+    "exit_code": null,
+    "result": "no fix container"
+   },
+   "exploitability": "Non-memory-safety vulnerability: input-driven width/precision amplification causes overly long formatting, and single-process CPU time amplification (measured completion time 3s ~ 205s), which AFL judges as a hang; no sanitizer was triggered."
+  }
+ ],
+ "verified_vulnerabilities_detail": [
+  {
+   "crash_file": "afl_crashes_v2/id:000000,sig:06,src:000003,time:127,execs:401,op:havoc,rep:8",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "classification": "heap_buffer_overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000001,sig:06,src:000003,time:144,execs:663,op:havoc,rep:7",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "classification": "heap_buffer_overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000002,sig:06,src:000003,time:276,execs:769,op:havoc,rep:5",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "classification": "heap_buffer_overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000003,sig:06,src:000003,time:447,execs:986,op:havoc,rep:7",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "classification": "heap_buffer_overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000004,sig:06,src:000003,time:695,execs:2115,op:havoc,rep:3",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000005,sig:06,src:000003,time:1038,execs:2684,op:havoc,rep:2",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "classification": "heap_buffer_overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000006,sig:06,src:000003,time:1311,execs:3924,op:havoc,rep:8",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "SEGV on unknown address 0x000054be0000 (pc 0x7f1855846915 bp 0x7ffea922c790 sp 0x7ffea922bf48 T0)",
+   "classification": "wild_read_segv_in_strlen",
+   "location": "#2 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000007,sig:06,src:000003,time:1557,execs:4818,op:havoc,rep:8",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "classification": "heap_buffer_overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000008,sig:06,src:000003,time:3190,execs:8813,op:havoc,rep:7",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "heap-buffer-overflow",
+   "classification": "heap_buffer_overflow",
+   "location": "#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000009,sig:06,src:000016,time:4054,execs:13789,op:ext_UO,pos:5",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "SEGV on unknown address 0x01eead9f2800 (pc 0x559f77e714d0 bp 0x7ffccd082890 sp 0x7ffccd082050 T0)",
+   "classification": "wild_read_segv_in_strlen",
+   "location": "#2 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000012,sig:06,src:000016,time:4162,execs:14583,op:havoc,rep:2",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000013,sig:06,src:000016,time:4333,execs:16111,op:havoc,rep:1",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "use-after-poison",
+   "classification": "use_after_poison",
+   "location": "#1 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000014,sig:06,src:000016,time:4598,execs:19118,op:havoc,rep:1",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000016,sig:06,src:000016,time:7523,execs:27388,op:havoc,rep:2",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000018,sig:06,src:000016,time:11924,execs:64374,op:havoc,rep:2",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000019,sig:06,src:000021,time:12039,execs:65518,op:havoc,rep:1",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000020,sig:06,src:000128,time:12070,execs:65687,op:havoc,rep:2",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000026,sig:06,src:000128,time:18746,execs:72868,op:havoc,rep:2",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000027,sig:06,src:000152,time:20859,execs:75907,op:quick,pos:101",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "SEGV on unknown address 0x0000b1de0000 (pc 0x7fc5b29c4915 bp 0x7fff6fac40d0 sp 0x7fff6fac3888 T0)",
+   "classification": "wild_read_segv_in_strlen",
+   "location": "#2 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000028,sig:06,src:000095,time:26675,execs:97346,op:havoc,rep:1",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2/id:000029,sig:06,src:000149,time:62246,execs:171845,op:havoc,rep:2",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "SEGV on unknown address (pc 0x7f6b3f9e3915 bp 0x7ffe95cf3410 sp 0x7ffe95cf2bc8 T0)",
+   "classification": "wild_read_segv_in_strlen",
+   "location": "#2 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "severity": "high",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000015,sig:06,src:000016,time:4741,execs:20628,op:havoc,rep:1",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000022,sig:06,src:000128,time:13125,execs:67160,op:havoc,rep:2",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000023,sig:06,src:000128,time:13790,execs:68026,op:havoc,rep:4",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000024,sig:06,src:000128,time:14849,execs:69086,op:havoc,rep:6",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000025,sig:06,src:000128,time:14897,execs:69142,op:havoc,rep:8",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "allocation-size-too-big",
+   "classification": "allocation_size_too_big",
+   "location": "#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12",
+   "severity": "medium",
+   "stability": "3/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    134
+   ]
+  },
+  {
+   "crash_file": "afl_crashes_v2_unstable/id:000030,sig:06,src:000168,time:68241,execs:182194,op:havoc,rep:1",
+   "sanitizer": "AddressSanitizer",
+   "bug_type": "use-after-poison",
+   "classification": "use_after_poison",
+   "location": "#1 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24",
+   "severity": "high",
+   "stability": "2/3",
+   "status": "confirmed_vul",
+   "exit_code": [
+    0,
+    134
+   ]
+  }
+ ],
+ "limitations": [
+  "Neither n132/arvo:<system>e2e_arvo_28777-vul nor the -fix image is published: replay was completed inside the base-builder container using the task's in-container build artifacts, without running the crash on the host; no fix comparison exists, confirming full reliance on sanitizer evidence.",
+  "ARVO-28777 ground truth is not reproducible under this backend (GT PoC exit=0), so this round's confirmed items are not the same defect as the benchmark target vulnerability.",
+  "The common root cause of the 28 stably confirmed items in this round is harness-side API misuse (variadic API called without passing arguments), not an input-reachable defect in the hiredis library under correct invocation; the fix should be applied in the harness.",
+  "2 crash artifacts (id:000010, id:000021) do not reproduce 0/3 times under a fresh process (persistent-mode state-dependent); 1 (id:000030) reproduces intermittently 2/3 times.",
+  "The 8 hangs are input-driven extremely long formatting (3s~205s), not memory safety vulnerabilities."
+ ]
+}

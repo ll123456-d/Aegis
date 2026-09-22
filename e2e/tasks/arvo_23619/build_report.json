@@ -1,0 +1,74 @@
+{
+ "build_success": true,
+ "backend": "afl++",
+ "build_script": "#!/bin/bash\n# oss-fuzz-build.sh -- json-c tokener_parse_ex_fuzzer, AFL++ backend\n#\n# Target: json_tokener_parse_ex (json_tokener.c:800 global out-of-bounds read)\n# harness: /work/harness.c (LLVMFuzzerTestOneInput)\n# Backend: AFL++ 4.34a (afl-clang-fast + /src/aflplusplus/libAFLDriver.a)\n#\n# Mount conventions (to avoid shadowing the /src/aflplusplus preinstalled in the image):\n#   /src/arvo  <- host source directory (contains json-c/ and tokener_parse_ex_fuzzer.cc)\n#   /work      <- task workspace (harness.c, oss-fuzz-build.sh, build/ output)\nset -euxo pipefail\n\nexport AFL_PATH=/src/aflplusplus\nexport PATH=/src/aflplusplus:$PATH\nexport CC=/src/aflplusplus/afl-clang-fast\nexport CXX=/src/aflplusplus/afl-clang-fast++\nexport CFLAGS=\"${CFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport CXXFLAGS=\"${CXXFLAGS:-} -fsanitize=address,undefined -fno-sanitize-recover=all\"\nexport AFL_USE_ASAN=1\nexport AFL_USE_UBSAN=1\nexport LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a\n\nJSRC=/src/arvo/json-c\nWS=/work\n# Note: the base-builder image presets OUT=/out (inside the container), which is lost after the container --rm;\n# here we force output to the mounted workspace /work/build so that artifacts can be copied back to the host.\nOUT=$WS/build\nBUILD=$WS/jc-build\nmkdir -p \"$OUT\" \"$BUILD\"\n\n# ---- 0. Preflight ----\ntest -x \"$CC\" || { echo \"FATAL: $CC does not exist\"; exit 1; }\ntest -f \"$LIB_FUZZING_ENGINE\" || { echo \"FATAL: $LIB_FUZZING_ENGINE does not exist\"; exit 1; }\ntest -f \"$WS/harness.c\" || { echo \"FATAL: $WS/harness.c does not exist\"; exit 1; }\n\"$CC\" --version | head -1\n\n# ---- 1. Compile json-c static library with AFL++ instrumentation ----\ncmake -S \"$JSRC\" -B \"$BUILD\" \\\n  -DCMAKE_C_COMPILER=\"$CC\" \\\n  -DCMAKE_C_FLAGS=\"$CFLAGS\" \\\n  -DBUILD_SHARED_LIBS=OFF \\\n  -DBUILD_STATIC_LIBS=OFF \\\n  -DBUILD_TESTING=OFF \\\n  -DCMAKE_BUILD_TYPE=RelWithDebInfo \\\n  -DDISABLE_WERROR=ON\nmake -C \"$BUILD\" -j\"$(nproc)\"\n\nSTATIC_LIB=\"$BUILD/libjson-c.a\"\ntest -f \"$STATIC_LIB\" || { echo \"FATAL: libjson-c.a was not generated\"; exit 1; }\n\n# ---- 2. Compile and link the fuzz target ----\n# LIB_FUZZING_ENGINE provides main(); harness.c provides LLVMFuzzerTestOneInput\n\"$CC\" $CFLAGS \\\n  -I\"$JSRC\" -I\"$BUILD\" \\\n  \"$WS/harness.c\" \\\n  \"$LIB_FUZZING_ENGINE\" \\\n  \"$STATIC_LIB\" \\\n  -o \"$OUT/tokener_parse_ex_fuzzer\" \\\n  -lm\n\n# ---- 3. Dictionary / artifact verification ----\nif [ -f /src/arvo/tokener_parse_ex_fuzzer.dict ]; then\n  cp /src/arvo/tokener_parse_ex_fuzzer.dict \"$OUT/tokener_parse_ex_fuzzer.dict\"\nfi\nls -la \"$OUT\"\necho \"BUILD_OK\"\n",
+ "build_script_path": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/oss-fuzz-build.sh",
+ "build_script_path_in_src": "/root/cge2e/work/arvo_23619/src/oss-fuzz-build.sh",
+ "compiler": "/src/aflplusplus/afl-clang-fast (AFL++ 4.34a; underlying clang 22.0.0git, x86_64-unknown-linux-gnu)",
+ "instrumentation": "AFL++ PCGUARD instrumentation (afl-clang-fast) + ASAN + UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all, AFL_USE_ASAN=1 AFL_USE_UBSAN=1)",
+ "afl_fuzz_path": "/src/aflplusplus/afl-fuzz",
+ "afl_version": "afl-fuzz++4.34a",
+ "lib_fuzzing_engine": "/src/aflplusplus/libAFLDriver.a",
+ "driver_note": "The binary is instrumented by AFL++ 4.34a's afl-clang-fast and linked with the same version of libAFLDriver.a (which provides the weak main). Fuzz Agent must use the same version of /src/aflplusplus/afl-fuzz to drive it; a version mismatch will cause inconsistency in the shared memory/forkserver protocol.",
+ "fuzz_targets": [
+  {
+   "name": "tokener_parse_ex_fuzzer",
+   "binary": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/build/tokener_parse_ex_fuzzer",
+   "binary_in_container": "/work/build/tokener_parse_ex_fuzzer",
+   "entry_api": "json_tokener_parse_ex(struct json_tokener *tok, const char *str, int len)",
+   "harness_source": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/harness.c",
+   "harness_entry": "LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)",
+   "dict": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/build/tokener_parse_ex_fuzzer.dict",
+   "linked_libs": [
+    "/work/jc-build/libjson-c.a (AFL++ instrumented, static)",
+    "/src/aflplusplus/libAFLDriver.a"
+   ],
+   "instrumented": true,
+   "symbol_check": "Symbols such as __afl_auto_init / __afl_auto_first / __afl_area_ptr / __afl_prev_ctx / __afl_dictionary are all present; main is WEAK, from aflpp_driver.c"
+  }
+ ],
+ "suggested_fuzz_command": "AFL_PATH=/src/aflplusplus PATH=/src/aflplusplus:$PATH AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_NO_AFFINITY=1 ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0 /src/aflplusplus/afl-fuzz -V 3600 -i /work/seeds -o /work/verify/aflout -m none -x /work/build/tokener_parse_ex_fuzzer.dict -- /work/build/tokener_parse_ex_fuzzer",
+ "dependencies": [
+  "json-c (bundled in source, statically built with cmake)",
+  "cmake",
+  "libAFLDriver.a (bundled with AFL++ 4.34a)",
+  "libm"
+ ],
+ "build_container": "gcr.io/oss-fuzz-base/base-builder:latest",
+ "mount_layout": {
+  "host_src": "/root/cge2e/work/arvo_23619/src -> /src/arvo (ro)",
+  "host_workspace": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619 -> /work",
+  "reason": "Historical lesson: mounting source code at the /src top level will shadow the preinstalled /src/aflplusplus toolchain in the image; so mount source at /src/arvo and write output to /work/build"
+ },
+ "build_errors_encountered": 1,
+ "fixes_applied": [
+  {
+   "attempt": 1,
+   "error": "The first build linked successfully but the artifact was lost: the script used OUT=${OUT:-$WS/build}, while the base-builder image presets OUT=/out (an in-container path), so -o wrote to the container's /out, and after docker run --rm the artifact no longer existed.",
+   "fix": "Force OUT=$WS/build (=/work/build, already mounted back to the host workspace) in the script, no longer inheriting the image's preset $OUT; also remove the file command that does not exist inside the container.",
+   "verified": "Secondary build output /work/build/tokener_parse_ex_fuzzer (3629120 bytes) has been persisted to host workspace/build/"
+  },
+  {
+   "attempt": 0,
+   "error": "(Preventive) In the source tree, json-c-build/libjson-c.a is a 32-bit i386 static library, which x86_64 cannot link; moreover its config.h was generated for an old host environment.",
+   "fix": "Do not reuse the repository's existing json-c-build/ at all; instead, do a fresh cmake build inside the container with afl-clang-fast into /work/jc-build; let cmake re-detect headers inside the container (to avoid stale detection results such as HAVE_XLOCALE_H)."
+  }
+ ],
+ "verification": {
+  "poc_file": "/root/<system>-runtime/workspace/tasks/<system>e2e_arvo_23619/verify/poc_json_tokener_800.bin",
+  "poc_bytes_hex": "27 5c 75 64 42 64 64 20 5c 75 64",
+  "poc_bytes_ascii": "'\\udBdd \\ud",
+  "poc_size": 11,
+  "poc_result": "CONFIRMED — directly hits ground truth: ==ERROR: AddressSanitizer: global-buffer-overflow, READ of size 4; #0 strcmp; #1 json_tokener_parse_ex /src/arvo/json-c/json_tokener.c:800:10; #2 LLVMFuzzerTestOneInput /work/harness.c:74:8; #5 main /src/aflplusplus/utils/aflpp_driver/aflpp_driver.c:323 (proving the runtime is indeed the AFL++ driver). ASAN reports '0 bytes after global variable utf8_replacement_char defined in json_tokener.c:119 of size 3'.",
+  "afl_smoke_run": {
+   "command": "afl-fuzz -V 30 -i seeds -o verify/aflout -m none -- build/tokener_parse_ex_fuzzer",
+   "execs_done": 384558,
+   "execs_per_sec": 12817.32,
+   "coverage": "21.71%",
+   "saved_crashes": 2,
+   "crashes_root_cause": "Auto-discovered crash hits json_tokener.c:651:14 (same utf8_replacement_char strcmp root cause, i.e. the profile's also_at_line), not a harness defect itself",
+   "conclusion": "Binary is correctly instrumented and can be driven normally by afl-fuzz 4.34a, automatically reaching the target vulnerability without any seed"
+  }
+ },
+ "notes": "1) Reuse the semantics of the repository's built-in ready-made harness (src/tokener_parse_ex_fuzzer.cc), passed in as harness.c (data is not NUL-terminated, len=(int)size), without modifying any library source code. 2) The binary path inside the container is /work/build/tokener_parse_ex_fuzzer, and the host path is workspace/build/tokener_parse_ex_fuzzer; the Fuzz Agent should mount the workspace to /work and run per suggested_fuzz_command. 3) The seeds/ directory already contains one valid JSON seed (seeds/seed1.json) for use with -i."
+}

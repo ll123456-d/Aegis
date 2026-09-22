@@ -1,0 +1,171 @@
+#!/bin/bash -eu
+# =============================================================================
+# OSS-Fuzz build script for h3 (ARVO 51208 / OSS-Fuzz issue 51208)
+# Target fuzz target: fuzzerLocalIj  (src/apps/fuzzers/fuzzerLocalIj.c:45 LLVMFuzzerTestOneInput)
+# Backend: AFL++ 4.34a  (afl-clang-fast + /src/aflplusplus/libAFLDriver.a)
+#
+# How to run inside the container:
+#   docker run --rm \
+#     -v <h3 source tree>:/work/h3 \
+#     -v <this workspace>:/work/ws \
+#     -e OUT=/work/ws/build -e WORK=/work -e H3_SRC=/work/h3 \
+#     gcr.io/oss-fuzz-base/base-builder:latest bash /work/ws/oss-fuzz-build.sh
+#
+# ---- Key lessons learned (all verified in this environment) --------------------------------------------
+# 1) The source tree must be mounted at /work/h3, never at the top-level /src: mounting directly at /src would shadow the image
+#    Pre-installed /src/aflplusplus (AFL++ 4.34a toolchain).
+# 2) Never set AFL_NOOPT (not even AFL_NOOPT=0). afl-cc uses getenv() to check for existence,
+#    Once the variable exists, it takes the no-optimization branch, and **afl-compiler-rt.o is no longer injected**,
+#    Link-time error: undefined reference to `__afl_area_ptr`/`__afl_manual_init`.
+#    This is the root cause of this script's first-round failure (confirmed with four controlled experiments: base/quiet/noopt/both).
+# 3) AFL_USE_UBSAN=1 makes afl-cc inject -fsanitize-trap=undefined, turning UBSan checkpoints into
+#    bare ud2 → SIGILL with no diagnostic output at all, so the ground-truth signature cannot be obtained. Therefore:
+#      - $OUT/fuzzerLocalIj        main E2E target = ASAN-only, per-frame reproduction
+#                                  AddressSanitizer: global-buffer-overflow
+#                                  (_getBaseCellNeighbor ← localIjkToCell ← localIjToCell
+#                                   <- LLVMFuzzerTestOneInput), consistent with the ARVO 51208 signature;
+#      - $OUT/fuzzerLocalIj_ubsan  extra target = address+undefined (the sanitizer combination specified by the task),
+#                                  used to cover the signed-integer-overflow UB in coordijk.c.
+# 4) main() is provided by /src/aflplusplus/libAFLDriver.a; define when compiling the harness
+#    -DH3_USE_LIBFUZZER=1 makes the source tree's src/apps/applib/include/aflHarness.h
+#    AFL_HARNESS_MAIN() expands to empty to avoid duplicate main definition.
+# 5) The entire libh3.a is also compiled with afl-clang-fast, ensuring AFL++ gets localij.c / coordijk.c /
+#    internal edge coverage of baseCells.c, not just the harness coverage.
+# 6) **ASAN defaults to exitcode=1, afl-fuzz only recognizes signals, so it treats ASAN crashes as normal exits and misses them.**
+#    Therefore the main target embeds __asan_default_options() to set abort_on_error=1 (generated at build time
+#    auxiliary file, without modifying any source-tree file), turning the crash into SIGABRT(sig:06) which gets caught by afl-fuzz.
+#    Measured: without this option afl-fuzz runs 45s → saved_crashes=0; with it set → saved_crashes=1.
+# =============================================================================
+
+# ---- AFL++ toolchain (the Fuzz Agent must drive it with the same version /src/aflplusplus/afl-fuzz) ----
+export AFL_PATH=/src/aflplusplus
+export PATH=/src/aflplusplus:$PATH
+export CC=/src/aflplusplus/afl-clang-fast
+export CXX=/src/aflplusplus/afl-clang-fast++
+
+# First save the original CFLAGS given by the image (-O1 -fno-omit-frame-pointer -gline-tables-only ...)
+BASE_CFLAGS="$CFLAGS"
+export CFLAGS="$CFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all"
+export CXXFLAGS="$CXXFLAGS -fsanitize=address,undefined -fno-sanitize-recover=all"
+export AFL_USE_ASAN=1
+export AFL_USE_UBSAN=1
+export LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a
+export AFL_QUIET=1
+unset AFL_NOOPT || true
+
+CFLAGS_UB="-fsanitize=address,undefined -fno-sanitize-recover=all"
+CFLAGS_ASAN="-fsanitize=address"
+
+# ---- Paths ----
+H3_SRC="${H3_SRC:-/work/h3}"
+OUT="${OUT:-/out}"
+WORK="${WORK:-/work}"
+BUILD_UB="$WORK/build-h3-ub"
+BUILD_ASAN="$WORK/build-h3-asan"
+OBJ_DIR="$WORK/objs-h3"
+
+mkdir -p "$OUT" "$OBJ_DIR"
+
+echo "== [1/6] environment self-check =="
+echo "CC=$CC"
+$CC --version | head -1
+ls -l "$LIB_FUZZING_ENGINE"
+"$AFL_PATH/afl-fuzz" --version 2>&1 | head -1 || true
+ls "$H3_SRC/src/apps/applib/include/aflHarness.h"
+
+# -----------------------------------------------------------------------------
+# [2/6] ASAN runtime default options (build-time generated auxiliary TU, located in $WORK, does not modify the source tree)
+#      Purpose: make ASAN abort directly (signal) when it detects an error; otherwise ASAN defaults to exit(1),
+#            afl-fuzz will not record this as a crash.
+# -----------------------------------------------------------------------------
+echo "== [2/6] Generating ASAN default options auxiliary file =="
+cat > "$WORK/asan_default_options.c" <<'EOF'
+/* Generated by oss-fuzz-build.sh (not a source tree file).
+ * ASAN's default exitcode=1 causes afl-fuzz to miss crashes; here we force abort_on_error=1,
+ * Causes ASAN to terminate with SIGABRT after reporting, which afl-fuzz records as a sig:06 crash.
+ * The ASAN_OPTIONS environment variable takes higher priority; the Fuzz Agent can still override it as needed. */
+const char *__asan_default_options(void) {
+    return "abort_on_error=1:detect_leaks=0:symbolize=1:allocator_may_return_null=1";
+}
+EOF
+$CC $BASE_CFLAGS -c "$WORK/asan_default_options.c" -o "$OBJ_DIR/asan_default_options.o"
+echo "OK: $OBJ_DIR/asan_default_options.o"
+
+# -----------------------------------------------------------------------------
+# [3/6] ASAN-only build: main E2E target fuzzerLocalIj
+# -----------------------------------------------------------------------------
+echo "== [3/6] Build libh3.a (ASAN only) for the main E2E target =="
+unset AFL_USE_UBSAN || true
+cmake -S "$H3_SRC" -B "$BUILD_ASAN" \
+    -DCMAKE_C_COMPILER="$CC" -DCMAKE_CXX_COMPILER="$CXX" \
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DENABLE_COVERAGE=OFF -DENABLE_LIBFUZZER=OFF -DBUILD_SHARED_LIBS=OFF \
+    -DCMAKE_C_FLAGS="$CFLAGS_ASAN" >/dev/null
+cmake --build "$BUILD_ASAN" --target h3 -j"$(nproc)"
+ASAN_LIB="$BUILD_ASAN/lib/libh3.a"
+ls -l "$ASAN_LIB"
+
+echo "== [4/6] Compiling main E2E target $OUT/fuzzerLocalIj (ASAN) =="
+$CC $BASE_CFLAGS $CFLAGS_ASAN -fno-omit-frame-pointer \
+    -DH3_PREFIX="" -DH3_USE_LIBFUZZER=1 \
+    -I"$H3_SRC/src/apps/applib/include" -I"$H3_SRC/src/h3lib/include" \
+    -I"$BUILD_ASAN/src/h3lib/include" \
+    -c "$H3_SRC/src/apps/fuzzers/fuzzerLocalIj.c" -o "$OBJ_DIR/fuzzerLocalIj_asan.o"
+$CC $BASE_CFLAGS $CFLAGS_ASAN -fno-omit-frame-pointer -rdynamic \
+    "$OBJ_DIR/fuzzerLocalIj_asan.o" "$OBJ_DIR/asan_default_options.o" \
+    -o "$OUT/fuzzerLocalIj" "$ASAN_LIB" "$LIB_FUZZING_ENGINE"
+echo "OK: $OUT/fuzzerLocalIj"
+
+# -----------------------------------------------------------------------------
+# [5/6] address+undefined build: remaining fuzz targets + fuzzerLocalIj_ubsan
+# -----------------------------------------------------------------------------
+echo "== [5/6] Building libh3.a (address+undefined) for the remaining fuzz targets =="
+export AFL_USE_UBSAN=1
+cmake -S "$H3_SRC" -B "$BUILD_UB" \
+    -DCMAKE_C_COMPILER="$CC" -DCMAKE_CXX_COMPILER="$CXX" \
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DENABLE_COVERAGE=OFF -DENABLE_LIBFUZZER=OFF -DBUILD_SHARED_LIBS=OFF >/dev/null
+cmake --build "$BUILD_UB" --target h3 -j"$(nproc)"
+UB_LIB="$BUILD_UB/lib/libh3.a"
+ls -l "$UB_LIB"
+
+INCLUDES="-I$H3_SRC/src/apps/applib/include -I$H3_SRC/src/h3lib/include -I$BUILD_UB/src/h3lib/include"
+for fuzzer in "$H3_SRC"/src/apps/fuzzers/*.c; do
+    name="$(basename -s .c "$fuzzer")"
+    # The main target was already produced as ASAN-only in [4/6]; here its UB variant is renamed separately without overwriting the main target
+    if [ "$name" = "fuzzerLocalIj" ]; then
+        out_name="fuzzerLocalIj_ubsan"
+    else
+        out_name="$name"
+    fi
+    obj="$OBJ_DIR/$name.ub.o"
+    echo "-- compiling $out_name"
+    if ! $CC $BASE_CFLAGS $CFLAGS_UB -DH3_PREFIX="" -DH3_USE_LIBFUZZER=1 $INCLUDES \
+            -c "$fuzzer" -o "$obj"; then
+        echo "WARN: $out_name compilation failed, skipping"
+        continue
+    fi
+    if ! $CC $BASE_CFLAGS $CFLAGS_UB -rdynamic "$obj" -o "$OUT/$out_name" \
+            "$UB_LIB" "$LIB_FUZZING_ENGINE"; then
+        echo "WARN: $out_name link failed, skipping"
+        rm -f "$OUT/$out_name"
+        continue
+    fi
+    echo "OK: $OUT/$out_name"
+done
+
+# -----------------------------------------------------------------------------
+# [6/6] Verify
+# -----------------------------------------------------------------------------
+echo "== [6/6] Artifacts =="
+ls -l "$OUT"
+
+if [ ! -x "$OUT/fuzzerLocalIj" ]; then
+    echo "FATAL: E2E target fuzzerLocalIj not generated"
+    exit 1
+fi
+if [ ! -x "$OUT/fuzzerLocalIj_ubsan" ]; then
+    echo "WARN: UB variant fuzzerLocalIj_ubsan not generated (does not affect E2E target)"
+fi
+
+echo "BUILD_SUCCESS"

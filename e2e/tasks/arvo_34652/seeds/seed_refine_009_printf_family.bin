@@ -1,0 +1,7 @@
+begin; printf("%f\n", 1e-127); rescue => e; end
+begin; printf("%s-%d\n", "a", 1); rescue => e; end
+begin; $stdout.printf("%.0f\n", 1e-127); rescue => e; end
+begin; $stdout.printf("%e\n", 1e-127); rescue => e; end
+begin; puts sprintf("%f", 1e-127); rescue => e; end
+begin; printf("%<n>f\n", n: 1e-127); rescue => e; end
+puts 9
