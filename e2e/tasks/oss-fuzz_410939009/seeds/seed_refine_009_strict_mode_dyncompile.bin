@@ -16,8 +16,8 @@ const cases = {
 };
 for (const k of Object.keys(cases)) {
   try { new Function(cases[k]); res[k] = 'ok'; }
-  catch (e) { res[k] = e.name; }   // 期望全为 SyntaxError
+  catch (e) { res[k] = e.name; }   // expect all to be SyntaxError
 }
-// 严格模式下仍合法的动态编译 (对照)
+// dynamically compiled code still legal in strict mode (for comparison)
 try { res.ok = new Function('"use strict"; return (function(a){ return a*2; })(21);')(); } catch (e) { res.ok = e.name; }
 export const out = res;

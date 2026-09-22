@@ -9,13 +9,13 @@ class Counter {
   get #sum() { return this.#x + this.#y; }
   set #sum(v) { this.#x = v >> 1; this.#y = v - (v >> 1); }
   run(v) {
-    this.#sum = v;          // 触发 private setter
-    this.#x += this.#y;     // 私有字段复合赋值
+    this.#sum = v;          // triggers private setter
+    this.#x += this.#y;     // private field compound assignment
     this.#x *= 2;
     return this.#sum + this.#m() + Counter.bump(1);
   }
   contains(o) {
-    try { return #x in o; } catch (e) { return e.name; }   // 非本类实例 -> TypeError
+    try { return #x in o; } catch (e) { return e.name; }   // not an instance of this class -> TypeError
   }
   static has(o) { return #x in o; }
   static peek() { return Counter.#total; }
@@ -25,10 +25,10 @@ const res = {};
 res.r1 = c1.run(9);
 res.r2 = c2.run(3);
 res.c1hasC2 = c1.contains(c2);       // true
-res.c1hasOther = c1.contains({});    // TypeError 分支
+res.c1hasOther = c1.contains({});    // TypeError branch
 res.staticHas = Counter.has(c1);     // true
 res.total = Counter.peek();
-// 私有字段在 class 表达式 + 继承中
+// private fields in class expression + inheritance
 const Base = class { #id = 7; get id() { return this.#id; } };
 class Sub extends Base {}
 res.sub = new Sub().id;

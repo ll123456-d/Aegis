@@ -1,27 +1,27 @@
 
 const res = {};
-// lookbehind + 反向引用组合
+// lookbehind + backreference combination
 res.lb1 = /(?<=(a+))\1b/.test("aaab");
 res.lb2 = /(?<!a)b/.test("cb");
-// 嵌套 backref + alternation
+// nested backref + alternation
 res.br = /(a|b)\1{2}/.test("aaa");
 res.br2 = /(?:(.)(?=.*\1)){2}/.test("abca");
-// 大 repetition 计数 (量词上限 >2^16)
+// large repetition count (quantifier upper bound >2^16)
 res.bigrep = new RegExp("a{100000}").test("a".repeat(100000) + "b");
-// 嵌套量词 + 非贪婪
+// nested quantifiers + non-greedy
 res.ng = /<.*?>/.exec("<a><b>")[0];
 res.ng2 = /a+?b/.test("aaab");
-// 交替回溯压力 (有界, 不构造灾难回溯)
+// alternation backtracking pressure (bounded, does not construct catastrophic backtracking)
 res.at = /^(a|aa)*$/.test("a".repeat(200) + "b");
-// 字符类与 unicode 区间
+// character classes and unicode ranges
 res.uc = /[\u{1F600}-\u{1F64F}]/u.test("\u{1F600}");
 res.pos = /\p{Script=Greek}+/u.test("αβ");
-// named group + exec 索引
+// named group + exec indices
 const m = /(?<word>\\w+) (?<num>\\d+)/.exec("abc 123");
 res.named = m ? m.groups.word + m.groups.num : null;
-// replace 回调 + $<name>
+// replace callback + $<name>
 res.repl = "x=1".replace(/(?<k>x)=(?<v>\\d+)/, "$<k>-$<v>");
 res.replFn = "ab12".replace(/(\\d+)/g, (s) => s + s);
-// sticky + lastIndex 推进
+// sticky + lastIndex advancement
 const st = /a/y; st.lastIndex = 0; res.st = st.exec("ba") === null;
 export const out = res;

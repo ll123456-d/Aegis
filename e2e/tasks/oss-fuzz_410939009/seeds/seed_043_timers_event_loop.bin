@@ -15,7 +15,7 @@ try {
   res.interval = n;
 } catch (e) { res.interval = e.name; }
 try {
-  const c1 = os.setTimeout(() => {}, 100000);   // 创建后立即清除, 不等待
+  const c1 = os.setTimeout(() => {}, 100000);   // cleared immediately after creation, no waiting
   os.clearTimeout(c1);
   res.cleared = "ok";
 } catch (e) { res.cleared = e.name; }

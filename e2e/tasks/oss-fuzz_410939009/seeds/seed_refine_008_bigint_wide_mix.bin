@@ -1,26 +1,26 @@
 
 const res = {};
 const big = 1n << 400000n;         // 2^400000 (~400k bit / 6.25k limb)
-const sq = big * big;              // ~800k bit 大数乘法(高 limb 数)
-res.bits = sq.toString(2).length;  // 全量二进制串
-res.b36 = big.toString(36).length; // 36 进制串化
+const sq = big * big;              // ~800k bit big number multiplication (high limb count)
+res.bits = sq.toString(2).length;  // full binary string
+res.b36 = big.toString(36).length; // base-36 string conversion
 res.b16len = (big - 1n).toString(16).length;
-res.quo = (sq / big) === big;      // 大数除法商还原
-res.mod = (sq % 65537n) === 0n;    // 大数取模
-// 幂 + 迭代累积
+res.quo = (sq / big) === big;      // big number division quotient restoration
+res.mod = (sq % 65537n) === 0n;    // big number modulo
+// exponentiation + iterative accumulation
 let acc = 1n;
 for (let i = 0; i < 300; i++) acc *= 123456789n;
 res.accMod = Number(acc % 1000000007n);
-// BigInt/Number 混合二元运算 -> TypeError
+// BigInt/Number mixed binary operation -> TypeError
 try { res.mix = big + 1; } catch (e) { res.mix = e.name; }
 try { res.mix2 = 1.5 * big; } catch (e) { res.mix2 = e.name; }
 try { res.negShift = 1n << -1n; } catch (e) { res.negShift = e.name; }
 try { res.divZero = 1n / 0n; } catch (e) { res.divZero = e.name; }
-// asIntN/asUintN 边界
+// asIntN/asUintN boundary
 res.i64 = BigInt.asIntN(64, -1n).toString();
 res.u64 = BigInt.asUintN(64, big).toString();
 res.wrap = BigInt.asIntN(8, 255n).toString();  // -> -1n
-// 与 Number 转换
+// and Number conversion
 const f = Number(big);
 res.finite = isFinite(f);
 export const out = res;

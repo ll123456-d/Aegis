@@ -17,7 +17,7 @@ for (let i = 0; i < probes.length; i++) {
     res['p' + i] = re.test(input) ? 1 : 0;
   } catch (e) { res['p' + i] = e.name; }
 }
-// v flag 下 case-insensitive 与集合运算组合
+// combination of case-insensitive and set operations under v flag
 try { res.ci = new RegExp("[\\p{Lu}--\\p{ASCII}]", "iv").test("a"); } catch (e) { res.ci = e.name; }
 try { res.nested = new RegExp("[\\p{L}&&[\\p{ASCII}]]+", "v").exec("abc12"); res.nested = res.nested ? res.nested[0] : null; } catch (e) { res.nested = e.name; }
 export const out = res;

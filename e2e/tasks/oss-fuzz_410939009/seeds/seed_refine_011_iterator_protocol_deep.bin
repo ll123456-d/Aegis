@@ -10,27 +10,27 @@ function mkIter(limit) {
     throw(e) { closed += 10; throw e; }
   };
 }
-// break 退出 for-of -> IteratorClose 调 return
+// break exits for-of -> IteratorClose calls return
 for (const x of mkIter(100)) { if (x === 3) break; }
 res.afterBreak = closed;             // 1
-// throw 退出 -> return 调用于 IteratorClose
+// throw exit -> return called via IteratorClose
 try { for (const x of mkIter(100)) { if (x === 5) throw new Error('boom'); } } catch (e) { res.err = e.message; }
 res.afterThrow = closed;             // 2
-// 展开运算符消耗迭代器
+// spread operator consumes iterator
 const spread = [...mkIter(4)];
 res.spread = spread.length + spread[3];
-// 解构走迭代器
+// destructuring goes through iterator
 const [a, b, ...rest] = mkIter(6);
 res.dest = [a, b, rest.length].join(',');
-// 生成器作为迭代器 + for-of
+// generator as iterator + for-of
 function* gen() { yield 10; yield 20; yield 30; }
 const gv = [];
 for (const v of gen()) gv.push(v);
 res.gen = gv.join(',');
-// 自定义迭代器与字符串迭代器混合
+// custom iterator mixed with string iterator
 const strIt = 'ab'[Symbol.iterator]();
 res.strNext = strIt.next().value;
-// return 只在迭代器支持时调用
-for (const c of 'abc') { if (c === 'b') break; }   // 字符串迭代器无 return, 不应崩
+// return only called when the iterator supports it
+for (const c of 'abc') { if (c === 'b') break; }   // string iterator has no return, should not crash
 res.strClosed = 'ok';
 export const out = res;

@@ -2,23 +2,23 @@
 import * as std from 'std';
 import * as os from 'os';
 const res = {};
-// std.FILE: tmpfile 写入->seek->读回 (js_std_file_*)
+// std.FILE: tmpfile write->seek->read back (js_std_file_*)
 try {
   const f = std.tmpfile();
   if (f) { f.puts("hello world\n"); f.seek(0, std.SEEK_SET); res.tmp = f.gets(); f.close(); }
 } catch (e) { res.tmp = e.name; }
-// 已关闭 FILE 再操作 -> 错误路径
+// operating on an already closed FILE -> error path
 try {
   const f2 = std.tmpfile(); f2.close(); f2.puts("x"); res.afterClose = "noerr";
 } catch (e) { res.afterClose = e.name; }
-// open 失败路径 (errno 正数返回)
+// open failure path (errno returned as positive number)
 try { res.openMiss = std.open('/definitely/missing/file', 'r'); } catch (e) { res.openMiss = e.name; }
 try { res.osOpenMiss = os.open('/definitely/missing/file', os.O_RDONLY); } catch (e) { res.osOpenMiss = e.name; }
-// printf/sprintf 格式面
+// printf/sprintf format surface
 try { res.fmt = std.sprintf("%d %x %s %f %j", 42, 255, "s", 1.5, { a: 1 }); } catch (e) { res.fmt = e.name; }
-// std.loadFile 失败 (js_load_file 读不存在文件)
+// std.loadFile failure (js_load_file reads nonexistent file)
 try { res.loadFile = std.loadFile('/definitely/missing.txt'); } catch (e) { res.loadFile = e.name; }
-// os.pipe + write/read 循环
+// os.pipe + write/read loop
 try {
   const p = os.pipe();
   os.write(p[1], "ab", 2);
@@ -27,7 +27,7 @@ try {
   res.pipe = [n, String.fromCharCode(b[0]), String.fromCharCode(b[1])];
   os.close(p[0]); os.close(p[1]);
 } catch (e) { res.pipe = e.name; }
-// os.stat / readdir / realpath 失败路径 (无此类文件)
+// os.stat / readdir / realpath failure path (no such file)
 try { res.statMiss = os.stat('/definitely/missing'); } catch (e) { res.statMiss = e.name; }
 try { res.readdirMiss = os.readdir('/definitely/missing'); } catch (e) { res.readdirMiss = e.name; }
 try { res.getcwd = os.getcwd(); res.env = (os.getenv('PATH') || '').slice(0, 8); } catch (e) { res.getcwd = e.name; }

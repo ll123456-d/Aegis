@@ -1,5 +1,5 @@
 #! /usr/bin/env gravity
-// 完整程序覆盖
+// full program coverage
 import system;
 func sum(a, b) { return a + b }
 func apply(f, x) { return f(x) }

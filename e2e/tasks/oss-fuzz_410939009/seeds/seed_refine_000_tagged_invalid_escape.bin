@@ -2,13 +2,13 @@
 function capture(strs, ...vals) {
   return [strs.length, strs[0] === undefined ? 'u' : strs[0], strs.raw[0]].join('|');
 }
-// tagged template 允许非法转义: cooked 为 undefined 而 raw 保留原文
-const t1 = capture`a\8b\9c`;          // 十进制非法转义 (\8 \9)
-const t2 = capture`x\u{110000}y`;     // 码点越界 -> cooked undefined
-const t3 = capture`q\unicode`;        // \u 后非法序列
-const t4 = capture`p\x1`;             // 不完整十六进制
-const t5 = String.raw`raw\8\9\u{110000}`;  // raw 保真路径
-const t6 = capture`${1}\8${2}\9${3}`; // 插值夹非法转义
-const t7 = capture`\0`;               // \0 后接数字 -> \0 是 NUL 合法, \01 octal-ish
+// tagged template allows illegal escapes: cooked is undefined while raw preserves the original text
+const t1 = capture`a\8b\9c`;          // illegal decimal escapes (\8 \9)
+const t2 = capture`x\u{110000}y`;     // codepoint out of range -> cooked undefined
+const t3 = capture`q\unicode`;        // illegal sequence after \u
+const t4 = capture`p\x1`;             // incomplete hex
+const t5 = String.raw`raw\8\9\u{110000}`;  // raw fidelity path
+const t6 = capture`${1}\8${2}\9${3}`; // illegal escapes interleaved with interpolation
+const t7 = capture`\0`;               // \0 followed by digit -> \0 is a valid NUL, \01 octal-ish
 const out = [t1, t2, t3, t4, t5, t6, t7].join(';');
 export { out };
