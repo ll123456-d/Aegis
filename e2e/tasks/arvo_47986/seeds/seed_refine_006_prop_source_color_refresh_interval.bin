@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//FuzzAgent//refine//EN
+PRODID:-//AEGIS//refine//EN
 SOURCE:http://example.com/cal.ics
 COLOR:tomato
 NAME:RefinedCorpus

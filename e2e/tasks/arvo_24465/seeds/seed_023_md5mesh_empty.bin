@@ -1,5 +1,5 @@
 MD5Version 10
-commandline "fuzzagent"
+commandline "aegis"
 
 mesh {
 	shader "test"

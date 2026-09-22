@@ -1,4 +1,4 @@
-# FuzzAgent AFL++ dictionary -- duckdb / parse_fuzz_test (ARVO 56682)
+# AEGIS AFL++ dictionary -- duckdb / parse_fuzz_test (ARVO 56682)
 # SQL keywords / DuckDB-specific syntax / types / functions / NaN-triggering literals / Unicode whitespace / high-bit bytes
 kw_select="SELECT "
 kw_insert="INSERT "
@@ -184,7 +184,7 @@ trigger_summarize_select="summarize select "
 trigger_nan_mod="6E844%1"
 trigger_approx_quantile="approx_quantile("
 
-# --- FuzzAgent feedback refinement pass (seed_refine_100..121) ---
+# --- AEGIS feedback refinement pass (seed_refine_100..121) ---
 # Add tokens for the zero-coverage dispatch branches in dispatch_chain; do not modify the existing 183 entries
 refine_kw_create_database="CREATE DATABASE "
 refine_kw_create_schema="CREATE SCHEMA "

@@ -1,6 +1,6 @@
 ply
 format ascii 1.0
-comment FuzzAgent PLY
+comment AEGIS PLY
 element vertex 1
 property float x
 property float y

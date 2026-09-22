@@ -1,7 +1,7 @@
 %!PS-TrueTypeFont-1.0
-%%FuzzAgent Type42 seed
+%%AEGIS Type42 seed
 11 dict begin
-/FontName /FuzzAgentT42 def
+/FontName /AEGIST42 def
 /FontType 42 def
 /PaintType 0 def
 /FontMatrix [1 0 0 1 0 0] def

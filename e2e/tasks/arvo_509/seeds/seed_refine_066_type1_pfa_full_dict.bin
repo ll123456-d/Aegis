@@ -1,18 +1,18 @@
-%!PS-AdobeFont-1.0: FuzzAgentRefined 001.001
+%!PS-AdobeFont-1.0: AEGISRefined 001.001
 %%CreationDate: Thu Jan  1 00:00:00 2026
-%Copyright: FuzzAgent refined seed
+%Copyright: AEGIS refined seed
 11 dict begin
 /FontInfo 9 dict dup begin
 /version (001.001) readonly def
-/FullName (FuzzAgentRefined) readonly def
-/FamilyName (FuzzAgent) readonly def
+/FullName (AEGISRefined) readonly def
+/FamilyName (AEGIS) readonly def
 /Weight (Regular) readonly def
 /isFixedPitch false def
 /ItalicAngle 0 def
 /UnderlinePosition -100 def
 /UnderlineThickness 50 def
 end readonly def
-/FontName /FuzzAgentRefined def
+/FontName /AEGISRefined def
 /PaintType 0 def
 /FontType 1 def
 /FontMatrix [0.001 0 0 0.001 0 0] readonly def

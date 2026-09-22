@@ -1,5 +1,5 @@
 /*
- * FuzzAgent fuzz harness — c-blosc2 / ARVO-25704 / decompress_fuzzer
+ * AEGIS fuzz harness — c-blosc2 / ARVO-25704 / decompress_fuzzer
  *
  * Target function : blosc2_decompress (blosc/blosc2.c:2158)
  * Upstream original : tests/fuzz/fuzz_decompress.c

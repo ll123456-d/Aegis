@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# FuzzAgent AFL++ dictionary -- zstd v1.4.3 / ARVO 16445 (simple_decompress)
+# AEGIS AFL++ dictionary -- zstd v1.4.3 / ARVO 16445 (simple_decompress)
 # Generation basis: Phase 1 source analysis (lib/zstd.h, lib/decompress/zstd_decompress.c,
 #           lib/legacy/zstd_legacy.h, lib/legacy/zstd_v0*.c, lib/common/zstd_internal.h）
 #

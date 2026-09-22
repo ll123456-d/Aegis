@@ -1,6 +1,6 @@
 /* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
 /*
- * affdicfuzzer harness  (FuzzAgent Harness Generation Agent)
+ * affdicfuzzer harness  (AEGIS Harness Generation Agent)
  *
  * This file reuses the official fuzz target bundled in the hunspell repository:
  *     src/tools/affdicfuzzer.cxx  (compiled as $OUT/affdicfuzzer in oss-fuzz-build.sh)

@@ -1,5 +1,5 @@
 /*
- * FuzzAgent fuzz harness -- task vigile2e_arvo_47986 (libical 3.0.95, ARVO-47986)
+ * AEGIS fuzz harness -- task vigile2e_arvo_47986 (libical 3.0.95, ARVO-47986)
  *
  * E2E authoritative target: fuzz target 'libical_fuzzer' (rank-1)
  * Target function   : icalparser_parse_string(const char *str)   (libical/src/libical/icalparser.c:1336)
@@ -36,7 +36,7 @@ int LLVMFuzzerInitialize(int *argc, char ***argv)
     icalcomponent *warmup = icalparser_parse_string(
         "BEGIN:VCALENDAR\r\n"
         "VERSION:2.0\r\n"
-        "PRODID:-//FuzzAgent//libical harness//EN\r\n"
+        "PRODID:-//AEGIS//libical harness//EN\r\n"
         "END:VCALENDAR\r\n");
     if (warmup != NULL) {
         icalcomponent_free(warmup);

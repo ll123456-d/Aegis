@@ -1,4 +1,4 @@
-/* harness.c  --  FuzzAgent fuzz harness for task vigile2e_arvo_509 (arvo / OSS-Fuzz issue 509)
+/* harness.c  --  AEGIS fuzz harness for task vigile2e_arvo_509 (arvo / OSS-Fuzz issue 509)
  *
  *  Target : src/tools/ftfuzzer/ftfuzzer.cc  (rank-1 target 'ftfuzzer',
  *           entry `extern "C" int LLVMFuzzerTestOneInput(const uint8_t*, size_t)`)

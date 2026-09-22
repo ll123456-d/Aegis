@@ -1,5 +1,5 @@
 //===----------------------------------------------------------------------===//
-// FuzzAgent fuzz harness -- duckdb / parse_fuzz_test
+// AEGIS fuzz harness -- duckdb / parse_fuzz_test
 //
 // Target entry point: LLVMFuzzerTestOneInput in test/ossfuzz/parse_fuzz_test.cpp
 // Input shape: raw bytes -> std::string -> SQL text (UTF-8, no delimiters)

@@ -1,10 +1,10 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//FuzzAgent//refine2//EN
+PRODID:-//AEGIS//refine2//EN
 BEGIN:VEVENT
-UID:110@fuzzagent
+UID:110@aegis
 DTSTAMP:20200101T000000Z
-CALENDAR-ADDRESS:mailto:addr@fuzzagent.invalid
+CALENDAR-ADDRESS:mailto:addr@aegis.invalid
 STRUCTURED-DATA:name=value
 STYLED-DESCRIPTION:plain text
 END:VEVENT

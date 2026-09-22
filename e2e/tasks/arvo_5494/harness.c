@@ -1,5 +1,5 @@
 /*
- * FuzzAgent fuzz harness -- mupdf 1.12.0
+ * AEGIS fuzz harness -- mupdf 1.12.0
  * Task: vigile2e_arvo_5494, E2E benchmark target: pdf_fuzzer
  *
  * Rank-1 target is the project's own fuzz target "pdf_fuzzer", whose entry

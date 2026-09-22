@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 ###############################################################################
 # oss-fuzz-build.sh  —  hunspell / affdicfuzzer
-# FuzzAgent - Environment Adaptation Agent
+# AEGIS - Environment Adaptation Agent
 #
 # Backend    : AFL++ 4.34a  (afl-clang-fast / afl-clang-fast++  +  libAFLDriver.a)
 # Sanitizers : ASAN + UBSAN  (-fno-sanitize-recover=all)
@@ -51,19 +51,19 @@ if [ -f "$SRC/configure" ] && [ -d "$SRC/src/hunspell" ]; then
 elif [ -f "$SRC/hunspell/configure" ] && [ -d "$SRC/hunspell/src/hunspell" ]; then
     PROJ_SRC="$SRC/hunspell"
 else
-    echo "[fuzzagent] ERROR: hunspell source root not found under $SRC (requires configure + src/hunspell/)" >&2
+    echo "[aegis] ERROR: hunspell source root not found under $SRC (requires configure + src/hunspell/)" >&2
     ls -la "$SRC" >&2
     exit 1
 fi
-echo "[fuzzagent] PROJECT_SRC  : $PROJ_SRC"
+echo "[aegis] PROJECT_SRC  : $PROJ_SRC"
 
 echo "=============================================================="
-echo "[fuzzagent] backend      : AFL++ (afl-clang-fast++)"
-echo "[fuzzagent] CC           : $CC"
-echo "[fuzzagent] CXX          : $CXX"
-echo "[fuzzagent] FuzzEngine   : $LIB_FUZZING_ENGINE"
-echo "[fuzzagent] CFLAGS       : $CFLAGS"
-echo "[fuzzagent] CXXFLAGS     : $CXXFLAGS"
+echo "[aegis] backend      : AFL++ (afl-clang-fast++)"
+echo "[aegis] CC           : $CC"
+echo "[aegis] CXX          : $CXX"
+echo "[aegis] FuzzEngine   : $LIB_FUZZING_ENGINE"
+echo "[aegis] CFLAGS       : $CFLAGS"
+echo "[aegis] CXXFLAGS     : $CXXFLAGS"
 echo "=============================================================="
 
 # ------------------------------------------- 1. Prepare a clean source copy --------
@@ -97,11 +97,11 @@ make -j"$(nproc)"
 
 LIBA="$BUILD/src/hunspell/.libs/libhunspell-1.7.a"
 if [ ! -f "$LIBA" ]; then
-    echo "[fuzzagent] ERROR: static library $LIBA not generated"
+    echo "[aegis] ERROR: static library $LIBA not generated"
     find "$BUILD" -name 'libhunspell*.a' -o -name 'libhunspell*.la' | head
     exit 1
 fi
-echo "[fuzzagent] Instrumented static library generated: $LIBA"
+echo "[aegis] Instrumented static library generated: $LIBA"
 
 # ------------------------------------- 4. Compile the harness (C++, in two steps) ----
 # The harness suffix is .c but the content is C++; -x c++ must be placed before the source file.
@@ -128,18 +128,18 @@ SYMS="$WORK/affdicfuzzer.syms"
 nm "$OUT/affdicfuzzer" > "$SYMS" 2>/dev/null || true
 
 if grep -q "__afl_area_ptr" "$SYMS"; then
-    echo "[fuzzagent] OK: AFL coverage instrumentation symbol __afl_area_ptr exists"
+    echo "[aegis] OK: AFL coverage instrumentation symbol __afl_area_ptr exists"
 else
-    echo "[fuzzagent] ERROR: __afl_area_ptr not found —— coverage instrumentation missing!" >&2
+    echo "[aegis] ERROR: __afl_area_ptr not found —— coverage instrumentation missing!" >&2
     exit 1
 fi
 if grep -q "__afl_persistent_loop" "$SYMS"; then
-    echo "[fuzzagent] OK: libAFLDriver persistent mode symbol exists"
+    echo "[aegis] OK: libAFLDriver persistent mode symbol exists"
 fi
 if grep -q "LLVMFuzzerTestOneInput" "$SYMS"; then
-    echo "[fuzzagent] OK: LLVMFuzzerTestOneInput symbol exists"
+    echo "[aegis] OK: LLVMFuzzerTestOneInput symbol exists"
 else
-    echo "[fuzzagent] ERROR: LLVMFuzzerTestOneInput not found" >&2
+    echo "[aegis] ERROR: LLVMFuzzerTestOneInput not found" >&2
     exit 1
 fi
 
@@ -153,7 +153,7 @@ printf 'A\x00\x00\x00\x00\x00\x00\x00' > "$WORK/probe_seed"
 MAPSIZE=$(AFL_DUMP_MAP_SIZE=1 "$OUT/affdicfuzzer" - < "$WORK/probe_seed" \
             2>/dev/null | grep -oE '^[0-9]+' | head -1 || true)
 if [ -n "${MAPSIZE:-}" ]; then
-    echo "[fuzzagent] INFO: AFL map size for this target = $MAPSIZE (Fuzz Agent uses afl-showmap/\
+    echo "[aegis] INFO: AFL map size for this target = $MAPSIZE (Fuzz Agent uses afl-showmap/\
 when running afl-cmin, you must export AFL_MAP_SIZE=$MAPSIZE)"
 fi
 
@@ -162,11 +162,11 @@ if command -v afl-showmap >/dev/null 2>&1; then
             -o "$WORK/probe.map" -- "$OUT/affdicfuzzer" - \
             < "$WORK/probe_seed" >/dev/null 2>&1; then
         EDGES=$(wc -l < "$WORK/probe.map" 2>/dev/null || echo 0)
-        echo "[fuzzagent] OK: afl-showmap coverage edges = $EDGES (instrumentation genuinely effective)"
+        echo "[aegis] OK: afl-showmap coverage edges = $EDGES (instrumentation genuinely effective)"
     else
-        echo "[fuzzagent] WARN: afl-showmap probe did not succeed"
+        echo "[aegis] WARN: afl-showmap probe did not succeed"
     fi
 fi
 
-echo "[fuzzagent] BUILD OK -> $OUT/affdicfuzzer"
-echo "[fuzzagent] At runtime use the same-version driver: /src/aflplusplus/afl-fuzz"
+echo "[aegis] BUILD OK -> $OUT/affdicfuzzer"
+echo "[aegis] At runtime use the same-version driver: /src/aflplusplus/afl-fuzz"

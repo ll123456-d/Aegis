@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//FuzzAgent//refine3//EN
+PRODID:-//AEGIS//refine3//EN
 BEGIN:VTIMEZONE
 TZID:Custom/Refine3
 TZURL:http://tz.invalid/zone

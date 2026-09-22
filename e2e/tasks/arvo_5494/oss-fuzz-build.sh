@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # =============================================================================
-# FuzzAgent oss-fuzz-build.sh -- mupdf 1.12.0 (ARVO 5494), AFL++ backend
+# AEGIS oss-fuzz-build.sh -- mupdf 1.12.0 (ARVO 5494), AFL++ backend
 # -----------------------------------------------------------------------------
 # Target: build an AFL++ instrumented binary for the E2E-designated rank-1 fuzz target "pdf_fuzzer".
 #       entry: LLVMFuzzerTestOneInput (call chain of source/fuzz/pdf_fuzzer.cc:
@@ -123,7 +123,7 @@ if pkg-config --exists libcrypto 2>/dev/null; then
 fi
 
 # --- 3. Compile + link fuzz harness ---------------------------------------------
-echo "[+] building $OUT/$TARGET  (FuzzAgent harness.c)"
+echo "[+] building $OUT/$TARGET  (AEGIS harness.c)"
 "$CXX" $CXXFLAGS -std=c++11 \
     -I"$MUPDF/include" \
     "$VP/harness.c" \

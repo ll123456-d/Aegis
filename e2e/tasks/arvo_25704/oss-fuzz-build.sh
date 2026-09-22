@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# FuzzAgent / E2E arvo_25704 / c-blosc2 / AFL++ backend
+# AEGIS / E2E arvo_25704 / c-blosc2 / AFL++ backend
 #
 # Target    : decompress_fuzzer  (tests/fuzz/fuzz_decompress.c -> blosc2_decompress)
 # Backend    : AFL++ 4.34a  (/src/aflplusplus/afl-clang-fast + libAFLDriver.a)

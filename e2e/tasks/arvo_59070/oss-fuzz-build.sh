@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# FuzzAgent -- OSS-Fuzz build script (AFL++ backend) for OpenEXR / arvo_59070
+# AEGIS -- OSS-Fuzz build script (AFL++ backend) for OpenEXR / arvo_59070
 #
 # Target (rank-1): openexr_exrcorecheck_fuzzer
 #   LLVMFuzzerTestOneInput -> checkOpenEXRFile((const char*)data, size, true, true, true)

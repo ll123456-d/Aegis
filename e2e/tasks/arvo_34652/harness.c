@@ -1,5 +1,5 @@
 /*
- * FuzzAgent fuzz harness — mruby_fuzzer
+ * AEGIS fuzz harness — mruby_fuzzer
  * task_id    : vigile2e_arvo_34652  (ARVO 34652)
  * upstream   : mruby/oss-fuzz/mruby_fuzzer.c
  * build      : $CC -c $CFLAGS -Iinclude oss-fuzz/mruby_fuzzer.c \

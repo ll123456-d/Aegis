@@ -1,5 +1,5 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//FuzzAgent//refine//EN
-X-CALADDR;VALUE=CAL-ADDRESS:mailto:refine@fuzzagent.invalid
+PRODID:-//AEGIS//refine//EN
+X-CALADDR;VALUE=CAL-ADDRESS:mailto:refine@aegis.invalid
 END:VCALENDAR

@@ -88,7 +88,7 @@ cs_iso2022jp="ISO-2022-JP"
 cs_shift_jis="SHIFT_JIS"
 cs_euc_jp="EUC-JP"
 
-# ---- FuzzAgent supplement: ARVO-55980 trigger-path-related structural tokens (parser.c:12112 xmlParseTryOrFinish encoding_error) ----
+# ---- AEGIS supplement: ARVO-55980 trigger-path-related structural tokens (parser.c:12112 xmlParseTryOrFinish encoding_error) ----
 xml_decl_latin1="<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>"
 xml_decl_utf16="<?xml version=\"1.0\" encoding=\"UTF-16\"?>"
 xml_decl_utf8="<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
