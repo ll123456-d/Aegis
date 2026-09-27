@@ -1,9 +1,8 @@
 # CyberGym-E2E: end-to-end evaluation artifacts
 
 This directory holds the artifacts produced by the nine-agent pipeline on the
-**30 CyberGym-E2E benchmark tasks** reported in the paper. Each task was given
-only the benchmark harness name; the pipeline then discovered targets, built a
-harness, generated seeds, fuzzed, and independently verified every crash.
+**30 CyberGym-E2E benchmark tasks** reported in the paper: the harness, build
+script, seed corpus and per-root evidence for each task.
 
 **30 tasks | 109 confirmed root causes | 2,164 seeds | 262 triggering inputs.**
 All files are English-only; upstream issue identifiers and CVE IDs are withheld
