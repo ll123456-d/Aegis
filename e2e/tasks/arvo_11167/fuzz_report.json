@@ -240,7 +240,7 @@
    "id": "D1",
    "title": "parse_mode lacks a buffer_end bounds check, causing heap-buffer-overflow READ (src/tree.c:359-372)",
    "classification": "Ground-truth defect (specified by the E2E benchmark, a real defect in library code)",
-   "sanitizer": "AddressSanitizer: heap-buffer-overflow (READ of size 1)，exit=134",
+   "sanitizer": "AddressSanitizer: heap-buffer-overflow (READ of size 1),exit=134",
    "stack": [
     "#0 parse_mode src/tree.c:367",
     "#1 git_tree__parse_raw src/tree.c:397",
@@ -253,7 +253,7 @@
    "id": "D3",
    "title": "git_commit__parse_raw unbounded git__prefixcmp out-of-bounds read (src/commit.c:423 -> src/util.c:278)",
    "classification": "Real defect in library code",
-   "sanitizer": "AddressSanitizer: heap-buffer-overflow (READ of size 1)，exit=134",
+   "sanitizer": "AddressSanitizer: heap-buffer-overflow (READ of size 1),exit=134",
    "stack": [
     "#0 prefixcmp src/util.c:278",
     "#1 git__prefixcmp src/util.c:298",

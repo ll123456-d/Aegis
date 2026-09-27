@@ -58,7 +58,7 @@ export CFLAGS="$CFLAGS -fsanitize=address"
 export CXXFLAGS="$CXXFLAGS -fsanitize=address"
 # Fix #1: mupdf's build=debug branch only appends -g to LDFLAGS, without sanitizer.
 # If LDFLAGS is not exported in sync, the link-time build tool namedump.exe will report
-# "undefined reference to __asan_report_store1"。
+# "undefined reference to __asan_report_store1".
 export LDFLAGS="-fsanitize=address"
 export LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a
 export AFL_QUIET=1
@@ -178,7 +178,7 @@ cat > "$OUT/${TARGET}.options" <<'EOF'
 # Note:
 #  * AFL_MAP_SIZE=102531 was empirically determined via AFL_DUMP_MAP_SIZE=1; failing to set it will directly abort
 #    ("AFL_MAP_SIZE is not set and fuzzing target reports that the required
-#     size is very large")。
+#     size is very large").
 #  * The seed directory must contain at least one non-crashing input (seed_empty_ok.pdf already provided), otherwise
 #    afl-fuzz reports "We need at least one valid input seed that does not crash!"
 #  * The HINT-2 PoC is 2.67MB, exceeding afl-fuzz's compile-time hard limit AFL_MAX_FILE(1MB),

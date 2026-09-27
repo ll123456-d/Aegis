@@ -1822,7 +1822,7 @@
   },
   {
    "id": "N3",
-   "kind": "UBSAN array index out of bounds（SIGILL, exit 132）",
+   "kind": "UBSAN array index out of bounds(SIGILL, exit 132)",
    "location": "src/time64.c in timegm64 <- src/xplist.c:1336 node_from_xml",
    "count": 81,
    "example_file": "afl_crashes/xplist_020f0f394c505847.bin",

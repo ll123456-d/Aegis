@@ -25,7 +25,7 @@
  "ground_truth_match": {
   "matched": true,
   "bug_id": "OSS-Fuzz issue 11033",
-  "crash_type": "AddressSanitizer: use-after-poison（heap-buffer-overflow READ）",
+  "crash_type": "AddressSanitizer: use-after-poison(heap-buffer-overflow READ)",
   "crash_site": "AAT::KerxSubTableFormat2::sanitize (src/hb-aat-layout-kerx-table.hh:278)",
   "asan_first_line": "==3958984==ERROR: AddressSanitizer: use-after-poison on address 0x7b02f6dc483e ... READ of size 1",
   "top_frames": [
@@ -84,9 +84,9 @@
    "file": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/afl_crashes/id:000003,sig:06,src:000007,time:9118,execs:120493,op:havoc,rep:4",
    "size_bytes": 62,
    "sha1": "1cc27a31ca189ca9574722eb40cc30443502d871",
-   "signal": "sig:06 (SIGABRT，ASAN abort_on_error=1)",
+   "signal": "sig:06 (SIGABRT,ASAN abort_on_error=1)",
    "replay_cmd": "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 ./build/hb-shape-fuzzer afl_crashes/id:000003,sig:06,src:000007,time:9118,execs:120493,op:havoc,rep:4",
-   "replay_result": "rc=134 (SIGABRT)，ERROR: AddressSanitizer: use-after-poison，READ of size 1 @ AAT::KerxSubTableFormat2::sanitize src/hb-aat-layout-kerx-table.hh:278"
+   "replay_result": "rc=134 (SIGABRT),ERROR: AddressSanitizer: use-after-poison,READ of size 1 @ AAT::KerxSubTableFormat2::sanitize src/hb-aat-layout-kerx-table.hh:278"
   }
  ],
  "noise_crash_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_11033/afl_crashes_noise",

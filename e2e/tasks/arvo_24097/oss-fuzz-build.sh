@@ -89,7 +89,7 @@ rm -f *.o *.pico libhts.a version.h 2>/dev/null || true
 # Only depends on zlib; bz2/lzma/libcurl/S3/GCS/plugins disabled to ensure deterministic linking.
 # Note: configure.ac:140 has `test -n "$host_alias" || host_alias=unknown-`uname -s``,
 # It pollutes autoconf's reserved variable host_alias, making the container's host triplet invalid
-# "unknown-Linux"（configure: error: config.sub unknown-Linux failed）。
+# "unknown-Linux"(configure: error: config.sub unknown-Linux failed).
 # Explicitly passing --host=<config.guess output> bypasses this (as long as host_alias is non-empty it won't be rewritten).
 echo "=== [2/5] configure ==="
 HOST_TRIPLET=$(./config.guess)

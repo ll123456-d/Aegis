@@ -104,7 +104,7 @@
   },
   "single_root_cause": true,
   "root_cause": "Unsigned underflow of dstCapacity in ZSTD_compressSequences_internal() (lib/compress/zstd_compress.c:6162): the block loop decrements dstCapacity block by block down to 0/1/2 yet still enters ZSTD_entropyCompressSeqStore, so the capacity check is always true, causing out-of-bounds at three different downstream write exits.",
-  "matches_prior_static_analysis": "zstd_compress.c:6162（H2）",
+  "matches_prior_static_analysis": "zstd_compress.c:6162(H2)",
   "h1_status": "NOT_REPRODUCED — the inSeqs[] out-of-bounds read (lib/compress/zstd_compress.c:5872) did not appear across this round's 7 checkpoints and 139873 executions: all 65 crashes were WRITE, 0 were READ."
  },
  "crash_sources": {

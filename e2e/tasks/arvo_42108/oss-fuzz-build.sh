@@ -30,7 +30,7 @@ cp "$SRC"/libraw_cr2_fuzzer_seed_corpus.zip \
 echo "=== [2/4] Configure LibRaw ==="
 cd "$SRC/libraw"
 # Old .o/.a files compiled by the previous environment (clang-14) may remain in the source tree and must be cleaned,
-# otherwise make will consider the target up to date and skip it, resulting in artifacts that are【not instrumented by AFL】.
+# otherwise make will consider the target up to date and skip it, resulting in artifacts that are[not instrumented by AFL].
 make clean >/dev/null 2>&1 || true
 find . -name '*.o' -delete 2>/dev/null || true
 rm -f lib/.libs/libraw.a lib/.libs/libraw_r.a 2>/dev/null || true
@@ -48,7 +48,7 @@ echo "=== [4/4] Linking fuzz target ==="
 #         FuzzedDataProvider.h uses C++17 features such as std::is_integral_v / conditional_t).
 # Note 2: must preserve the existing -stdlib=libc++ in $CXXFLAGS (image preset), lib/.libs/libraw.a
 #         was compiled against the libc++ ABI; overriding CXXFLAGS degrades it to libstdc++ and reports
-#         "undefined reference to std::__1::basic_string..."。
+#         "undefined reference to std::__1::basic_string...".
 "$CXX" $CXXFLAGS -std=c++17 -Ilibraw \
     "$SRC"/libraw_fuzzer.cc -o "$OUT"/libraw_fuzzer \
     $LIB_FUZZING_ENGINE lib/.libs/libraw.a -lm -lpthread

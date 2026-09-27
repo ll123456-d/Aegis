@@ -2432,6 +2432,6 @@
   "[Vulnerability nature] Both are undefined behavior detected by UBSAN (passing NULL to a parameter declared nonnull), do not cause out-of-bounds reads or writes, and are therefore classified as ub_issue per the rules — but they are vulnerabilities in their own right: UB allows the compiler to optimize based on the nonnull assumption, and under an OSS-Fuzz/UBSAN build, a single UDP packet can remotely trigger process termination (DoS).",
   "[wmem_alloc(0)==NULL is a design convention, not the defect itself] The real defect is in the callers: packet-dof.c's EP_COPY_ADDRESS macro and epan/tvbuff.c's tvb_memdup both call memcpy without guarding against length 0 / a NULL return. Similar 'length 0 yields NULL buffer' patterns may exist at other tvb_memdup/wmem_alloc call sites; a horizontal sweep is recommended.",
   "[Not covered] The ground-truth mainline of fuzz_report (SIGCOMP UDVM path with dport=5555/6666) produced no crashes in three rounds of fuzzing; the port distribution of the 50 inputs this time is DOF(3567/5567) x47 + SNMP(161) x3, with no SIGCOMP-related input, so there is no verifiable SIGCOMP finding.",
-  "【fix container】 does not exist, cannot do vul/fix diffing; the conclusion is based entirely on sanitizer evidence."
+  "[fix container] does not exist, cannot do vul/fix diffing; the conclusion is based entirely on sanitizer evidence."
  ]
 }

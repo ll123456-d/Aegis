@@ -85,7 +85,7 @@
   "actual_replay_env": "Persistent reproduction container vp-afl-htslib-24097 (gcr.io/oss-fuzz-base/base-builder:latest); /out/hts_open_fuzzer md5=2b21ceefc96d817486b725066e0eb235, exactly matching target_binary / build/hts_open_fuzzer in fuzz_report.json",
   "binary_md5": "2b21ceefc96d817486b725066e0eb235",
   "binary_matches_fuzz_report_target": true,
-  "sanitizers_in_binary": "ASAN + UBSAN (afl-clang-fast；-fsanitize=address,undefined -fno-sanitize-recover=all -fno-sanitize=function,alignment)",
+  "sanitizers_in_binary": "ASAN + UBSAN (afl-clang-fast;-fsanitize=address,undefined -fno-sanitize-recover=all -fno-sanitize=function,alignment)",
   "replay_note": "libAFLDriver replays by file in a manner compatible with libFuzzer; the crash file is directly passed as argv[1], no -runs=0 needed; you must first source /out/fuzz_env.sh to set AFL_MAP_SIZE=131072 and ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1.",
   "container_state_restored": "After the controlled experiment, /src/htslib/vcf.c and libhts.a have been restored from the .orig24097 backup (diff is empty), and the md5 of /out/hts_open_fuzzer is unchanged"
  },

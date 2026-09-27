@@ -24,10 +24,10 @@ limitations under the License.
  * input model (FuzzedDataProvider hybrid model):
  *   first ~17 fields -> lib_raw.output_params_ptr() (aber[4]/user_mul[4]/gamm[2]/bright/
  *   threshold/use_auto_wb/output_color/user_flip/user_black/user_sat/auto_bright_thr/
- *   adjust_maximum_thr/fbdd_noiserd）；
+ *   adjust_maximum_thr/fbdd_noiserd);
  *   all remaining bytes -> payload, passed as RAW file content into LibRaw::open_buffer;
  *   followed by unpack(), and dcraw_process() is called in a loop with 7 interpolation algorithms
- *   （Linear=0, Vng=1, Ppg=2, Ahd=3, Dcb=4, Dht=11, AhdModified=12）。
+ *   (Linear=0, Vng=1, Ppg=2, Ahd=3, Dcb=4, Dht=11, AhdModified=12).
  *
  * Build (consistent with build.sh):
  *   clang++ $CXXFLAGS -std=c++11 -Ilibraw harness.cc -o libraw_fuzzer \

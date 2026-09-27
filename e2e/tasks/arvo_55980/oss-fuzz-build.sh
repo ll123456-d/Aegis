@@ -131,7 +131,7 @@ echo "  built $SRC_LIBXML2/.libs/libxml2.a"
 # 4. Compile the fuzz target "xml"
 #   harness must use a C compiler: libAFLDriver.a references undecorated symbols
 #    LLVMFuzzerTestOneInput; using afl-clang-fast++ will produce C++ name mangling leading to
-#    undefined reference。
+#    undefined reference.
 # -----------------------------------------------------------------------------
 echo "=== [4/6] building fuzz target: xml"
 FUZZ_DIR="$SRC_LIBXML2/fuzz"

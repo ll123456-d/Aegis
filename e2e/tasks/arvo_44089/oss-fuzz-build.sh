@@ -26,7 +26,7 @@
 #   1. All library .c files must be AFL-instrumented (afl-clang-fast, PCGUARD). If only plain clang is used
 #      compile, AFL will report "no instrumentation detected".
 #   2. src/jplist.c must use -DHAVE_STRNDUP=1, otherwise it conflicts with glibc's strndup declaration:
-#      "static declaration of 'strndup' follows non-static declaration"。
+#      "static declaration of 'strndup' follows non-static declaration".
 #   3. libcnary/cnary.c has its own main(), which must be excluded, otherwise it conflicts with libAFLDriver's main.
 #   4. The input buffer is never NUL-padded and never copied -- a non-NUL-terminated buffer is precisely
 #      src/jplist.c:446 (parse_primitive -> strtol) the sole precondition for the out-of-bounds read.

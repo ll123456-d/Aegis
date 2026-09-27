@@ -2441,7 +2441,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2470,7 +2470,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2499,7 +2499,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2528,7 +2528,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2557,7 +2557,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2586,7 +2586,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2615,7 +2615,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2644,7 +2644,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2673,7 +2673,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2702,7 +2702,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2731,7 +2731,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2760,7 +2760,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },
@@ -2789,7 +2789,7 @@
    "vul_container": {
     "exit_code": 1,
     "asan_report": null,
-    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed（UBSAN build /out/sequence_compression_api，rc=1）",
+    "asan_summary": "UBSAN: addition of unsigned offset ... overflowed(UBSAN build /out/sequence_compression_api,rc=1)",
     "asan_only_build_rc": 0,
     "asan_only_build_note": "The same input under the ASAN-only binary /out/sequence_compression_api_asan has rc=0 and no sanitizer report whatsoever ⇒ this UB is unrelated to the zstd target library and is purely a harness issue"
    },

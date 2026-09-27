@@ -39,8 +39,8 @@
  "root_cause": {
   "primary": "harness/fuzzing/format_command_fuzzer.c:51 `redisFormatCommand(&cmd, new_str);` —— the format string new_str comes entirely from fuzz input, but the call does not pass in any variadic arguments. Once the format string contains conversions such as %s / %b / %d, the va_arg at hiredis.c:366-375 reads a nonexistent argument, obtaining stack/register garbage values, which are used as a char* pointer (strlen/sdscatlen) or a size_t length (sdscatlen/hi_malloc).",
   "affected_library_sites": [
-   "hiredis.c:367 strlen(arg)（%s）",
-   "hiredis.c:375 sdscatlen(curarg, arg, size)（%s/%b）",
+   "hiredis.c:367 strlen(arg)(%s)",
+   "hiredis.c:375 sdscatlen(curarg, arg, size)(%s/%b)",
    "sds.c:232 sdsMakeRoomFor / sds.c:384-386 sdscatlen (length comes from garbage size)",
    "alloc.h:59 hi_malloc"
   ],

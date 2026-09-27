@@ -597,7 +597,7 @@
  ],
  "ubsan_campaign": {
   "target": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_51208/build/fuzzerLocalIj_ubsan",
-  "sanitizers": "address,undefined（-fsanitize-trap=undefined）",
+  "sanitizers": "address,undefined(-fsanitize-trap=undefined)",
   "checkpoint": 20,
   "execs_done": 133868,
   "execs_per_sec": 1672.85,

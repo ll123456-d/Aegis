@@ -168,7 +168,7 @@ int LLVMFuzzerTestOneInput (const uint8_t *data, size_t size)
     return 0;
 
   /* Initialize the virtual IO callback table (AST confirms SF_VIRTUAL_IO field order:
-     get_filelen / seek / read / write / tell）。 */
+     get_filelen / seek / read / write / tell). */
   vio.get_filelen = vfget_filelen;
   vio.seek = vfseek;
   vio.read = vfread;

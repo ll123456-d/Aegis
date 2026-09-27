@@ -413,7 +413,7 @@
   "group_3_legacy_v01_decompressBlock": {
    "family": "ubsan_trap_v01_decompressBlock",
    "count": 19,
-   "signal": "SIGILL (sig:04) / rc=132 —— UBSAN trap（ud1）",
+   "signal": "SIGILL (sig:04) / rc=132 —— UBSAN trap(ud1)",
    "status": "Independent defect family newly discovered in this session's checkpoint 10 (not present in prior sessions)",
    "top_frame": "ZSTD_decompressBlock (lib/legacy/zstd_v01.c, gdb reports zstd_v01.c:471; that assertion point is in the legacy FSE/HUF decoding table construction code inlined into ZSTD_decompressBlock, DWARF line mapping is imprecise at -O1, and addr2line cannot resolve it due to ELF DWARF FORM 0x23)",
    "call_chain": [

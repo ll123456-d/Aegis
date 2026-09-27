@@ -91,7 +91,7 @@ nm "$WORK/mruby/build/host/lib/libmruby.a" 2>/dev/null | grep -c "__afl_area_ptr
 # ---------------------------------------------------------------------------
 # 4. Compile and link the fuzz target (LLVMFuzzerTestOneInput)
 #    Prefer using the $SRC/task/harness.c delivered by the Harness Agent; otherwise fall back to the upstream
-#    mruby/oss-fuzz/mruby_fuzzer.c。
+#    mruby/oss-fuzz/mruby_fuzzer.c.
 # ---------------------------------------------------------------------------
 HARNESS=""
 for cand in "$SRC/task/harness.c" "$SRC/harness.c" "$WORK/mruby/oss-fuzz/mruby_fuzzer.c"; do

@@ -9,7 +9,7 @@
  *
  * Data flow: the entire untrusted buffer injected by libFuzzer (data, dataSize) is treated as a virtual file,
  *   hand off to Importer::ReadFileFromMemory(data, dataSize,
- *   aiProcessPreset_TargetRealtime_Quality, nullptr)。
+ *   aiProcessPreset_TargetRealtime_Quality, nullptr).
  *   When pHint=nullptr, each registered importer sniffs by content (magic number/signature), a single call suffices to cover
  *   FBX / DXF / glTF2 / Assbin / OBJ / PLY / 3DS / MDL / Collada etc., approximately 53 in total
  *   Parser (including the text-line-style import path IOStreamBuffer::getNextLine where the E2E vulnerability hint resides).

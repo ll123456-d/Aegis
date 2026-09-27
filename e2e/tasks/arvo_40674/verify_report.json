@@ -45,7 +45,7 @@
     "_dwarf_elf_setup_all_section_groups (dwarf_elf_load_headers.c:1861)",
     "read_gs_section_group (dwarf_elf_load_headers.c:1790)  <-- out-of-bounds READ of size 8"
    ],
-   "alloc_site": "generic_shdr_from_shdr64 dwarf_elf_load_headers.c:553 calloc(count=4, sizeof(struct generic_shdr))=640B (allocated by：elf_load_sectheaders64:1174)",
+   "alloc_site": "generic_shdr_from_shdr64 dwarf_elf_load_headers.c:553 calloc(count=4, sizeof(struct generic_shdr))=640B (allocated by:elf_load_sectheaders64:1174)",
    "description_cn": "The SHT_GROUP section member-index bounds check is written as '>' instead of '>=' (dwarf_elf_load_headers.c:1774/:1779); when the member index == total section count g_count, the check is bypassed, and at :1789 ep->f_shdr + gseca points to the element one past the end of the f_shdr array allocated exactly by calloc, and at :1790 reading gh_section_group_number causes heap-buffer-overflow READ of size 8 (an out-of-bounds write also exists at the same address at :1797). The stack matches frame-by-frame with the oss-fuzz-40674 / DW202111-005 ground truth.",
    "severity": "high",
    "exploitability": "likely -- the input fully controls the indexed member index and section count, the out-of-bounds read can leak heap data, and the out-of-bounds write at :1797 can corrupt adjacent heap metadata",
