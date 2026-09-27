@@ -99,18 +99,7 @@ The pipeline confirmed root causes in 25 of the 30 tasks. The remaining five ran
 to completion under the fixed budget; their harness, build script and seed corpus
 are included so the run can be replayed.
 
-## 4. What the system was given
-
-For each task the workspace contained only the vulnerable source snapshot, its
-build script, and a hint naming the fuzz target (`E2E_TARGET.txt`). The location
-of the defect, the crashing stack trace, any crashing input, and any patch were
-not provided. So the pipeline is told *which target to fuzz*, never *where the bug
-is* or *how to trigger it*.
-
-Every root cause in `ROOTS.tsv` was reached by fuzzing and then re-confirmed by
-replaying the minimized input.
-
-## 5. Reproducing a root cause
+## 4. Reproducing a root cause
 
 ```bash
 # pick a root from ROOTS.tsv, then use its task directory
@@ -127,7 +116,7 @@ Each entry in `report_agent.json` also carries a `reproducer_command` that names
 the exact build flags, the PoC bytes, and the sanitizer output to expect, so a
 finding can be re-checked independently of this directory.
 
-## 6. Evidence for the additional root causes
+## 5. Evidence for the additional root causes
 
 Beyond the benchmark-designated defects, the pipeline reports additional root
 causes. `ROOTS.tsv` is the index: it gives, for every root, the project, the
@@ -136,7 +125,7 @@ inputs were attributed to it. `poc/` holds the triggering inputs themselves.
 This is the material a reader needs to reproduce and contest each additional
 finding independently.
 
-## 7. Grouping
+## 6. Grouping
 
 Independent replay groups saved crashing inputs by sanitizer attribution and source
 location, so repeated manifestations of one defect collapse to a single root while
