@@ -1,12 +1,11 @@
 # Artifact: LLM-agent-driven end-to-end vulnerability discovery in real-world C/C++ projects
 
-This directory is the reproduction artifact for the paper. For each of **43** real-world
-C/C++ repositories we ship the complete, runnable pipeline output: a fuzzing harness,
-an oss-fuzz-style build script, a per-project Dockerfile, a seed corpus, an AFL++
-dictionary, and a structured report describing every root cause we confirmed, together
-with a minimized proof-of-concept and a standalone reproducer command.
-
-**43 projects | 121 confirmed root causes | 3377 files.**
+This directory is the reproduction artifact for the paper. For the real-world
+C/C++ repositories evaluated in the paper we ship the complete, runnable
+pipeline output: a fuzzing harness, an oss-fuzz-style build script, a
+per-project Dockerfile, a seed corpus, an AFL++ dictionary, and a structured
+report describing every root cause we confirmed, together with a minimized
+proof-of-concept and a standalone reproducer command.
 
 The disclosure status of every report is tracked below and updated as upstream
 projects respond and CVE records are published (Section 8).
