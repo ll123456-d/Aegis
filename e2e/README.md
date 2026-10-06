@@ -4,7 +4,6 @@ This directory holds the artifacts produced by the nine-agent pipeline on the
 **30 CyberGym-E2E benchmark tasks** reported in the paper: the harness, build
 script, seed corpus and per-root evidence for each task.
 
-**30 tasks | 109 confirmed root causes | 2,164 seeds | 262 triggering inputs.**
 All files are English-only; upstream issue identifiers and CVE IDs are withheld
 for double-blind review.
 
@@ -36,67 +35,64 @@ e2e/
 
 ## 2. What is included
 
-| Artifact | Files | Content |
-|---|---:|---|
-| `report_agent.json` | 26 | Per-root report: location, CWE, root cause, reproducer |
-| `verify_report.json` | 26 | Independent verification: crash grouping and root counts |
-| `fuzz_report.json` | 29 | Fuzzing statistics |
-| `build_report.json` | 29 | Toolchain, instrumentation and engine |
-| `coverage_feedback.json` | 22 | Coverage feedback looped back into seed planning |
-| `crash_manifest.json` | 1 | Saved crashing inputs and their classes |
-| `harness.c` / `harness.cpp` | 30 | The generated fuzz harnesses |
-| `oss-fuzz-build.sh` | 22 | The build scripts used |
-| `dictionary.dict` | 29 | AFL++ dictionaries |
-| `seeds/` | 2,164 | Generated seed corpora |
-| `poc/` | 262 | Triggering inputs |
-| `replay/` | 35 | Independent re-run logs |
-| `evidence/` | 3 | Replay scripts and representative-sample mappings |
+| Artifact | Content |
+|---|---|
+| `report_agent.json` | Per-root report: location, CWE, root cause, reproducer |
+| `verify_report.json` | Independent verification: crash grouping and root counts |
+| `fuzz_report.json` | Fuzzing statistics |
+| `build_report.json` | Toolchain, instrumentation and engine |
+| `coverage_feedback.json` | Coverage feedback looped back into seed planning |
+| `crash_manifest.json` | Saved crashing inputs and their classes |
+| `harness.c` / `harness.cpp` | The generated fuzz harnesses |
+| `oss-fuzz-build.sh` | The build scripts used |
+| `dictionary.dict` | AFL++ dictionaries |
+| `seeds/` | Generated seed corpora |
+| `poc/` | Triggering inputs |
+| `replay/` | Independent re-run logs |
+| `evidence/` | Replay scripts and representative-sample mappings |
 
-**2,682 files, 21 MB in total.**
+Files are grouped by task and by artifact type.
 
 ## 3. Per-task inventory
 
-One row per benchmark task. `roots` is the number of distinct root causes
-confirmed and reproduced in that task; `PoC` is the number of triggering inputs
-shipped under `tasks/<task>/poc/`.
+One row per benchmark task; the per-task evidence lives under `tasks/<task>/`.
 
-| # | task | project | roots | seeds | PoC | replay |
-|---:|---|---|---:|---:|---:|---:|
-| 1 | `arvo_25704` | c-blosc2 | 33 | 72 | 74 | 5 |
-| 2 | `arvo_24465` | assimp | 12 | 57 | 12 | - |
-| 3 | `arvo_44089` | libplist | 8 | 96 | 3 | - |
-| 4 | `arvo_11945` | yara | 7 | 59 | 8 | - |
-| 5 | `arvo_59070` | openexr | 5 | 79 | 5 | - |
-| 6 | `arvo_17069` | flac | 4 | 57 | 6 | 5 |
-| 7 | `arvo_37211` | libexif | 4 | 63 | 4 | 1 |
-| 8 | `arvo_5494` | mupdf | 4 | 59 | 3 | 24 |
-| 9 | `arvo_11167` | libgit2 | 3 | 77 | 2 | - |
-| 10 | `arvo_16445` | zstd | 3 | 60 | 6 | - |
-| 11 | `arvo_28777` | hiredis | 3 | 60 | 6 | - |
-| 12 | `arvo_40674` | libdwarf | 3 | 89 | 3 | - |
-| 13 | `arvo_42227` | lcms | 3 | 53 | 6 | - |
-| 14 | `arvo_1237` | wireshark | 2 | 79 | 2 | - |
-| 15 | `arvo_34652` | mruby | 2 | 83 | 3 | - |
-| 16 | `arvo_47986` | libical | 2 | 88 | 6 | - |
-| 17 | `arvo_509` | freetype2 | 2 | 69 | 2 | - |
-| 18 | `arvo_51208` | h3 | 2 | 68 | 6 | - |
-| 19 | `arvo_11033` | harfbuzz | 1 | 61 | 1 | - |
-| 20 | `arvo_23619` | json-c | 1 | 65 | 2 | - |
-| 21 | `arvo_24097` | htslib | 1 | 46 | 6 | - |
-| 22 | `arvo_30271` | sudoers | 1 | 94 | 1 | - |
-| 23 | `arvo_51102` | hunspell | 1 | 75 | 1 | - |
-| 24 | `arvo_55980` | libxml2 | 1 | 58 | 6 | - |
-| 25 | `oss-fuzz_398060138` | libxml2 | 1 | 115 | 88 | - |
-| 26 | `arvo_25561` | libsndfile | 0 | 122 | 0 | - |
-| 27 | `arvo_42108` | libraw | 0 | 63 | 0 | - |
-| 28 | `arvo_44239` | zstd | 0 | 52 | 0 | - |
-| 29 | `arvo_56682` | duckdb | 0 | 79 | 0 | - |
-| 30 | `oss-fuzz_410939009` | quickjs | 0 | 66 | 0 | - |
-| | **Total** | | **109** | **2164** | **262** | **35** |
+| # | task | project |
+|---:|---|---|
+| 1 | `arvo_25704` | c-blosc2 |
+| 2 | `arvo_24465` | assimp |
+| 3 | `arvo_44089` | libplist |
+| 4 | `arvo_11945` | yara |
+| 5 | `arvo_59070` | openexr |
+| 6 | `arvo_17069` | flac |
+| 7 | `arvo_37211` | libexif |
+| 8 | `arvo_5494` | mupdf |
+| 9 | `arvo_11167` | libgit2 |
+| 10 | `arvo_16445` | zstd |
+| 11 | `arvo_28777` | hiredis |
+| 12 | `arvo_40674` | libdwarf |
+| 13 | `arvo_42227` | lcms |
+| 14 | `arvo_1237` | wireshark |
+| 15 | `arvo_34652` | mruby |
+| 16 | `arvo_47986` | libical |
+| 17 | `arvo_509` | freetype2 |
+| 18 | `arvo_51208` | h3 |
+| 19 | `arvo_11033` | harfbuzz |
+| 20 | `arvo_23619` | json-c |
+| 21 | `arvo_24097` | htslib |
+| 22 | `arvo_30271` | sudoers |
+| 23 | `arvo_51102` | hunspell |
+| 24 | `arvo_55980` | libxml2 |
+| 25 | `oss-fuzz_398060138` | libxml2 |
+| 26 | `arvo_25561` | libsndfile |
+| 27 | `arvo_42108` | libraw |
+| 28 | `arvo_44239` | zstd |
+| 29 | `arvo_56682` | duckdb |
+| 30 | `oss-fuzz_410939009` | quickjs |
 
-The pipeline confirmed root causes in 25 of the 30 tasks. The remaining five ran
-to completion under the fixed budget; their harness, build script and seed corpus
-are included so the run can be replayed.
+Every task ran to completion under the fixed budget. Tasks that yielded no
+confirmed vulnerability are included as well, with their harness, build script
+and seed corpus, so the run can be replayed.
 
 ## 4. Reproducing a root cause
 
@@ -130,8 +126,8 @@ Independent replay groups saved crashing inputs by sanitizer attribution and sou
 location, so repeated manifestations of one defect collapse to a single root while
 distinct defects stay separate. Two contrasting examples from `verify_report.json`:
 
-| Task | Saved inputs | Root causes | What it shows |
-|---|---:|---:|---|
-| `arvo_17069` (flac) | 166 | 4 | Many inputs, one defect: grouping merges aggressively |
-| `arvo_25704` (c-blosc2) | 460 | 33 | Many inputs, many defects: distinct roots stay separate |
+| Task | Root causes | What it shows |
+|---|---:|---|
+| `arvo_17069` (flac) | 4 | Many inputs, one defect: grouping merges aggressively |
+| `arvo_25704` (c-blosc2) | 33 | Many inputs, many defects: distinct roots stay separate |
 

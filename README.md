@@ -94,55 +94,55 @@ bash scripts/reproduce_all.sh
 
 ## 5. Projects
 
-| Project | Root causes | Weakness (CWE) | Files |
-|---|---:|---|---:|
-| `assimp` | 12 | CWE-125, CWE-843, CWE-617, CWE-789, CWE-787 | 99 |
-| `recastnavigation` | 11 | CWE-125, CWE-787, CWE-476, CWE-681, CWE-190, CWE-466 | 82 |
-| `mruby` | 10 | CWE-122, CWE-125, CWE-758, CWE-476 | 88 |
-| `quickjs` | 8 | CWE-125, CWE-787, CWE-476 | 74 |
-| `yara` | 7 | CWE-125, CWE-190, CWE-20, CWE-805 | 97 |
-| `openexr` | 5 | CWE-125, CWE-758 | 133 |
-| `fontforge` | 4 | CWE-122, CWE-400, CWE-190 | 43 |
-| `gravity` | 4 | CWE-476, CWE-823, CWE-369 | 46 |
-| `jerryscript` | 4 | CWE-125, CWE-681 | 87 |
-| `libsndfile` | 4 | CWE-190 | 41 |
-| `libtiff` | 4 | CWE-125, CWE-770, CWE-476, CWE-188 | 124 |
-| `Bento4` | 3 | CWE-122, CWE-476 | 52 |
-| `Espruino` | 3 | CWE-121, CWE-787, CWE-476 | 94 |
-| `hiredis` | 3 | CWE-125, CWE-134, CWE-789 | 98 |
-| `nanosvg` | 3 | CWE-125, CWE-681, CWE-190 | 61 |
-| `cgltf` | 2 | CWE-188, CWE-789 | 86 |
-| `flatcc` | 2 | CWE-125 | 24 |
-| `libass` | 2 | CWE-190, CWE-681 | 75 |
-| `libical` | 2 | CWE-121, CWE-787, CWE-758 | 126 |
-| `libming` | 2 | CWE-787, CWE-770 | 58 |
-| `libwebsockets` | 2 | CWE-787, CWE-125 | 97 |
-| `libxls` | 2 | CWE-125 | 67 |
-| `mp4v2` | 2 | CWE-476, CWE-789 | 13 |
-| `simdjson` | 2 | CWE-125 | 79 |
-| `sqlcipher` | 2 | CWE-125 | 138 |
-| `yaml-cpp` | 2 | - | 83 |
-| `cJSON` | 1 | CWE-400 | 161 |
-| `gpac` | 1 | CWE-476 | 34 |
-| `htslib` | 1 | CWE-190, CWE-787 | 70 |
-| `jsmn` | 1 | CWE-121 | 70 |
-| `ldns` | 1 | CWE-401 | 79 |
-| `libjpeg-turbo` | 1 | CWE-369 | 78 |
-| `libmdbx` | 1 | CWE-125, CWE-1285 | 105 |
-| `libsamplerate` | 1 | CWE-125 | 60 |
-| `libvips` | 1 | CWE-843 | 94 |
-| `lz4` | 1 | CWE-125 | 105 |
-| `miniz` | 1 | CWE-190, CWE-682, CWE-786 | 54 |
-| `mxml` | 1 | CWE-401 | 62 |
-| `nDPI` | 1 | CWE-704 | 65 |
-| `sumatrapdf` | 1 | CWE-190 | 71 |
-| `libconfini` | 0 | - | 155 |
-| `libucl` | 0 | - | 5 |
-| `OpenJPEG` | 0 | - | 44 |
+| Project | Weakness (CWE) |
+|---|---|
+| `assimp` | CWE-125, CWE-843, CWE-617, CWE-789, CWE-787 |
+| `recastnavigation` | CWE-125, CWE-787, CWE-476, CWE-681, CWE-190, CWE-466 |
+| `mruby` | CWE-122, CWE-125, CWE-758, CWE-476 |
+| `quickjs` | CWE-125, CWE-787, CWE-476 |
+| `yara` | CWE-125, CWE-190, CWE-20, CWE-805 |
+| `openexr` | CWE-125, CWE-758 |
+| `fontforge` | CWE-122, CWE-400, CWE-190 |
+| `gravity` | CWE-476, CWE-823, CWE-369 |
+| `jerryscript` | CWE-125, CWE-681 |
+| `libsndfile` | CWE-190 |
+| `libtiff` | CWE-125, CWE-770, CWE-476, CWE-188 |
+| `Bento4` | CWE-122, CWE-476 |
+| `Espruino` | CWE-121, CWE-787, CWE-476 |
+| `hiredis` | CWE-125, CWE-134, CWE-789 |
+| `nanosvg` | CWE-125, CWE-681, CWE-190 |
+| `cgltf` | CWE-188, CWE-789 |
+| `flatcc` | CWE-125 |
+| `libass` | CWE-190, CWE-681 |
+| `libical` | CWE-121, CWE-787, CWE-758 |
+| `libming` | CWE-787, CWE-770 |
+| `libwebsockets` | CWE-787, CWE-125 |
+| `libxls` | CWE-125 |
+| `mp4v2` | CWE-476, CWE-789 |
+| `simdjson` | CWE-125 |
+| `sqlcipher` | CWE-125 |
+| `yaml-cpp` | - |
+| `cJSON` | CWE-400 |
+| `gpac` | CWE-476 |
+| `htslib` | CWE-190, CWE-787 |
+| `jsmn` | CWE-121 |
+| `ldns` | CWE-401 |
+| `libjpeg-turbo` | CWE-369 |
+| `libmdbx` | CWE-125, CWE-1285 |
+| `libsamplerate` | CWE-125 |
+| `libvips` | CWE-843 |
+| `lz4` | CWE-125 |
+| `miniz` | CWE-190, CWE-682, CWE-786 |
+| `mxml` | CWE-401 |
+| `nDPI` | CWE-704 |
+| `sumatrapdf` | CWE-190 |
+| `libconfini` | - |
+| `libucl` | - |
+| `OpenJPEG` | - |
 
-Projects listed with **0 root causes** were fuzzed to completion but produced no
-confirmed vulnerability; their harness, build script and corpus are included for
-completeness.
+Projects listed with a dash in the weakness column were fuzzed to completion but
+produced no confirmed vulnerability; their harness, build script and corpus are
+included for completeness.
 
 ## 6. Report schema (`report.json`)
 
@@ -190,62 +190,55 @@ completeness.
 
 ## 8. Disclosure status
 
-Each confirmed root cause below is tracked from the moment it is reported until
-the upstream project responds and, where applicable, a CVE record is published.
-This table is updated as those events arrive. Upstream issue identifiers are
+Each project below is tracked from the moment its reports are filed until the
+upstream maintainers respond and, where applicable, CVE records are published.
+The list is updated as those events arrive. Upstream issue identifiers are
 withheld for double-blind review.
 
-| Status | Reports |
-|---|---:|
-| CVE identifier assigned | 35 |
-| Validated patch submitted | 8 |
-| Resolved by the maintainer | 7 |
-| Reported, not yet resolved | 34 |
-| **Total** | **84** |
 
 ### Per project
 
-| Project | Reports | Status |
-|---|---:|---|
-| cJSON | 1 | CVE identifier assigned |
-| Espruino | 3 | CVE identifier assigned / Resolved by the maintainer / Reported, not yet resolved |
-| flatcc | 2 | CVE identifier assigned / Reported, not yet resolved |
-| gpac | 2 | CVE identifier assigned / Reported, not yet resolved |
-| gravity | 6 | CVE identifier assigned / Reported, not yet resolved |
-| jsmn | 1 | CVE identifier assigned |
-| libconfini | 2 | CVE identifier assigned / Validated patch submitted |
-| libical | 1 | CVE identifier assigned |
-| libjpeg-turbo | 2 | CVE identifier assigned / Reported, not yet resolved |
-| libsndfile | 1 | CVE identifier assigned |
-| libvips | 1 | CVE identifier assigned |
-| libxls | 4 | CVE identifier assigned / Reported, not yet resolved |
-| mxml | 1 | CVE identifier assigned |
-| nanosvg | 1 | CVE identifier assigned |
-| nDPI | 2 | CVE identifier assigned / Reported, not yet resolved |
-| openexr | 1 | CVE identifier assigned |
-| simdjson | 2 | CVE identifier assigned / Validated patch submitted |
-| sumatrapdf | 2 | CVE identifier assigned / Reported, not yet resolved |
-| yaml-cpp | 1 | CVE identifier assigned |
-| yara | 3 | CVE identifier assigned / Reported, not yet resolved |
-| Bento4 | 2 | Validated patch submitted / CVE identifier assigned |
-| hiredis | 3 | Validated patch submitted / CVE identifier assigned / Reported, not yet resolved |
-| libass | 1 | Validated patch submitted |
-| libming | 4 | Validated patch submitted / CVE identifier assigned |
-| mp4v2 | 1 | Validated patch submitted |
-| libtiff | 2 | Resolved by the maintainer / Reported, not yet resolved |
-| libucl | 1 | Resolved by the maintainer |
-| libwebsockets | 1 | Resolved by the maintainer |
-| sqlcipher | 1 | Resolved by the maintainer |
-| assimp | 1 | Reported, not yet resolved |
-| cgltf | 3 | Reported, not yet resolved / CVE identifier assigned |
-| fontforge | 1 | Reported, not yet resolved |
-| htslib | 3 | Reported, not yet resolved / Resolved by the maintainer |
-| jerryscript | 1 | Reported, not yet resolved |
-| ldns | 2 | Reported, not yet resolved / Resolved by the maintainer |
-| libmdbx | 1 | Reported, not yet resolved |
-| libsamplerate | 2 | Reported, not yet resolved / CVE identifier assigned |
-| lz4 | 1 | Reported, not yet resolved |
-| mruby | 5 | Reported, not yet resolved / CVE identifier assigned |
-| OpenJPEG | 1 | Reported, not yet resolved |
-| quickjs | 3 | Reported, not yet resolved / CVE identifier assigned |
-| recastnavigation | 5 | Reported, not yet resolved / CVE identifier assigned |
+| Project | Status |
+|---|---|
+| cJSON | CVE identifier assigned |
+| Espruino | CVE identifier assigned / Resolved by the maintainer / Reported, not yet resolved |
+| flatcc | CVE identifier assigned / Reported, not yet resolved |
+| gpac | CVE identifier assigned / Reported, not yet resolved |
+| gravity | CVE identifier assigned / Reported, not yet resolved |
+| jsmn | CVE identifier assigned |
+| libconfini | CVE identifier assigned / Validated patch submitted |
+| libical | CVE identifier assigned |
+| libjpeg-turbo | CVE identifier assigned / Reported, not yet resolved |
+| libsndfile | CVE identifier assigned |
+| libvips | CVE identifier assigned |
+| libxls | CVE identifier assigned / Reported, not yet resolved |
+| mxml | CVE identifier assigned |
+| nanosvg | CVE identifier assigned |
+| nDPI | CVE identifier assigned / Reported, not yet resolved |
+| openexr | CVE identifier assigned |
+| simdjson | CVE identifier assigned / Validated patch submitted |
+| sumatrapdf | CVE identifier assigned / Reported, not yet resolved |
+| yaml-cpp | CVE identifier assigned |
+| yara | CVE identifier assigned / Reported, not yet resolved |
+| Bento4 | Validated patch submitted / CVE identifier assigned |
+| hiredis | Validated patch submitted / CVE identifier assigned / Reported, not yet resolved |
+| libass | Validated patch submitted |
+| libming | Validated patch submitted / CVE identifier assigned |
+| mp4v2 | Validated patch submitted |
+| libtiff | Resolved by the maintainer / Reported, not yet resolved |
+| libucl | Resolved by the maintainer |
+| libwebsockets | Resolved by the maintainer |
+| sqlcipher | Resolved by the maintainer |
+| assimp | Reported, not yet resolved |
+| cgltf | Reported, not yet resolved / CVE identifier assigned |
+| fontforge | Reported, not yet resolved |
+| htslib | Reported, not yet resolved / Resolved by the maintainer |
+| jerryscript | Reported, not yet resolved |
+| ldns | Reported, not yet resolved / Resolved by the maintainer |
+| libmdbx | Reported, not yet resolved |
+| libsamplerate | Reported, not yet resolved / CVE identifier assigned |
+| lz4 | Reported, not yet resolved |
+| mruby | Reported, not yet resolved / CVE identifier assigned |
+| OpenJPEG | Reported, not yet resolved |
+| quickjs | Reported, not yet resolved / CVE identifier assigned |
+| recastnavigation | Reported, not yet resolved / CVE identifier assigned |
