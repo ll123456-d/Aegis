@@ -13,9 +13,8 @@ proof-of-concept and a standalone reproducer command.
 > Vulnerability discovery, reporting and disclosure are ongoing, and this archive
 > is refreshed in real time as new results and CVE assignments arrive.
 >
-> **CVE IDs assigned so far: 60.** Of these, 14 are already public and 46 were
-> newly assigned by MITRE (36 on 2026-09-21 and 10 on 2026-09-29). The disclosure
-> status of each project is tracked in Section 8.
+> **CVE IDs assigned so far: 60** (50 already published, 10 pending publication).
+> The full list, with a link to each public record, is given at the end of Section 8.
 
 The disclosure status of every report is tracked below and updated as upstream
 projects respond and CVE records are published (Section 8).
@@ -288,3 +287,71 @@ identifiers are withheld for double-blind review.
 | OpenJPEG | Reported, not yet resolved |
 | quickjs | Reported, not yet resolved / CVE identifier assigned |
 | recastnavigation | Reported, not yet resolved / CVE identifier assigned |
+
+### Assigned CVE IDs
+
+Each identifier below links to its public record on cve.org. Records marked
+*pending* have been assigned but are not published yet.
+
+| Project | CVE ID | Public record |
+|---|---|---|
+| libjpeg-turbo | CVE-2026-75466 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-75466) |
+| mruby | CVE-2026-79590 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-79590) |
+| libxls | CVE-2026-79591 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-79591) |
+| libxls | CVE-2026-79592 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-79592) |
+| markdown | CVE-2026-86303 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-86303) |
+| mjs | CVE-2026-86716 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-86716) |
+| cJSON | CVE-2026-87933 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-87933) |
+| gravity | CVE-2026-90714 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-90714) |
+| gravity | CVE-2026-90715 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-90715) |
+| gravity | CVE-2026-90716 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-90716) |
+| flatcc | CVE-2026-90784 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-90784) |
+| flatcc | CVE-2026-90785 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-90785) |
+| flatcc | CVE-2026-90786 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-90786) |
+| gpac | CVE-2026-88339 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88339) |
+| yara | CVE-2026-88340 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88340) |
+| yara | CVE-2026-88341 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88341) |
+| yaml-cpp | CVE-2026-75432 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-75432) |
+| flatcc | CVE-2026-88344 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88344) |
+| flatcc | CVE-2026-88345 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88345) |
+| mpack | CVE-2026-88350 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88350) |
+| mpack | CVE-2026-88351 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88351) |
+| tinyexpr | CVE-2026-88355 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88355) |
+| nDPI | CVE-2026-88357 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88357) |
+| simdjson | CVE-2026-88358 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88358) |
+| libfyaml | CVE-2026-88359 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88359) |
+| libvips | CVE-2026-88360 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88360) |
+| sumatrapdf | CVE-2026-88361 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88361) |
+| ghostscript (MuJS) | CVE-2026-88362 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88362) |
+| minimp3 | CVE-2026-88365 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88365) |
+| nanosvg | CVE-2026-88366 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88366) |
+| nanosvg | CVE-2026-88367 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88367) |
+| nanosvg | CVE-2026-88368 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88368) |
+| jsmn | CVE-2026-88369 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88369) |
+| libconfini | CVE-2026-88370 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88370) |
+| zbar | CVE-2026-88371 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88371) |
+| libsndfile | CVE-2026-88372 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88372) |
+| libsndfile | CVE-2026-88386 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88386) |
+| libde265 | CVE-2026-88373 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88373) |
+| Bento4 | CVE-2026-88376 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88376) |
+| Bento4 | CVE-2026-88377 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88377) |
+| quickjs | CVE-2026-88378 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88378) |
+| hiredis | CVE-2026-88382 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88382) |
+| libical | CVE-2026-88383 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88383) |
+| openexr | CVE-2026-88384 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88384) |
+| mxml | CVE-2026-88385 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88385) |
+| LibRaw | CVE-2026-88387 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88387) |
+| Espruino | CVE-2026-88388 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88388) |
+| Espruino | CVE-2026-88389 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88389) |
+| Espruino | CVE-2026-88390 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88390) |
+| libwebsockets | CVE-2026-95114 | *pending* |
+| libwebsockets | CVE-2026-95115 | *pending* |
+| libming | CVE-2026-95116 | *pending* |
+| libming | CVE-2026-95125 | *pending* |
+| jsmn | CVE-2026-95117 | *pending* |
+| mp4v2 | CVE-2026-95121 | *pending* |
+| mp4v2 | CVE-2026-95122 | *pending* |
+| libass | CVE-2026-95123 | *pending* |
+| libass | CVE-2026-95127 | *pending* |
+| libconfini | CVE-2026-95124 | *pending* |
+
