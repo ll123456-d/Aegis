@@ -262,12 +262,12 @@ identifiers are withheld for double-blind review.
 | yara | CVE identifier assigned / Reported, not yet resolved |
 | Bento4 | Validated patch submitted / CVE identifier assigned |
 | hiredis | Validated patch submitted / CVE identifier assigned / Reported, not yet resolved |
-| libass | Validated patch submitted |
+| libass | Validated patch submitted / CVE identifier assigned |
 | libming | Validated patch submitted / CVE identifier assigned |
-| mp4v2 | Validated patch submitted |
+| mp4v2 | Validated patch submitted / CVE identifier assigned |
 | libtiff | Resolved by the maintainer / Reported, not yet resolved |
 | libucl | Resolved by the maintainer |
-| libwebsockets | Resolved by the maintainer |
+| libwebsockets | Resolved by the maintainer / CVE identifier assigned |
 | sqlcipher | Resolved by the maintainer |
 | assimp | Reported, not yet resolved |
 | cgltf | Reported, not yet resolved / CVE identifier assigned |
