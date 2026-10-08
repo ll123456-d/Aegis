@@ -1,6 +1,6 @@
-# Artifact: LLM-agent-driven end-to-end vulnerability discovery in real-world C/C++ projects
+# Aegis: artifact for end-to-end LLM-agent-driven vulnerability discovery in real-world C/C++ projects
 
-This directory is the reproduction artifact for the paper. For the real-world
+This directory is the reproduction artifact for Aegis, the system presented in the paper. For the real-world
 C/C++ repositories evaluated in the paper we ship the complete, runnable
 pipeline output: a fuzzing harness, an oss-fuzz-style build script, a
 per-project Dockerfile, a seed corpus, an AFL++ dictionary, and a structured
