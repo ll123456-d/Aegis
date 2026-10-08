@@ -10,6 +10,12 @@ proof-of-concept and a standalone reproducer command.
 > **This artifact is under continuous update.** We are still actively fuzzing
 > additional C/C++ repositories with the same pipeline and will keep adding new
 > project directories and disclosure results to this archive as they are produced.
+> Vulnerability discovery, reporting and disclosure are ongoing, and this archive
+> is refreshed in real time as new results and CVE assignments arrive.
+>
+> **CVE IDs assigned so far: 60.** Of these, 14 are already public and 46 were
+> newly assigned by MITRE (36 on 2026-09-21 and 10 on 2026-09-29). The disclosure
+> status of each project is tracked in Section 8.
 
 The disclosure status of every report is tracked below and updated as upstream
 projects respond and CVE records are published (Section 8).
