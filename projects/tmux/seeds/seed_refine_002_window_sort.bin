@@ -1,0 +1,3 @@
+%if #{W=:#{window_index},x}
+display ok
+%endif

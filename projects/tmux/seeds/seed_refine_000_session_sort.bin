@@ -1,0 +1,3 @@
+%if #{S=:#{host},x}
+display ok
+%endif

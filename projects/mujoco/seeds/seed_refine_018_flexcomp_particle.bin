@@ -1,0 +1,1 @@
+<mujoco model="flexp"><worldbody><body name="b1"><joint name="j1" type="hinge" axis="0 0 1"/><flexcomp name="fp" type="particle" count="8" spacing="0.05" radius="0.02" pos="0 0 0.2" quat="1 0 0 0"><element name="e1" type="particle" dim="3" size="0.02" mass="0.001"/></flexcomp><geom name="g1" type="box" size="0.1 0.1 0.1"/></body></worldbody></mujoco>

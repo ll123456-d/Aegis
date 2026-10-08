@@ -1,0 +1,1 @@
+CREATE TABLE af(k INT, v INT);INSERT INTO af VALUES(1,5),(1,10),(2,15),(2,20),(2,NULL);SELECT k, count(*), count(v), count(DISTINCT v), sum(v) FILTER (WHERE v>7),       avg(v), min(v), max(v)  FROM af GROUP BY k HAVING sum(v)>20 ORDER BY k;

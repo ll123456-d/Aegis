@@ -1,0 +1,1 @@
+return stri-ng.format("%q", {1,2,1})

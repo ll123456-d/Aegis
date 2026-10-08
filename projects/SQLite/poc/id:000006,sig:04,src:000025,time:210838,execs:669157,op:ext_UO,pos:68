@@ -1,0 +1,1 @@
+SELECT 'abc' LIKE 'a%';SELECT 'abc' LIKE '_b_';SELECT 'abc' LIKE '%'GROUP BY'\';SELECT 'aXb' GLOB 'a?b';SELECT 'a/b' GLOB 'a[/]b';SELECT 'abc' LIKE 'a%c' COLLATE NOCASE;SELECT 'x' LIKE 'y' ESCAPE NULL;SELECT length('ab') LIKE length('ab');

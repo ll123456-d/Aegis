@@ -1,0 +1,1 @@
+PRAGMA auto_vacuum=FULL;PRAGMA page_size=1024;PRAGMA application_id=12345;PRAGMA user_version=7;CREATE TABLE ps(x INT);INSERT INTO ps VALUES(1);DELETE FROM ps;PRAGMA user_version;PRAGMA schema_version;PRAGMA page_size;PRAGMA encoding;PRAGMA auto_vacuum;PRAGMA freelist_count;PRAGMA integrity_check;

@@ -1,0 +1,2 @@
+split -p 50
+attach -d

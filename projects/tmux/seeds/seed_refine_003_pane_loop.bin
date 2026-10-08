@@ -1,0 +1,3 @@
+%if #{P=#{pane_index}}
+display ok
+%endif

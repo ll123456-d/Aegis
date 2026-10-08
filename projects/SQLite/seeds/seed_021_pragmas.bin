@@ -1,0 +1,1 @@
+CREATE TABLE t(a INT, b TEXT);PRAGMA integrity_check;PRAGMA quick_check;PRAGMA foreign_key_check;PRAGMA database_list;PRAGMA table_info(t);PRAGMA index_list(t);PRAGMA collation_list;PRAGMA compile_options;PRAGMA user_version;PRAGMA journal_mode;PRAGMA page_size;PRAGMA cache_size;PRAGMA optimize;

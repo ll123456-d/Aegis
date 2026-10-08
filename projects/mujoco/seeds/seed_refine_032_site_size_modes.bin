@@ -1,0 +1,1 @@
+<mujoco model="site"><worldbody><body name="b1"><joint name="j1" type="hinge" axis="0 0 1"/><site name="s1" type="sphere" size="0.05" pos="0 0 0.1" rgba="1 0 0 1"/><site name="s2" type="capsule" size="0.05 0.1" fromto="0 0 0.2 0 0 0.3"/><site name="s3" type="box" size="0.05 0.1 0.2" pos="0 0 0.4"/><geom name="g1" type="box" size="0.1 0.1 0.1"/></body></worldbody></mujoco>

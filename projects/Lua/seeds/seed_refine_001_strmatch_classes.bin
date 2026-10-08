@@ -1,0 +1,16 @@
+-- H1: string pattern engine, character classes / anchors / quantifiers
+local s = "Hello World 123"
+print(string.find(s, "%d+"))
+print(string.match(s, "(%a+)%s+(%a+)"))
+print(string.match(s, "[^%s]+"))
+print(string.match(s, "^%u%l+"))
+print(string.match(s, "o$"))
+print(string.match(s, "(%a*)%p(%a*)"))
+print(string.match("(a(b)c)", "%b()"))
+print(string.match("abc123def", "%f[%a]%d+%f[%A]"))
+print(string.match("x", "."))
+print(string.match("aaab", "a+?"))
+print(string.match("aaa", "a-"))
+print(string.match("a1b2", "%a(%d)"))
+print(string.match("abc", "b?"))
+print(string.match("foo", ""))

@@ -1,0 +1,1 @@
+CREATE TABLE wf(g INT, v INT);INSERT INTO wf VALUES(1,10),(1,20),(2,30),(2,40),(2,50);SELECT g, v,       sum(v) OVER win AS s,       row_number() OVER win AS rn,       count(*) FILTER (WHERE v>25) OVER win AS c  FROM wf  WINDOW win AS (PARTITION BY g ORDER BY v                  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) ORDER BY g, v;

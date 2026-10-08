@@ -1,0 +1,1 @@
+<mujoco model="defm"><asset><mesh name="dm" vertex="0 0 0 1 0 0 0 1 0 1 1 0 0 0 1 1 0 1 0 1 1 1 1 1" face="0 1 2 0 2 3 4 5 6 4 6 7"/></asset><deformable><flex name="f1" dim="3" size="1 0.5 0.5" bulge="0.3" mesh="dm"/></deformable><worldbody><body name="b1"><joint name="j1" type="hinge" axis="0 0 1"/><geom name="g1" type="mesh" mesh="dm"/></body></worldbody></mujoco>

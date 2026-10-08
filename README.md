@@ -7,6 +7,10 @@ per-project Dockerfile, a seed corpus, an AFL++ dictionary, and a structured
 report describing every root cause we confirmed, together with a minimized
 proof-of-concept and a standalone reproducer command.
 
+> **This artifact is under continuous update.** We are still actively fuzzing
+> additional C/C++ repositories with the same pipeline and will keep adding new
+> project directories and disclosure results to this archive as they are produced.
+
 The disclosure status of every report is tracked below and updated as upstream
 projects respond and CVE records are published (Section 8).
 Upstream issue identifiers are withheld for double-blind review.
@@ -43,6 +47,10 @@ global evidence index (`e2e/ROOTS.tsv`). See `e2e/README.md`.
         |-- report.json           # structured report (machine-readable, English)
         `-- report_raw.json       # raw agent output backing report.json
 ```
+
+A complete project directory ships all of the files above; a few directories
+instead carry only `project.yaml` and a `README.md` that points to the filed
+upstream report. Both forms are listed together in Section 5.
 
 ## 2. Per-project layout, field by field
 
@@ -97,52 +105,83 @@ bash scripts/reproduce_all.sh
 | Project | Weakness (CWE) |
 |---|---|
 | `assimp` | CWE-125, CWE-843, CWE-617, CWE-789, CWE-787 |
-| `recastnavigation` | CWE-125, CWE-787, CWE-476, CWE-681, CWE-190, CWE-466 |
-| `mruby` | CWE-122, CWE-125, CWE-758, CWE-476 |
-| `quickjs` | CWE-125, CWE-787, CWE-476 |
-| `yara` | CWE-125, CWE-190, CWE-20, CWE-805 |
-| `openexr` | CWE-125, CWE-758 |
-| `fontforge` | CWE-122, CWE-400, CWE-190 |
-| `gravity` | CWE-476, CWE-823, CWE-369 |
-| `jerryscript` | CWE-125, CWE-681 |
-| `libsndfile` | CWE-190 |
-| `libtiff` | CWE-125, CWE-770, CWE-476, CWE-188 |
 | `Bento4` | CWE-122, CWE-476 |
-| `Espruino` | CWE-121, CWE-787, CWE-476 |
-| `hiredis` | CWE-125, CWE-134, CWE-789 |
-| `nanosvg` | CWE-125, CWE-681, CWE-190 |
+| `BlueZ` | CWE-863 |
+| `capnproto` | CWE-416 |
 | `cgltf` | CWE-188, CWE-789 |
-| `flatcc` | CWE-125 |
-| `libass` | CWE-190, CWE-681 |
-| `libical` | CWE-121, CWE-787, CWE-758 |
-| `libming` | CWE-787, CWE-770 |
-| `libwebsockets` | CWE-787, CWE-125 |
-| `libxls` | CWE-125 |
-| `mp4v2` | CWE-476, CWE-789 |
-| `simdjson` | CWE-125 |
-| `sqlcipher` | CWE-125 |
-| `yaml-cpp` | - |
 | `cJSON` | CWE-400 |
+| `Espruino` | CWE-121, CWE-787, CWE-476 |
+| `flatcc` | CWE-125 |
+| `fontforge` | CWE-122, CWE-400, CWE-190 |
+| `ghostscript` | CWE-681 |
 | `gpac` | CWE-476 |
+| `gravity` | CWE-476, CWE-823, CWE-369 |
+| `hiredis` | CWE-125, CWE-134, CWE-789 |
 | `htslib` | CWE-190, CWE-787 |
+| `jerryscript` | CWE-125, CWE-681 |
 | `jsmn` | CWE-121 |
 | `ldns` | CWE-401 |
+| `libass` | CWE-190, CWE-681 |
+| `libconfini` | - |
+| `libde265` | CWE-476 |
+| `libewf` | CWE-835, CWE-400 |
+| `libfyaml` | CWE-770 |
+| `libheif` | CWE-628 |
+| `libical` | CWE-121, CWE-787, CWE-758 |
 | `libjpeg-turbo` | CWE-369 |
 | `libmdbx` | CWE-125, CWE-1285 |
+| `libming` | CWE-787, CWE-770 |
+| `libplist` | CWE-476, CWE-125 |
+| `LibRaw` | CWE-681 |
 | `libsamplerate` | CWE-125 |
-| `libvips` | CWE-843 |
-| `lz4` | CWE-125 |
-| `miniz` | CWE-190, CWE-682, CWE-786 |
-| `mxml` | CWE-401 |
-| `nDPI` | CWE-704 |
-| `sumatrapdf` | CWE-190 |
-| `libconfini` | - |
+| `libsndfile` | CWE-190 |
+| `libtiff` | CWE-125, CWE-770, CWE-476, CWE-188 |
+| `libtomcrypt` | CWE-125, CWE-191 |
 | `libucl` | - |
+| `libvips` | CWE-843 |
+| `libwebsockets` | CWE-787, CWE-125 |
+| `libxls` | CWE-125 |
+| `little-cms` | CWE-843 |
+| `Lua` | CWE-125, CWE-416, CWE-787, CWE-122, CWE-770, CWE-758 |
+| `lz4` | CWE-125 |
+| `markdown` | CWE-125 |
+| `minimp3` | CWE-190 |
+| `miniz` | CWE-190, CWE-682, CWE-786 |
+| `mjs` | CWE-122 |
+| `mp4v2` | CWE-476, CWE-789 |
+| `mpack` | CWE-122 |
+| `mpg123` | CWE-125 |
+| `mruby` | CWE-122, CWE-125, CWE-758, CWE-476 |
+| `mujoco` | CWE-476 |
+| `mxml` | CWE-401 |
+| `nanosvg` | CWE-125, CWE-681, CWE-190 |
+| `nDPI` | CWE-704 |
+| `netcdf-c` | CWE-758, CWE-190, CWE-789, CWE-125 |
+| `nlohmann-json` | CWE-674 |
+| `openexr` | CWE-125, CWE-758 |
 | `OpenJPEG` | - |
+| `poppler` | CWE-681 |
+| `quickjs` | CWE-125, CWE-787, CWE-476 |
+| `recastnavigation` | CWE-125, CWE-787, CWE-476, CWE-681, CWE-190, CWE-466 |
+| `simdjson` | CWE-125 |
+| `snappy` | CWE-476 |
+| `sqlcipher` | CWE-125 |
+| `SQLite` | CWE-704, CWE-681 |
+| `stb` | CWE-125 |
+| `sumatrapdf` | CWE-190 |
+| `tinyexpr` | CWE-131 |
+| `tmux` | CWE-476 |
+| `woff2` | CWE-628 |
+| `wuffs` | CWE-476 |
+| `yajl` | CWE-125, CWE-401, CWE-190 |
+| `yaml-cpp` | - |
+| `yara` | CWE-125, CWE-190, CWE-20, CWE-805 |
+| `zbar` | CWE-682 |
 
-Projects listed with a dash in the weakness column were fuzzed to completion but
-produced no confirmed vulnerability; their harness, build script and corpus are
-included for completeness.
+A dash in the weakness column means the project was fuzzed to completion but no
+confirmed vulnerability was found; its harness, build script and corpus are still
+included. Some directories link to the filed upstream report directly when the
+reproducible artifact is not part of this archive.
 
 ## 6. Report schema (`report.json`)
 
@@ -192,8 +231,9 @@ included for completeness.
 
 Each project below is tracked from the moment its reports are filed until the
 upstream maintainers respond and, where applicable, CVE records are published.
-The list is updated as those events arrive. Upstream issue identifiers are
-withheld for double-blind review.
+The list is updated as those events arrive, and newly evaluated projects are
+appended as their reports are filed and CVE records are assigned. Upstream issue
+identifiers are withheld for double-blind review.
 
 
 ### Per project

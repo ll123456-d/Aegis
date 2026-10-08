@@ -1,0 +1,1 @@
+<mujoco><worldbody><body><joint type="hinge" axis="0 0 1"/><flexcomp name="f" type="grid" count="10 10 10" cellcount="10 10 10" spacing="0.1 0.1 0.1"><edge equality="true"/></flexcomp></body></worldbody></mujoco>

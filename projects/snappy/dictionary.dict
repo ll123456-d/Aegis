@@ -1,0 +1,75 @@
+# AFL++ dictionary for snappy 1.2.2 decompression fuzzing
+# Format based on format_description.txt and snappy.cc tag loop.
+# All entries are byte-exact structural tokens for the raw compressed stream.
+
+# --- varint32 uncompressed-length header (little-endian, 1..5 bytes) ---
+varint_len0="\x00"
+varint_len1="\x01"
+varint_len4="\x04"
+varint_len60="\x3c"
+varint_len64="\x40"
+varint_len255="\xff\x01"
+varint_1m="\x80\x80\x40"
+varint_65536="\x80\x80\x04"
+varint_max32="\xff\xff\xff\xff\x0f"
+varint_truncated="\x80\x80"
+varint_5th_byte_bad="\xff\xff\xff\xff\x1f"
+
+# --- LITERAL tags (low 2 bits = 00) ---
+# literal_len = (tag >> 2) + 1
+lit_len1="\x00"
+lit_len2="\x04"
+lit_len4="\x0c"
+lit_len16="\x3c"
+lit_len59="\xe8"
+lit_len60="\xec"
+# long literals: length field bytes = (tag>>2) - 59
+lit_long_len1byte="\xf0"
+lit_long_len2byte="\xf4"
+lit_long_len3byte="\xf8"
+lit_long_len4byte="\xfc"
+# length-field payloads for long literals
+litlen_field_1byte="\x3f"
+litlen_field_2byte="\xff\xff"
+litlen_field_4byte="\xff\xff\xff\xff"
+
+# --- COPY with 1-byte offset (low 2 bits = 01) ---
+# len=[4..11], offset=((tag>>5)<<8)|next_byte, tag=0x01|((len-4)<<2)|((off>>8)<<5)
+copy1_len4_off0="\x01\x00"
+copy1_len4_off1="\x01\x01"
+copy1_len4_off5="\x01\x05"
+copy1_len4_off255="\x01\xff"
+copy1_len5_off2="\x05\x02"
+copy1_len11_off2047="\xfd\xff"
+copy1_len4_off2047="\xe1\xff"
+
+# --- COPY with 2-byte offset (low 2 bits = 10) ---
+# len=[1..64], offset=LE16, tag=0x02|((len-1)<<2)
+copy2_len1_off1="\x02\x01\x00"
+copy2_len2_off2="\x06\x02\x00"
+copy2_len3_off14="\x0a\x0e\x00"
+copy2_len4_off10="\x0e\x0a\x00"
+copy2_len5_off3="\x12\x03\x00"
+copy2_len63_off1="\xfa\x01\x00"
+copy2_len64_off2="\xfe\x02\x00"
+copy2_len1_off65535="\x02\xff\xff"
+copy2_len64_off65535="\xfe\xff\xff"
+
+# --- COPY with 4-byte offset (low 2 bits = 11) ---
+# len=[1..64], offset=LE32, tag=0x03|((len-1)<<2)
+copy4_len1="\x03"
+copy4_len2="\x07"
+copy4_len2_off16="\x07\x10\x00\x00\x00"
+copy4_len3_off14="\x0b\x0e\x00\x00\x00"
+copy4_len1_off100="\x03\x64\x00\x00\x00"
+
+# --- common structural tokens ---
+# single-byte literal + payload
+lit1_payload_a="\x00A"
+lit4_payload="\x0cAAAA"
+# copy1 RLE (offset=1, len=4)
+copy1_rle="\x01\x01"
+# copy2 max-length RLE (offset=1, len=63)
+copy2_rle_max="\xfa\x01\x00"
+# truncated copy4 (tag but only 1 offset byte) -> RefillTag scratch path
+copy4_truncated="\x03\x01"

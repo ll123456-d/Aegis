@@ -1,0 +1,1 @@
+CREATE TABLE gs(g TEXT, v INT);INSERT INTO gs VALUES('a',10),('a',20),('b',30),('b',40);SELECT g, sum(v), grouping(g) FROM gs GROUP BY ROLLUP(g) ORDER BY g;SELECT g, sum(v) FROM gs GROUP BY CUBE(g) ORDER BY g;SELECT g, sum(v) FROM gs GROUP BY GROUPING SETS((g),()) ORDER BY g;

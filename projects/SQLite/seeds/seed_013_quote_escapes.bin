@@ -1,0 +1,1 @@
+SELECT 'it''s';SELECT "col" FROM (SELECT 1 AS "col");SELECT `tick`;SELECT [bracket] FROM (SELECT 2 AS [bracket]);SELECT '''''';SELECT "a""b";SELECT 'a'||''||'b';SELECT "sel"ect FROM (SELECT 3 AS "sel"ect);

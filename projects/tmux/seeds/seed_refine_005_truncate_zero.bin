@@ -1,0 +1,3 @@
+%if #{=0:#{host}}
+display ok
+%endif

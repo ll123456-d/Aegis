@@ -1,0 +1,31 @@
+-- H4: vararg ... / select / multi-return in expressions & table ctors
+local function va(...)
+  local n = select("#", ...)
+  print(n)
+  print(select(1, ...))
+  print(select(-1, ...))
+  print((select(2, ...)))
+  return ...
+end
+print(va(1, 2, 3))
+local function wrap(...) return va(...) end
+print(wrap("a", "b"))
+local function ret2() return 1, 2 end
+local t = {ret2()}
+local t2 = {ret2(), ret2()}
+print(#t, #t2)
+local a, b = ret2()
+print(a, b)
+local function noargs() end
+print(select("#", noargs()))
+local x = {select(2, va(10, 20, 30))}
+print(x[1], x[2])
+print(pcall(select, 0, 1, 2))
+print(pcall(select, 5, 1, 2))
+print(pcall(select, -5, 1, 2))
+print(select(1))
+print(select("#"))
+local function f1() return "only" end
+print((f1()), select("#", f1()))
+local t3 = {va(1, 2, 3), "last"}
+print(t3[1], t3[2], t3[3])

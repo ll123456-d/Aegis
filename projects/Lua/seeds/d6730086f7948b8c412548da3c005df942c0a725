@@ -1,0 +1,1 @@
+return str("%d %s", 42)

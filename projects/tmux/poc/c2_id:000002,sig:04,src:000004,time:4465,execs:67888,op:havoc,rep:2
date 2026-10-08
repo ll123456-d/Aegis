@@ -1,0 +1,7 @@
+%if #{=E:#{host},x}
+a
+%elif #{S=:#{session_name},y}
+b
+%else
+c
+%endif

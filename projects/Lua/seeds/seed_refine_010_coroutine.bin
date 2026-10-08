@@ -1,0 +1,22 @@
+-- H6: coroutine library (create/resume/yield/status/wrap/isyieldable/
+--     running/close) + luaD_ yield/resume switching
+local co = coroutine.create(function(a, b)
+  local x, y = coroutine.yield(a + b)
+  return x * y
+end)
+print(coroutine.resume(co, 2, 3))
+print(coroutine.status(co))
+print(coroutine.resume(co, 7, 8))
+print(coroutine.status(co))
+print(coroutine.resume(co))
+local co2 = coroutine.wrap(function()
+  for i = 1, 3 do coroutine.yield(i) end
+end)
+print(co2())
+print(co2())
+print(pcall(co2))
+print(coroutine.isyieldable())
+local co3 = coroutine.create(function() error("boom") end)
+print(coroutine.resume(co3))
+print(pcall(coroutine.close, coroutine.create(function() coroutine.yield(1) end)))
+print(coroutine.running())

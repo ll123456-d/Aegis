@@ -1,0 +1,124 @@
+AFL++ dictionary — Cap'n Proto multi-target fuzz (harness.cpp, task 495c7bcc7dab49ff)
+# Generated: VulnPilot Seed Planning Agent, based on Phase 1 source code analysis
+#
+# Dispatch: data[0] % 5 → 0:FlatArray 1:Packed 2:JSON 3:HTTP 4:URL
+# Each token corresponds to a magic/structural token extracted from source. Syntax name="value", \xHH in hexadecimal.
+# Based on source code.
+#   - WirePointer layout: layout.c++:107-328
+#   - segment table: serialize.c++:54-105
+#   - packed decode: serialize-packed.c++:34-171
+#   - JSON parsing: json.c++:643-879
+#   - HTTP headers: http.c++:350-439, 918-1149
+#   - URL parsing: url.c++:120-276
+
+# ============ 1. Dispatch selector (harness.cpp:187-198) ============
+selector_flat="\x00"
+selector_packed="\x01"
+selector_json="\x02"
+selector_http="\x03"
+selector_url="\x04"
+selector_boundary5="\x05"
+
+# ============ 2. Cap'n Proto wire tokens (layout.c++:107-328 / layout.h:87-117) ============
+# WirePointer kind (low 2 bits)
+ptr_kind_struct="\x00"
+ptr_kind_list="\x01"
+ptr_kind_far="\x02"
+ptr_kind_other="\x03"
+# Typical encoding of a null struct pointer (offset=-1, kind=STRUCT, data=0, ptr=0)
+ptr_empty_struct="\xfc\xff\xff\xff\x00\x00\x00\x00"
+# ElementSize（3-bit，list upper32 lower 3 bits）
+elem_void="\x00"
+elem_bit="\x01"
+elem_byte="\x02"
+elem_two_bytes="\x03"
+elem_four_bytes="\x04"
+elem_eight_bytes="\x05"
+elem_pointer="\x06"
+elem_inline_composite="\x07"
+# segment table (uint32)
+segtable_count0="\x00\x00\x00\x00"
+segtable_count1="\x01\x00\x00\x00"
+# segment-count overflow boundary (serialize.c++:65 wraparound trigger point)
+segcount_overflow="\xff\xff\xff\xff"
+# 29-bit upper bound on number of elements (layout.c++:2067 wordCount calculation)
+elem_count_max_29="\xff\xff\xff\x1f"
+
+# ============ 3. Packed format tokens (serialize-packed.c++:34-171) ============
+packed_tag_zero="\x00"
+packed_tag_allnonzero="\xff"
+packed_run_1="\x01"
+packed_run_255="\xff"
+Packed prefix of segment table header word=[0,2] (tag=0x10 bitmap bit 4)
+packed_word_segtable="\x10\x02"
+
+# ============ 4. JSON tokens (json.c++:648-878) ============
+json_null="null"
+json_true="true"
+json_false="false"
+json_open_brace="{"
+json_close_brace="}"
+json_open_bracket="["
+json_close_bracket="]"
+json_quote="\""
+json_colon=":"
+json_comma=","
+json_minus="-"
+json_esc_u="\x5cu"
+json_esc_quote="\x5c\x22"
+json_esc_n="\x5cn"
+json_esc_t="\x5ct"
+json_1e999="1e999"
+
+# ============ 5. HTTP tokens (http.c++:350-439 consumeHttpMethod / 918-1149 header parsing) ============
+http_method_get="GET"
+http_method_post="POST"
+http_method_head="HEAD"
+http_method_put="PUT"
+http_method_delete="DELETE"
+http_method_options="OPTIONS"
+http_method_patch="PATCH"
+http_method_connect="CONNECT"
+http_method_trace="TRACE"
+http_version="HTTP/1.1"
+http_crlf="\x0d\x0a"
+http_crlfcrlf="\x0d\x0a\x0d\x0a"
+http_colon_space=": "
+http_lf_only="\x0a"
+header_host="Host"
+header_content_length="Content-Length"
+header_content_type="Content-Type"
+header_transfer_encoding="Transfer-Encoding"
+# Folded line continuation prefix (triggers sawFolding rejection path http.c++:1135)
+http_folding_space="\x0d\x0a "
+# header name-colon whitespace (RFC 9112 anti-smuggling rejection path http.c++:991)
+http_space_before_colon="Host :"
+
+# ============ 6. URL tokens (url.c++:168-276 REMOTE_HREF) ============
+url_scheme_http="http://"
+url_scheme_https="https://"
+url_authority="//"
+url_slash="/"
+url_question="?"
+url_amp="&"
+url_hash="#"
+url_at="@"
+url_colon=":"
+url_percent="\x25"
+url_dotdot=".."
+url_ipv6_open="["
+url_ipv6_close="]"
+# HOST_CHARS allowed characters (ALPHAS/DIGITS/.-:[]_, url.c++:72)
+url_host_chars="_-."
+
+# ============ 7. Malicious/Boundary Values =============
+# Content-Length negative value (near http-size-validation advisory)
+cl_negative="-1"
+cl_huge="184467440737095516160000"
+# Deep nesting triggers JSON depth limit (json.c++:685 maxNestingDepth=64)
+json_deep_open="\x5b\x5b\x5b\x5b\x5b\x5b\x5b\x5b"
+json_deep_close="\x5d\x5d\x5d\x5d\x5d\x5d\x5d\x5d"
+# double overflow/underflow
+json_dbl_max="1.7976931348623157e308"
+json_2e308="2e308"
+json_1e_minus_999="1e-999"

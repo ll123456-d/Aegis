@@ -1,0 +1,4 @@
+%if #{S==:#{sension_name},y}
+b
+%elsey ok
+%entif

@@ -1,0 +1,3 @@
+%if #{q:#{session_name}}
+display ok
+%endif

@@ -1,0 +1,1 @@
+SELECT 'unclosed;SELECT "unclosed;SELECT /* unclosed;SELECT [unclosed;SELECT $var(;SELECT x'zz;SELECT 0x;SELECT 'a'' ;SELECT -;SELECT 1e;

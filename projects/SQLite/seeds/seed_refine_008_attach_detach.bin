@@ -1,0 +1,1 @@
+ATTACH ':memory:' AS aux;CREATE TABLE aux.t(x INT);INSERT INTO aux.t VALUES(1),(2);CREATE TABLE main_ref(y INT);INSERT INTO main_ref VALUES(3);SELECT * FROM aux.t UNION SELECT * FROM main_ref;SELECT * FROM aux.t, main_ref WHERE aux.t.x=main_ref.y;PRAGMA aux.database_list;DETACH DATABASE aux;

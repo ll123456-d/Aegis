@@ -1,0 +1,1 @@
+command-prompt -I 1 -p "prompt:" "rename-window '%%'"

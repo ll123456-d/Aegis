@@ -1,0 +1,1 @@
+SELECT printf('%q','a''b');SELECT printf('%Q', NULL);SELECT printf('%Q','it''s');SELECT printf('%w','he said "hi"');SELECT printf('%q', randomblob(49999));SELECT format('%q','x');SELECT printf('%.*q',-1,'short');

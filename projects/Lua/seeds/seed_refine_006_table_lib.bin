@@ -1,0 +1,16 @@
+-- H3: table library (sort w/ cmp closure, insert/remove/pack/unpack/move/
+--     concat ranges) + rehash pressure
+local t = {3, 1, 4, 1, 5, 9, 2, 6}
+table.sort(t)
+table.sort(t, function(a, b) return a > b end)
+table.insert(t, 99)
+table.insert(t, 1, 0)
+table.remove(t)
+table.remove(t, 2)
+local p = table.pack(1, 2, 3, nil, 5)
+local u = table.unpack(p, 1, p.n)
+local m = table.move(t, 1, 3, 5)
+print(table.concat(t, ","))
+print(table.concat(t, ",", 2, 5))
+local mt = setmetatable({}, {__index = function(t, k) return 0 end})
+return #t + #p + #m

@@ -1,0 +1,1 @@
+CREATE TABLE uq(x TEXT);INSERT INTO uq VALUES('a');SELECT "ok";SELECT [ok];SELECT `ok`;SELECT 'unterminated;SELECT "unterminated2;SELECT [unterminated3;

@@ -1,0 +1,1 @@
+CREATE TABLE vs(x INT, y TEXT);INSERT INTO vs VALUES(1,'a'),(2,'b'),(3,'c');SELECT * FROM (VALUES (10,'A'),(20,'B'),(30,'C')) AS v(p,q) WHERE p>15;SELECT vs.*, 'const' AS tag FROM vs ORDER BY x;SELECT count(*) FROM (SELECT * FROM vs);SELECT x, y FROM vs UNION ALL SELECT p, q FROM (VALUES (100,'Z'));VALUES (1),(2),(3);

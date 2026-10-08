@@ -1,0 +1,1 @@
+<mujoco><asset><hfield name="h" nrow="2" ncol="2" size="1 1 1 0.5" elevation="0 1 2 3"/></asset><worldbody><body><joint type="hinge" axis="0 0 1"/><geom type="hfield" hfield="h" size="1 1 1"/></body></worldbody></mujoco>

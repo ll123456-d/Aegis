@@ -1,0 +1,4 @@
+%if #{t/foo/bar/:x}
+a
+%elif #{S=:#{session_name},y}-S
+b

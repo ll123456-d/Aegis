@@ -1,0 +1,1 @@
+SELECT date('now');SELECT time('now');SELECT datetime('now');SELECT julianday('now');SELECT unixepoch('now');SELECT strftime('%Y-%m-%d %H:%M:%f','now');SELECT date('2021-01-01','+1 day');SELECT julianday('2021-06-01')-julianday('2021-01-01');SELECT strftime('%s','now');SELECT date('now','start of month','+1 month','-1 day');

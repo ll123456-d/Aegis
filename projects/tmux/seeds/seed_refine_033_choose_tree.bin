@@ -1,0 +1,1 @@
+choose-tree -w -F "#{window_name}" -H 5

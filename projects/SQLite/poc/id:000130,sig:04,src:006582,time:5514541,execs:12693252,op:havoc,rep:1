@@ -1,0 +1,1 @@
+WITH RECURSIVE tc(x) AS (  SELECT 'l');SELECT length(trim('  1  UNION ALL  SELECT x+1 FROM tc WHERE x<100) SEARCH DEPTH FIRST BY x SET ord CYCLE x SET is_cycle USING path SELECT x, is_cycle FROM tc LIMIT 15;

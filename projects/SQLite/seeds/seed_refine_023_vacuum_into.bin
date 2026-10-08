@@ -1,0 +1,1 @@
+CREATE TABLE v(x INT PRIMARY KEY, y TEXT);INSERT INTO v VALUES(1,'one'),(2,'two'),(3,'three');DELETE FROM v WHERE x=2;VACUUM;VACUUM INTO ':memory:';SELECT count(*) FROM v;

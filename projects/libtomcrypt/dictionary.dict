@@ -1,0 +1,145 @@
+# ===== ASN.1 DER identifier first byte (switch dispatch key) =====
+tag_eol_zero="\x00"
+tag_boolean="\x01"
+tag_integer="\x02"
+tag_bit_string="\x03"
+tag_octet_string="\x04"
+tag_null="\x05"
+tag_oid="\x06"
+tag_univ_tag7_custom="\x07"
+tag_univ_tag15_custom="\x0f"
+tag_utf8_string="\x0c"
+tag_printable_string="\x13"
+tag_teletex_string="\x14"
+tag_ia5_string="\x16"
+tag_utctime="\x17"
+tag_generalizedtime="\x18"
+tag_high_tagnumber="\x1f"
+tag_constructed_any="\x20"
+tag_univ_cons_tag7_custom="\x27"
+tag_sequence="\x30"
+tag_set="\x31"
+tag_custom_primitive="\x80"
+tag_custom_context_cons="\xa0"
+# ===== length field format =====
+len_0="\x00"
+len_1="\x01"
+len_2="\x02"
+len_4="\x04"
+len_11="\x0b"
+len_13="\x0d"
+len_15="\x0f"
+len_17="\x11"
+len_short_max_127="\x7f"
+len_indefinite_illegal="\x80"
+len_long_1byte="\x81"
+len_long_2byte="\x82"
+len_long_4byte="\x84"
+len_long_8byte="\x88"
+len_long_max_marker="\xff"
+# ===== Complete TLV prefix (high-value combination) =====
+null_tlv="\x05\x00"
+boolean_true_tlv="\x01\x01\xff"
+boolean_false_tlv="\x01\x01\x00"
+integer_zero_tlv="\x02\x01\x00"
+integer_neg_tlv="\x02\x01\x80"
+bitstring_tlv="\x03\x02\x00\xff"
+octet_1byte_tlv="\x04\x01\xaa"
+oid_rsa_tlv="\x06\x03\x2a\x86\x48"
+utf8_tlv="\x0c\x03\x41\x42\x43"
+printable_tlv="\x13\x03\x41\x42\x43"
+ia5_tlv="\x16\x03\x41\x42\x43"
+sequence_short="\x30\x0d"
+set_short="\x31\x03"
+# ===== UTCTIME six encodings (including trigger forms) =====
+utctime_no_sec_z_11="\x17\x0b"
+utctime_no_sec_off_15="\x17\x0f"
+utctime_sec_z_13="\x17\x0d"
+utctime_sec_off_17="\x17\x11"
+utctime_body_no_sec_z="0000000000Z"
+utctime_body_no_sec_off="000000000+0100"
+utctime_body_sec_z="000000000000Z"
+utctime_body_sec_off="000000000000+0100"
+tz_plus="\x2b"
+tz_minus="\x2d"
+tz_zulu="\x5a"
+tz_offset_plus_0100="+0100"
+tz_offset_minus_0100="-0100"
+# ===== GeneralizedTime =====
+gtime_z_15="\x18\x0f"
+gtime_body_z="20000101000000Z"
+gtime_body_frac="20000101000000.5Z"
+gtime_body_off="20000101000000+0100"
+# ===== high tag-number / boundary =====
+high_tag_1cont="\x1f\x81\x00"
+high_tag_9cont_overflow="\x1f\x80\x80\x80\x80\x80\x80\x80\x80\x80"
+len_8byte_all_ff="\x04\x88\xff\xff\xff\xff\xff\xff\xff\xff"
+len_9byte="\x04\x89"
+
+
+# ===== [feedback_refinement] long-form length uncovered branch (rank4 der_decode_asn1_length_ex) =====
+len_long_7byte="\x87"
+len_long_8byte_highbit="\x88\x80\x00\x00\x00\x00\x00\x00\x00"
+len_4byte_exact_3="\x84\x00\x00\x00\x03"
+len_4byte_over_by_1="\x84\x00\x00\x00\x04"
+# ===== [feedback_refinement] identifier high tag-number / klass uncovered branch =====
+tag_hightag_1byte_cont="\x1f\x01"
+tag_hightag_9byte_cont_term="\x1f\x81\x81\x81\x81\x81\x81\x81\x81\x00"
+klass_application_prim="\x40"
+klass_application_cons="\x60"
+klass_private_prim="\xc0"
+klass_private_cons="\xe0"
+# ===== [feedback_refinement] SEQUENCE length consistency check failed (s_der_decode_sequence_flexi error branch) =====
+seq_totlen_mismatch_short="\x30\x05\x02\x01\x00"
+seq_totlen_mismatch_nested="\x30\x07\x30\x04\x02\x01\x00\x05\x00"
+# ===== [feedback_refinement] INTEGER deep path (unlocked after build fix with -DUSE_LTM -DLTM_DESC) =====
+integer_65537_tlv="\x02\x03\x01\x00\x01"
+integer_neg_128="\x02\x01\x80"
+integer_lead0x00_guard="\x02\x02\x00\x80"
+integer_64byte_ones="\x02\x40" + "\x01" * 16
+oid_rsa_encryption="\x06\x09\x2a\x86\x48\x86\xf7\x0d\x01\x01\x01"
+oid_ec_publickey="\x06\x07\x2a\x86\x48\xce\x3d\x02\x01"
+oid_prime256v1="\x06\x08\x2a\x86\x48\xce\x3d\x03\x01\x07"
+bitstring_uncompressed_point="\x03\x42\x00\x04"
+# ===== [feedback_refinement] PEM container (rank2 pem_decode harness, currently 0% coverage) =====
+pem_begin_rsa="-----BEGIN RSA PRIVATE KEY-----"
+pem_begin_openssh="-----BEGIN OPENSSH PRIVATE KEY-----"
+pem_proc_type_encrypted="Proc-Type: 4,ENCRYPTED"
+pem_dek_info_aes128="DEK-Info: AES-128-CBC,"
+pem_dek_info_aes256="DEK-Info: AES-256-CBC,"
+ssh_openssh_key_v1_magic="openssh-key-v1\x00"
+ssh_kdf_none="none"
+
+# ===== [feedback_refinement round 3] deep composite structures (no 0x02 at recursive levels; bypasses MPI short-circuit point) =====
+# Based on: der_decode_integer.c:29 ltc_mp.name==NULL short-circuit; previous round 078/079/081 net new edges=0
+asn1_version_tag0_explicit="��"
+asn1_extensions_tag3_explicit="�"
+asn1_rdn_set_of="10	"
+oid_common_name="U"
+oid_org_name="U
+"
+oid_sha256_rsa="	*�H��
+"
+oid_sha1_rsa="	*�H��
+"
+oid_sha256="	`�He"
+oid_dsa="*�H�8"
+oid_signed_data="	*�H��
+"
+oid_id_data="	*�H��
+"
+oid_key_usage="U"
+oid_basic_constraints="U"
+oid_subject_alt_name="U"
+oid_ext_key_usage="U%"
+gtime_frac3_z=""
+gtime_frac9_tz_neg=""
+gtime_no_sec_z_12="
+"
+gtime_body_frac3_z="20000101000000.123Z"
+gtime_body_frac9_neg="20000101000000.123456789-0930"
+gtime_body_no_sec_z12="200001010000Z"
+set_double_nested="1&1"
+oid_long_warp="*�H����"
+bitstring_pad7_64="A"
+klass_priv_cons_appl_cons_nested="�:`8"

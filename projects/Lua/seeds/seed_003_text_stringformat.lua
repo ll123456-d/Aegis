@@ -1,0 +1,5 @@
+print(string.format("%d %s %f %q", 42, "x", 3.14, "hi"))
+print(string.format("%x %X %o %u %i %c", 255,255,255,255,255,65))
+print(string.format("%e %E %g %G", 3.14159,3.14159,3.14159,3.14159))
+print(string.format("%a %A", 3.14159, 3.14159))
+print(string.format("%.3s %10s %-10s", "abcdef", "x", "y"))

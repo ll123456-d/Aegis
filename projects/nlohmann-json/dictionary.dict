@@ -1,0 +1,175 @@
+# =============================================================================
+# AFL++ dictionary — nlohmann/json 3.12.0 comprehensive fuzz harness
+# Task e7c0ec915b374010
+#
+# Magic numbers/type bytes/structure tokens covering 5 parser formats:
+#   rank1 text JSON   (detail::parser::sax_parse_internal)
+#   rank2 CBOR        (detail::binary_reader::parse_cbor_internal)
+#   rank3 MessagePack (detail::binary_reader::parse_msgpack_internal)
+#   rank4 UBJSON      (detail::binary_reader::parse_ubjson_internal)
+#   rank5 BSON        (detail::binary_reader::parse_bson_internal)
+#
+# The entry naming prefix indicates format attribution; values follow AFL++ dictionary syntax, with binary bytes escaped as \xNN.
+# =============================================================================
+
+# ---- text JSON syntax token (lexer.hpp:39 token_type) ----
+json_array_open="["
+json_array_close="]"
+json_object_open="{"
+json_object_close="}"
+json_name_separator=":"
+json_value_separator=","
+json_string_quote="\""
+json_escape_unicode="\\u"
+json_true="true"
+json_false="false"
+json_null="null"
+
+# ---- CBOR type byte (binary_reader.hpp:494 parse_cbor_internal) ----
+# integer
+cbor_uint_0="\x00"
+cbor_uint8="\x18"
+cbor_uint16="\x19"
+cbor_uint32="\x1a"
+cbor_uint64="\x1b"
+cbor_negint="\x20"
+cbor_negint8="\x38"
+cbor_negint16="\x39"
+cbor_negint32="\x3a"
+cbor_negint64="\x3b"
+# binary / string
+cbor_bin8="\x58"
+cbor_bin16="\x59"
+cbor_bin32="\x5a"
+cbor_bin64="\x5b"
+cbor_bin_indef="\x5f"
+cbor_text0="\x60"
+cbor_text1="\x61"
+cbor_text8="\x78"
+cbor_text16="\x79"
+cbor_text32="\x7a"
+cbor_text64="\x7b"
+cbor_text_indef="\x7f"
+# array
+cbor_array0="\x80"
+cbor_array1="\x81"
+cbor_array3="\x83"
+cbor_array23="\x97"
+cbor_array8="\x98"
+cbor_array16="\x99"
+cbor_array32="\x9a"
+cbor_array64="\x9b"
+cbor_array_indef="\x9f"
+# mapping
+cbor_map0="\xa0"
+cbor_map1="\xa1"
+cbor_map2="\xa2"
+cbor_map23="\xb7"
+cbor_map8="\xb8"
+cbor_map16="\xb9"
+cbor_map32="\xba"
+cbor_map64="\xbb"
+cbor_map_indef="\xbf"
+# scalar
+cbor_tag="\xc6"
+cbor_tag1="\xc7"
+cbor_false="\xf4"
+cbor_true="\xf5"
+cbor_null="\xf6"
+cbor_f16="\xf9"
+cbor_f32="\xfa"
+cbor_f64="\xfb"
+cbor_break="\xff"
+
+# ---- MessagePack type bytes (binary_reader.hpp:1310 parse_msgpack_internal) ----
+msgpack_fixint="\x00"
+msgpack_posfixint_max="\x7f"
+# fixmap (low 4 bits = number of key-value pairs)
+msgpack_fixmap0="\x80"
+msgpack_fixmap1="\x81"
+msgpack_fixmap2="\x82"
+msgpack_fixmap15="\x8f"
+# fixarray (low 4 bits = number of elements)
+msgpack_fixarray0="\x90"
+msgpack_fixarray1="\x91"
+msgpack_fixarray2="\x92"
+msgpack_fixarray15="\x9f"
+# fixstr
+msgpack_fixstr0="\xa0"
+msgpack_fixstr1="\xa1"
+msgpack_fixstr31="\xbf"
+# constant
+msgpack_nil="\xc0"
+msgpack_false="\xc2"
+msgpack_true="\xc3"
+# bin / ext
+msgpack_bin8="\xc4"
+msgpack_bin16="\xc5"
+msgpack_bin32="\xc6"
+msgpack_ext8="\xc7"
+msgpack_ext16="\xc8"
+msgpack_ext32="\xc9"
+# floating point
+msgpack_float32="\xca"
+msgpack_float64="\xcb"
+# unsigned integer
+msgpack_uint8="\xcc"
+msgpack_uint16="\xcd"
+msgpack_uint32="\xce"
+msgpack_uint64="\xcf"
+# signed integer
+msgpack_int8="\xd0"
+msgpack_int16="\xd1"
+msgpack_int32="\xd2"
+msgpack_int64="\xd3"
+# fixext
+msgpack_fixext1="\xd4"
+msgpack_fixext4="\xd6"
+msgpack_fixext16="\xd8"
+# str
+msgpack_str8="\xd9"
+msgpack_str16="\xda"
+msgpack_str32="\xdb"
+# array / map
+msgpack_array16="\xdc"
+msgpack_array32="\xdd"
+msgpack_map16="\xde"
+msgpack_map32="\xdf"
+# negative fixint
+msgpack_negfixint="\xe0"
+msgpack_negfixint_max="\xff"
+
+# ---- UBJSON value marker (binary_reader.hpp:2448 get_ubjson_value) ----
+ubjson_true="T"
+ubjson_false="F"
+ubjson_null="Z"
+ubjson_uint8="U"
+ubjson_int8="i"
+ubjson_int16="I"
+ubjson_int32="l"
+ubjson_int64="L"
+ubjson_float32="d"
+ubjson_float64="D"
+ubjson_char="C"
+ubjson_string="S"
+ubjson_hpnum="H"
+ubjson_array_open="["
+ubjson_array_close="]"
+ubjson_object_open="{"
+ubjson_object_close="}"
+ubjson_noop="N"
+ubjson_type_marker="$"
+ubjson_size_marker="#"
+
+# ---- BSON element type bytes (binary_reader.hpp:312 parse_bson_element_internal) ----
+bson_eoo="\x00"
+bson_double="\x01"
+bson_string="\x02"
+bson_object="\x03"
+bson_array="\x04"
+bson_binary="\x05"
+bson_bool="\x08"
+bson_null="\x0a"
+bson_int32="\x10"
+bson_uint64="\x11"
+bson_int64="\x12"

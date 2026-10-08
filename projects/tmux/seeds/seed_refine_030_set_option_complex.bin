@@ -1,0 +1,1 @@
+set-option -awq status-left "#{host}"

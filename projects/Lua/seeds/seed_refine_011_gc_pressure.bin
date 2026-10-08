@@ -1,0 +1,18 @@
+-- H7: incremental GC (luaC_step/fullgc), weak tables, __gc finalizer
+local function stress()
+  local t = {}
+  for i = 1, 200 do
+    t[i] = {a = i, b = ("x" .. i), c = function() return i end}
+    if i % 50 == 0 then table.remove(t, 1) end
+  end
+  return #t
+end
+print(stress())
+print(collectgarbage("count"))
+collectgarbage("collect")
+print(collectgarbage("count"))
+collectgarbage("step", 100)
+local weak = setmetatable({}, {__mode = "kv"})
+for i = 1, 100 do weak[i] = {i} end
+collectgarbage("collect")
+print(weak[1] == nil)

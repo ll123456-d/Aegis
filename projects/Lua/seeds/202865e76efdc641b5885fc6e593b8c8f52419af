@@ -1,0 +1,2 @@
+print(strinf.format("%d %s", 70, "x"))
+local t={}; f end; print(t[3])

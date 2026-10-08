@@ -1,0 +1,1 @@
+SELECT 'a'||'b'||'c';SELECT randomblob(25000)||randomblob(25000);SELECT zeroblob(1)||zeroblob(1);SELECT char(65)||char(66)||char(67);SELECT length('x'||printf('%q','y'));SELECT 1||2;SELECT x'00'||x'01'||'tail';

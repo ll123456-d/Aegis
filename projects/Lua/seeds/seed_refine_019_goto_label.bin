@@ -1,0 +1,38 @@
+-- H3: goto/label control flow (lparser.c) incl. forward/backward jumps, loops
+local i = 0
+::top::
+i = i + 1
+if i < 3 then goto top end
+print(i)
+do
+  goto continue
+  ::unreachable::
+  error("no")
+  ::continue::
+end
+for j = 1, 5 do
+  if j == 3 then goto skip end
+  i = i + j
+  ::skip::
+end
+print(i)
+local function f()
+  goto done
+  ::inside::
+  return 1
+  ::done::
+  return 2
+end
+print(f())
+while true do goto break_loop end
+::break_loop::
+print("after while goto")
+repeat goto r_end until true
+::r_end::
+print("after repeat goto")
+print(load("do goto out end ::out::")())
+print(pcall(load, "goto nolabel"))
+print(pcall(load, "::dup:: ::dup::"))
+print(pcall(load, "goto skip\nlocal x = 1\n::skip::"))
+print(load("local function g() goto inner ::inner:: return 3 end return g()")())
+print(pcall(load, "goto into_scope\ndo local q=1 ::into_scope:: end"))

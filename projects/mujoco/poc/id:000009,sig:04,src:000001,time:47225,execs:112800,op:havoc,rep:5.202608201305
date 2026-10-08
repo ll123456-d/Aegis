@@ -1,0 +1,1 @@
+<robot name="><inertial><mass value=#1"/><inertia ixx="1" iyy="1" izz="1"/></inertial><visual><geometry><box size="1"/></geomãããããããããããããããr"><link namš="base"></visual></link></robot>

@@ -1,0 +1,3 @@
+SELECT 1; -- line comment
+SELECT 2 /* block */;SELECT 3 /* unclosed;SELECT 4 /* 'quoted' */;SELECT 5 --
+SELECT 6/**/;SELECT '-- not comment';SELECT '/* not comment */';

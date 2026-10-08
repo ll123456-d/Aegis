@@ -1,0 +1,18 @@
+-- H1: string.gsub captures/positions, string.gmatch iteration, misc str lib
+local t = {}
+for w in string.gmatch("one two three", "%a+") do t[#t + 1] = w end
+print(#t)
+print(string.gsub("hello world", "(%w+)", "[%1]"))
+print(string.gsub("2026-08-13", "(%d+)-(%d+)-(%d+)", "%3/%2/%1"))
+print(string.gsub("abc", "", "-"))
+print(string.gsub("aaaa", "aa", "a"))
+print(string.match("name=value", "(%w+)=(%w+)"))
+print(string.find("hello", "l", -3))
+print(string.find("hello", "l", 2, true))
+print(string.rep("ab", 3))
+print(string.sub("hello", 2, -2))
+print(string.reverse("abc"))
+print(string.upper("AbC"))
+print(string.lower("AbC"))
+print(string.byte("ABC", 1, 3))
+print(string.char(65, 66, 67))

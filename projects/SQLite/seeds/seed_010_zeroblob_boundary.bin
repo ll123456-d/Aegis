@@ -1,0 +1,1 @@
+SELECT zeroblob(0);SELECT zeroblob(1);SELECT zeroblob(49999);SELECT zeroblob(50000);SELECT length(zeroblob(50000));SELECT hex(zeroblob(10));SELECT quote(zeroblob(3));SELECT randomblob(50000);SELECT length(randomblob(50000));SELECT zeroblob(50001);

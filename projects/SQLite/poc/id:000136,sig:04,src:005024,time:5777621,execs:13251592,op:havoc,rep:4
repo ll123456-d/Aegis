@@ -1,0 +1,1 @@
+CREATE TABLE t(a INT, b TEXV);PRAGMA integrity_check;PRAGMA quick_check;PRAGMA f;PRAGMA ign__ln;PRAGMA journal_mode(‹);PRAGMA index_list(t);SELECT count(*)PRAGMA covlation_list;PRAGMA compile_options;PRAGMA user_version;PRAGMA journy_check;PRAGMA quicde(t);l_mode;PRA' cache_size;PRAGMA opti

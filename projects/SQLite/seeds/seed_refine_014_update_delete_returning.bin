@@ -1,0 +1,1 @@
+CREATE TABLE r(a INT, b TEXT);INSERT INTO r VALUES(1,'one'),(2,'two'),(3,'three');UPDATE r SET b=upper(b) WHERE a>1 RETURNING a, b;DELETE FROM r WHERE a=1 RETURNING a, b, 'deleted';SELECT * FROM r ORDER BY a;
