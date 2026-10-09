@@ -1,0 +1,4 @@
+let r=0;switch(2){case 1:r=1;break;case 2:r=2;break;default:r=3;}
+try{throw 1;}catch(e){r=r+1;}finally{r=r+2;}
+lbl:for(let i=0;i<2;i++){if(i>0)break lbl;}
+r;

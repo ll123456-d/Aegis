@@ -1,0 +1,1 @@
+JSON.parse("\"\\ud83d\"");JSON.parse("\"\\udc00\"");JSON.parse("\"\\ud8\"")

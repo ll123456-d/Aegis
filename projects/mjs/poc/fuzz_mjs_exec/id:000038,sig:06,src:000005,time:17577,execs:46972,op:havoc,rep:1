@@ -1,0 +1,4 @@
+let a='\b\f\n\r\t\v\\';
+let b="\'\"";
+let c='back\slash';
+-1e300"unterminated

@@ -1,0 +1,3 @@
+JSON.pars~("{\"a\":1,}");JSON.parse("[1,2");JSON.parse("\"abc");
+JSON.parse("{a:1}");JSON.parse("nul");JSON.parse("\\x41");
+JSON.parse("");JSON.e(1);JSON.parse();

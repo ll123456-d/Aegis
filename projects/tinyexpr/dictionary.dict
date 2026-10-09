@@ -1,0 +1,116 @@
+# AFL++ dictionary for the tinyexpr te_compile() harness.
+# Te_compile() takes a C string (no length argument), so the "magic" here are
+# the tokens that select grammar branches in next_token() (tinyexpr.c:239) and
+# the base() dispatch switch (tinyexpr.c:315), not binary file magic.
+# Built from the tinyexpr builtin table (tinyexpr.c:162-193), the operator
+# switch (tinyexpr.c:287-299) and the harness te_variable table (harness.c:72-81).
+
+# --- structural / punctuation ---
+open_paren="("
+close_paren=")"
+comma=","
+plus="+"
+minus="-"
+star="*"
+slash="/"
+caret="^"
+percent="%"
+space=" "
+tab="\t"
+newline="\n"
+cr="\r"
+
+# --- single-character dispatch triggers ---
+lparens_run="(("
+rparens_run="))"
+sign_run="--"
+pow_run="^^"
+mul_run="**"
+
+# --- TE_FUNCTION0 builtin constants (tinyexpr.c:172,185) ---
+pi="pi"
+e="e"
+
+# --- TE_FUNCTION1 builtins (tinyexpr.c:164-191) ---
+abs="abs"
+acos="acos"
+asin="asin"
+atan="atan"
+ceil="ceil"
+cos="cos"
+cosh="cosh"
+exp="exp"
+fac="fac"
+floor="floor"
+ln="ln"
+log="log"
+log10="log10"
+sin="sin"
+sinh="sinh"
+sqrt="sqrt"
+tan="tan"
+tanh="tanh"
+
+# --- TE_FUNCTION2 builtins (tinyexpr.c:168,183,184,186) ---
+atan2="atan2"
+ncr="ncr"
+npr="npr"
+pow="pow"
+
+# --- harness te_variable table entries (harness.c:72-81) ---
+x="x"
+y="y"
+id="id"
+nmul="nmul"
+zero="zero"
+c0="c0"
+c1="c1"
+c2="c2"
+
+# --- numeric literal forms reaching strtod (tinyexpr.c:251) ---
+num_zero="0"
+num_one="1"
+num_two="2"
+num_frac="0.5"
+num_dot5=".5"
+num_dot="."
+num_exp="1e10"
+num_exp_neg="1e-99999"
+num_exp_huge="1e999999"
+num_hex="0x10"
+num_hexfloat="0X1P4"
+num_neg="-1"
+num_nan_seed="0/0"
+
+# --- composite / malformed snippets ---
+empty_call="()"
+call_one="(1)"
+call_two="(1,2)"
+pow_suffix="^2"
+mod_zero="1%0"
+unbalanced_open="1*2(1+4"
+unbalanced_close="1)"
+doubled_op="1**5"
+deep_open="(((((((((("
+deep_close="))))))))))"
+deep_call="sqrt("
+closure_call="c2(1,2)"
+arity_short="c2(1)"
+
+# --- refinement pass 2 (feedback-mode): deep iterative-tree / teardown tokens ---
+# Operators used to grow FLAT left-deep chains that the parser builds ITERATIVELY
+# (no parser recursion) so the recursive TREE WALKERS optimize/te_eval/te_free are
+# what overflow: list() ','' , factor() '^', term() '/' and '%'.
+comma_run=",,"
+pow_chain="^1^1"
+div_chain="/1/1"
+mod_chain="%1%1"
+# Deep, still-legal nesting that PARSES (success path) vs errors at depth:
+balanced_group="()"
+closed_group="(1)"
+nested_call_close="sqrt(sqrt(1))"
+nested_commalist="(1,(1,"
+# NOTE: bare/doubled infix operators ('*','/','^','%','1**') all reach base()'s
+# case TE_VARIABLE (TYPE_MASK(TOK_INFIX)==0) but the offending token is re-consumed
+# by term()/expr()/factor() and the parse ALWAYS errors -> the confused node never
+# survives to te_eval (verified: 13408 collision-pattern inputs, 0 parse successfully).

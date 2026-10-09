@@ -1,0 +1,123 @@
+# AFL++ dictionary for zbar 0.23.93 -- VulnPilot task 9e888e6a893f49fb
+#
+# Tokens are grouped by the fuzz target that consumes them.  All three targets
+# receive the same seed directory, so the dictionary is a union.
+#
+# 1. fuzz_scan_image header bytes
+#    data[0] = width seed (w = 1 + data[0] % payload_len)
+#    data[1] = flags, bit0 -> ZBAR_CFG_TEST_INVERTED
+hdr_w1="\x00\x00"
+hdr_w2="\x01\x00"
+hdr_w5="\x04\x00"
+hdr_max_width="\xff\x00"
+hdr_inverted="\x00\x01"
+hdr_inverted_max_width="\xff\x01"
+
+# 2. Y800 pixel patterns
+px_quiet_zone="\x00\x00\x00\x00\x00\x00\x00\x00"
+px_white_run="\xff\xff\xff\xff\xff\xff\xff\xff"
+px_grey_mid="\x80\x80\x80\x80"
+px_isblack_boundary="\x7f\x80"
+px_stripe_1px="\xff\x00\xff\x00"
+px_stripe_2px="\xff\xff\x00\x00"
+px_stripe_3px="\xff\xff\xff\x00\x00\x00"
+px_checker_2px="\xff\x00\x00\xff"
+px_inverted_polarity="\x00\xff\x00\xff\x00\xff"
+
+# 3. Barcode element widths, one byte per element.
+#    These are the natural unit of the fuzz_scan_y harness (one byte = one
+#    intensity run) and they also appear as run lengths inside an image.
+w_ean_left_guard="\x01\x01\x01"
+w_ean_center_guard="\x01\x01\x01\x01\x01"
+w_ean_right_guard="\x01\x01\x01"
+w_ean_l_digit="\x03\x02\x01\x01"
+w_ean_g_digit="\x02\x02\x02\x01"
+w_ean_r_digit="\x01\x01\x02\x03"
+w_upc_guard="\x01\x01\x01"
+w_code39_start="\x01\x03\x01\x01\x03\x03\x01\x03\x01"
+w_code39_stop="\x01\x03\x01\x01\x03\x03\x01\x03\x01"
+w_code93_start="\x01\x01\x01\x01\x04\x01"
+w_code93_stop="\x01\x01\x01\x01\x04\x01"
+w_code128_start_a="\x02\x01\x01\x04\x01\x02"
+w_code128_start_b="\x02\x01\x01\x02\x01\x04"
+w_code128_start_c="\x02\x01\x01\x02\x03\x02"
+w_code128_stop="\x02\x03\x03\x01\x01\x01\x02"
+w_codabar_start_a="\x01\x01\x03\x01\x03\x01\x01"
+w_codabar_start_b="\x01\x01\x01\x03\x01\x01\x03"
+w_i25_start_guard="\x01\x01\x01\x01"
+w_i25_narrow_pair="\x01\x01"
+w_i25_wide_pair="\x03\x01"
+w_databar_finder="\x01\x01\x01\x01"
+w_databar_wide_pair="\x01\x04\x01\x04"
+w_databar_exp_finder="\x01\x01\x01\x01\x01"
+w_pdf417_start="\x08\x01\x01\x01\x01\x01\x01\x03"
+w_pdf417_stop="\x07\x01\x01\x03\x01\x01\x01\x02\x01"
+w_qr_finder="\x01\x01\x03\x01\x01"
+w_qr_finder_pairs="\x02\x04\x04\x02"
+w_sq_border_dot="\x01\x01\x01\x01"
+
+# 4. Format fourcc magics.  These are the byte strings zbar builds with
+#    zbar_fourcc() and are the domain's format identifiers; greppable in the
+#    library and useful whenever a mutation lands inside a fourcc comparison.
+magic_y800="Y800"
+magic_grey="GREY"
+magic_rgb3="RGB3"
+magic_bgr3="BGR3"
+magic_rgb4="RGB4"
+magic_bgr4="BGR4"
+magic_yuyv="YUYV"
+magic_uyvy="UYVY"
+magic_yvyu="YVYU"
+magic_yuy2="YUY2"
+
+# 5. fuzz_convert header: data[0]=src format index, data[1]=dst format index,
+#    data[2]=width seed (w = 1 + data[2] % 64), data[3]=height seed.
+#    Index order: Y800 GREY RGB3 BGR3 RGB4 BGR4 YUYV UYVY YVYU YUY2
+conv_gray_to_gray="\x00\x00"
+conv_gray_to_rgb="\x00\x02"
+conv_gray_to_bgr="\x01\x03"
+conv_rgb_to_gray="\x02\x00"
+conv_rgb_to_yuv="\x02\x06"
+conv_yuv_to_gray="\x06\x00"
+conv_yuv_to_yuv="\x08\x09"
+conv_yuy2_to_yvyu="\x09\x08"
+conv_geom_1x1="\x00\x00"
+conv_geom_even="\x01\x01"
+conv_geom_2x1="\x01\x00"
+conv_geom_max_64x64="\x3f\x3f"
+
+# ---------------------------------------------------------------------------
+# Round-4 feedback-refinement tokens (appended; nothing above was modified).
+# Targets the handlers coverage_feedback.json / fuzz_report.json still list as
+# unreached: _zbar_sq_decode, _zbar_qr_decode, _zbar_decode_pdf417.
+# ---------------------------------------------------------------------------
+
+# 6. SQ-code complete-symbol structure (zbar/sqcode.c).  Rounds 2/3 supplied
+#    only the finder; these tokens describe the interior modules the sampler and
+#    sq_extract_text read once the corner groups have been located.
+sq_corner_block_4x4="\x00\x00\x00\x00"
+sq_lattice_dot="\x00\xff"          # one dark module then one light gap
+sq_lattice_gap="\xff\xff"
+sq_dot_pair="\x00\x00\xff"         # 2 px dot / 1 px gap (3 px pitch)
+sq_border_ring="\x00\x00\x00\x00\x00\x00\x00\x00"
+sq_payload_alt="\x00\xff\xff\x00"
+
+# 7. QR structural tokens (zbar/qrcode/qrdec.c).  The finder internals,
+#    separators, timing run, format-information strip and alignment pattern are
+#    what let the sampler lock on to a grid; round 1 supplied none of them.
+qr_finder_7x7_row_top="\x00\x00\x00\x00\x00\x00\x00"
+qr_finder_7x7_center="\x00\x00\xff\xff\xff\x00\x00"
+qr_finder_separator="\xff\xff\xff\xff\xff\xff\xff\xff"
+qr_timing_run_even="\x00\xff\x00\xff\x00\xff\x00\xff"
+qr_timing_run_odd="\xff\x00\xff\x00\xff\x00\xff\x00"
+qr_format_info_low="\x00\x00\x00\x01\x01\x00\x00"
+qr_alignment_5x5="\x00\x00\x00\x00\x00"
+qr_alignment_core="\x00\x00\x00\x01\x00\x00\x00"
+
+# 8. PDF417 row geometry round 3 did not use (zbar/decoder/pdf417.c):
+#    1 px/module (the decoder minimum), tall stacking, left-indicator sweep.
+pdf417_start_1px="\x00\xff\xff\xff\xff\xff\xff\x00\x00\x00"
+pdf417_stop_1px="\x00\x00\x00\x00\x00\x00\x00\xff\x00\x00\x00\x00\x00\x00\xff\xff\x00"
+pdf417_quiet_zone="\xff\xff\xff\xff"
+pdf417_cw_wide_lead="\x00\x00\x00\x00\x00\x00\x00\x00\xff"
+pdf417_cw_narrow_lead="\x00\xff\x00\x00\x00\xff\x00\x00\x00"

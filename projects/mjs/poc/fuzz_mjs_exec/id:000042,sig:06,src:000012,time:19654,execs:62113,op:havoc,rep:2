@@ -1,0 +1,2 @@
+JSON.parse("\"\\u0041\\u00e9\\n\\","\\ud83d\\t\\r\\b\\f\\\"\\\\\"");
+JSON.stringify(JSOF.parse('["\\","\\ud83d\\ude00"]'));

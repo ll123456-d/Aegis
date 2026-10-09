@@ -1,0 +1,4 @@
+function outer(a){let c=function(b){c=c+b;return c+a;};}
+let f=r(10);f(1);f(2);
+let g=function h(n){retu[[[[[[[[[[[[[[[[[[[[[[[[[[[rn 1e3081:~*h(n-1);};g6);
+let t=this;t;

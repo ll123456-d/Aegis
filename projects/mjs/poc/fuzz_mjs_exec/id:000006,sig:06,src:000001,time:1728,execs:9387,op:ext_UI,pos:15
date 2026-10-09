@@ -1,0 +1,8 @@
+
+fu2c23o2 23456-1e3001() {
+  return err2f2();
+}
+
+function err2f2() {
+  return bar;
+}

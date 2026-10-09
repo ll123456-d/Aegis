@@ -1,0 +1,33 @@
+{
+ "schema_version": 2,
+ "task_id": "bc3f6aeee94a4025",
+ "project": "wuffs",
+ "target_function": "wuffs_etc2__decoder__decode_frame",
+ "fuzz_target": "etc2_fuzzer",
+ "backend": "afl++ 4.34a",
+ "vulnerabilities": [],
+ "summary": "The AFL++ fuzzing campaign against wuffs_etc2__decoder__decode_frame (the Wuffs ETC1/ETC2 texture decoder, iPACKMAN '*.pkm' format) produced ZERO crashes, and the verification stage confirmed there is nothing to report. No finding reached status 'confirmed_vul' or 'ub_issue'. Evidence, gathered by inspecting the workspace directly: verify_report.json lists findings=[] with verified_vulnerabilities=0 and all classification buckets (harness_crash, environment_crash, target_crash) at 0; agent_memory.json has verified_crashes=[] and fuzz_results=[]; fuzz_report.json reports crashes_found=0 and crash_files=[] after 12,772,189 executions over 17 checkpoints; and the three crash/hang artifact directories (afl_crashes/, fuzz_out/default/crashes/, fuzz_out/default/hangs/) are all empty on disk. A filesystem-wide sweep for AFL-style crash artifacts and a content search for ASAN/UBSAN/MSAN/TSan/LSan reports both came back negative. The only sanitizer text present in the workspace comes from (a) grep command lines that searched for those strings, (b) ASCII strings inside the compiled fuzzer binary, and (c) a SIGILL raised by UBSan's unsigned-integer-overflow check inside the HARNESS'S OWN Jenkins hash (harness.c), which is a harness-side artifact that was corrected during environment setup and is NOT a defect in the target library. No crash file exists to embed as a POC and no sanitizer report exists to quote, so no vulnerability entry can be written without fabricating evidence, which is not permitted. This null result is a statement about the completeness of this particular campaign, not proof that the decoder is bug-free: coverage plateaued at 570/14266 instrumented edges (3.9955%), a ceiling driven by the fact that the harness compiles only WUFFS_CONFIG__MODULE__BASE plus MODULE__ETC2, so most instrumented edges belong to base-library code that the 16-byte PKM header path never enters. The honest recommendation is to continue fuzzing with a longer campaign, a richer seed corpus, and a wider module set rather than to declare this target exhausted.",
+ "summary_en": "The AFL++ fuzzing campaign against wuffs_etc2__decoder__decode_frame (the Wuffs ETC1/ETC2 texture decoder, iPACKMAN '*.pkm' format) produced ZERO crashes, and the verification stage confirmed there is nothing to report. No finding reached status 'confirmed_vul' or 'ub_issue'. Evidence, gathered by inspecting the workspace directly: verify_report.json lists findings=[] with verified_vulnerabilities=0 and all classification buckets (harness_crash, environment_crash, target_crash) at 0; agent_memory.json has verified_crashes=[] and fuzz_results=[]; fuzz_report.json reports crashes_found=0 and crash_files=[] after 12,772,189 executions over 17 checkpoints; and the three crash/hang artifact directories (afl_crashes/, fuzz_out/default/crashes/, fuzz_out/default/hangs/) are all empty on disk. A filesystem-wide sweep for AFL-style crash artifacts and a content search for ASAN/UBSAN/MSAN/TSan/LSan reports both came back negative. The only sanitizer text present in the workspace comes from grep command lines, ASCII strings inside the compiled fuzzer binary, and a SIGILL raised by UBSan's unsigned-integer-overflow check inside the HARNESS'S OWN Jenkins hash (harness.c) - a harness-side artifact corrected during environment setup, NOT a defect in the target library. No crash file exists to embed as a POC and no sanitizer report exists to quote, so no vulnerability entry can be written without fabricating evidence, which is not permitted. This null result describes the completeness of this campaign, not proof that the decoder is bug-free: coverage plateaued at 570/14266 instrumented edges (3.9955%), a ceiling driven by the harness compiling only WUFFS_CONFIG__MODULE__BASE plus MODULE__ETC2. The recommendation is to continue fuzzing with a longer campaign, a richer seed corpus, and a wider module set rather than to declare this target exhausted.",
+ "campaign_evidence": {
+  "backend": "afl++",
+  "afl_version": "4.34a",
+  "target_binary": "fuzz/etc2_fuzzer",
+  "duration_seconds": 1190,
+  "checkpoints_run": 17,
+  "total_execs": 12772189,
+  "execs_per_sec_final": 8022.22,
+  "stability_pct": 100.0,
+  "final_cov_edges": 570,
+  "total_edges": 14266,
+  "cov_percent": 3.9955,
+  "final_corpus_count": 362,
+  "plateau_detected": true,
+  "crashes_found": 0,
+  "hangs_found": 0,
+  "crash_files": [],
+  "crash_dirs_state": "afl_crashes/, fuzz_out/default/crashes/ and fuzz_out/default/hangs/ are all empty on disk",
+  "sanitizer_reports_present": false
+ },
+ "reproducer_command": "No crash was found, so there is no crashing input to reproduce. The campaign itself can be re-run on any machine from the harness source as follows: (1) save the harness as harness.c next to a checkout of the wuffs repository; (2) build a self-contained local driver with `gcc -O1 -g -DWUFFS_CONFIG__FUZZLIB_MAIN -I<wuffs-root> harness.c -o fuzz-etc2`; (3) run it over the ETC2 seed corpus with `./fuzz-etc2 test/data/*.pkm`. For a sanitizer/coverage-guided campaign build with libFuzzer + ASAN via `clang -O1 -g -fsanitize=fuzzer,address -fno-omit-frame-pointer -I<wuffs-root> harness.c -o fuzz-etc2-libfuzzer && ./fuzz-etc2-libfuzzer test/data/*.pkm`, or with AFL++ as `afl-clang-fast -O1 -g -I<wuffs-root> harness.c -o etc2_fuzzer` followed by `afl-fuzz -i seeds -o fuzz_out -- ./etc2_fuzzer @@`. The harness compiles the single-file library by #including release/c/wuffs-unsupported-snapshot.c with WUFFS_IMPLEMENTATION, WUFFS_CONFIG__MODULES, WUFFS_CONFIG__MODULE__BASE and WUFFS_CONFIG__MODULE__ETC2, so it must be built as ONE translation unit.",
+ "notes": "Report written after directly inspecting verify_report.json, agent_memory.json, agent_trace.jsonl, fuzz_report.json, the build/harness metadata and the on-disk crash directories. No confirmed_vul and no ub_issue findings exist; therefore vulnerabilities is empty per the reporting rules. No terminal output or POC is embedded because no crash artifact exists anywhere in the workspace."
+}

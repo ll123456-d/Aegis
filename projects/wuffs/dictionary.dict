@@ -1,0 +1,116 @@
+# AFL++ dictionary for the Wuffs ETC1/ETC2 (iPACKMAN / *.pkm) decoder harness.
+#
+# Target: wuffs_etc2__decoder__decode_frame (std/etc2/decode_etc2.wuffs:229)
+# Harness: harness.c -> fuzz() -> decode_image_config / decode_frame_config / decode_frame
+#
+# Every entry is a byte sequence that occurs in the PKM header or in the ETC2
+# block/alpha bit layouts read by std/etc2/decode_etc2.wuffs. Byte values are
+# written with \xNN escapes so the dictionary is ASCII-safe.
+
+# ---- container magic ('PKM ' at file offset 0, wuffs line 109) ----
+pkm_magic="PKM \x20"
+
+# ---- format words at offset 4: the u32le values that select the pixfmt ----
+# ('10\x00\x00' ETC1, '20\x00\x01' ETC2 RGB, '20\x00\x09' sRGB, ... )
+fmt_etc1_10="10\x00\x00"
+fmt_etc2_rgb="20\x00\x01"
+fmt_etc2_srgb="20\x00\x09"
+fmt_etc2_rgba8="20\x00\x03"
+fmt_etc2_srgba8="20\x00\x0a"
+fmt_etc2_rgba1="20\x00\x04"
+fmt_etc2_srgba1="20\x00\x0b"
+fmt_etc2_r11u="20\x00\x05"
+fmt_etc2_rg11u="20\x00\x06"
+fmt_etc2_r11s="20\x00\x07"
+fmt_etc2_rg11s="20\x00\x08"
+
+# ---- dimension fields (u16be) for real image sizes, incl. the rounding pairs ----
+dim_0="\x00\x00"
+dim_1="\x00\x01"
+dim_3="\x00\x03"
+dim_4="\x00\x04"
+dim_5="\x00\x05"
+dim_7="\x00\x07"
+dim_8="\x00\x08"
+dim_16="\x00\x10"
+dim_21="\x00\x15"
+dim_24="\x00\x18"
+dim_28="\x00\x1c"
+dim_32="\x00\x20"
+dim_36="\x00\x24"
+dim_64="\x00\x40"
+dim_120="\x00\x78"
+dim_128="\x00\x80"
+dim_160="\x00\xa0"
+dim_256="\x01\x00"
+dim_4096="\x10\x00"
+dim_4096_prod="\x10\x00\x10\x00"
+dim_max="\xff\xfc"
+dim_ffff="\xff\xff"
+
+# ---- full 16-byte headers for the 11 accepted format words, 4x4 ----
+hdr_etc1_4x4="PKM \x2010\x00\x00\x00\x04\x00\x04\x00\x04\x00\x04"
+hdr_etc2rgb_4x4="PKM \x2020\x00\x01\x00\x04\x00\x04\x00\x04\x00\x04"
+hdr_etc2rgb_32x32="PKM \x2020\x00\x01\x00\x20\x00\x20\x00\x20\x00\x20"
+hdr_etc2rgb_4096="PKM \x2020\x00\x01\x10\x00\x10\x00\x10\x00\x10\x00"
+hdr_rgba8_4x4="PKM \x2020\x00\x03\x00\x04\x00\x04\x00\x04\x00\x04"
+hdr_rgba1_4x4="PKM \x2020\x00\x04\x00\x04\x00\x04\x00\x04\x00\x04"
+hdr_r11u_4x4="PKM \x2020\x00\x05\x00\x04\x00\x04\x00\x04\x00\x04"
+hdr_rg11u_4x4="PKM \x2020\x00\x06\x00\x04\x00\x04\x00\x04\x00\x04"
+
+# ---- ETC2 block header/bits: byte3 selects diff/individual, flip and which ----
+blk_diff="\x00\x00\x00\x02"          # diff=1  (bit 33) -> differential/T/H/Planar
+blk_diff_flip="\x00\x00\x00\x03"     # diff=1, flip=1
+blk_indiv="\x00\x00\x00\x00"         # diff=0 -> individual 4-bit codes
+blk_indiv_flip="\x00\x00\x00\x01"    # diff=0, flip=1
+blk_t_trigger="\xfb"                 # r0=31, dR=+3 -> red overflow  -> T mode
+blk_h_trigger="\x80\xfb"             # red in range, green overflow -> H mode
+blk_planar_trigger="\x80\x80\xfb"    # red+green in range, blue overflow -> Planar
+blk_diff_neutral="\x80\x80\x80\x02"  # r=g=b=16, dR=dG=dB=0, diff=1
+
+# ---- whole-block payload patterns ----
+blk_zero8="\x00\x00\x00\x00\x00\x00\x00\x00"
+blk_ff8="\xff\xff\xff\xff\xff\xff\xff\xff"
+blk_aa8="\xaa\xaa\xaa\xaa\xaa\xaa\xaa\xaa"
+blk_pix_index2="\x00\x00\x80\x00"    # pixel (0,0) index 2 -> punch-through alpha
+
+# ---- ETC2 alpha / R11 block heads: a0 in byte0, multiplier in its low nibble ----
+alpha_a0_00="\x00\x00"
+alpha_a0_80="\x80\x00"               # R11S: c0 == 0x80*8 special case
+alpha_a0_ff="\xff\x0f"               # a0=255, multiplier=15
+alpha_mul0="\x00\x00"                # multiplier == 0 -> forced to 1
+
+# ============================================================================
+# FEEDBACK-REFINEMENT PASS-2 TOKENS (appended, existing entries above kept).
+#
+# Source: coverage_feedback.json / fuzz_report.json -- the ETC2 (PKM) target is
+# saturated at 570/14266 edges (4.00%), flat across all 16 checkpoints. The
+# uncovered format handlers are the four std/ modules that have NO fuzz target
+# today: netpbm, vp8, thumbhash and handsum. The tokens below are the fixed
+# magic words / structural bytes of those four formats, so that when their
+# targets are added AFL++ can construct well-formed headers instead of relying
+# on luck. (No ETC2 tokens are added: re-seeding ETC2 is explicitly forbidden.)
+# ============================================================================
+
+# ---- netpbm: std/netpbm/decode_netpbm.wuffs (ASCII/binary header tokeniser) ----
+netpbm_p5="P5\x0a"                 # graymap (PIXEL_FORMAT__Y), LF-terminated magic
+netpbm_p6="P6\x0a"                 # rgbmap  (PIXEL_FORMAT__RGB)
+netpbm_p4="P4\x0a"                 # bitmap  -> rejected: '#unsupported Netpbm file'
+netpbm_ws_space="\x20"             # header whitespace run members
+netpbm_ws_tab_cr_lf="\x09\x0d\x0a"
+netpbm_comment="#\x20"             # '#'-to-LF comment opener
+netpbm_maxval_255="255\x0a"        # 8-bit sample maxval
+netpbm_maxval_65535="65535\x0a"    # 16-bit sample maxval -> Y_16BE / BGRA_NONPREMUL_4X16LE
+netpbm_dims_4x4="4 4\x0a"          # width 4, height 4, single whitespace separator
+
+# ---- vp8: std/vp8/decode_vp8.wuffs (bare keyframe; 9D 01 2A start code) ----
+vp8_start_code="\x9d\x01\x2a"    # mandatory 3-byte VP8 keyframe start code
+vp8_frame_tag_keyframe="\x10\x00\x00"  # keyframe frame tag (bit0=0, small 1st partition)
+vp8_header_21x32="\x9d\x01\x2a\x15\x00\x20\x00"  # start code + u16le w=21 h=32 (mona-lisa)
+vp8_header_24x19="\x9d\x01\x2a\x18\x00\x13\x00"  # start code + u16le w=24 h=19 (peacock)
+
+# ---- thumbhash: std/thumbhash/decode_thumbhash.wuffs (fixed-point DCT) ----
+thumbhash_magic="\xc3\xbe\xfe"   # 3-byte magic; omitted iff QUIRK_JUST_RAW_THUMBHASH
+
+# ---- handsum: std/handsum/decode_handsum.wuffs (bit-packed DCT + checksum) ----
+handsum_magic="\xfe"               # first byte of the 3-byte packed header (validity magic)

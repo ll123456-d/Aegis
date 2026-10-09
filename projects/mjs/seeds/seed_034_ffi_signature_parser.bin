@@ -1,0 +1,8 @@
+let a=ffi('int foo(int)');
+let b=ffi('double bar(char*, int, void*)');
+let c=ffi('int cb(int(*)(char*, int))');
+let d=ffi('struct mg_str *baz(struct mg_str*)');
+let e=ffi('');
+let f=ffi('int foo(');
+let g=ffi('bogus word');
+ffi_cb_free(a);

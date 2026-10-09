@@ -128,9 +128,9 @@ bash scripts/reproduce_all.sh
 | `ldns` | CWE-401 |
 | `libass` | CWE-190, CWE-681 |
 | `libconfini` | - |
-| `libde265` | CWE-476 |
+| `libde265` | CWE-704, CWE-20 |
 | `libewf` | CWE-835, CWE-400 |
-| `libfyaml` | CWE-770 |
+| `libfyaml` | CWE-190, CWE-617 |
 | `libheif` | CWE-628 |
 | `libical` | CWE-121, CWE-787, CWE-758 |
 | `libjpeg-turbo` | CWE-369 |
@@ -150,11 +150,11 @@ bash scripts/reproduce_all.sh
 | `Lua` | CWE-125, CWE-416, CWE-787, CWE-122, CWE-770, CWE-758 |
 | `lz4` | CWE-125 |
 | `markdown` | CWE-125 |
-| `minimp3` | CWE-190 |
+| `minimp3` | CWE-190, CWE-789 |
 | `miniz` | CWE-190, CWE-682, CWE-786 |
-| `mjs` | CWE-122 |
+| `mjs` | CWE-125, CWE-617, CWE-704, CWE-758 |
 | `mp4v2` | CWE-476, CWE-789 |
-| `mpack` | CWE-122 |
+| `mpack` | CWE-674, CWE-121, CWE-789, CWE-190 |
 | `mpg123` | CWE-125 |
 | `mruby` | CWE-122, CWE-125, CWE-758, CWE-476 |
 | `mujoco` | CWE-476 |
@@ -174,14 +174,14 @@ bash scripts/reproduce_all.sh
 | `SQLite` | CWE-704, CWE-681 |
 | `stb` | CWE-125 |
 | `sumatrapdf` | CWE-190 |
-| `tinyexpr` | CWE-131 |
+| `tinyexpr` | CWE-674, CWE-681 |
 | `tmux` | CWE-476 |
 | `woff2` | CWE-628 |
-| `wuffs` | CWE-476 |
-| `yajl` | CWE-125, CWE-401, CWE-190 |
+| `wuffs` | - |
+| `yajl` | CWE-125, CWE-190, CWE-401 |
 | `yaml-cpp` | - |
 | `yara` | CWE-125, CWE-190, CWE-20, CWE-805 |
-| `zbar` | CWE-682 |
+| `zbar` | CWE-125, CWE-617, CWE-758 |
 
 A dash in the weakness column means the project was fuzzed to completion but no
 confirmed vulnerability was found; its harness, build script and corpus are still

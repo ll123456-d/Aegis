@@ -1,0 +1,1 @@
+let o={};o.self=o;o.arr=[o];JSON.stringify(o);print(o);

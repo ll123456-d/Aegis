@@ -1,0 +1,1 @@
+abs(sqrt(-1))+ceil(log(-1))-floor(asin(2))+exp(1e400*0)
