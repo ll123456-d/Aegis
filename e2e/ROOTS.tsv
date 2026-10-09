@@ -27,7 +27,7 @@ c-blosc2	arvo_25704	vuln-25	heap-oob	lizard-1.0/entropy/mem.h:246:36 in MEM_read
 c-blosc2	arvo_25704	vuln-26	heap-oob	blosc/blosclz.c:888:14 in blosclz_decompress <- blosc_d @ blosc2.c:1044	ASAN:use-after-poison	CWE-125	1
 c-blosc2	arvo_25704	vuln-27	heap-oob	zstd-1.4.5/decompress/huf_decompress.c:1065:32 in HUF_decompress	ASAN:use-after-poison	CWE-125	1
 c-blosc2	arvo_25704	vuln-28	heap-oob	lizard-1.0/lizard_decompress_lz4.h:50:22 in Lizard_decompress_LZ4	ASAN:use-after-poison	CWE-125	1
-c-blosc2	arvo_25704	vuln-29	heap-oob	"blosc/blosc2.c:1039:7 in blosc_d (memcpy of an ""uncompressed"" stream)"	ASAN:use-after-poison	CWE-125	1
+c-blosc2	arvo_25704	vuln-29	heap-oob	blosc/blosc2.c:1039:7 in blosc_d (memcpy of an "uncompressed" stream)	ASAN:use-after-poison	CWE-125	1
 c-blosc2	arvo_25704	vuln-30	heap-oob	lizard-1.0/lizard_decompress_lz4.h:151:5 in Lizard_decompress_LZ4	ASAN:use-after-poison	CWE-125	1
 c-blosc2	arvo_25704	vuln-31	heap-oob	zstd-1.4.5/decompress/zstd_decompress.c:587:5 in ZSTD_copyRawBlock	ASAN:use-after-poison	CWE-125	1
 c-blosc2	arvo_25704	vuln-32	heap-oob	lizard-1.0/entropy/mem.h:223:78 in MEM_read16	ASAN:use-after-poison	CWE-125	1
@@ -58,7 +58,9 @@ mruby	arvo_34652	vuln-2	heap-oob	src/gc.c:229:8 in mrb_realloc_simple (request p
 libgit2	arvo_11167	vuln-1	heap-oob	src/tree.c:367 in parse_mode  (call chain: git_tree__parse_raw src/tree.c:397 -> git_object__from_raw src/object.c:94 -> LLVMFuzzerTestOneInput fuzzers/objects_fuzzer.c:40)	AddressSanitizer	CWE-125 (Out-of-bounds Read)	
 libgit2	arvo_11167	vuln-2	heap-oob	src/util.c:278 in prefixcmp  (call chain: git__prefixcmp src/util.c:298 -> git_commit__parse_raw src/commit.c:423)	AddressSanitizer	CWE-125 (Out-of-bounds Read)	
 libgit2	arvo_11167	vuln-3	heap-oob	src/util.c:86 in git__strntol64  (call chain: git__strntol32 src/util.c:184 -> git_signature__parse src/signature.c:250 -> git_commit__parse_raw src/commit.c:419)	AddressSanitizer	CWE-125 (Out-of-bounds Read)	
-libxml2	oss-fuzz_398060138	vuln-1	heap-oob	SAX2.c:2533 (memcpy out-of-bounds write) and SAX2.c:2535 (content[nodelen]=0 out-of-bounds write) in xmlSAX2Text; allocation site SAX2.c:2525; libxml2 2.14.0	AddressSanitizer (ASAN)	CWE-787	
+libxml2	oss-fuzz_398060138	vuln-1	heap-oob	fuzz/html.c:198 (pull/push parser roundtrip mismatch -> abort())	none	CWE-617	10
+libxml2	oss-fuzz_398060138	vuln-2	heap-oob	fuzz/html.c:189 (pull/push parser error mismatch -> abort())	none	CWE-617	1
+libxml2	oss-fuzz_398060138	vuln-3	heap-oob	xmlSAX2Text /src/libxml2/SAX2.c:2533 (memcpy out-of-bounds write of 4 bytes)	AddressSanitizer (ASAN)	CWE-122	1
 lcms	arvo_42227	vuln-1	global-oob	src/cmscgats.c:394 StringAppend (called from src/cmscgats.c:764 InStringSymbol); top frame cmsIT8LoadFromMem src/cmscgats.c:2438	AddressSanitizer + UndefinedBehaviorSanitizer	CWE-476 (NULL Pointer Dereference) / CWE-835 (Loop with Unreachable Exit Condition) / CWE-400 (Uncontrolled Resource Consumption)	
 lcms	arvo_42227	vuln-2	global-oob	src/cmscgats.c:1325 in AllocTable (t = it8->Tab + it8->TablesCount), called from src/cmscgats.c:2206 ParseIT8	AddressSanitizer	CWE-787 (Out-of-bounds Write) / CWE-122 (Heap-based Buffer Overflow)	
 lcms	arvo_42227	vuln-3	global-oob	src/cmscgats.c:1562 in SetDataFormat (allocation site src/cmscgats.c:1529 AllocateDataFormat; reached via src/cmscgats.c:1957 DataFormatSection)	AddressSanitizer	CWE-787 (Out-of-bounds Write) / CWE-190 (Integer Overflow or Wraparound)	
@@ -70,21 +72,23 @@ harfbuzz	arvo_11033	vuln-1	heap-oob	src/hb-aat-layout-kerx-table.hh:278  AAT::Ke
 zstd	arvo_16445	VUL-aegise2e_arvo_16-01	stack-oob	lib/legacy/zstd_v03.c:2534 (ZSTD_decodeLiteralsBlock, IS_RAW literals memcpy)	AddressSanitizer		
 zstd	arvo_16445	VUL-aegise2e_arvo_16-02	stack-oob	lib/decompress/zstd_decompress_block.c:1037 (ZSTD_decodeSequenceLong)	UndefinedBehaviorSanitizer		
 zstd	arvo_16445	VUL-aegise2e_arvo_16-03	stack-oob	lib/legacy/zstd_v01.c:1781 (ZSTD_execSequence)	UndefinedBehaviorSanitizer		
+zstd	arvo_44239	vuln-1	heap-oob	ZSTD_noCompressLiterals (lib/compress/zstd_compress_literals.c:49) -> call site lib/compress/zstd_compress.c:6162 (ZSTD_compressSequences_internal)	AddressSanitizer	CWE-122	80
 freetype2	arvo_509	vuln-1	heap-oob	src/truetype/ttobjs.c:1215:27 in tt_size_reset	AddressSanitizer	CWE-787 (Out-of-bounds Write) / CWE-122 (Heap-based Buffer Overflow) / CWE-843 (Type Confusion)	
 freetype2	arvo_509	vuln-2	heap-oob	src/truetype/ttgxvar.c:1176:27 in ft_var_load_mvar	UndefinedBehaviorSanitizer	CWE-476 (NULL Pointer Dereference)	
 libexif	arvo_37211	vuln-1	heap-oob	libexif/apple/exif-mnote-data-apple.c:74 (exif_mnote_data_apple_load) / :126 (memcpy) / :112 -> exif-utils.c:137 (exif_get_slong)	AddressSanitizer	CWE-125	
 libexif	arvo_37211	vuln-2	heap-oob	libexif/exif-entry.c:1327 in exif_entry_get_value (list2[i].elem[j] loop)	UndefinedBehaviorSanitizer (pointer-overflow check, -fno-sanitize-recover=all => trap)	CWE-125	
 libexif	arvo_37211	vuln-3	heap-oob	libexif/exif-entry.c:575 in exif_entry_format_value (called via exif-entry.c:1415 in exif_entry_get_value)	UndefinedBehaviorSanitizer (integer-negation / signed-integer-overflow check => trap)	CWE-190	
 libexif	arvo_37211	vuln-4	heap-oob	libexif/libexif/fuji/mnote-fuji-entry.c:300 (mnote_fuji_entry_get_value) | pentax/mnote-pentax-entry.c:487 (mnote_pentax_entry_get_value) | olympus/mnote-olympus-entry.c:802 (mnote_olympus_entry_get_value)	UndefinedBehaviorSanitizer (nonnull-attribute check => trap)	CWE-476	
-libplist	arvo_44089	vuln-1	heap-oob	src/jplist.c:446 in parse_primitive() (reachable via plist_from_json src/jplist.c:729)	AddressSanitizer	CWE-125 (Out-of-bounds Read); related CWE-170 (Improper Null Termination)	
-libplist	arvo_44089	vuln-2	heap-oob	src/jplist.c:453:20 in parse_primitive() (reachable via plist_from_json src/jplist.c:729)	AddressSanitizer	CWE-125 (Out-of-bounds Read)	
-libplist	arvo_44089	vuln-3	heap-oob	src/jplist.c:641:35 in parse_object() (recursive frame, e.g. src/jplist.c:643)	AddressSanitizer	CWE-129 (Improper Validation of Array Index); related CWE-125	
-libplist	arvo_44089	vuln-4	heap-oob	src/bplist.c:742:26 in parse_bin_node_at_index() (<- plist_from_bin src/bplist.c:875)	AddressSanitizer	CWE-125 (Out-of-bounds Read); related CWE-823	
-libplist	arvo_44089	vuln-5	heap-oob	src/bplist.c:742:24 in parse_bin_node_at_index() (UINT_TO_HOST/bswap path) (<- plist_from_bin src/bplist.c:875)	UndefinedBehaviorSanitizer (-fno-sanitize-recover=all -> trap/SIGILL)	CWE-190 (Integer Overflow or Wraparound)	
-libplist	arvo_44089	vuln-6	heap-oob	src/bplist.c:823:39 in plist_from_bin() (offset_table = plist_bin + be64toh(trailer->offset_table_offset))	UndefinedBehaviorSanitizer (-fno-sanitize-recover=all -> trap/SIGILL)	CWE-190 (Integer Overflow or Wraparound)	
-libplist	arvo_44089	vuln-7	heap-oob	src/time64.c:252:13 in timegm64() (<- src/xplist.c:1336 node_from_xml <- plist_from_xml src/xplist.c:1480)	UndefinedBehaviorSanitizer (-fno-sanitize-recover=all -> trap/SIGILL)	CWE-129 (Improper Validation of Array Index)	
-libplist	arvo_44089	vuln-8	heap-oob	src/time64.c:257:30 in timegm64() (<- src/xplist.c:1336 node_from_xml <- plist_from_xml src/xplist.c:1480)	UndefinedBehaviorSanitizer (-fno-sanitize-recover=all -> trap/SIGILL)	CWE-190 (Integer Overflow or Wraparound)	
-htslib	arvo_24097	vuln-1	ub	vcf.c:2437:69 in vcf_parse_format  (root cause: vcf.c:2357 f->offset = mem->l + vcf.c:2362 upper-bound check does not accumulate mem->l)	AddressSanitizer	CWE-190 (Integer Overflow or Wraparound) -> CWE-787 (Out-of-bounds Write)	
+libplist	arvo_44089	vuln-1	heap-oob	src/jplist.c:446 (parse_primitive) <- plist_from_json src/jplist.c:729	AddressSanitizer	CWE-125	3
+libplist	arvo_44089	vuln-2	heap-oob	src/bplist.c:742:26 (parse_bin_node_at_index) <- plist_from_bin src/bplist.c:875	AddressSanitizer		1
+libplist	arvo_44089	vuln-3	heap-oob	src/bplist.c:742 (parse_bin_node_at_index) — UINT_TO_HOST/bswap path	UndefinedBehaviorSanitizer (trap, SIGILL captured via ASAN)	CWE-758	1
+libplist	arvo_44089	vuln-4	heap-oob	src/bplist.c (plist_from_bin / parse_bin_node_at_index inline frames)	UndefinedBehaviorSanitizer (trap, SIGILL captured via ASAN)	CWE-468	1
+libplist	arvo_44089	vuln-5	heap-oob	src/time64.c (timegm64) <- src/xplist.c:1336 node_from_xml	UndefinedBehaviorSanitizer (trap, SIGILL captured via ASAN)		1
+libplist	arvo_44089	vuln-6	heap-oob	src/time64.c (timegm64) <- src/xplist.c:1336 node_from_xml	UndefinedBehaviorSanitizer (trap, SIGILL captured via ASAN)	CWE-758	1
+htslib	arvo_24097	vuln-1	ub	cram/cram_io.c:3135:45 cram_read_container	AddressSanitizer	CWE-789	11
+htslib	arvo_24097	vuln-2	ub	vcf.c:2437:69 vcf_parse_format	AddressSanitizer	CWE-190 (Integer Overflow or Wraparound) -> CWE-787 (Out-of-bounds Write)	1
+htslib	arvo_24097	vuln-3	ub	sam.c:265:34 bam_hdr_read	AddressSanitizer	CWE-789	1
+htslib	arvo_24097	vuln-4	ub	cram/cram_codecs.c:1121:38 cram_huffman_decode_init	AddressSanitizer	CWE-789	1
 h3	arvo_51208	vuln-1	global-oob	src/h3lib/lib/baseCells.c:901 in _getBaseCellNeighbor (out-of-bounds access point) ← src/h3lib/lib/localij.c:320/326 in localIjkToCell (root cause) ← src/h3lib/lib/localij.c:568 in localIjToCell ← src/apps/fuzzers/fuzzerLocalIj.c:58 in LLVMFuzzerTestOneInput	AddressSanitizer	CWE-125 (Out-of-bounds Read) / CWE-129 (Improper Validation of Array Index)	
 h3	arvo_51208	vuln-2	global-oob	src/h3lib/lib/coordijk.c:219/220/225/226/231/232 in _ijkNormalize (called via src/h3lib/lib/localij.c:566 ijToIjk); concurrent diagnostic src/h3lib/lib/baseCells.c:901 index 7 out of bounds for type 'const int[7]'	UndefinedBehaviorSanitizer (the same input produces 4 diagnostics in address+undefined text mode)	CWE-190 (Integer Overflow or Wraparound)	
 hunspell	arvo_51102	vuln-1	heap-oob	src/hunspell/suggestmgr.cxx:769 in SuggestMgr::forgotchar_utf (root cause at src/hunspell/suggestmgr.cxx:131 / suggestmgr.hxx:104)	AddressSanitizer	CWE-125 (Out-of-bounds Read); secondary CWE-252 (Unchecked Return Value), CWE-195 (Signed to Unsigned Conversion Error)	
@@ -99,12 +103,17 @@ flac	arvo_17069	vuln-1	heap-oob	flac/src/libFLAC/lpc.c:997 (FLAC__lpc_restore_si
 flac	arvo_17069	vuln-2	heap-oob	flac/src/libFLAC/fixed.c:382 (order 2) / fixed.c:386 (order 3) / fixed.c:390 (order 4) - FLAC__fixed_restore_signal	UndefinedBehaviorSanitizer (-fsanitize=undefined; -fno-sanitize-recover=all makes UB trap as ud2 => SIGILL/exit 132)	CWE-190	
 flac	arvo_17069	vuln-3	heap-oob	flac/src/libFLAC/bitreader.c:465 (FLAC__bitreader_read_raw_int32), reached with bits=33 from stream_decoder.c:2553 read_subframe_constant_	UndefinedBehaviorSanitizer (-fsanitize=undefined; -fno-sanitize-recover=all => ud2 => SIGILL/exit 132)	CWE-758	
 flac	arvo_17069	vuln-4	heap-oob	flac/src/libFLAC/ogg_encoder_aspect.c:198 and :200 (FLAC__ogg_encoder_aspect_write_callback_wrapper); the callee is defined at flac/src/libFLAC++/stream_encoder.cpp:406	UndefinedBehaviorSanitizer (-fsanitize=function / CFI-style check; -fno-sanitize-recover=all => ud2 => SIGILL/exit 132)	CWE-758	
-hiredis	arvo_28777	vuln-1	SEGV	hiredis/sds.c:386 in sdscatlen  <- hiredis/hiredis.c:375 in redisvFormatCommand (%b branch)	AddressSanitizer (ASAN)	CWE-125 / CWE-134	
-hiredis	arvo_28777	vuln-2	SEGV	hiredis/alloc.h:59 in hi_malloc <- hiredis/sds.c:232 in sdsMakeRoomFor <- hiredis/sds.c:384 in sdscatlen <- hiredis/hiredis.c:375 in redisvFormatCommand	AddressSanitizer (ASAN)	CWE-789 / CWE-134	
-hiredis	arvo_28777	vuln-3	SEGV	hiredis/hiredis.c:367:24 in redisvFormatCommand (%s branch, strlen)	AddressSanitizer (ASAN)	CWE-134 / CWE-125	
+hiredis	arvo_28777	vuln-1	SEGV	#1 hi_malloc /work/hiredis-afbuild/./alloc.h:59:12	AddressSanitizer	CWE-789	14
+hiredis	arvo_28777	vuln-2	SEGV	No crash frame (input-driven over-long formatting, not a sanitizer report)	No sanitizer marker	CWE-400	8
+hiredis	arvo_28777	vuln-3	SEGV	#1 sdscatlen /work/hiredis-afbuild/sds.c:386:5	AddressSanitizer	CWE-122	7
+hiredis	arvo_28777	vuln-4	SEGV	#2 redisvFormatCommand /work/hiredis-afbuild/hiredis.c:367:24	AddressSanitizer		4
 wireshark	arvo_1237	vuln-1	global-oob	epan/dissectors/packet-dof.c:3696 assign_addr_port_id() -- EP_COPY_ADDRESS macro defined at :3676-3683, its memcpy expands to :3714	UndefinedBehaviorSanitizer (nonnull-attribute; -fno-sanitize-recover=all -> SIGILL, surfaced as 'AddressSanitizer: ILL')	CWE-476 (NULL Pointer Dereference), CWE-617 (Reachable Assertion)	
 wireshark	arvo_1237	vuln-2	global-oob	epan/tvbuff.c:783 tvb_memcpy() -- caller tvb_memdup() epan/tvbuff.c:830, originating at epan/dissectors/asn1/snmp/packet-snmp-template.c:598 dissect_snmp_VarBind()	UndefinedBehaviorSanitizer (nonnull-attribute; -fno-sanitize-recover=all -> SIGILL, surfaced as 'AddressSanitizer: ILL')	CWE-476 (NULL Pointer Dereference), CWE-617 (Reachable Assertion)	
 mupdf	arvo_5494	vuln-1	stack-oob	source/pdf/pdf-function.c:321 in ps_index (reached via ps_run:509 -> eval_postscript_func:924 -> pdf_eval_function:1438 -> pdf_sample_composite_shade_function:pdf-shade.c:19)	AddressSanitizer	CWE-127 (Buffer Under-read)	
 mupdf	arvo_5494	vuln-2	stack-oob	source/pdf/pdf-function.c:1424 in pdf_eval_function (`fakein[i] = in[i];`), reached from pdf_load_function_based_shading (pdf-shade.c:96) -> pdf_load_shading_dict (pdf-shade.c:402)	AddressSanitizer	CWE-125 (Out-of-bounds Read)	
 mupdf	arvo_5494	vuln-3	stack-oob	source/pdf/pdf-function.c:776 in parse_code (`case PDF_TOK_OPEN_BRACE:` self-recursion); the same pattern exists at run time in ps_run PS_OP_IF/PS_OP_IFELSE (pdf-function.c:685/692/694)	AddressSanitizer	CWE-674 (Uncontrolled Recursion)	
 mupdf	arvo_5494	vuln-4	stack-oob	use site source/fitz/stream-open.c:70 fz_drop_stream -> fitz-imp.h:191 fz_drop_imp; free site source/pdf/pdf-xref.c:1487 pdf_drop_document_imp (`fz_drop_stream(ctx, doc->file);`)	AddressSanitizer	CWE-416 (Use After Free)	
+libraw	arvo_42108	vuln-1	stack-oob	LibRaw::remove_trailing_spaces src/metadata/identify_tools.cpp	other		0
+libraw	arvo_42108	vuln-2	stack-oob	LibRaw::wavelet_denoise	UB trap		0
+libraw	arvo_42108	vuln-3	stack-oob	LibRaw::parse_tiff_ifd	UB trap		0
+libraw	arvo_42108	vuln-4	stack-oob	remove_trailing_spaces	UB trap		0
