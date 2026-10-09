@@ -16,6 +16,7 @@ e2e/
 |-- TASK_INDEX.tsv         # one row per task: roots / seeds / PoC / replay counts
 |-- TABLE_VIII.tsv         # one row per task: the per-task figures of Table VIII
 |-- ROOTS.tsv              # one row per root cause: the global evidence index
+|-- RAW_CANDIDATES.tsv     # one row per raw crash candidate (up to 100 per task)
 `-- tasks/
     `-- <task>/            # e.g. arvo_25704 (c-blosc2)
         |-- report_agent.json     # per-root report: location, CWE, root cause, reproducer
@@ -119,6 +120,20 @@ attributed source location, the sanitizer class, the CWE, and how many crashing
 inputs were attributed to it. `poc/` holds the triggering inputs themselves.
 This is the material a reader needs to reproduce and contest each additional
 finding independently.
+
+## 5.1 How Table VIII maps to these files
+
+| Table VIII column | File |
+|---|---|
+| Raw (raw candidates) | RAW_CANDIDATES.tsv lists the concrete candidates; TASK_INDEX.tsv gives the per-task total |
+| Roots | ROOTS.tsv (one row per confirmed root cause) |
+| Extra | ROOTS.tsv rows beyond the one that matches each task's label |
+| Crashes (replay-confirmed) | replay/ per task; TABLE_VIII.tsv gives the per-task total |
+
+RAW_CANDIDATES.tsv lists up to 100 candidates per task; the per-task totals in
+TASK_INDEX.tsv / TABLE_VIII.tsv are complete even when the listing is capped.
+Some tasks record their candidates under verify_report.json findings rather than
+crash_manifest.json; both are surfaced here.
 
 ## 6. Grouping
 
