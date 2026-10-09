@@ -13,10 +13,10 @@ Upstream issue identifiers and CVE IDs are withheld for double-blind review.
 ```
 e2e/
 |-- README.md              # this file
-|-- TASK_INDEX.tsv         # one row per task: roots / seeds / PoC / replay counts
-|-- TABLE_VIII.tsv         # one row per task: the per-task figures of Table VIII
-|-- ROOTS.tsv              # one row per root cause: the global evidence index
-|-- RAW_CANDIDATES.tsv     # one row per raw crash candidate (up to 100 per task)
+|-- TASK_INDEX.md         # one row per task: roots / seeds / PoC / replay counts
+|-- TABLE_VIII.md         # one row per task: the per-task figures of Table VIII
+|-- ROOTS.md              # one row per root cause: the global evidence index
+|-- RAW_CANDIDATES.md     # one row per raw crash candidate (up to 100 per task)
 `-- tasks/
     `-- <task>/            # e.g. arvo_25704 (c-blosc2)
         |-- report_agent.json     # per-root report: location, CWE, root cause, reproducer
@@ -98,7 +98,7 @@ and seed corpus, so the run can be replayed.
 ## 4. Reproducing a root cause
 
 ```bash
-# pick a root from ROOTS.tsv, then use its task directory
+# pick a root from ROOTS.md, then use its task directory
 cd tasks/<task>
 
 # rebuild the fuzzer
@@ -115,7 +115,7 @@ finding can be re-checked independently of this directory.
 ## 5. Evidence for the additional root causes
 
 Beyond the benchmark-designated defects, the pipeline reports additional root
-causes. `ROOTS.tsv` is the index: it gives, for every root, the project, the
+causes. `ROOTS.md` is the index: it gives, for every root, the project, the
 attributed source location, the sanitizer class, the CWE, and how many crashing
 inputs were attributed to it. `poc/` holds the triggering inputs themselves.
 This is the material a reader needs to reproduce and contest each additional
@@ -125,13 +125,13 @@ finding independently.
 
 | Table VIII column | File |
 |---|---|
-| Raw (raw candidates) | RAW_CANDIDATES.tsv lists the concrete candidates; TASK_INDEX.tsv gives the per-task total |
-| Roots | ROOTS.tsv (one row per confirmed root cause) |
-| Extra | ROOTS.tsv rows beyond the one that matches each task's label |
-| Crashes (replay-confirmed) | replay/ per task; TABLE_VIII.tsv gives the per-task total |
+| Raw (raw candidates) | RAW_CANDIDATES.md lists the concrete candidates; TASK_INDEX.md gives the per-task total |
+| Roots | ROOTS.md (one row per confirmed root cause) |
+| Extra | ROOTS.md rows beyond the one that matches each task's label |
+| Crashes (replay-confirmed) | replay/ per task; TABLE_VIII.md gives the per-task total |
 
-RAW_CANDIDATES.tsv lists up to 100 candidates per task; the per-task totals in
-TASK_INDEX.tsv / TABLE_VIII.tsv are complete even when the listing is capped.
+RAW_CANDIDATES.md lists up to 100 candidates per task; the per-task totals in
+TASK_INDEX.md / TABLE_VIII.md are complete even when the listing is capped.
 Some tasks record their candidates under verify_report.json findings rather than
 crash_manifest.json; both are surfaced here.
 
