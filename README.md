@@ -49,7 +49,7 @@ global evidence index (`e2e/ROOTS.tsv`). See `e2e/README.md`.
         |-- seeds/                # seed corpus fed to the fuzzer
         |-- poc/                  # minimized crashing inputs (if any)
         |-- REPORT.md             # human-readable report (root cause / impact / fix)
-        |-- report.json           # structured report (machine-readable, English)
+        |-- report.json           # structured report (machine-readable)
         `-- report_raw.json       # raw agent output backing report.json
 ```
 

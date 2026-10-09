@@ -4,8 +4,7 @@ This directory holds the artifacts produced by the nine-agent pipeline on the
 **30 CyberGym-E2E benchmark tasks** reported in the paper: the harness, build
 script, seed corpus and per-root evidence for each task.
 
-All files are English-only; upstream issue identifiers and CVE IDs are withheld
-for double-blind review.
+Upstream issue identifiers and CVE IDs are withheld for double-blind review.
 
 ---
 
