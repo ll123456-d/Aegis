@@ -27,7 +27,7 @@ Upstream issue identifiers are withheld for double-blind review.
 The `e2e/` directory holds the artifacts for the 30 CyberGym-E2E benchmark tasks
 reported in the paper: per-root reports, independent verification records, the
 generated harnesses, seed corpora, triggering inputs, and replay logs, plus a
-global evidence index (`e2e/ROOTS.tsv`). See `e2e/README.md`.
+global evidence index (`e2e/ROOTS.md`). See `e2e/README.md`.
 
 ## 1. Directory structure
 
