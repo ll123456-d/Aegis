@@ -14,6 +14,7 @@ Upstream issue identifiers and CVE IDs are withheld for double-blind review.
 e2e/
 |-- README.md              # this file
 |-- TASK_INDEX.tsv         # one row per task: roots / seeds / PoC / replay counts
+|-- TABLE_VIII.tsv         # one row per task: the per-task figures of Table VIII
 |-- ROOTS.tsv              # one row per root cause: the global evidence index
 `-- tasks/
     `-- <task>/            # e.g. arvo_25704 (c-blosc2)
