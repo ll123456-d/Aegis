@@ -2,7 +2,7 @@
 ################################################################################
 # oss-fuzz-build.sh - libde265 (HEVC / H.265 decoder) - AFL++ build
 #
-# Fuzz target : de265_push_data (rank 1) driven by the VulnPilot harness.c
+# Fuzz target : de265_push_data (rank 1) driven by the Aegis harness.c
 #               LLVMFuzzerTestOneInput -> de265_push_data -> de265_flush_data
 #               -> de265_decode loop -> de265_free_decoder
 # Toolchain   : afl-clang-fast / afl-clang-fast++ (AFL++ 4.34a)

@@ -1,4 +1,4 @@
-// VulnPilot libFuzzer harness for snappy 1.2.2 decompression code.
+// Aegis libFuzzer harness for snappy 1.2.2 decompression code.
 //
 // Covers all five ranked decompression entry points in one harness:
 //   rank 1: snappy::Uncompress               (std::string sink)

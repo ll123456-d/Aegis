@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # oss-fuzz-build.sh — tmux cmd_parse_from_buffer fuzz target
-# VulnPilot Environment Adaptation Agent
+# Aegis Environment Adaptation Agent
 # Backend: AFL++ 4.34a (afl-clang-fast) + libAFLDriver.a + ASAN + UBSAN
 #
 # Runtime environment: gcr.io/oss-fuzz-base/base-builder:latest

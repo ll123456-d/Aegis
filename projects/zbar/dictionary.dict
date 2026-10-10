@@ -1,4 +1,4 @@
-# AFL++ dictionary for zbar 0.23.93 -- VulnPilot task 9e888e6a893f49fb
+# AFL++ dictionary for zbar 0.23.93 -- Aegis task 9e888e6a893f49fb
 #
 # Tokens are grouped by the fuzz target that consumes them.  All three targets
 # receive the same seed directory, so the dictionary is a union.

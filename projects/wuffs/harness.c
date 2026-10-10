@@ -10,7 +10,7 @@
 
 // ----------------
 //
-// VulnPilot fuzz harness for the Wuffs ETC1/ETC2 texture decoder
+// Aegis fuzz harness for the Wuffs ETC1/ETC2 texture decoder
 // (the iPACKMAN / "*.pkm" file format).
 //
 // Target function (confirmed by clang AST against

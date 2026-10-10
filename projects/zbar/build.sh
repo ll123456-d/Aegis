@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# ZBar 0.23.93 -- VulnPilot OSS-Fuzz build script (AFL++ backend)
+# ZBar 0.23.93 -- Aegis OSS-Fuzz build script (AFL++ backend)
 #
 # Environment    : gcr.io/oss-fuzz-base/base-builder:latest (clang 22.0.0git)
 # Instrumentation: AFL++ 4.34a afl-clang-fast (PCGUARD) + ASAN + UBSAN
@@ -16,7 +16,7 @@
 # MOUNT LAYOUT (do NOT mount the task dir over /src -- that would mask the
 # image-internal /src/aflplusplus toolchain):
 #   <zbar source tree>                   -> /src/zbar
-#   /root/vulnpilot-runtime/aflplusplus  -> /src/aflplusplus
+#   /root/aegis-runtime/aflplusplus  -> /src/aflplusplus
 #   <task workspace>                     -> /task  (harness*.c, this script, verify/)
 #   <task workspace>/build               -> /out   ($OUT)
 #

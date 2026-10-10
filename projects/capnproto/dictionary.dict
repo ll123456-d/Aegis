@@ -1,5 +1,5 @@
 AFL++ dictionary — Cap'n Proto multi-target fuzz (harness.cpp, task 495c7bcc7dab49ff)
-# Generated: VulnPilot Seed Planning Agent, based on Phase 1 source code analysis
+# Generated: Aegis Seed Planning Agent, based on Phase 1 source code analysis
 #
 # Dispatch: data[0] % 5 → 0:FlatArray 1:Packed 2:JSON 3:HTTP 4:URL
 # Each token corresponds to a magic/structural token extracted from source. Syntax name="value", \xHH in hexadecimal.

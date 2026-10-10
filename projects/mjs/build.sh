@@ -1,6 +1,6 @@
 #!/bin/bash -u
 # =============================================================================
-# VulnPilot oss-fuzz-build.sh  --  cesanta/mjs (restricted JavaScript engine)
+# Aegis oss-fuzz-build.sh  --  cesanta/mjs (restricted JavaScript engine)
 # =============================================================================
 # Backend : AFL++ 4.34a  (afl-clang-fast / afl-clang-fast++ + libAFLDriver.a)
 # Sanit.  : ASAN + UBSAN (halt-on-error, VERBOSE reporting)
@@ -39,7 +39,7 @@ set -o pipefail
 
 # -----------------------------------------------------------------------------
 # 1. Toolchain: force the AFL++ 4.34a bundled compiler wrappers.
-#    This block matches the VulnPilot AFL++ contract so the Fuzz Agent can run
+#    This block matches the Aegis AFL++ contract so the Fuzz Agent can run
 #    the produced binaries with the version-matched driver.
 # -----------------------------------------------------------------------------
 export AFL_PATH=/src/aflplusplus

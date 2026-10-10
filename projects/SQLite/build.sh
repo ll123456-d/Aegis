@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# VulnPilot SQLite3 OSS-Fuzz build script (AFL++ backend)
+# Aegis SQLite3 OSS-Fuzz build script (AFL++ backend)
 #
 # Goal: compile with AFL++ (afl-clang-fast) + libAFLDriver.a + ASAN/UBSAN
 #       harness.c + sqlite3.c (amalgamation), produces the fuzz target binary.

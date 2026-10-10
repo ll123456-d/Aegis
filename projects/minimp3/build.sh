@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # =============================================================================
-# VulnPilot / OSS-Fuzz build script for minimp3 (single-header MP3 decoder)
+# Aegis / OSS-Fuzz build script for minimp3 (single-header MP3 decoder)
 # -----------------------------------------------------------------------------
 # Backend      : AFL++ 4.34a  (afl-clang-fast + libAFLDriver.a)
 # Sanitizers   : ASAN + UBSAN (AFL_USE_ASAN / AFL_USE_UBSAN)

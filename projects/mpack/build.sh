@@ -1,6 +1,6 @@
 #!/bin/bash
 # ================================================================
-# VulnPilot OSS-Fuzz build script -- MPack (ludocode/mpack 1.1.1)
+# Aegis OSS-Fuzz build script -- MPack (ludocode/mpack 1.1.1)
 # Backend   : AFL++ 4.34a  (afl-clang-fast, PCGUARD instrumentation)
 # Engine    : /src/aflplusplus/libAFLDriver.a  (provides main())
 # Sanitizers: ASAN + UBSAN  (-fno-sanitize-recover=all)
@@ -8,7 +8,7 @@
 # Expected container layout (two nested mounts so the bundled
 # toolchain at /src/aflplusplus is NOT shadowed):
 #   /src/mpack              full MPack source tree (src/mpack/mpack*.c)
-#   /src/task/harness.c     the VulnPilot fuzz harness
+#   /src/task/harness.c     the Aegis fuzz harness
 #   /out                    fuzz binary output
 #   /src/aflplusplus        bundled AFL++ 4.34a (from base-builder)
 #
@@ -63,7 +63,7 @@ fi
 
 test -f "$LIB_FUZZING_ENGINE" || { echo "FATAL: AFL driver not found at $LIB_FUZZING_ENGINE"; exit 1; }
 mkdir -p "$OUT"
-echo "VulnPilot: SRC_DIR=$SRC_DIR HARNESS=$HARNESS OUT=$OUT"
+echo "Aegis: SRC_DIR=$SRC_DIR HARNESS=$HARNESS OUT=$OUT"
 
 # ---------- 3. fuzz target ----------
 # One LLVMFuzzerTestOneInput harness drives all four ranked entry points

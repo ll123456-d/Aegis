@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # =============================================================================
-# VulnPilot oss-fuzz-build.sh -- YAJL (Yet Another JSON Library) 2.1.1
+# Aegis oss-fuzz-build.sh -- YAJL (Yet Another JSON Library) 2.1.1
 # -----------------------------------------------------------------------------
 # Backend : AFL++ 4.34a (afl-clang-fast + libAFLDriver.a) + ASAN + UBSAN
 # Target  : yajl_parse (src/yajl.c:118) via harness.c:LLVMFuzzerTestOneInput

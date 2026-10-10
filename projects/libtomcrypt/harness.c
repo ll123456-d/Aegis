@@ -1,4 +1,4 @@
-/* VulnPilot fuzz harness for libtomcrypt
+/* Aegis fuzz harness for libtomcrypt
  * Target : der_decode_sequence_flexi
  *          (src/pk/asn1/der/sequence/der_decode_sequence_flexi.c:547,
  *           declared in src/headers/tomcrypt_pk.h:1014)

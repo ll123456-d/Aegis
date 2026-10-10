@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness —— netCDF-C (Unidata/netcdf-c)
+ * Aegis fuzz harness —— netCDF-C (Unidata/netcdf-c)
  *
  * Target functions (rank 1 + rank 2 from target_functions.json merged into a single harness):
  *

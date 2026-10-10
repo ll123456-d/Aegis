@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# oss-fuzz-build.sh -- LibRaw 0.22.0-Release  (VulnPilot Environment Agent)
+# oss-fuzz-build.sh -- LibRaw 0.22.0-Release  (Aegis Environment Agent)
 #
 # Builds LibRaw as a static library instrumented with AFL++ 4.34a
 # (afl-clang-fast / afl-clang-fast++) plus ASAN + UBSAN, then links the

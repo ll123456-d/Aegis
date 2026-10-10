@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness —— libewf (EnCase EWF forensic image parsing library)
+ * Aegis fuzz harness —— libewf (EnCase EWF forensic image parsing library)
  *
  * Target function: libewf_handle_open_file_io_pool  (libewf/libewf_handle.c:3868)
  *

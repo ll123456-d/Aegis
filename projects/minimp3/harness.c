@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness -- minimp3 (single-header MP3 decoder)
+ * Aegis fuzz harness -- minimp3 (single-header MP3 decoder)
  * https://github.com/lieff/minimp3
  *
  * Primary target (rank 1):

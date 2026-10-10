@@ -1,5 +1,5 @@
 # ============================================================
-# VulnPilot AFL++ dictionary — poppler::document::load_from_raw_data
+# Aegis AFL++ dictionary — poppler::document::load_from_raw_data
 # task 78a4725ba84d4fa4 · feedback refinement round 3 addition
 # For uncovered PDF structure paths listed in coverage_feedback.json:
 #   encryption/password PDF, JPX/JBIG2/CCITT images, ObjStm, EmbeddedFiles

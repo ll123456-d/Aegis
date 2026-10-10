@@ -1,5 +1,5 @@
 /* -*- C++ -*-
- * LibRaw fuzz harness -- VulnPilot Harness Generation Agent
+ * LibRaw fuzz harness -- Aegis Harness Generation Agent
  *
  * Project        : LibRaw 0.22.0-Release (parser library, C++)
  * Primary target : LibRaw::open_buffer(const void *buffer, size_t size)

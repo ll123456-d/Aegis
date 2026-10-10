@@ -1,5 +1,5 @@
 # ============================================================
-# VulnPilot AFL++ dictionary — tmux cmd_parse_from_buffer
+# Aegis AFL++ dictionary — tmux cmd_parse_from_buffer
 # Based on: lexical analysis of bison-generated cmd-parse.c + static_analysis.json
 # Target: cmd-parse.y:1032 cmd_parse_from_buffer
 # ============================================================

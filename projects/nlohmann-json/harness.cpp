@@ -6,7 +6,7 @@
 // SPDX-FileCopyrightText: 2013-2026 Niels Lohmann <https://nlohmann.me>
 // SPDX-License-Identifier: MIT
 //
-// VulnPilot comprehensive fuzz harness: covers all 5 target functions in target_functions.json.
+// Aegis comprehensive fuzz harness: covers all 5 target functions in target_functions.json.
 //
 //   rank 1  json::parse        — text JSON parsing (recursive descent parser; risk of stack overflow from deep nesting)
 //   rank 2  json::from_cbor    —— CBOR binary parsing (indefinite-length recursion)

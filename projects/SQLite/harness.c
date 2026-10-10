@@ -1,5 +1,5 @@
 /*
-** VulnPilot SQLite fuzz harness
+** Aegis SQLite fuzz harness
 **
 ** Main target function: sqlite3_exec()  (src/legacy.c:30)
 **   int sqlite3_exec(sqlite3 *db, const char *zSql,

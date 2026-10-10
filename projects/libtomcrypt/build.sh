@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# VulnPilot Environment Adaptation Agent
+# Aegis Environment Adaptation Agent
 # Project      : libtomcrypt (gh-0c28c3b3ad085031)
 # Task         : 12020689def24601
 # Target       : der_decode_sequence_flexi  (rank 1)

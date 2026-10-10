@@ -1,5 +1,5 @@
 #!/bin/bash -eu
-# VulnPilot OSS-Fuzz build script for Wuffs (ETC1/ETC2 texture decoder) -- AFL++ backend
+# Aegis OSS-Fuzz build script for Wuffs (ETC1/ETC2 texture decoder) -- AFL++ backend
 #
 # Artifacts:
 #     $OUT/etc2_fuzzer                        (AFL++ instrumented + ASAN/UBSAN)

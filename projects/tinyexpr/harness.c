@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness for tinyexpr (project: tinyexpr, C99, single TU tinyexpr.c)
+ * Aegis fuzz harness for tinyexpr (project: tinyexpr, C99, single TU tinyexpr.c)
  *
  * Target function (rank 1): te_compile
  *   te_expr *te_compile(const char *expression, const te_variable *variables,

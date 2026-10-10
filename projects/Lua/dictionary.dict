@@ -1,6 +1,6 @@
 #
 # AFL++ dictionary for Lua 5.4.4 fuzzing via luaL_loadbufferx(mode="bt")
-# VulnPilot Seed Planning Agent
+# Aegis Seed Planning Agent
 #
 # Covers two dispatch paths selected by first byte:
 #   0x1b -> luaU_undump (binary bytecode, LUA_SIGNATURE "\x1bLua")

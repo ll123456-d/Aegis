@@ -1,9 +1,9 @@
 #!/bin/bash -eu
 ###############################################################################
-# VulnPilot  oss-fuzz-build.sh  ——  netCDF-C (Unidata/netcdf-c)
+# Aegis  oss-fuzz-build.sh  ——  netCDF-C (Unidata/netcdf-c)
 #
 # Goal: use AFL++ 4.34a (afl-clang-fast) + libAFLDriver.a + ASAN + UBSAN
-#       Build classic-only libnetcdf and link VulnPilot harness.
+#       Build classic-only libnetcdf and link Aegis harness.
 #
 # Key points：
 #   * The image's /src top level is preinstalled with aflplusplus / libfuzzer / honggfuzz / fuzztest,
@@ -39,7 +39,7 @@ BUILD=$WORK/netcdf-build
 mkdir -p "$OUT" "$WORK"
 NPROC=$(nproc 2>/dev/null || echo 4)
 
-echo "==================== VulnPilot netCDF-C AFL++ build ===================="
+echo "==================== Aegis netCDF-C AFL++ build ===================="
 echo "CC=$CC"
 $CC --version | head -2
 echo "afl-fuzz: $(/src/aflplusplus/afl-fuzz --version 2>&1 | head -1)"

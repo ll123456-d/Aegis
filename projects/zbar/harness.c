@@ -1,5 +1,5 @@
 /*------------------------------------------------------------------------
- * VulnPilot libFuzzer harness -- ZBar 0.23.93
+ * Aegis libFuzzer harness -- ZBar 0.23.93
  *
  * Target (rank 1, fuzzability_score 10):
  *   int zbar_scan_image(zbar_image_scanner_t *scanner, zbar_image_t *image)

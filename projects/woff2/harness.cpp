@@ -1,4 +1,4 @@
-// VulnPilot fuzz harness — woff2 encoding direction (TTF -> WOFF2)
+// Aegis fuzz harness — woff2 encoding direction (TTF -> WOFF2)
 //
 // Target function: woff2::ConvertTTFToWOFF2(const uint8_t* data, size_t length,
 //                                     uint8_t* result, size_t* result_length,

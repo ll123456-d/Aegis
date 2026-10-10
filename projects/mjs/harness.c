@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness -- mjs (cesanta/mjs), restricted JS engine.
+ * Aegis fuzz harness -- mjs (cesanta/mjs), restricted JS engine.
  *
  * Target (rank 1): mjs_exec
  *   mjs_err_t mjs_exec(struct mjs *mjs, const char *src, mjs_val_t *res);

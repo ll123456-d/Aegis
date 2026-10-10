@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness for libde265 (HEVC / H.265 decoder library)
+ * Aegis fuzz harness for libde265 (HEVC / H.265 decoder library)
  *
  * Target function (rank 1): de265_push_data  -- libde265/de265.cc:350
  *   LIBDE265_API de265_error de265_push_data(de265_decoder_context* ctx,

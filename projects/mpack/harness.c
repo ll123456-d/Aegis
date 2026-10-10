@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness for MPack - MessagePack encoder/decoder in C
+ * Aegis fuzz harness for MPack - MessagePack encoder/decoder in C
  * Upstream: https://github.com/ludocode/mpack  (version 1.1.1)
  *
  * Primary target (rank 1): mpack_tree_init_data()   src/mpack/mpack-node.c:1019

@@ -1,7 +1,7 @@
 /*
  * Fuzz the tmux command parser (cmd_parse_from_buffer).
  *
- * This is the VulnPilot harness for target cmd_parse_from_buffer,
+ * This is the Aegis harness for target cmd_parse_from_buffer,
  * derived from the upstream OSS-Fuzz target fuzz/cmd-parse-fuzzer.c
  * (David Korczynski / Ada Logics, 2026).
  *

@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # ---------------------------------------------------------------------------
-# VulnPilot / OSS-Fuzz build script for the `tinyexpr` project
+# Aegis / OSS-Fuzz build script for the `tinyexpr` project
 #
 # Project : tinyexpr - tiny recursive-descent expression parser + evaluator (C99)
 # Sources : tinyexpr.c (single translation unit) + tinyexpr.h
@@ -64,7 +64,7 @@ export LIB_FUZZING_ENGINE=/src/aflplusplus/libAFLDriver.a
 export TMPDIR="${TMPDIR:-/tmp}"
 
 echo "=================================================================="
-echo " VulnPilot build: tinyexpr | backend=AFL++ | CC=$CC"
+echo " Aegis build: tinyexpr | backend=AFL++ | CC=$CC"
 $CC --version | head -1 || true
 /src/aflplusplus/afl-fuzz --version 2>&1 | head -1 || true
 echo " LIB_FUZZING_ENGINE=$LIB_FUZZING_ENGINE"

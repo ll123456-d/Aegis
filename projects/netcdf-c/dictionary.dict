@@ -1,4 +1,4 @@
-# VulnPilot AFL++ dictionary — netCDF-C classic (CDF-1/2/5) header parsing chain
+# Aegis AFL++ dictionary — netCDF-C classic (CDF-1/2/5) header parsing chain
 # Task b4924e4c9864403a / harness nc_open_mem + nc_get_vara
 # Source: Phase 1 line-by-line code reading of libsrc/v1hpg.c / libsrc/ncx.m4 / libsrc/memio.c
 magic_cdf1="CDF\x01"

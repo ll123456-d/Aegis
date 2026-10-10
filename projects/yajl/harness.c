@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness for YAJL (Yet Another JSON Library) 2.1.1
+ * Aegis fuzz harness for YAJL (Yet Another JSON Library) 2.1.1
  * -----------------------------------------------------------------
  * Target selected by the Target Discovery Agent (rank 1):
  *
