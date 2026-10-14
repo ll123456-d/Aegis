@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness for prism (Ruby's official C99 parser), v1.9.0.
+ * Aegis fuzz harness for prism (Ruby's official C99 parser), v1.9.0.
  *
  * Primary target (rank 1 in target_functions.json):
  *

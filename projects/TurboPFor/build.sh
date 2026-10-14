@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# VulnPilot oss-fuzz-build.sh -- TurboPFor-Integer-Compression
+# Aegis oss-fuzz-build.sh -- TurboPFor-Integer-Compression
 # Target : size_t p4ndec32(unsigned char *__restrict in, size_t n,
 #                          uint32_t *__restrict out)   (include/ic.h:1357,
 #                          lib/vp4d.c, template T2(P4NDEC,USIZE), USIZE=32)

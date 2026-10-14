@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# VulnPilot / OSS-Fuzz build script for WebAssembly Micro Runtime (WAMR)
+# Aegis / OSS-Fuzz build script for WebAssembly Micro Runtime (WAMR)
 #
 # Fuzz target : wasm_runtime_load() (rank-1 entry point)
 # Harness     : harness.c  ->  LLVMFuzzerTestOneInput / LLVMFuzzerInitialize

@@ -1,6 +1,6 @@
 #!/bin/bash -u
 #
-# VulnPilot oss-fuzz-build.sh  (backend: afl++)
+# Aegis oss-fuzz-build.sh  (backend: afl++)
 #
 # Target project : EJDB2 (Softmotions) - embeddable JSON database engine (C11)
 # Fuzz target    : jql_create2()  ->  src/jql/jql.c:440

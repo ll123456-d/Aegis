@@ -1,5 +1,5 @@
 /**
- * VulnPilot fuzz harness for rtl_433
+ * Aegis fuzz harness for rtl_433
  *
  * Target (rank 1): pulse_data_load()  -- src/pulse_data.c:123
  *   void pulse_data_load(FILE *file, struct timeval *now, pulse_data_t *data, uint32_t sample_rate)

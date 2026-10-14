@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # =============================================================================
-# VulnPilot OSS-Fuzz build script -- pocketpy (python interpreter, C11)
+# Aegis OSS-Fuzz build script -- pocketpy (python interpreter, C11)
 #                                      AFL++ backend
 # =============================================================================
 # Artifacts:

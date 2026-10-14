@@ -1,4 +1,4 @@
-# AFL++ dictionary for WAMR wasm_runtime_load() (VulnPilot)
+# AFL++ dictionary for WAMR wasm_runtime_load() (Aegis)
 # Magic bytes, format tokens and structural constants discovered in Phase 1.
 # Sources: wasm_runtime_common.c:919 (get_package_type), wasm.h:155-177,
 #          config.h:86-87, aot_runtime.h:40-51, aot_loader.c:259-283.

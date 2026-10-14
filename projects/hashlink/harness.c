@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness -- HashLink (Haxe VM) bytecode loader
+ * Aegis fuzz harness -- HashLink (Haxe VM) bytecode loader
  * ============================================================
  *
  * Target      : hl_code_read

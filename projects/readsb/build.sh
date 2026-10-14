@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # =============================================================================
-# VulnPilot OSS-Fuzz build script -- readsb v3.16.17 (ADS-B / Mode-S decoder)
+# Aegis OSS-Fuzz build script -- readsb v3.16.17 (ADS-B / Mode-S decoder)
 # Backend : AFL++ 4.34a  (afl-clang-fast / afl-clang-fast++ + libAFLDriver.a)
 # Sanit   : ASAN + UBSAN (-fno-sanitize-recover=all)
 # Target  : decodeModesMessage()   (mode_s.c:443)

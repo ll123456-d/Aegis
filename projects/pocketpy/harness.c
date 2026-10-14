@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness -- pocketpy
+ * Aegis fuzz harness -- pocketpy
  * ------------------------------------------------------------------
  * Target : bool py_exec(const char* source, const char* filename,
  *                       enum py_CompileMode mode, py_Ref module)

@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness for WebAssembly Micro Runtime (WAMR).
+ * Aegis fuzz harness for WebAssembly Micro Runtime (WAMR).
  *
  * Target: wasm_runtime_load(uint8_t *buf, uint32_t size,
  *                           char *error_buf, uint32_t error_buf_size)

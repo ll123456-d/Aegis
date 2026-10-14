@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness for EJDB2
+ * Aegis fuzz harness for EJDB2
  *
  * Target: iwrc jql_create2(struct jql **qptr, const char *coll,
  *                          const char *query, jql_create_mode_t mode)

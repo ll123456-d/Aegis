@@ -1,4 +1,4 @@
-/* VulnPilot fuzz harness for the xdelta3 (VCDIFF, RFC 3284) decoder.
+/* Aegis fuzz harness for the xdelta3 (VCDIFF, RFC 3284) decoder.
  *
  * Target (rank 1):
  *   int xd3_decode_memory(const uint8_t *input, usize_t input_size,

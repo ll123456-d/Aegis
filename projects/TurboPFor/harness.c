@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness -- TurboPFor-Integer-Compression
+ * Aegis fuzz harness -- TurboPFor-Integer-Compression
  *
  * Target : size_t p4ndec32(unsigned char *__restrict in, size_t n, uint32_t *__restrict out)
  * Header : include/ic.h:1357

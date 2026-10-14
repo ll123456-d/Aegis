@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# VulnPilot Environment Adaptation Agent
+# Aegis Environment Adaptation Agent
 # rtl_433 -- OSS-Fuzz build script (AFL++ backend)
 #
 # Target (rank 1): pulse_data_load()  -- src/pulse_data.c
