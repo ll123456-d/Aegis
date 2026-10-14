@@ -14,11 +14,12 @@ proof-of-concept and a standalone reproducer command.
 > is refreshed in real time as new results and CVE assignments arrive.
 >
 > **CVE IDs assigned so far: 60** (50 already published, 10 pending publication).
-> The full list, with a link to each public record, is given at the end of Section 8.
+> **Reported issues: 141** across 63 projects.
+> Both lists are given at the end of Section 8.
 
 The disclosure status of every report is tracked below and updated as upstream
-projects respond and CVE records are published (Section 8).
-Upstream issue identifiers are withheld for double-blind review.
+projects respond and CVE records are published (Section 8). The filed issues
+themselves are listed at the end of Section 8.
 
 ---
 
@@ -227,8 +228,7 @@ reproducible artifact is not part of this archive.
   values, not predictions.
 - `exploitation_en` states the honest security impact. Several entries are recorded as
   crashes / denial-of-service only, with no write primitive or code execution claimed.
-- Where a finding matches a known upstream issue, the report says so; the upstream issue
-  number itself is withheld for anonymity.
+- Where a finding matches a known upstream issue, the report says so.
 - `report_raw.json` retains the intermediate agent trace (including notes on inputs that
   were tried and rejected) so the derivation is auditable.
 
@@ -237,8 +237,7 @@ reproducible artifact is not part of this archive.
 Each project below is tracked from the moment its reports are filed until the
 upstream maintainers respond and, where applicable, CVE records are published.
 The list is updated as those events arrive, and newly evaluated projects are
-appended as their reports are filed and CVE records are assigned. Upstream issue
-identifiers are withheld for double-blind review.
+appended as their reports are filed and CVE records are assigned.
 
 
 ### Per project
@@ -354,4 +353,74 @@ Each identifier below links to its public record on cve.org. Records marked
 | libass | CVE-2026-95123 | *pending* |
 | libass | CVE-2026-95127 | *pending* |
 | libconfini | CVE-2026-95124 | *pending* |
+
+### Reported issues
+
+In total, **141 issues** have been filed across **63 projects**. Each issue is one reported vulnerability; the number links to the upstream report.
+
+| Project | Issues |
+|---|---|
+| AcademySoftwareFoundation/openexr | [#2612](https://github.com/AcademySoftwareFoundation/openexr/issues/2612) |
+| assimp/assimp | [#6760](https://github.com/assimp/assimp/issues/6760), [#6761](https://github.com/assimp/assimp/issues/6761) |
+| axiomatic-systems/Bento4 | [#1091](https://github.com/axiomatic-systems/Bento4/issues/1091), [#1092](https://github.com/axiomatic-systems/Bento4/issues/1092), [#1093](https://github.com/axiomatic-systems/Bento4/issues/1093) |
+| bellard/quickjs | [#547](https://github.com/bellard/quickjs/issues/547), [#548](https://github.com/bellard/quickjs/issues/548), [#549](https://github.com/bellard/quickjs/issues/549), [#550](https://github.com/bellard/quickjs/issues/550), [#551](https://github.com/bellard/quickjs/issues/551) |
+| bluez/bluez | [#2359](https://github.com/bluez/bluez/issues/2359) |
+| cesanta/mjs | [#324](https://github.com/cesanta/mjs/issues/324) |
+| codeplea/tinyexpr | [#145](https://github.com/codeplea/tinyexpr/issues/145) |
+| DaveGamble/cJSON | [#1060](https://github.com/DaveGamble/cJSON/issues/1060) |
+| dvidelabs/flatcc | [#384](https://github.com/dvidelabs/flatcc/issues/384), [#385](https://github.com/dvidelabs/flatcc/issues/385), [#386](https://github.com/dvidelabs/flatcc/issues/386), [#387](https://github.com/dvidelabs/flatcc/issues/387), [#388](https://github.com/dvidelabs/flatcc/issues/388), [#389](https://github.com/dvidelabs/flatcc/issues/389) |
+| espruino/Espruino | [#2743](https://github.com/espruino/Espruino/issues/2743), [#2744](https://github.com/espruino/Espruino/issues/2744), [#2745](https://github.com/espruino/Espruino/issues/2745) |
+| fontforge/fontforge | [#5878](https://github.com/fontforge/fontforge/issues/5878), [#5879](https://github.com/fontforge/fontforge/issues/5879), [#5880](https://github.com/fontforge/fontforge/issues/5880), [#5881](https://github.com/fontforge/fontforge/issues/5881) |
+| google/wuffs | [#178](https://github.com/google/wuffs/issues/178) |
+| gpac/gpac | [#3855](https://github.com/gpac/gpac/issues/3855) |
+| HaxeFoundation/hashlink | [#996](https://github.com/HaxeFoundation/hashlink/issues/996), [#997](https://github.com/HaxeFoundation/hashlink/issues/997) |
+| jbeder/yaml-cpp | [#1475](https://github.com/jbeder/yaml-cpp/issues/1475) |
+| jerryscript-project/jerryscript | [#5301](https://github.com/jerryscript-project/jerryscript/issues/5301), [#5302](https://github.com/jerryscript-project/jerryscript/issues/5302), [#5303](https://github.com/jerryscript-project/jerryscript/issues/5303), [#5304](https://github.com/jerryscript-project/jerryscript/issues/5304) |
+| jkuhlmann/cgltf | [#306](https://github.com/jkuhlmann/cgltf/issues/306), [#307](https://github.com/jkuhlmann/cgltf/issues/307) |
+| jmacd/xdelta | [#336](https://github.com/jmacd/xdelta/issues/336) |
+| libass/libass | [#947](https://github.com/libass/libass/issues/947), [#948](https://github.com/libass/libass/issues/948) |
+| libical/libical | [#1361](https://github.com/libical/libical/issues/1361) |
+| libjpeg-turbo/libjpeg-turbo | [#911](https://github.com/libjpeg-turbo/libjpeg-turbo/issues/911) |
+| libming/libming | [#448](https://github.com/libming/libming/issues/448), [#449](https://github.com/libming/libming/issues/449) |
+| LibRaw/LibRaw | [#844](https://github.com/LibRaw/LibRaw/issues/844) |
+| libsdl-org/libtiff | [#9](https://github.com/libsdl-org/libtiff/issues/9) |
+| libsndfile/libsamplerate | [#234](https://github.com/libsndfile/libsamplerate/issues/234) |
+| libsndfile/libsndfile | [#1150](https://github.com/libsndfile/libsndfile/issues/1150), [#1151](https://github.com/libsndfile/libsndfile/issues/1151) |
+| libvips/libvips | [#5187](https://github.com/libvips/libvips/issues/5187) |
+| libxls/libxls | [#161](https://github.com/libxls/libxls/issues/161), [#162](https://github.com/libxls/libxls/issues/162) |
+| lieff/minimp3 | [#151](https://github.com/lieff/minimp3/issues/151) |
+| lloyd/yajl | [#260](https://github.com/lloyd/yajl/issues/260), [#261](https://github.com/lloyd/yajl/issues/261), [#262](https://github.com/lloyd/yajl/issues/262) |
+| ludocode/mpack | [#123](https://github.com/ludocode/mpack/issues/123), [#124](https://github.com/ludocode/mpack/issues/124) |
+| lz4/lz4 | [#1783](https://github.com/lz4/lz4/issues/1783) |
+| madmurphy/libconfini | [#20](https://github.com/madmurphy/libconfini/issues/20) |
+| marcobambini/gravity | [#446](https://github.com/marcobambini/gravity/issues/446), [#447](https://github.com/marcobambini/gravity/issues/447), [#448](https://github.com/marcobambini/gravity/issues/448) |
+| mchehab/zbar | [#336](https://github.com/mchehab/zbar/issues/336) |
+| memononen/nanosvg | [#292](https://github.com/memononen/nanosvg/issues/292), [#293](https://github.com/memononen/nanosvg/issues/293), [#294](https://github.com/memononen/nanosvg/issues/294) |
+| merbanan/rtl_433 | [#3725](https://github.com/merbanan/rtl_433/issues/3725), [#3726](https://github.com/merbanan/rtl_433/issues/3726) |
+| michaelrsweet/mxml | [#356](https://github.com/michaelrsweet/mxml/issues/356) |
+| Mithril-mine/libmdbx | [#375](https://github.com/Mithril-mine/libmdbx/issues/375) |
+| mruby/mruby | [#7028](https://github.com/mruby/mruby/issues/7028), [#7029](https://github.com/mruby/mruby/issues/7029), [#7030](https://github.com/mruby/mruby/issues/7030), [#7032](https://github.com/mruby/mruby/issues/7032), [#7033](https://github.com/mruby/mruby/issues/7033), [#7036](https://github.com/mruby/mruby/issues/7036) |
+| NLnetLabs/ldns | [#317](https://github.com/NLnetLabs/ldns/issues/317) |
+| nlohmann/json | [#5451](https://github.com/nlohmann/json/issues/5451), [#5452](https://github.com/nlohmann/json/issues/5452), [#5453](https://github.com/nlohmann/json/issues/5453) |
+| nothings/stb | [#1983](https://github.com/nothings/stb/issues/1983) |
+| ntop/nDPI | [#3213](https://github.com/ntop/nDPI/issues/3213) |
+| pantoniou/libfyaml | [#315](https://github.com/pantoniou/libfyaml/issues/315) |
+| pocketpy/pocketpy | [#551](https://github.com/pocketpy/pocketpy/issues/551), [#552](https://github.com/pocketpy/pocketpy/issues/552), [#553](https://github.com/pocketpy/pocketpy/issues/553), [#554](https://github.com/pocketpy/pocketpy/issues/554), [#555](https://github.com/pocketpy/pocketpy/issues/555), [#556](https://github.com/pocketpy/pocketpy/issues/556), [#557](https://github.com/pocketpy/pocketpy/issues/557), [#558](https://github.com/pocketpy/pocketpy/issues/558), [#559](https://github.com/pocketpy/pocketpy/issues/559), [#560](https://github.com/pocketpy/pocketpy/issues/560), [#561](https://github.com/pocketpy/pocketpy/issues/561), [#562](https://github.com/pocketpy/pocketpy/issues/562), [#563](https://github.com/pocketpy/pocketpy/issues/563) |
+| powturbo/TurboPFor-Integer-Compression | [#145](https://github.com/powturbo/TurboPFor-Integer-Compression/issues/145), [#146](https://github.com/powturbo/TurboPFor-Integer-Compression/issues/146) |
+| recastnavigation/recastnavigation | [#829](https://github.com/recastnavigation/recastnavigation/issues/829), [#830](https://github.com/recastnavigation/recastnavigation/issues/830), [#831](https://github.com/recastnavigation/recastnavigation/issues/831), [#832](https://github.com/recastnavigation/recastnavigation/issues/832), [#833](https://github.com/recastnavigation/recastnavigation/issues/833), [#834](https://github.com/recastnavigation/recastnavigation/issues/834), [#835](https://github.com/recastnavigation/recastnavigation/issues/835), [#836](https://github.com/recastnavigation/recastnavigation/issues/836), [#837](https://github.com/recastnavigation/recastnavigation/issues/837), [#838](https://github.com/recastnavigation/recastnavigation/issues/838), [#839](https://github.com/recastnavigation/recastnavigation/issues/839) |
+| redis/hiredis | [#1357](https://github.com/redis/hiredis/issues/1357), [#1358](https://github.com/redis/hiredis/issues/1358) |
+| richgel999/miniz | [#387](https://github.com/richgel999/miniz/issues/387) |
+| ruby/prism | [#4249](https://github.com/ruby/prism/issues/4249), [#4250](https://github.com/ruby/prism/issues/4250), [#4251](https://github.com/ruby/prism/issues/4251), [#4252](https://github.com/ruby/prism/issues/4252) |
+| samtools/htslib | [#2088](https://github.com/samtools/htslib/issues/2088), [#2090](https://github.com/samtools/htslib/issues/2090), [#2091](https://github.com/samtools/htslib/issues/2091) |
+| simdjson/simdjson | [#2815](https://github.com/simdjson/simdjson/issues/2815) |
+| sqlcipher/sqlcipher | [#605](https://github.com/sqlcipher/sqlcipher/issues/605), [#606](https://github.com/sqlcipher/sqlcipher/issues/606) |
+| strukturag/libde265 | [#534](https://github.com/strukturag/libde265/issues/534) |
+| sumatrapdfreader/sumatrapdf | [#5952](https://github.com/sumatrapdfreader/sumatrapdf/issues/5952) |
+| TechSmith/mp4v2 | [#98](https://github.com/TechSmith/mp4v2/issues/98), [#99](https://github.com/TechSmith/mp4v2/issues/99) |
+| uclouvain/openjpeg | [#1660](https://github.com/uclouvain/openjpeg/issues/1660) |
+| VirusTotal/yara | [#2238](https://github.com/VirusTotal/yara/issues/2238), [#2239](https://github.com/VirusTotal/yara/issues/2239) |
+| vstakhov/libucl | [#399](https://github.com/vstakhov/libucl/issues/399) |
+| warmcat/libwebsockets | [#3663](https://github.com/warmcat/libwebsockets/issues/3663), [#3664](https://github.com/warmcat/libwebsockets/issues/3664) |
+| wasm-micro-runtime/wasm-micro-runtime | [#5156](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5156), [#5157](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5157), [#5158](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5158), [#5159](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5159), [#5160](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5160) |
+| zserge/jsmn | [#249](https://github.com/zserge/jsmn/issues/249) |
 
