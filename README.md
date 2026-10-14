@@ -23,12 +23,23 @@ themselves are listed at the end of Section 8.
 
 ---
 
-## 0. CyberGym-E2E benchmark artifacts
 
-The `e2e/` directory holds the artifacts for the 30 CyberGym-E2E benchmark tasks
-reported in the paper: per-root reports, independent verification records, the
-generated harnesses, seed corpora, triggering inputs, and replay logs, plus a
-global evidence index (`e2e/ROOTS.md`). See `e2e/README.md`.
+## Summary
+
+Continuous fuzzing with the Aegis pipeline.
+
+| Metric | Count |
+|---|---|
+| **Reported vulnerabilities** (one per filed issue) | **141** across 63 projects |
+| **CVE IDs assigned** | **60** (50 published, 10 pending publication) |
+| **Real-world projects analyzed** | **83** |
+| **CyberGym-E2E root causes confirmed** | **118** across 27 of 30 tasks |
+
+The disclosed issues are listed in Section 8 (`Reported issues`), the per-project
+inventory in Section 5, and the CVE records in Section 8 (`Assigned CVE IDs`).
+The CyberGym-E2E benchmark artifacts are described at the end of this document.
+
+---
 
 ## 1. Directory structure
 
@@ -434,3 +445,11 @@ In total, **141 issues** have been filed across **63 projects**. Each issue is o
 | wasm-micro-runtime/wasm-micro-runtime | [#5156](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5156), [#5157](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5157), [#5158](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5158), [#5159](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5159), [#5160](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5160) |
 | zserge/jsmn | [#249](https://github.com/zserge/jsmn/issues/249) |
 
+---
+
+## Appendix: CyberGym-E2E benchmark artifacts
+
+The `e2e/` directory holds the artifacts for the 30 CyberGym-E2E benchmark tasks
+reported in the paper: per-root reports, independent verification records, the
+generated harnesses, seed corpora, triggering inputs, and replay logs, plus a
+global evidence index (`e2e/ROOTS.md`). See `e2e/README.md`.
