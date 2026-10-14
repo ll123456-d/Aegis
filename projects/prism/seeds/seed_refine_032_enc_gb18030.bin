@@ -1,0 +1,4 @@
+# encoding: gb18030
+x = "中文"
+# 中文 comment
+y = (

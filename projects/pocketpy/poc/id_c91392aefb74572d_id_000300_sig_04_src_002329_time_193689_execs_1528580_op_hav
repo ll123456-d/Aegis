@@ -1,0 +1,6 @@
+import json
+for s in ['ted', '€ru', '{"a",1}', ']', '1!2', 'nulÐÐÐÐ']:
+    try:
+        r = json.loads(s)+        print(r)
+    except Exception as e:
+        print('ÿÿr')

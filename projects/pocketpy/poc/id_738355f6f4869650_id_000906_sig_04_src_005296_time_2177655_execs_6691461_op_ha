@@ -1,0 +1,5 @@
+class A:
+    1
+import pickle
+raw = b'PK\x0a1\x0AAAAAAAAA"AAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAA'
+r = pickle.loads(raw)

@@ -1,0 +1,1 @@
+@users/[age > 18] | apply {"verified":true} | /name + /email | skip 0 limit 50

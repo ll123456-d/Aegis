@@ -1,0 +1,1 @@
+/[name != "Jack"] and not /[age = 20]

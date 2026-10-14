@@ -1,0 +1,18 @@
+puts 'hello'
+require 'json'
+raise ArgumentError, 'bad'
+foo bar, baz
+foo bar: 1, baz: 2
+foo(*args, **opts, &blk)
+obj.method arg1, arg2
+attr_reader :a, :b
+private def helper; end
+p *items
+yield value
+yield
+super
+super()
+super(1, 2)
+def g; return 1, 2; end
+[1, 2].each { |n| break n if n > 1 }
+loop { next; redo if false }

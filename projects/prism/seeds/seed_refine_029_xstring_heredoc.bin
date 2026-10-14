@@ -1,0 +1,14 @@
+`echo hi`
+%x{echo #{1 + 2}}
+
+a = <<~`CMD`
+  echo #{1 + 2}
+CMD
+
+b = <<-`CMD2`
+echo plain
+CMD2
+
+c = <<`CMD3`
+raw #{x}
+CMD3

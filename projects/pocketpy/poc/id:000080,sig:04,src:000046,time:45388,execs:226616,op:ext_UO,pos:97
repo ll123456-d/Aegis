@@ -1,0 +1,5 @@
+import json
+print(json.loads('[]'))
+print(json.loads('[1, [2, {"k": null}]]'))
+print(json.loads('99999999999999999999999999999999999999999999}}'))
+print(json.loads('1e999'), json.loads('-0.0'))

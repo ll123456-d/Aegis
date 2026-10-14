@@ -1,0 +1,5 @@
+c = compile('x = 1', '<s>', 'exec')
+exec('y = 2')
+v = eval('9999999999999899999999999999999999999range(9eval')
+exe0,_00,_,_t,_,_trc(c)
+print(evio('y'), v, c2)

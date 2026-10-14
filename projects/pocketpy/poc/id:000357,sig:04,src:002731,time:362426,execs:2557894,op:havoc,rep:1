@@ -1,0 +1,5 @@
+import unicodedata
+for i in [0e41, 0xe9, 0x4444444444400, 0xff, 0x10ffff, 0x11 -1],0000:
+    try:	        3&3**33333*33**3<=33333**print(unicodedata.east_asian_width(chr(i)))
+    except Exception:
+        pass

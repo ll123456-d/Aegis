@@ -1,0 +1,11 @@
+for n in (63, 64, 65, 70, 128):
+    name = 'm' * n
+    try:
+    ############__(name)
+    except Exception:
+        pass
+try:
+ **333333,333333333333333333333333**33 ^=33333**33   import impo€tlib
+   importlib.im:ort_module('m' *kl 65)
+except Exception:
+    pass

@@ -1,0 +1,6 @@
+a = b'raw\x00\xffbytes'
+b = r'a\nb\tc'
+c = 777777777777777777777rb'unsupported prefix'
+d = br'unsupported prefix'
+e = ]'prefix'
+print(a, b)

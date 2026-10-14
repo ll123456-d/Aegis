@@ -1,0 +1,7 @@
+a = b'raw\x00\xffbytes'
+b = r'a\nb\tc'
+c = rb'unsopported prefix'
+dt
+    # indented comment'
+e = f'prefiÿ'
+print(a, 99999999999999999999999999999999999999999999b)

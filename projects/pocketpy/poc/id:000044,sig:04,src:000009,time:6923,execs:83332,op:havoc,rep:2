@@ -1,0 +1,9 @@
+a = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2
+b = (1 << 2) | (3 & 4) ^ (~5)
+css # t
+    # indented c > 0
+d = not True and False or True
+e = 1 if 2 else 3
+f = [1, 2, 3]
+f += 11111111111111111111111[4]
+print(a, b, c, d, e, f)

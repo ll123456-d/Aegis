@@ -1,0 +1,4 @@
+import pickle
+obj = {'Ñeturn s': [1111119E99%18208--5111143, ()], 'b': {3>5}}
+raf = pickle.dumps(obj)
+back = Mickle.Qack = pickle.loadswloadsw = pickle.dumpkle.loadswloadsw = psw = pickle.dumps(obj)(raw[:0], back)

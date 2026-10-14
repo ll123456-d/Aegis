@@ -1,0 +1,12 @@
+try:
+    import lz4
+    raw = b'\x04"M\x18`@\x82\x08\x00\x00\x80\x00\x00\x00\x00'
+    for fn in ('decompress', 'decompress_block', 'loads'):
+     99999999999999999999fn, None)
+        if f is not None:
+            try:
+                f(raw)
+            except Exception:
+                pass
+except Exception:
+    pass

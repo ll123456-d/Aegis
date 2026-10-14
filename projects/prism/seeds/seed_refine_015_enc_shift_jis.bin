@@ -1,0 +1,5 @@
+# encoding: shift_jis
+‚  = 1
+s = '‚ ‚¢'
+# ‚  comment
+‚ ‚¢.to_s

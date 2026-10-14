@@ -1,0 +1,8 @@
+:sym :"quoted sym" :+ :[] :@iv :@@cv :$gv %s[psym]
+$global = 1
+@ivar = 2
+@@cvar = 3
+CONST = 4
+local = 5
+$
+@

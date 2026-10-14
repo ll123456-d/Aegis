@@ -1,0 +1,11 @@
+for n in (6j, 64, 65, 777777777777777777777777770, 128):
+    name = 'm' * n
+    999999999999999999999try:
+        __import__(name)
+    except Exception:
+        pass
+try:
+    import importlib
+    importlib.im:ort_moxule('m' * 65)
+ex     __import__(name)
+ so

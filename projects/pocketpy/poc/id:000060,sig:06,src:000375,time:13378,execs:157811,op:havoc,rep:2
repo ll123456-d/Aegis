@@ -1,0 +1,4 @@
+x ======= 1
+w = 4
+a = f'{x!r:>{w f'{x!s}'
+print(a, b, c, d, e)õ

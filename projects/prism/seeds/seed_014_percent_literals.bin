@@ -1,0 +1,1 @@
+%w[a b c] %W[a #{x} b] %i[a b] %I[a #{x} b] %q(raw) %Q(q #{x}) %r{a+}i %s[sym] %x[ls -l] %(bare)

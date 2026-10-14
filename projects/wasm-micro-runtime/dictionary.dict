@@ -1,0 +1,99 @@
+# AFL++ dictionary for WAMR wasm_runtime_load() (VulnPilot)
+# Magic bytes, format tokens and structural constants discovered in Phase 1.
+# Sources: wasm_runtime_common.c:919 (get_package_type), wasm.h:155-177,
+#          config.h:86-87, aot_runtime.h:40-51, aot_loader.c:259-283.
+
+# ---- package magic (get_package_type:919) ----
+magic_wasm="\x00asm"
+magic_aot="\x00aot"
+
+# ---- version fields ----
+wasm_version_1="\x01\x00\x00\x00"
+aot_version_6="\x06\x00\x00\x00"
+
+# ---- WASM section ids (wasm.h:158-177) ----
+sec_custom="\x00"
+sec_type="\x01"
+sec_import="\x02"
+sec_function="\x03"
+sec_table="\x04"
+sec_memory="\x05"
+sec_global="\x06"
+sec_export="\x07"
+sec_start="\x08"
+sec_element="\x09"
+sec_code="\x0a"
+sec_data="\x0b"
+sec_datacount="\x0c"
+sec_tag="\x0d"
+
+# ---- AOT section types (aot_runtime.h:40-51) ----
+aot_sec_target_info="\x00\x00\x00\x00"
+aot_sec_init_data="\x01\x00\x00\x00"
+aot_sec_text="\x02\x00\x00\x00"
+aot_sec_function="\x03\x00\x00\x00"
+aot_sec_export="\x04\x00\x00\x00"
+aot_sec_relocation="\x05\x00\x00\x00"
+aot_sec_custom="\x64\x00\x00\x00"
+
+# ---- WASM value / type tokens ----
+functype="\x60"
+valtype_i32="\x7f"
+valtype_i64="\x7e"
+valtype_f32="\x7d"
+valtype_f64="\x7c"
+valtype_v128="\x7b"
+valtype_funcref="\x70"
+valtype_externref="\x6f"
+limits_flag_max="\x01"
+limits_flag_shared="\x03"
+
+# ---- WASM opcodes (code section / wasm_loader_prepare_bytecode) ----
+op_unreachable="\x00"
+op_block="\x02\x40"
+op_loop="\x03\x40"
+op_if="\x04\x40"
+op_else="\x05"
+op_end="\x0b"
+op_return="\x0f"
+op_drop="\x1a"
+op_i32_const="\x41"
+op_i64_const="\x42"
+op_f32_const="\x43"
+op_f64_const="\x44"
+op_table_get="\x25\x00"
+op_ref_null_funcref="\xd0\x70"
+op_ref_is_null="\xd1"
+op_simd_prefix="\xfd"
+op_v128_const="\xfd\x0c"
+
+# ---- AOT loader constants ----
+aot_arch_x86_64="x86_64\x00"
+aot_e_machine_x86_64="\x3e\x00"
+aot_e_type_rel="\x01\x00"
+aot_e_type_xip="\x04\x00"
+
+# ---- LEB128 / overflow boundary encodings ----
+u32_max_leb="\xff\xff\xff\xff\x0f"
+u32_high_leb="\xff\xff\xff\xff\x07"
+u64_max_leb="\xff\xff\xff\xff\xff\xff\xff\xff\xff\x01"
+leb_9byte_msb="\x80\x80\x80\x80\x80\x80\x80\x80\x80"
+
+# ---- AOT relocation section (load_relocation_section:3545 / SP-1) ----
+reloc_total_string_len_sp1="\xff\xff\xff\x0f"
+reloc_symbol_count_1="\x01\x00\x00\x00"
+reloc_symbol_count_2="\x02\x00\x00\x00"
+reloc_offsets_zero="\x00\x00\x00\x00"
+reloc_group_count_0="\x00\x00\x00\x00"
+
+# ---- relocation section names (do_text_relocation / do_data_relocation) ----
+secname_rel_text=".rel.text\x00"
+secname_rela_text=".rela.text\x00"
+secname_rel_ltext=".rel.ltext\x00"
+secname_rela_literal=".rela.literal\x00"
+
+# ---- AOT feature flags (aot_runtime.h:22-34) ----
+feat_simd_128="\x01\x00\x00\x00\x00\x00\x00\x00"
+feat_bulk_memory="\x02\x00\x00\x00\x00\x00\x00\x00"
+feat_ref_types="\x08\x00\x00\x00\x00\x00\x00\x00"
+feat_gc_disabled="\x10\x00\x00\x00\x00\x00\x00\x00"

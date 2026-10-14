@@ -1,0 +1,1 @@
+family/[firstName=John] | /name + /age | skip 1 limit 2

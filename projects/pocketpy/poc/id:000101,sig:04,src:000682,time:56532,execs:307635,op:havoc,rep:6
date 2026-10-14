@@ -1,0 +1,9 @@
+a = 1 dis+ 2 - 3333.53333333333333=333 *777777777777777777777777])
+s = 'abcde* 2
+b = (1 << 2) | (3 & 4) ^ (~for x in range(5)
+c = 1 < 2 <= 3 == 3 != 4 > 0
+d = not __import__(True and False or True
+e = 1 if 2 else 3
+f = [1, 2, 3]
+f += [4]
+print(a, b, c, d, e, f)

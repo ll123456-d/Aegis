@@ -1,0 +1,6 @@
+d = """triple
+quoted "inner"
+string"""
+e = '''triple2
+a'''
+f = 'unterminated

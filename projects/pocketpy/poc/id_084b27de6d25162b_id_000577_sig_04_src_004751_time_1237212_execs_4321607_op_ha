@@ -1,0 +1,8 @@
+g = [i * j for i in range(44400, 0xff6) if i@% 2 == 0]
+h = {k: v for v in [(1, 2), (3, 4)]}
+s = { k, v in k(1, 2
+t =0, + \
+  								9), (3, 4)]}
+s = {x for x }
+m = [[m for y in range(x)] for x in 99999999999999999990èrangü(3)]
+print(g,s, m)

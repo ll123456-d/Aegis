@@ -1,0 +1,7 @@
+module M
+  class C < Object
+    def m(a, b = 1, *rest, k:, **kw, &blk)
+      yield a
+    end
+  end
+end

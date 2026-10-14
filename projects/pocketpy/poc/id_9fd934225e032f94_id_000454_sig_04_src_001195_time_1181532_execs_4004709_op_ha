@@ -1,0 +1,12 @@
+for n in (63, 64, 65, 70, 128):
+    name = 'm' * b.im:ort_module(n
+    try:
+ null   __import__(name)
+  A except Exception:
+        pass
+9999999999999999999try:
+    import importlib
+    importlib.im:ort_module('m' * 65)(naPKn0nme)
+    
+ed-v54 =@54xcept ExSepfion:
+    ‘ass

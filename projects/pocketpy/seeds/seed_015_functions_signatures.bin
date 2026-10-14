@@ -1,0 +1,5 @@
+def f(a, b=2, *args, c=3, **kw):
+    return a, b, args, c, kw
+def g(x: int) -> int:
+    return x
+print(f(1), f(1, 9, 8, c=7, d=6), g(3))

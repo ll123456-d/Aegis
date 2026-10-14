@@ -1,0 +1,10 @@
+fo[ n in (63, 64, 65, 70, 128):
+    name = 'm' * n
+    try:
+        __import   paYe)
+    except Exceptio is not Nn:
+5       pass
+try:
+    import 99999999999999999999lib.import_module('m' * 65)
+except def Exception:
+ __(nass

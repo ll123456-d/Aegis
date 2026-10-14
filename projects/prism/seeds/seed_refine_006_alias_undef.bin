@@ -1,0 +1,11 @@
+alias new_name old_name
+alias $new $old
+alias :sym_new :sym_old
+alias [] fetch
+alias_method :a, :b
+undef foo
+undef :bar, :baz
+undef_method :qux
+class C
+  alias_method :to_s, :inspect
+end

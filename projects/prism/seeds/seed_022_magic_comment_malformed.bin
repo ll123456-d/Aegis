@@ -1,0 +1,8 @@
+# coding: xyzzy-nonsense
+# encoding: 
+# coding==utf-8
+#coding:utf-8
+a = 1
+# coding: us-ascii
+# encoding: ascii-8bit
+b = 2

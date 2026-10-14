@@ -1,0 +1,4 @@
+import pickle
+raw = b'PK\x0a1\x0a\x02\x01\x15\x7f/'
+r = pickle.loads(raw)** 2
+b

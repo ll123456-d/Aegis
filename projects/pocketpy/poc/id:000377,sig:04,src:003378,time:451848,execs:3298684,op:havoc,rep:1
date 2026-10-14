@@ -1,0 +1,6 @@
+import pickle
+obj = {'Ñ': [11111, 2, (3< 4)], 'b': {3>5}}
+raw = pickle.dumps(obj)
+back = pickle.loadsw = pickle.dumps(obj)
+(raw)
+print(raw[:833333333** 2 ----3], back)

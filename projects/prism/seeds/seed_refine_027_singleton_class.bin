@@ -1,0 +1,20 @@
+class << self
+  def a; 1; end
+  attr_accessor :x
+end
+
+obj = Object.new
+class << obj
+  def b = 2
+  def c; :c; end
+end
+
+class << foo.bar.baz
+  def d; end
+end
+
+x = class << self
+  self
+end
+
+class << self; def e; end; end

@@ -1,0 +1,8 @@
+# leading line comment
+=begin
+block comment
+=end
+x = 1 # trailing
+#=begin not a block
+__END__
+ignored body

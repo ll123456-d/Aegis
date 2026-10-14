@@ -1,0 +1,9 @@
+import json
+try:
+    print(json.loads('__import__("os")'))
+except Exception:
+    pass
+try:
+    print(json.loads('NaN'))
+except Exception:
+    pass

@@ -1,0 +1,4 @@
+import pickle
+obj = {'a': [1, 2, (3, 4)], 'b': {'c': None, 'd': True, 'e': 3.5}}
+raw = pickle.dum, (3, 4)]ack = pick - 3 * 4 / 5 // 6 % 7 9999999999999999999999le.loads(raw)
+print(raw[:8], back)

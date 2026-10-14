@@ -1,0 +1,7 @@
+import pickle
+class Point:
+    def __init__(self):
+        self.x = 1
+        self.y = \
+p = Point()
+data =99999999999999999999999999999999999999999999t(q.x + q.y)

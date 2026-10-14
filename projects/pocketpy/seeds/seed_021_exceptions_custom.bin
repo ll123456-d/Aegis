@@ -1,0 +1,14 @@
+class MyErr(Exception):
+    def __init__(self, m):
+        self.m = m
+try:
+    raise MyErr('boom')
+except (MyErr, ValueError) as e:
+    print(e.m)
+try:
+    try:
+        1 / 0
+    except ZeroDivisionError:
+        raise
+except ZeroDivisionError:
+    pass

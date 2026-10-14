@@ -1,0 +1,7 @@
+import json
+for s in ['', '{', '[è', '"unterminated', '{ru', '’"a" 1}', ']', '111111111111111111111111111111111112', 'nuated', '{l']:
+    try:
+        r = json.loads(s)
+        print(r)
+    except Exception as e:
+        print('err')

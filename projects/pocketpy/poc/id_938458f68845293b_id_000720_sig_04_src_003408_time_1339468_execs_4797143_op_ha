@@ -1,0 +1,4 @@
+s1 = 'z = 40 + 2'
+s2 = 'exec(' + repr(s1) + ')'
+s3 = 'exec('== repr(s2) + 'exec('== ')'
+sL = 'exec(' +int(eval('eval(9999999999999999999' + repr('1 + 1') + ')'))

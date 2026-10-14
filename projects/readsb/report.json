@@ -1,0 +1,71 @@
+{
+ "schema_version": 2,
+ "task_id": "4fd78206b0fd4ed0",
+ "project": "readsb",
+ "version": "3.16.17",
+ "target_function": "decodeModesMessage (mode_s.c:443)",
+ "fuzz_target": "readsb_decode_fuzzer",
+ "vulnerabilities": [],
+ "summary": "No vulnerability was confirmed for this task: the fuzzing campaign over decodeModesMessage() produced zero crashes, and the verifier recorded zero findings, so there is nothing to report as confirmed_vul or ub_issue. The AFL++ 4.34a PCGUARD campaign (ASAN + UBSAN, -fno-sanitize-recover=all) ran 14,754,018 executions at 26,346 exec/s with stability 100.00%, saved_crashes=0 and saved_hangs=0, and stopped on a strategy-independent coverage plateau (773/2977 edges, 25.97%). Both fuzz_out/default/crashes/ and afl_crashes/ are empty, fuzz_report.json records crashes_found=0 and crash_files=[], and agent_events.jsonl records total_crashes=0. An independent replay of every available input (93 seeds + 328 AFL++ queue entries = 421 inputs) through the instrumented target produced 0 non-zero exits and 0 sanitizer reports, which I re-ran myself as the report agent and reproduced exactly (421 inputs, 0 non-zero exits). One static-analysis observation was recorded by the verifier but is explicitly NOT a vulnerability and is therefore not listed in vulnerabilities[]: comm_b.c:255 (decodeBDS20) copies a 16-byte stack buffer (char callsign[16]) whose bytes 9..15 are never initialised. Because both the source and the destination object are exactly 16 bytes, there is no out-of-bounds access, so AddressSanitizer cannot observe it; only MemorySanitizer (use-of-uninitialized-value) would flag it, and MSan is not part of this build. The leaked bytes stay inside the 16-byte mm->callsign object and are not used as a length, index or pointer by any code linked into the fuzz target, so no memory-safety consequence is demonstrated in this harness. It is retained here only as a follow-up lead, not as a finding.",
+ "summary_en": "No vulnerability was confirmed for this task: the fuzzing campaign over decodeModesMessage() produced zero crashes, and the verifier recorded zero findings, so there is nothing to report as confirmed_vul or ub_issue. The AFL++ 4.34a PCGUARD campaign (ASAN + UBSAN, -fno-sanitize-recover=all) ran 14,754,018 executions at 26,346 exec/s with stability 100.00%, saved_crashes=0 and saved_hangs=0, and stopped on a strategy-independent coverage plateau (773/2977 edges, 25.97%). Both fuzz_out/default/crashes/ and afl_crashes/ are empty, fuzz_report.json records crashes_found=0 and crash_files=[], and agent_events.jsonl records total_crashes=0. An independent replay of every available input (93 seeds + 328 AFL++ queue entries = 421 inputs) through the instrumented target produced 0 non-zero exits and 0 sanitizer reports, which I re-ran myself as the report agent and reproduced exactly (421 inputs, 0 non-zero exits). One static-analysis observation was recorded by the verifier but is explicitly NOT a vulnerability and is therefore not listed in vulnerabilities[]: comm_b.c:255 (decodeBDS20) copies a 16-byte stack buffer (char callsign[16]) whose bytes 9..15 are never initialised. Because both the source and the destination object are exactly 16 bytes, there is no out-of-bounds access, so AddressSanitizer cannot observe it; only MemorySanitizer (use-of-uninitialized-value) would flag it, and MSan is not part of this build. The leaked bytes stay inside the 16-byte mm->callsign object and are not used as a length, index or pointer by any code linked into the fuzz target, so no memory-safety consequence is demonstrated in this harness. It is retained here only as a follow-up lead, not as a finding.",
+ "verification_evidence": {
+  "source_of_truth": [
+   "verify_report.json -- findings: [], verified_vulnerabilities: [], total_crashes_input: 0, unique_root_causes: 0, verified_vulnerabilities_count: 0",
+   "fuzz_report.json -- crashes_found: 0, hangs_found: 0, crash_files: [], campaign_status: stopped_on_plateau",
+   "fuzz_out/default/fuzzer_stats -- saved_crashes: 0, saved_hangs: 0, execs_since_crash: 14754018, stability: 100.00%",
+   "agent_events.jsonl -- PoCAgent: {\"iterations\" 4, \"total_crashes\": 0}; VerifierAgent: 'Verifier completed: 0 crashes verified.'"
+  ],
+  "crash_artifacts": {
+   "fuzz_out/default/crashes/": "empty",
+   "fuzz_out/default/hangs/": "empty",
+   "afl_crashes/": "empty",
+   "count": 0
+  },
+  "afl_log_sanitizer_scan": "grep -lE 'AddressSanitizer|runtime error|UndefinedBehaviorSanitizer|SUMMARY: ' over all 9 afl_logs/*.log files (CP1..CP8, ~113 MB) returned NO matches -- no sanitizer report was ever emitted during the campaign.",
+  "campaign": {
+   "backend": "afl++ 4.34a (afl-clang-fast, PCGUARD)",
+   "sanitizers": "address,undefined (-fno-sanitize-recover=all)",
+   "duration_seconds": 560,
+   "total_execs": 14754018,
+   "execs_per_sec": 26346.27,
+   "stability_pct": 100.0,
+   "edges_found": 773,
+   "total_edges": 2977,
+   "bitmap_cvg_pct": 25.97,
+   "final_corpus_count": 328,
+   "saved_crashes": 0,
+   "saved_hangs": 0,
+   "cmdline": "/src/aflplusplus/afl-fuzz -i - -o fuzz_out -V 70 -m none -- ./fuzz/readsb_decode_fuzzer @@"
+  },
+  "independent_replay": {
+   "performed_by": "report agent (this run), reproduced independently of the verifier",
+   "command": "for f in seeds/*.bin fuzz_out/default/queue/id:*; do ASAN_OPTIONS=detect_leaks=0:abort_on_error=0:symbolize=0 UBSAN_OPTIONS=halt_on_error=0:print_stacktrace=0 ./fuzz/readsb_decode_fuzzer \"$f\"; done",
+   "inputs_replayed": 421,
+   "seed_corpus": 93,
+   "afl_queue": 328,
+   "nonzero_exit_count": 0,
+   "sanitizer_report_count": 0,
+   "aggregate_result_line": "total=421 nonzero=0",
+   "sample_terminal_output": [
+    "$ ASAN_OPTIONS=detect_leaks=0:abort_on_error=0:symbolize=0 UBSAN_OPTIONS=halt_on_error=0:print_stacktrace=0 ./fuzz/readsb_decode_fuzzer seeds/seed_068_df20_bds20_ident.bin",
+    "Running LLVMFuzzerInitialize ...",
+    "continue...",
+    "Reading 14 bytes from seeds/seed_068_df20_bds20_ident.bin",
+    "Execution successful.",
+    "exit=0"
+   ]
+  }
+ },
+ "unverified_static_candidate": {
+  "is_vulnerability": false,
+  "why_excluded": "Status is 'unverified_static_candidate' -- neither confirmed_vul nor ub_issue. No crash artifact exists, no sanitizer report exists, and the class (uninitialized read) is invisible to the ASAN+UBSAN build. Per the reporting rules it must not be listed in vulnerabilities[].",
+  "class": "uninitialized_memory_read (MSan-class)",
+  "location": "comm_b.c:255 in decodeBDS20 (declaration comm_b.c:212, writes comm_b.c:220-228)",
+  "source_confirmed": "readsb.h:1137 declares 'char callsign[16];' in struct modesMessage, so sizeof(mm->callsign)==16 AND sizeof(callsign)==16 -- source and destination are the same size, hence no out-of-bounds.",
+  "mechanism": "char callsign[16] on the stack has only indices 0..8 written (8 AIS characters + NUL at callsign[8]); bytes 9..15 are never initialised. The store path then runs memcpy(mm->callsign, callsign, sizeof(mm->callsign)) i.e. a 16-byte copy, so 7 indeterminate stack bytes are copied into mm->callsign. 'valid' is never set to 0 in this function, so the 'if (valid)' guard at comm_b.c:254 is dead and the copy always runs when store==true.",
+  "reachability": "DF20/21 frame with DR==0, correctedbits==0 and MB[0]==0x20, where all eight 6-bit fields (MB bits 9..56) decode to valid ais_charset characters so decodeBDS20 uniquely tops the scoring loop in decodeCommB (comm_b.c:69-87) and is re-invoked with store=true. Example seed: seeds/seed_068_df20_bds20_ident.bin (hex a0000000205054d4c72cf4809a21).",
+  "practical_impact": "None demonstrated. The 7 leaked stack bytes remain inside the 16-byte mm->callsign object and are not consumed as a length, index or pointer by any code linked into the fuzz target. In the full upstream program the field feeds the JSON/network output path, so the leaked stack bytes could be externally reflected as garbled trailing characters in the reported callsign, but this is at most a minor information-disclosure concern and is not observable in this harness.",
+  "recommended_follow_up": "Rebuild the decode core with -fsanitize=memory (MSan) and replay the DF20/21 BDS2,0 seeds (seeds/seed_068_df20_bds20_ident.bin, seeds/seed_069_df21_bds20_ident_at.bin, seed_084_df20_icao_accept.bin) to confirm the use-of-uninitialized-value. A minimal upstream hardening fix is to zero-initialise the buffer (char callsign[sizeof(mm->callsign)] = {0};) or to memcpy only the initialised length (strlen(callsign)+1) instead of sizeof(mm->callsign)."
+ },
+ "coverage_note": "The plateau is not a harness defect: the residual 74% of instrumented edges is largely unreachable from the decodeModesMessage entry point (cpr.c solvers require track.c/aircraft.c callers; mode_ac.c Gillham tables require modeACInit(); net_io.c ASTERIX/Beast handlers require the network layer). This is recorded so the empty result is not misread as complete coverage of the project."
+}

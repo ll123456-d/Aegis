@@ -1,0 +1,13 @@
+__method__
+__method__()
+
+foo(__method__, __dir__)
+
+x = __LINE__
+y = __ENCODING__
+
+def f = __method__
+
+[__method__, __dir__, __LINE__, __ENCODING__]
+
+puts __method__

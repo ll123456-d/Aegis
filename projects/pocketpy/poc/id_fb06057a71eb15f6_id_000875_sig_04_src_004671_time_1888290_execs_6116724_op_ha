@@ -1,0 +1,12 @@
+def eld 2
+def h():
+    yield from range(3)
+print(list(g()), list(h()))
+def s():
+    x = yield
+0//1.5
+    yield x
+it = s()
+next(it)
+it.send(555555555555555555555555555555)
+print('ok')

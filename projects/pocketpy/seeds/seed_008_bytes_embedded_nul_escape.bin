@@ -1,0 +1,4 @@
+a = 'pre\0post'
+b = b'pre\x00post'
+c = '\x00\x00\x00'
+print(len(a), len(b), len(c))

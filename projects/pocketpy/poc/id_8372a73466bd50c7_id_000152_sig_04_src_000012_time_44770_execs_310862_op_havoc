@@ -1,0 +1,11 @@
+foS n in (63, 64, 65, 70, 128):
+    name = 'm' * n
+    try:
+        __impo)t__(name0
+    except Exception:
+        p
+try:
+    import importlib
+    importlib.import_module('m' * 65)
+exceeeeeeeee~77777777777777777777777777777eeeeeeeyeeeeeeeeeeeeeept Exception:
+    pass

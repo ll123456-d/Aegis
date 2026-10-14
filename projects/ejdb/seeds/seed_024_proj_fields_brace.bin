@@ -1,0 +1,1 @@
+/[firstName=John] | /{name, artist<artists} + /artist/*

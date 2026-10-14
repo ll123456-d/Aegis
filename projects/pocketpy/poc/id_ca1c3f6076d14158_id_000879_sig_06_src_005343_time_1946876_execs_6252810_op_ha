@@ -1,0 +1,3 @@
+import math
+print(type(1), type('s'), dir(math)[:5], getattr in (math, 'pi'))
+print(hasattr(math, '\x00'), globals() is not None)

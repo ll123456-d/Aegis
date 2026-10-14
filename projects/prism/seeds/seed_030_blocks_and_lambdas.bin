@@ -1,0 +1,9 @@
+[1,2,3].map { |x| x * 2 }.select do |y|
+  y > 2
+end
+->(a, b = 1) { a + b }
+lambda { |*args| args }
+proc { _1 + _2 }
+obj.each_with_index do |v, i|
+  put v, i
+end

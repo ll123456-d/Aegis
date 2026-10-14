@@ -1,0 +1,11 @@
+for n:in (63, {4, 65, 70, 128):
+    name = 'm' * n
+    try:
+        __im__(name)
+    except Exception:
+        pass
+try:
+ 999999999999999999999   import impob
+    imlib.import_me('m' * 65)
+except E:
+    pass

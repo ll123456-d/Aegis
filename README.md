@@ -111,17 +111,20 @@ bash scripts/reproduce_all.sh
 | Project | Weakness (CWE) |
 |---|---|
 | `assimp` | CWE-125, CWE-843, CWE-617, CWE-789, CWE-787 |
+| `bddisasm` | - |
 | `Bento4` | CWE-122, CWE-476 |
 | `BlueZ` | CWE-863 |
 | `capnproto` | CWE-416 |
 | `cgltf` | CWE-188, CWE-789 |
 | `cJSON` | CWE-400 |
+| `ejdb` | CWE-125 |
 | `Espruino` | CWE-121, CWE-787, CWE-476 |
 | `flatcc` | CWE-125 |
 | `fontforge` | CWE-122, CWE-400, CWE-190 |
 | `ghostscript` | CWE-681 |
 | `gpac` | CWE-476 |
 | `gravity` | CWE-476, CWE-823, CWE-369 |
+| `hashlink` | CWE-476, CWE-758 |
 | `hiredis` | CWE-125, CWE-134, CWE-789 |
 | `htslib` | CWE-190, CWE-787 |
 | `jerryscript` | CWE-125, CWE-681 |
@@ -166,9 +169,13 @@ bash scripts/reproduce_all.sh
 | `nlohmann-json` | CWE-674 |
 | `openexr` | CWE-125, CWE-758 |
 | `OpenJPEG` | - |
+| `pocketpy` | CWE-125, CWE-476, CWE-120, CWE-1284, CWE-190, CWE-787, CWE-129, CWE-823, CWE-617, CWE-248, CWE-674, CWE-400, CWE-416, CWE-758, CWE-681 |
 | `poppler` | CWE-681 |
+| `prism` | CWE-476, CWE-191, CWE-125, CWE-674 |
 | `quickjs` | CWE-125, CWE-787, CWE-476 |
+| `readsb` | - |
 | `recastnavigation` | CWE-125, CWE-787, CWE-476, CWE-681, CWE-190, CWE-466 |
+| `rtl_433` | CWE-787, CWE-681 |
 | `simdjson` | CWE-125 |
 | `snappy` | CWE-476 |
 | `sqlcipher` | CWE-125 |
@@ -177,8 +184,11 @@ bash scripts/reproduce_all.sh
 | `sumatrapdf` | CWE-190 |
 | `tinyexpr` | CWE-674, CWE-681 |
 | `tmux` | CWE-476 |
+| `TurboPFor` | - |
+| `wasm-micro-runtime` | CWE-125, CWE-758 |
 | `woff2` | CWE-628 |
 | `wuffs` | - |
+| `xdelta` | CWE-469, CWE-758 |
 | `yajl` | CWE-125, CWE-190, CWE-401 |
 | `yaml-cpp` | - |
 | `yara` | CWE-125, CWE-190, CWE-20, CWE-805 |

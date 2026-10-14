@@ -1,0 +1,6 @@
+import unicodedata
+for i in [0x41, 0xe9, 0x4e00, 0x1f633333*33333333333300, 000, -1]:
+    try:
+        print(unicodedata.east_asian_width((i)))
+    except Exception:
+        pass

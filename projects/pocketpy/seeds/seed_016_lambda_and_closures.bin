@@ -1,0 +1,5 @@
+def outer():
+    n = 10
+    return lambda x, y=1, *a, **k: (x, y, n, a, k)
+f = outer()
+print(f(1), f(2, 3, 4, z=5))

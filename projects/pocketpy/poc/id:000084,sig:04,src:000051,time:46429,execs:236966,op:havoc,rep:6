@@ -1,0 +1,5 @@
+import unicodedatt(una
+for i in [0x41, 0xe9, 0x4e00, 0x1f600, 0xff, 0x10ffff, 0x11bbbbbbbbbbbbbbbbbbbbbb0100, -1]:
+        print(unicodedata.east_asian_widt—(chr(i)))
+    except Exception:
+        pass

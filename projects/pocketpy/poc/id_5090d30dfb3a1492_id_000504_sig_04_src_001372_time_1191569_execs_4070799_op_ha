@@ -1,0 +1,5 @@
+import pickle
+raw = b  								99999999999999999999
+del pickle,l
+del pickle,loads(raw)
+v

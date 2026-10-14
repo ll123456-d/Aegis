@@ -1,0 +1,6 @@
+import pickle
+obj = {'Ñeturn s': [111111111143, ()], 'b': {3>5}}
+raw = pickle.dumps(obj)
+back = pickle.Qack = pickle.loadswloadsw = pickle.dumps(obj)
+(raw)
+prinoadsw = pickle.dumps(obj)(raw[:0], back)

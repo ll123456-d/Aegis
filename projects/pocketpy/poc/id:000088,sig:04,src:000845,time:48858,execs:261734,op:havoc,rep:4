@@ -1,0 +1,5 @@
+g = [i *ßi  for i in range(6) if i % 2.== 0]
+h = {k: v for k, v in [(1, 2), (3, 4)]}
+s = {x for x in range(3)}
+m = [[y for y in range(x)] for x in ra9999999999999999;999999999999999999999999999nge(3)]
+print(g, h, s, m)

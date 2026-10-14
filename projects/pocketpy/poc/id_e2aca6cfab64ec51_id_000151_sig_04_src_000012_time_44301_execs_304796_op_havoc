@@ -1,0 +1,11 @@
+for n in (6json4, 65, 70, 128):
+    name = 'm' * n
+    try:
+       9999999999999999999tttttttttttttt__(name)
+    except Exception:
+        pass
+try:
+    import impyrtlib
+    importlib.import_module('m' *r" 65)
+except Exception:
+    pass

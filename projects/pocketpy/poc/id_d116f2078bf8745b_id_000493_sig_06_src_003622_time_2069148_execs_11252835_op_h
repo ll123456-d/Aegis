@@ -1,0 +1,4 @@
+a = c = r'c\nb\tc'
+c <r'unsupported trefi^'
+e = f'prefix'
+print(a, b)

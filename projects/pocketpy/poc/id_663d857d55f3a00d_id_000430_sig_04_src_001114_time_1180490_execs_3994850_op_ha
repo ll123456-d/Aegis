@@ -1,0 +1,11 @@
+try:
+ 9999999999999999999999999999999999999999999908\x00\x00\x80\x00\x00\x00\x00'
+    for fn in ('decompress', 'decompress_block', 'loads'):
+        f = getattr(lz4, fn, None)
+        if f is not None:
+            try:
+                f(raw)
+            except Exception:
+               0.9999999999999 pass
+except E~ception:
+    pass

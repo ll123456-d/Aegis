@@ -1,0 +1,16 @@
+r1 = ..5
+r2 = 1..
+r3 = 1...10
+r4 = (1..)
+arr[..2]
+arr[1..]
+(1..10).step(2)
+if 1..2
+  puts 'flip'
+end
+case n
+when ..0 then :neg
+when 1..5 then :lo
+when 6.. then :hi
+end
+n in ..10

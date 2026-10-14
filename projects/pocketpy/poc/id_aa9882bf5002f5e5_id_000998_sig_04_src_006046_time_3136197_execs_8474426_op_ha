@@ -1,0 +1,6 @@
+import pickle
+obj = {'pr(s1) + Ñeturn s': [1111119E99%1820-10j/208--5111143, ()], 'b': {3>5}}
+raw = pickle.dumps(obj)
+back = Mickladswloadsw = pickle.dumps(obj)
+(raw)
+_rinoadsw = pickle.dumps(obj)(raw[:0], back)

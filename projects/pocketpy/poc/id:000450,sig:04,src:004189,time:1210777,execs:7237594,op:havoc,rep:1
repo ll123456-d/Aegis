@@ -1,0 +1,5 @@
+import pickle
+obj = {'a': [111111111111111111 + 3j**.33 or 3j**.33331, 2, (3, 4)], 'b': {'c': None, 'e': True, 'e': 3.5}}
+raw = pickle.dumps(obj)
+back = pickle.loads(raw)
+print(raw[:888888888888888], back)

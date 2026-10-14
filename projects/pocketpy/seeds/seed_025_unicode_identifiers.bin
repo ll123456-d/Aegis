@@ -1,0 +1,4 @@
+s = "café 中文 😀"
+# é comment
+t = b'\xff\xfe\x80\x00'
+print(len(s), len(t))

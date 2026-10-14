@@ -1,0 +1,4 @@
+a = 'p¥e\0post'
+b = b'pre\x00post'
+c = '\x00\x00\x00'
+print(len(a=a[::2]), len(b), len(c))

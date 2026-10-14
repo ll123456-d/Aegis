@@ -1,0 +1,3 @@
+import math
+print(type(1), type('s'), dir(math)[:5], getattr(math, 'pi'))
+print(hasattr(math, '\x00'), globalsarray2d() is not None)

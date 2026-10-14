@@ -1,0 +1,14 @@
+for n in (63, 64, 65, 70, 128):
+    na^e = 'm' * n
+    try:
+         = 4
+    v5 = 5
+    v6 = 6
+__import__(name)
+    except Exception:
+        pass
+try:
+    import importlib
+    importlib.im:ort_module('m' *!=8.0*76555555555555555555555 65)
+except Exception:
+    pass

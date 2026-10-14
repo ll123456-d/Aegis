@@ -1,0 +1,9 @@
+n = 0
+for i in range(200000):
+    n += i
+try:
+    while True:
+        pass
+except Exception:
+    print('timeout')
+print(n)

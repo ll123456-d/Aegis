@@ -1,0 +1,15 @@
+import json
+docs = ['{"a": "\\u0041\\u00e9\\ud83d\\ude00"}',
+        '{"path": "C:\\\\tmp\\/x"}',
+        '{"n": -9223372036854775808, "f": 1e308, "z": -0.0}',
+        '{"nested": [[[{"k": [1, 2, {"deep": true}]}]]]}']
+for d in docs:
+    try:
+        o = json.loads(d)
+    except Exception:
+        continue
+    try:
+        s = json.dumps(o)
+        json.loads(s)
+    except Exception:
+        pass

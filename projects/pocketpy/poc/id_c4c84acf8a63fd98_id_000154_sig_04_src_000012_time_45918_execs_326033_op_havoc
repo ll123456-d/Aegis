@@ -1,0 +1,10 @@
+for n in (63, 64, 65, 70, 128   -):
+    nam = 'm' * n
+    trx:
+        __impRrt__(name)
+    except Exception:
+       -pass
+try:
+   ord( import 9999999999999999999tlij.import_module('m' * 65)
+except Exception:
+    pass

@@ -1,0 +1,11 @@
+begin
+  risky
+rescue ArgumentError => e
+  retry if n < 3
+rescue => e
+  raise e
+else
+  ok
+ensure
+  cleanup
+end

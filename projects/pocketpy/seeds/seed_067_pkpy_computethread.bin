@@ -1,0 +1,6 @@
+import pkpy
+t = pkpy.ComputeThread(1)
+t.exec('x = 1 + 2')
+t.eval('1 + 2')
+t.eval('[i * i for i in range(5)]')
+print(t.is_done)

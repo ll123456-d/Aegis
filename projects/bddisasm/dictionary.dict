@@ -1,0 +1,196 @@
+# AFL++ dictionary for the bddisasm NdDecodeEx decoder harness (harness.c).
+#
+# Tokens are the x86/x64 encoding-structure bytes that select distinct branches in
+# the dispatch chain: NdFetchPrefixes -> NdFetchOpcodes ->
+# NdFetchModrmSibDisplacement -> NdDecodeInstruction. Prefix/magic values come from
+# inc/bdx86_core.h (ND_PREFIX_*) and inc/bdx86_constants.h (ND_ENCM_*, ND_VEXM_*).
+# Format: name="escaped bytes"  (AFL++ / libFuzzer -dict compatible).
+
+# ---- Prefix decoders selected via gPrefixesMap / gPrefixesMap64 ----
+lock="\xF0"
+repnz="\xF2"
+repz="\xF3"
+seg_es="\x26"
+seg_cs="\x2E"
+seg_ss="\x36"
+seg_ds="\x3E"
+seg_fs="\x64"
+seg_gs="\x65"
+opsize="\x66"
+addrsize="\x67"
+rex_bare="\x40"
+rexw="\x48"
+rex_wr="\x4C"
+rex_wrxb="\x4F"
+
+# ---- Extended-encoding prefixes (ND_PREF_CODE_EX: each picks a fetch routine) ----
+vex2="\xC5"
+vex3="\xC4"
+xop="\x8F"
+evex="\x62"
+rex2="\xD5"
+
+# ---- XOP map selectors: (byte & 0x1F) >= 8 required ----
+xop_map8="\x8F\xE8"
+xop_map9="\x8F\xE9"
+xop_map10="\x8F\xEA"
+xop_map11="\x8F\xEB"
+
+# ---- EVEX prefix candidates (P0 selects map + inverted R/X/B) ----
+evex_map1_w1="\x62\xF1\x7C\x48"
+evex_map1_128="\x62\xF1\x7C\x08"
+evex_map4_apx="\x62\xF4\x7C\x08"
+evex_map5_fp16="\x62\xF5\x7C\x48"
+evex_map7_apx="\x62\xF7\x7C\x08"
+
+# ---- VEX3 candidates ----
+vex3_map1_w1="\xC4\xE1\xF9"
+vex3_map2="\xC4\xE2\x7D"
+vex3_map3="\xC4\xE3\x7D"
+vex2_vvvv0="\xC5\xF8"
+
+# ---- Escape / opcode-chain structure ----
+esc_0f="\x0F"
+esc_0f38="\x0F\x38"
+esc_0f3a="\x0F\x3A"
+now3dnow="\x0F\x0F"
+op_syscall="\x0F\x05"
+op_ud2="\x0F\x0B"
+op_nop_multi="\x0F\x1F"
+op_movbe="\x0F\x38\xF0"
+
+# ---- Representative one-byte legacy opcodes (root-table offsets) ----
+op_nop="\x90"
+op_int3="\xCC"
+op_hlt="\xF4"
+op_ret="\xC3"
+op_call_rel32="\xE8"
+op_jmp_rel32="\xE9"
+op_jmp_rel8="\xEB"
+op_jcc_rel8="\x7F"
+op_mov_rm_imm="\xC7"
+op_mov_moffs="\xA1"
+op_grp5="\xFF"
+
+# ---- ModRM / SIB / displacement shape bytes ----
+modrm_reg_direct="\xC0"
+modrm_sib_disp32="\x84"
+modrm_disp32_rm5="\x05"
+modrm_mem_rm0="\x00"
+sib_rsp="\x24"
+sib_base4="\x44"
+sib_base5="\x25"
+modrm16_disp16="\x06"
+modrm16_disp8="\x46"
+
+# ---- Decode-mode values (ND_CONTEXT.DefCode/DefData/DefStack) ----
+mode_nd_code_32="\x01"
+mode_nd_code_64="\x02"
+
+# ==== Feedback-mode refinement tokens (uncovered-handler sweep) ====
+# Added by the seed refinement pass: these select branches the original
+# dictionary could not reach. Existing tokens above are unchanged.
+
+# ---- Decode-mode: add the missing 16-bit value ----
+mode_nd_code_16="\x00"
+
+# ---- MPX instruction family (0F 1A / 0F 1B + mandatory prefixes) ----
+mpx_bndldx="\x0F\x1A"
+mpx_bndstx="\x0F\x1B"
+mpx_bndmk="\xF3\x0F\x1B"
+mpx_bndcl="\xF3\x0F\x1A"
+mpx_bndcu="\xF2\x0F\x1A"
+mpx_bndmov="\x66\x0F\x1A"
+
+# ---- CET / shadow-stack family (F3 0F 1E / F3 0F AE) ----
+cet_endbr64="\xF3\x0F\x1E\xFA"
+cet_endbr32="\xF3\x0F\x1E\xFB"
+cet_rdssp="\xF3\x0F\x1E"
+cet_incssp="\xF3\x0F\xAE"
+
+# ---- EVEX maps not covered by the original EVEX tokens (map1/4/5/7) ----
+evex_map2="\x62\xF2"
+evex_map3="\x62\xF3"
+
+# ---- 16-bit-addressing ModRM shapes (gDispsizemap16 sweep) ----
+modrm16_mod1_rm1="\x41"
+modrm16_mod2_rm5="\x85"
+
+# ---- Payload / staging-boundary helpers ----
+rex_moffs64="\x48\xA1"
+sat_prefix_66="\x66\x66\x66\x66\x66\x66\x66\x66"
+
+# ==== Feedback-mode refinement tokens, ROUND 2 (uncovered-handler sweep) ====
+# Appended by the seed-refinement pass iteration 2. Existing tokens above are
+# untouched. These select opcode families / map selectors that round-1 seeds did
+# not reach. Format: name="escaped bytes" (AFL++ / libFuzzer -dict compatible).
+
+# ---- x87 FPU opcode space (D8-DF), previously unseeded ----
+x87_fadd="\xD8\xC0"
+x87_fld_m32="\xD9\x00"
+
+# ---- String instructions (A4-AF) with REP prefix ----
+str_rep_movsb="\xF3\xA4"
+str_movsd="\xA5"
+
+# ---- Group-1 arithmetic (0x80..0x83) with immediate ----
+grp1_rm_imm8="\x83\xC0"
+
+# ---- Port I/O opcodes (E4-E7 / EC-EF) ----
+io_in_dx="\xEC"
+io_in_imm8="\xE4"
+
+# ---- Mandatory-prefix SSE selectors on the 0F escape ----
+sse_mand66="\x66\x0F\x58"
+sse_mandf3="\xF3\x0F\x58"
+
+# ---- EVEX map 6 (the only EVEX map still without a selector token) ----
+evex_map6="\x62\xF6"
+
+# ---- XOP map-8 full 3-byte prefix (existing xop_map8 is the bare 2-byte form) ----
+xop_map8_full="\x8F\xE8\x78"
+
+# ---- Multi-byte NOP / system group (0F 1F, 0F 01) ----
+multibyte_nop="\x0F\x1F"
+sysgrp_0f01="\x0F\x01"
+
+# ==== Feedback-mode refinement tokens, ROUND 3 (uncovered-handler sweep) ====
+# Appended by the seed-refinement pass iteration 3. Existing tokens above are
+# untouched. These select decode-tree handlers/paths not reached by the
+# round-0..2 corpus. Format: name="escaped bytes" (AFL++/libFuzzer -dict).
+
+# ---- MMX map entry (0F 6F without an SSE mandatory prefix) ----
+mmx_movq="\x0F\x6F\xC0"
+
+# ---- 66-prefixed 0F38 sub-table (AES / MOVDIR64B) ----
+aes_66_0f38_dc="\x66\x0F\x38\xDC"
+movdir64b_66_0f38_f8="\x66\x0F\x38\xF8"
+
+# ---- group-9 opcode (0F C7 RDRAND/RDSEED/CMPXCHG8B) ----
+grp9_rdrand="\x0F\xC7\xF0"
+
+# ---- VEX map-2 FMA sub-range (0x96-0xBF) ----
+fma_vex3_map2="\xC4\xE2\x71\x98"
+
+# ---- VEX map-2 VSIB gather (SIB.index picks a vector reg) ----
+vsib_gather="\xC4\xE2\x69\x90"
+
+# ---- EVEX decorators: non-zero mask (aaa) + z + embedded broadcast ----
+evex_mask_z="\x62\xF1\x74\xD9"
+evex_bcst_mem="\x62\xF1\x74\xD9\x58"
+
+# ---- EVEX disp8*N compressed (tuple-scaled) displacement, memory form ----
+evex_disp8n_mem="\x62\xF1\x74\x49\x58\x40"
+
+# ---- AMX tile instruction (VEX-encoded 0F38, vvvv=1111) ----
+amx_tile="\xC4\xE2\x7B\x49"
+
+# ---- size-staging sweep: 13/14 x 0x66 prefix runs (feedback #6) ----
+sat_prefix_66_x13="\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66"
+sat_prefix_66_x14="\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66\x66"
+grp1_imm8="\x83\xC0\xFF"
+
+# ---- real-disassembly opcode classes (feedback #7) ----
+rd_call_rel32="\xE8"
+rd_jcc_rel32_84="\x0F\x84"
+rd_cmp_sib_disp8="\x48\x83\x7C\x24"

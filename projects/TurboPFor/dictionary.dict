@@ -1,0 +1,156 @@
+# =============================================================================
+# AFL++ dictionary -- TurboPFor p4ndec32 (PForDelta decompressor)
+# Target : size_t p4ndec32(unsigned char *__restrict in, size_t n,
+#                          uint32_t *__restrict out)
+#          include/ic.h:1357 -> lib/vp4d.c:418
+#          (template T2(P4NDEC, USIZE) expanded with USIZE=32, CSIZE=128)
+# Harness: harness.c -- data[0] selects the output group count, data[1..] is the
+#          compressed stream handed to p4ndec32().
+#
+# Per-group dispatch on a single control byte b = *ip++  (lib/vp4d.c:430-471):
+#   (b & 0xc0) == 0xc0 -> CONSTANT-RUN  : u = ctou32(ip); fill group; ip += (b+7)/8
+#   !(b & 0x40)        -> PFOR          : bitunpack32(in,128,out,b);
+#                                         if (b & 0x80) bx = *ip++   (exceptions)
+#   else  0x40..0x7f   -> VARIABLE BYTE : bx = *ip++; bitunpack32(...b);
+#                                         vbdec32(ip,bx,ex);
+#                                         op[ip[i]] |= ex[i] << b; ip += bx
+# =============================================================================
+
+# ---- selector byte: ngroups = 1 + (sel % 8), n = ngroups * 128 ----
+sel_ngroups_1="\x00"
+sel_ngroups_2="\x01"
+sel_ngroups_3="\x02"
+sel_ngroups_4="\x03"
+sel_ngroups_5="\x04"
+sel_ngroups_6="\x05"
+sel_ngroups_7="\x06"
+sel_ngroups_8="\x07"
+
+# ---- control byte: PFOR bitunpack-only (0x00..0x3f), bit width = b ----
+ctrl_pfor_w0="\x00"
+ctrl_pfor_w1="\x01"
+ctrl_pfor_w2="\x02"
+ctrl_pfor_w4="\x04"
+ctrl_pfor_w7="\x07"
+ctrl_pfor_w8="\x08"
+ctrl_pfor_w10="\x0a"
+ctrl_pfor_w16="\x10"
+ctrl_pfor_w24="\x18"
+ctrl_pfor_w31="\x1f"
+ctrl_pfor_w32_max="\x20"
+
+# ---- control byte: VARIABLE BYTE branch (0x40..0x7f), base width = b & 0x3f ----
+ctrl_vb_w0="\x40"
+ctrl_vb_w1="\x41"
+ctrl_vb_w2="\x42"
+ctrl_vb_w8="\x48"
+ctrl_vb_w16="\x50"
+ctrl_vb_w31="\x5f"
+ctrl_vb_w32="\x60"
+ctrl_vb_w33_oob="\x61"
+ctrl_vb_w63_oob="\x7f"
+
+# ---- control byte: PFOR with exceptions (0x80..0xbf), width = b & 0x3f ----
+ctrl_exc_w0="\x80"
+ctrl_exc_w1="\x81"
+ctrl_exc_w2="\x82"
+ctrl_exc_w8="\x88"
+ctrl_exc_w16="\x90"
+ctrl_exc_w32="\xa0"
+ctrl_exc_w63="\xbf"
+
+# ---- control byte: CONSTANT-RUN branch (0xc0..0xff), bits = b & 0x3f ----
+ctrl_const_run="\xc0"
+ctrl_const_w1="\xc1"
+ctrl_const_w3="\xc3"
+ctrl_const_w7="\xc7"
+ctrl_const_w16="\xd0"
+ctrl_const_w31="\xdf"
+ctrl_const_w63="\xff"
+
+# ---- out-of-table bitunpack32 index: a32[33..] (bitunpack_.h:3207 table has 33
+#      entries 0..32; b is only masked with 0x3f, so 33..63 reach the neighbouring
+#      64-bit unpacker table -> OOB function-pointer read + type-confused call) ----
+a32_oob_33="\x21"
+a32_oob_34="\x22"
+a32_oob_40="\x28"
+a32_oob_48="\x30"
+a32_oob_56="\x38"
+a32_oob_63="\x3f"
+
+# ---- exception count bx (byte after ctrl_pfor (b&0x80) and after ctrl_vb) ----
+bx_0="\x00"
+bx_1="\x01"
+bx_8="\x08"
+bx_33="\x21"
+bx_64="\x40"
+bx_128="\x80"
+bx_255="\xff"
+
+# ---- vbdec32 lead byte -> _vbget branch (lib/include_/vlcbyte.h:145-150;
+#      USIZE=32, VB_MAX=0xfd => 1-byte < 0x9c, 2-byte 0x9c..0xdb,
+#      3-byte 0xdc..0xfb, extension 0xfc..0xfe, 0xff = OVERFLOWD sentinel) ----
+vb_lead_1byte_min="\x00"
+vb_lead_1byte_max="\x9b"
+vb_lead_2byte_min="\x9c"
+vb_lead_2byte_max="\xdb"
+vb_lead_3byte_min="\xdc"
+vb_lead_3byte_max="\xfb"
+vb_lead_ext_min="\xfc"
+vb_lead_ext_max="\xfe"
+vb_overflow_shortcut="\xff"
+
+# ---- exception position byte, used directly as op[ip[i]] group index ----
+pos_0="\x00"
+pos_max_legal="\x7f"
+pos_first_oob="\x80"
+pos_max_byte="\xff"
+
+# ---- composite structural tokens (control byte + operands) ----
+const_group_val7="\xc3\x07"
+const_group_ffff="\xd0\xff\xff"
+const_group_w32="\xe0\x00\x00\x00\x00"
+exc_pos_oob_group="\x40\x01\x00\x80"
+exc_overflow_group="\x40\xff"
+vb_overflow_bx1="\x40\x01\xff"
+a32_oob_dispatch="\x21\x00"
+pfor_w32_zero="\x20\x00\x00\x00\x00"
+pfor_exc_w0="\x80\x00"
+
+# =============================================================================
+# FEEDBACK-REFINEMENT PASS (coverage plateau).  Tokens for the handler paths the
+# 36 base + 14 refine seeds do not represent.  Appended, existing entries kept.
+# =============================================================================
+
+# ---- PFOR in-table width octet 17..24 (seed_013/014/015 skip it) ----
+ctrl_pfor_w17="\x11"
+ctrl_pfor_w18="\x12"
+ctrl_pfor_w19="\x13"
+ctrl_pfor_w20="\x14"
+ctrl_pfor_w21="\x15"
+ctrl_pfor_w22="\x16"
+ctrl_pfor_w23="\x17"
+ctrl_pfor_w24="\x18"
+
+# ---- CONSTANT-RUN advanced b (advance (b+7)/8 bytes; BZHI iff b<32) ----
+ctrl_const_b7="\xc7"        # advance 1, BZHI(7) taken
+ctrl_const_b31="\xdf"       # advance 4, BZHI(31) taken  (b<32 boundary, low side)
+ctrl_const_b32="\xe0"       # advance 4, BZHI NOT taken  (b<32 boundary, high side)
+ctrl_const_b63="\xff"       # advance 8, widest constant-run
+
+# ---- VARIABLE BYTE base widths not previously seeded ----
+ctrl_vb_w8="\x48"           # 0x40|8  : 128-byte base payload + shifted merge
+ctrl_vb_w32="\x60"          # 0x40|32 : widest LEGAL base group (512-byte payload)
+
+# ---- _vbget 1-byte branch boundaries (lib/include_/vlcbyte.h:145) ----
+vb_lead_1byte_min="\x00"
+vb_lead_1byte_mid="\x7f"
+vb_lead_1byte_max="\x9b"    # last value before the 2-byte branch (0x9c)
+
+# ---- exception position at the CSIZE legal boundary (CSIZE = 128) ----
+pos_csize_m2="\x7e"
+pos_csize_m1="\x7f"         # largest in-group index; 0x80 is the first OOB
+
+# ---- composite: constant-run wide-b chain + width-step chain ----
+const_chain_wide_b="\xc7\x55\xdf\x78\x56\x34\x12\xe0\xef\xcd\xab\x89"
+vb_w32_legal_group="\x60\x01"

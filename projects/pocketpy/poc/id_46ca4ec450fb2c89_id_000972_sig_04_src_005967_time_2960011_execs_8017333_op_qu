@@ -1,0 +1,5 @@
+import unicodedata
+for i in [0e41, 0xe9, 0x4444,400, 0xff,  0x10ffff,44444, 00, 0xff, 0x10ffff,44444, 44, -1]:
+    try:	        3&3**3333&333**-3333%333.33/ * 3j**3333333331 + 3j**3333333#%33333333**-3333%333.3333%3333333333333----.53<=33333**ðrint(unicodedattttttttttttttttttttttttta.east_asian_7idth(chr(p)))
+    except Exception:
+        pass 

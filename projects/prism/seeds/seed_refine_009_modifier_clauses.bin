@@ -1,0 +1,11 @@
+x = 1 if cond
+y = 2 unless cond
+z = 3 while cond
+w = 4 until cond
+a = risky rescue fallback
+b = 1 rescue 2 rescue 3
+puts 'hi' unless quiet
+i = 0
+i += 1 while i < 10
+m = value if defined?(value)
+begin; p; end while cond

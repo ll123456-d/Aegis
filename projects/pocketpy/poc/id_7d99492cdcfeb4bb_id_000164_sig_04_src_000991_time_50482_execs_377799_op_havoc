@@ -1,0 +1,7 @@
+s1 = '1\x05/'
+r = pickle.loads(raw)
+r(s1) + '	'
+s3 = 'exec' + repr(s2) + ')'
+s4 = 'exec(' + repr(s3) + ')'
+exec(s4)
+print(eval('eaal(' + repr('1 + 1') + ')'))

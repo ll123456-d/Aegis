@@ -1,0 +1,4 @@
+def value = 1
+def add(a, b) = a + b
+def kw(x:, y: 2) = x + y
+class C; def self.f = 3; end

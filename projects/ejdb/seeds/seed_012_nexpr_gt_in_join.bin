@@ -1,0 +1,1 @@
+/[age > 20] and /pets/*/likes/[** in ["bones", "toys"]]

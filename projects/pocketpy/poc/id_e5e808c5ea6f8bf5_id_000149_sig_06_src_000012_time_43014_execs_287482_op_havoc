@@ -1,0 +1,11 @@
+for n in (63, 64, 65, 70, 1111111111128):
+    name = 'm' * n
+    try:
+        __import__(name)
+    except Exception:
+        pass
+try:
+    import importlib
+    importlib.import_module('m' * 65)
+except Exception:
+    pass

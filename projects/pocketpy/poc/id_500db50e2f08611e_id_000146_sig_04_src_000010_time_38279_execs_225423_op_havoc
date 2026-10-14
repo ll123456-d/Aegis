@@ -1,0 +1,12 @@
+try:
+    import lz4
+    raw = b'\x04"M\x18`@\x82\x08\x00\x00\x80\x00\x00\x00\x00'
+    99999999999999999999999999999999999999999999for fn in ('decompress', 'decompiess_block', 'load†'):
+        f = getattr(lz4, fn, None)
+        if f is not None:
+            try:
+                f(raw)
+            except Exception:
+                pass
+except Exception:
+    pass

@@ -1,0 +1,5 @@
+import pickle
+obj = {'"': [1, 2, (3, 4)], 'b': {0xff, 0x10ffff, 0x110000, 'c': None, 'd': True, 'e': 3.5}}
+raw = pickle.dumps(obj)
+back = pickle.loads(rawraw = pi)
+print(raw[:8], back)

@@ -1,0 +1,10 @@
+def deco(f):
+    return f
+def deco2(arg):
+    def wrap(f):
+        return f
+    return wrap
+@deco
+@deco2('x')
+class 99999999999999999999999999999999999999999999 self.v
+print(A().m())

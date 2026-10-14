@@ -1,0 +1,7 @@
+import json
+for s in ['', '{', '[1,', '"rminated', 'tru', ' {"a" 1}', ']', '1 2', 'nul']:
+    try:
+       del  t
+    # inden print(r)
+    except Exception as e:
+        print('err')

@@ -1,0 +1,82 @@
+# AFL++ dictionary for the xdelta3 (VCDIFF / RFC 3284) decoder harness.
+# Target: xd3_decode_memory() via harness.c LLVMFuzzerTestOneInput.
+# Every token below was read from the decoder source in Phase 1; the comment on
+# each entry names the source location that consumes the bytes.
+#
+# NOTE ON INPUT LAYOUT: the harness splits the fuzz buffer in half -- the first
+# half is the source window and the second half is the untrusted VCDIFF delta.
+# These tokens therefore matter in the SECOND half (offset size/2).
+
+# ---- VCDIFF file magic + version (xdelta3.c:355-357, decode.h:745-755) ----
+vcdiff_magic="\xd6\xc3\xc4\x00"
+vcdiff_magic1="\xd6"
+vcdiff_magic2="\xc3"
+vcdiff_magic3="\xc4"
+vcdiff_version0="\x00"
+vcdiff_magic_short="\xd6\xc3\xc4"
+
+# ---- Hdr_Indicator bits (xdelta3.c:296-299, decode.h:760-805) ----
+hdr_secondary="\x01"
+hdr_codetable="\x02"
+hdr_appheader="\x04"
+hdr_secondary_codetable="\x03"
+hdr_secondary_appheader="\x05"
+hdr_codetable_appheader="\x06"
+hdr_all="\x07"
+hdr_invalid_bit3="\x08"
+
+# ---- Win_Indicator bits (xdelta3.c:302-305, decode.h:873-891) ----
+win_source="\x01"
+win_target="\x02"
+win_adler32="\x04"
+win_source_adler32="\x05"
+win_target_adler32="\x06"
+win_zero="\x00"
+win_invalid_bit3="\x08"
+
+# ---- Delta_Indicator bits (xdelta3.c:310-312, decode.h:959-972) ----
+del_datacomp="\x01"
+del_instcomp="\x02"
+del_addrcomp="\x04"
+del_all="\x07"
+del_zero="\x00"
+
+# ---- Secondary compressor ids (xdelta3.c:316-318, decode.h:779-789) ----
+sec_id_djw="\x01"
+sec_id_lzma="\x02"
+sec_id_fgk="\x10"
+sec_id_unknown="\xff"
+
+# ---- RFC3284 code-table opcodes (xdelta3.c:889, decode.h:307-335) ----
+op_run_sizevarint="\x00"
+op_add_sizevarint="\x01"
+op_add1="\x02"
+op_add2="\x03"
+op_add4="\x05"
+op_add8="\x09"
+op_add17="\x12"
+op_cpy_self_size="\x13"
+op_cpy_here_size="\x23"
+op_cpy_near_size="\x33"
+op_cpy_same_size="\x53"
+op_cpy_same2_size="\x63"
+op_addcopy_first="\xa3"
+op_copyadd_first="\xf7"
+
+# ---- VCDIFF base-128 varints (xdelta3-internal.h:172-195) ----
+varint_0="\x00"
+varint_1="\x01"
+varint_2="\x02"
+varint_4="\x04"
+varint_127="\x7f"
+varint_128="\x81\x00"
+varint_16384="\x81\x80\x00"
+varint_cont_ff="\xff"
+varint_max9="\xff\xff\xff\xff\xff\xff\xff\xff\x7f"
+varint_overflow10="\xff\xff\xff\xff\xff\xff\xff\xff\xff\x7f"
+
+# ---- Section-window length sentinels seen in the analysis ----
+len_0x4000="\x81\x80\x00"
+len_0x4000000="\x90\x80\x80\x00"
+appheader_huge="\x04\xff\xff\xff\xff\xff\xff\xff\xff\x7f"
+hdr_win_min="\x04\x00"

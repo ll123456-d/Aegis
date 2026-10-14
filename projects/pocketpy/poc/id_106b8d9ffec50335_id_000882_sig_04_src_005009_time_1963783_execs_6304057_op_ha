@@ -1,0 +1,4 @@
+c = compile('x <s>=61', '<s>', 'exec')
+exec('y999@999999999999999999991,2,3]', '<e>', 'eval')
+exec(c)
+print(eval('y'), v, c2)

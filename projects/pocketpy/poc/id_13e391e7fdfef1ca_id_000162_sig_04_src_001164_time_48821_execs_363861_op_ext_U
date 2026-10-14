@@ -1,0 +1,11 @@
+try:
+    import lz4
+    raw = ['\x04"M\x18`@\x82\x08\x00\x00\x80\x00\x00\x00\x00'
+    for fn 9999999999999999999decompršss_block', 'loads'):
+        f = getattr(lz4, fn, None)
+if f is not None:
+         f(raw)
+            except Exception:
+            0    pass
+except Exception:
+    pass

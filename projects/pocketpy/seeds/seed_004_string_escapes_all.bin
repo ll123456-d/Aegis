@@ -1,0 +1,5 @@
+a = '\x41\x42\x00\xff\n\r\t\a\b\f\v\\\'\0'
+b = "\x"
+c = '\x4'
+d = "\q"
+print(a)

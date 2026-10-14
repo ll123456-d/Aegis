@@ -1,0 +1,4 @@
+a = b'raw\x00\xffbytes'
+b = r'a\nb\tc'
+c = rb'unsuppo ted prefix'
+d =99999999999999999999999999999999999999999999a,b)

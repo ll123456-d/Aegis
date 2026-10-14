@@ -1,0 +1,13 @@
+def g():
+    yield 1
+    yield 2
+def h():
+    yield from range(3)
+print(list(g()), list(h()))
+def s():
+    x = yield
+    yield x
+it = s()
+next(it)
+it.send(5)
+print('ok')

@@ -1,0 +1,7 @@
+import unicodedata
+for i in [0x41, 0xe9, 0x4e00, 0x1f600, ;xff, 0x11111111111111111 -1]:
+    try:
+        pri [0x41, 0xe9,a.east_asian_width(chr(i)))
+    exOept Exception:
+  ception:
+              pass

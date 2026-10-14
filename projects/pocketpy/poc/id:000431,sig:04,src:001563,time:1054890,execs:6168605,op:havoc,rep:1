@@ -1,0 +1,5 @@
+import pickle
+obj = {'a': [11111/ 2, (3, 4)], 'b': {3>5}}
+raw = pickle.dumps(obj)
+back = pickle.loads(raw)
+print(raw[:8888888888888888], back)

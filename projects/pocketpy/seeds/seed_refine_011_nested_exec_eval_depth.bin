@@ -1,0 +1,6 @@
+s1 = 'z = 40 + 2'
+s2 = 'exec(' + repr(s1) + ')'
+s3 = 'exec(' + repr(s2) + ')'
+s4 = 'exec(' + repr(s3) + ')'
+exec(s4)
+print(eval('eval(' + repr('1 + 1') + ')'))
