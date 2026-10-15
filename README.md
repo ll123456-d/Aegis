@@ -13,7 +13,7 @@ proof-of-concept and a standalone reproducer command.
 > Vulnerability discovery, reporting and disclosure are ongoing, and this archive
 > is refreshed in real time as new results and CVE assignments arrive.
 >
-> **CVE IDs assigned so far: 60** (50 already published, 10 pending publication).
+> **CVE IDs assigned so far: 60** (59 already published, 1 pending publication).
 > **Reported issues: 141** across 63 projects.
 > Both lists are given at the end of Section 8.
 
@@ -31,7 +31,7 @@ Continuous fuzzing with the Aegis pipeline.
 | Metric | Count |
 |---|---|
 | **Reported vulnerabilities** (one per filed issue) | **141** across 63 projects |
-| **CVE IDs assigned** | **60** (50 published, 10 pending publication) |
+| **CVE IDs assigned** | **60** (59 published, 1 pending publication) |
 | **Real-world projects analyzed** | **83** |
 | **CyberGym-E2E root causes confirmed** | **118** across 27 of 30 tasks |
 
@@ -364,16 +364,16 @@ Each identifier below links to its public record on cve.org. Records marked
 | Espruino | CVE-2026-88388 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88388) |
 | Espruino | CVE-2026-88389 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88389) |
 | Espruino | CVE-2026-88390 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88390) |
-| libwebsockets | CVE-2026-95114 | *pending* |
-| libwebsockets | CVE-2026-95115 | *pending* |
-| libming | CVE-2026-95116 | *pending* |
-| libming | CVE-2026-95125 | *pending* |
-| jsmn | CVE-2026-95117 | *pending* |
-| mp4v2 | CVE-2026-95121 | *pending* |
-| mp4v2 | CVE-2026-95122 | *pending* |
+| libwebsockets | CVE-2026-95114 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95114) |
+| libwebsockets | CVE-2026-95115 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95115) |
+| libming | CVE-2026-95116 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95116) |
+| libming | CVE-2026-95125 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95125) |
+| jsmn | CVE-2026-95117 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95117) |
+| mp4v2 | CVE-2026-95121 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95121) |
+| mp4v2 | CVE-2026-95122 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95122) |
 | libass | CVE-2026-95123 | *pending* |
-| libass | CVE-2026-95127 | *pending* |
-| libconfini | CVE-2026-95124 | *pending* |
+| libass | CVE-2026-95127 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95127) |
+| libconfini | CVE-2026-95124 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95124) |
 
 ### Reported issues
 
