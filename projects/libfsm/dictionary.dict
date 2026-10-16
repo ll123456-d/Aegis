@@ -1,0 +1,249 @@
+# AFL++ dictionary for the libfsm re_comp() fuzzing harness.
+#
+# harness.c dispatch contract:
+#   data[0] % 6 -> dialect {RE_LIKE, RE_LITERAL, RE_GLOB, RE_NATIVE, RE_SQL, RE_PCRE}
+#   data[1]     -> enum re_flags (FUZZABLE_FLAGS == 0xFF)
+#   data[0..]   -> the pattern itself (whole buffer, NUL-terminated, capped at 64 KiB)
+#
+# Tokens below were extracted from src/libre/dialect/*/lexer.lx, the shared
+# grammar src/libre/parser.act, and the generated dialect parsers
+# src/libre/dialect/*/parser.c.
+
+dialect_like="<"
+dialect_literal="="
+dialect_glob="D"
+dialect_native="E"
+dialect_sql="F"
+dialect_pcre="A"
+flag_icase="\x01"
+flag_multi="\x04"
+flag_single="\x10"
+flag_zone=" "
+flag_anchored="@"
+flag_extended="\x80"
+flag_all_fuzzable="\xff"
+open_paren="("
+close_paren=")"
+open_bracket="["
+close_bracket="]"
+open_bracket_cb="[]"
+open_bracket_neg_cb="[^]"
+open_bracket_neg="[^"
+open_brace="{"
+close_brace="}"
+comma=","
+caret="^"
+dollar="$"
+question="?"
+star="*"
+plus="+"
+dot="."
+pipe="|"
+hyphen="-"
+hash="#"
+space=" "
+tab="\x09"
+newline="\x0a"
+cr="\x0d"
+backslash="\\"
+count_exact="{2}"
+count_range="{2,3}"
+count_open_range="{2,}"
+count_zero="{0}"
+count_overflow="{99999999999999999999}"
+count_uintmax_plus1="{4294967296}"
+count_neg_range="{5,2}"
+anchor_start="^"
+anchor_end="$"
+anchor_A="\\A"
+anchor_Z="\\Z"
+anchor_z="\\z"
+anchor_end_nl="$"
+esc_literal_bslash="\\\\"
+esc_caret="\\^"
+esc_dollar="\\$"
+esc_question="\\?"
+esc_star="\\*"
+esc_plus="\\+"
+esc_dot="\\."
+esc_pipe="\\|"
+esc_lparen="\\("
+esc_rparen="\\)"
+esc_lbrace="\\{"
+esc_lbracket="\\["
+esc_f="\\f"
+esc_n="\\n"
+esc_r="\\r"
+esc_t="\\t"
+esc_v="\\v"
+esc_a="\\a"
+esc_e="\\e"
+esc_control="\\c"
+esc_control_A="\\cA"
+hex_2digit="\\x41"
+hex_braced="\\x{41}"
+hex_no_digits="\\x"
+hex_braced_overflow="\\x{110000}"
+hex_braced_max="\\x{FF}"
+hex_braced_big="\\x{263A}"
+oct_braced="\\o{101}"
+oct_legacy="\\0101"
+oct_short="\\0"
+oct_native="\\101"
+oct_native_overflow="\\777"
+oct_braced_overflow="\\o{777777}"
+class_d="\\d"
+class_D="\\D"
+class_h="\\h"
+class_H="\\H"
+class_s="\\s"
+class_S="\\S"
+class_v="\\v"
+class_V="\\V"
+class_w="\\w"
+class_W="\\W"
+class_N="\\N"
+class_R="\\R"
+unsupported_C="\\C"
+unsupported_X="\\X"
+unsupported_G="\\G"
+unsupported_b="\\b"
+unsupported_B="\\B"
+unsupported_K="\\K"
+unsupported_g="\\g"
+unsupported_k="\\k"
+unsupported_digit="\\1"
+lookahead_pos="(?="
+lookahead_neg="(?!"
+lookbehind_pos="(?<="
+lookbehind_neg="(?<!"
+backtrack_open="(*"
+backtrack_commit="(*COMMIT)"
+backtrack_fail="(*FAIL)"
+backtrack_anycrlf="(*ANYCRLF)"
+named_recursion_P="(?P>"
+named_recursion_amp="(?&"
+recursion_R="(?R"
+flags_open="(?"
+flags_sub=":"
+flags_negate="-"
+flag_i="i"
+flag_s="s"
+flag_x="x"
+flag_n="n"
+flag_unknown_z="(?z)"
+named_capture_open="(?<"
+named_capture_close=">"
+comment_open="(?#"
+quote_open="\\Q"
+quote_close="\\E"
+posix_alnum="[:alnum:]"
+posix_alpha="[:alpha:]"
+posix_ascii="[:ascii:]"
+posix_blank="[:blank:]"
+posix_cntrl="[:cntrl:]"
+posix_digit="[:digit:]"
+posix_graph="[:graph:]"
+posix_lower="[:lower:]"
+posix_print="[:print:]"
+posix_punct="[:punct:]"
+posix_space="[:space:]"
+posix_upper="[:upper:]"
+posix_word="[:word:]"
+posix_xdigit="[:xdigit:]"
+posix_hspace="[:hspace:]"
+posix_vspace="[:vspace:]"
+posix_alnum_uc="[:ALNUM:]"
+posix_space_uc="[:SPACE:]"
+glob_any="?"
+glob_many="*"
+like_any="_"
+like_many="%"
+neg_range="[z-a]"
+neg_range_hex="[\\x7f-\\x00]"
+range_endpoint_class="[[:alpha:]-z]"
+unterminated_quote="\\Qabc"
+nested_paren_comment="(?#bad(paren)x"
+
+# --- feedback refinement pass (task 16db5894cf544546) ---
+# Tokens for paths the original 155-entry dictionary did not cover:
+# nested/open-ended/large repeat counts, rare POSIX class names, full-range
+# classes, the RE_ICASE/RE_REVERSE/RE_ANCHORED/RE_EXTENDED flag bytes, the
+# sql '[]'/'[^]' bracket forms, and >32-char strings for the snprintdots
+# truncation branch of err->esc[32].
+# counted repetition over counted groups (native) - seed_refine_001
+refine_nested_group_count_native="((a{2,3}){3}){2}"
+# counted concat group (pcre) - seed_refine_002
+refine_nested_group_count_pcre="(a{3}b{2}){4}"
+# counted alternation group (pcre) - seed_refine_002
+refine_alt_group_count="((c|d){2,5}){2}"
+# full-byte-range multi-range class - seed_refine_003
+refine_wide_class_range="[\x20-\x7e\x80-\xff]"
+# POSIX name not used by any original seed
+refine_posix_hspace="[:hspace:]"
+# POSIX name not used by any original seed
+refine_posix_vspace="[:vspace:]"
+# POSIX name not used by any original seed
+refine_posix_ascii="[:ascii:]"
+# POSIX name not used by any original seed
+refine_posix_word="[:word:]"
+# POSIX name not used by any original seed
+refine_posix_graph="[:graph:]"
+# POSIX name not used by any original seed
+refine_posix_print="[:print:]"
+# POSIX name not used by any original seed
+refine_posix_cntrl="[:cntrl:]"
+# POSIX name not used by any original seed
+refine_posix_blank="[:blank:]"
+# POSIX name not used by any original seed
+refine_posix_punct="[:punct:]"
+# flags byte RE_ICASE|RE_ZONE, byte also a printable literal - seed_refine_005/006/014
+refine_flag_icase_zone="\x21"
+# RE_REVERSE, set by no original seed
+refine_flag_reverse="\x08"
+# RE_REVERSE|RE_ANCHORED, set by no original seed - seed_refine_008
+refine_flag_reverse_anchored="\x48"
+# open-ended count range (UNBOUNDED max) - seed_refine_011
+refine_count_open_range="{2,}"
+# open-ended range over a group - seed_refine_011
+refine_count_open_range_group="){2,}"
+# 40-digit count: longer than err->esc[32], forces the snprintdots truncation branch
+refine_count_40digit="{1111111111111111111111111111111111111111}"
+# 34-hex-digit braced escape: longer than err->esc[32], HEX-path truncation
+refine_hex_braced_34digit="\\x{FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}"
+# large but legal repeat count - seed_refine_013
+refine_count_1000="{1000}"
+# sql $opengroupcb form (']'-as-first-member)
+refine_sql_class_cb="[]a]"
+# sql $opengroupinvcb form
+refine_sql_class_neg_cb="[^]b]"
+# '#'-to-newline comment used with RE_EXTENDED on the native dialect
+refine_extended_comment_hash="#c\n"
+
+# --- feedback refinement pass 2 (task 16db5894cf544546) ---
+# Tokens for paths still at ZERO coverage after the original 155-entry
+# dictionary and the pass-1 additions: the RE_TEXT flag byte (set by none of
+# the 80 existing seeds), RE_ANCHORED/RE_REVERSE in isolation, leading and
+# trailing hyphen class terminals, malformed/open-ended brace forms, and the
+# pcre encoding verbs. Appended only; nothing above is modified.
+# RE_TEXT, never set by any of the 80 existing seeds - seed_refine_015/016/017
+refine2_flag_text="\x02"
+# RE_TEXT|RE_ZONE (printable byte that carries the RE_TEXT bit)
+refine2_flag_text_zone="\x22"
+# RE_ANCHORED alone (pass 1 only ever set it together with RE_REVERSE)
+refine2_flag_anchored_only="\x40"
+# RE_REVERSE alone
+refine2_flag_reverse_only="\x08"
+# leading-hyphen class terminal - seed_refine_018/019
+refine2_class_hyphen_lead="[-a-z]"
+# trailing-hyphen class terminal - seed_refine_018/019
+refine2_class_hyphen_trail="[a-z-]"
+# brace that does not open a valid count: literal-brace fallback - seed_refine_022
+refine2_brace_bare="b{c}d"
+# count with a leading comma (no lower bound) - seed_refine_022
+refine2_brace_leading_comma="a{,3}"
+# open-ended count range with lower bound 0 - seed_refine_026
+refine2_count_open_zero="{0,}"
+# pcre encoding verbs, distinct from the (*COMMIT)/(*FAIL) set - seed_refine_029
+refine2_verb_utf="(*UTF)"
+refine2_verb_ucp="(*UCP)"

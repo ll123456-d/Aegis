@@ -1,0 +1,44 @@
+È    this four-space block must NOT become indented code
+
+	tab-indented line must not become code either
+
+| left | center | right |
+| :--- | :---: | ---: |
+| a | b | c |
+| d | e | f |
+
+[^big]: footnote with a table inside
+
+    | x | y |
+    | --- | --- |
+    | 1 | 2 |
+
+[^big]: duplicate definition for the same label
+
+text with footnote[^big] and [^other]
+
+[^other]: second footnote
+
+"nested "quotes 'inside' quotes" at depth"
+
+"a" "b" "c" "d" "e" "f" "g" "h"
+
+> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > "quoted span at depth"
+
+- list item
+  - "q2"
+    - "q3"
+      - "q4"
+        - "q5"
+          - "q6"
+            - "q7"
+              - "q8"
+                - "q9"
+                  - "q10"
+                    - "q11"
+                      - "q12"
+                        - "q13"
+                          - "q14"
+                            - "q15"
+                              - "q16"
+                                - "q17"

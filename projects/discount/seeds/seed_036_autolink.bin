@@ -1,0 +1,7 @@
+<http://a.example>
+<https://b.example>
+<ftp://c.example>
+<news:comp.lang.c>
+
+bare http://d.example and https://e.example/news
+ftp://f.example

@@ -1,0 +1,48 @@
+<math>
+<isindex>
+<layer>
+<noframes>
+<frameset>
+<colgroup>
+<col>
+<caption>
+<thead>
+<tbody>
+<tfoot>
+<address>
+<center>
+<dir>
+<menu>
+<fieldset>
+<noscript>
+<applet>
+<basefont>
+<bdo>
+<legend>
+
+<mailto:a@b.c>
+<tel:+1234>
+<irc://h/c>
+<gopher://h/>
+<nntp://h/g>
+<file:///x>
+<data:text/plain,x>
+<magnet:?xt=u>
+
+&#xFFFF; &#999999999; &thetasym; &alefsym; &weierp; &image;
+
+<![CDATA[ rare ]]>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<?php echo 1; ?>
+
+> %CLASS:x%
+> %ID:y%
+
+~~~~~
+rare fence
+~
+
+<textarea><div>decoy</div></textarea>
+
+<style type="text/css">a{color:red}</style>
+

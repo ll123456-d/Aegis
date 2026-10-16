@@ -1,0 +1,410 @@
+# Footnote stress
+
+refs [^f0] [^f1] [^f2] [^f3] [^f4] [^f5] [^f6] [^f7] [^f8] [^f9] [^f10] [^f11] [^f12] [^f13] [^f14] [^f15] [^f16] [^f17] [^f18] [^f19] [^f20] [^f21] [^f22] [^f23] [^f24] [^f25] [^f26] [^f27] [^f28] [^f29] [^f30] [^f31] [^f32] [^f33] [^f34] [^f35] [^f36] [^f37] [^f38] [^f39] [^f40] [^f41] [^f42] [^f43] [^f44] [^f45] [^f46] [^f47] [^f48] [^f49] [^f50] [^f51] [^f52] [^f53] [^f54] [^f55] [^f56] [^f57] [^f58] [^f59] [^f60] [^f61] [^f62] [^f63] [^f64] [^f65] [^f66] [^f67] [^f68] [^f69] [^f70] [^f71] [^f72] [^f73] [^f74] [^f75] [^f76] [^f77] [^f78] [^f79] [^f80] [^f81] [^f82] [^f83] [^f84] [^f85] [^f86] [^f87] [^f88] [^f89] [^f90] [^f91] [^f92] [^f93] [^f94] [^f95] [^f96] [^f97] [^f98] [^f99] [^f100] [^f101] [^f102] [^f103] [^f104] [^f105] [^f106] [^f107] [^f108] [^f109] [^f110] [^f111] [^f112] [^f113] [^f114] [^f115] [^f116] [^f117] [^f118] [^f119] [^f120] [^f121] [^f122] [^f123] [^f124] [^f125] [^f126] [^f127] [^f128] [^f129] [^f130] [^f131] [^f132] [^f133] [^f134] [^f135] [^f136] [^f137] [^f138] [^f139] [^f140] [^f141] [^f142] [^f143] [^f144] [^f145] [^f146] [^f147] [^f148] [^f149]
+
+forward ref with no definition [^9999] and [^never]
+
+duplicate-label refs [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup] [^dup]
+
+[^dup]: duplicate label body 0
+
+[^dup]: duplicate label body 1
+
+[^dup]: duplicate label body 2
+
+[^dup]: duplicate label body 3
+
+[^dup]: duplicate label body 4
+
+[^dup]: duplicate label body 5
+
+[^dup]: duplicate label body 6
+
+[^dup]: duplicate label body 7
+
+[^dup]: duplicate label body 8
+
+[^dup]: duplicate label body 9
+
+[^dup]: duplicate label body 10
+
+[^dup]: duplicate label body 11
+
+[^dup]: duplicate label body 12
+
+[^dup]: duplicate label body 13
+
+[^dup]: duplicate label body 14
+
+[^dup]: duplicate label body 15
+
+[^dup]: duplicate label body 16
+
+[^dup]: duplicate label body 17
+
+[^dup]: duplicate label body 18
+
+[^dup]: duplicate label body 19
+
+[^dup]: duplicate label body 20
+
+[^dup]: duplicate label body 21
+
+[^dup]: duplicate label body 22
+
+[^dup]: duplicate label body 23
+
+[^dup]: duplicate label body 24
+
+[^dup]: duplicate label body 25
+
+[^dup]: duplicate label body 26
+
+[^dup]: duplicate label body 27
+
+[^dup]: duplicate label body 28
+
+[^dup]: duplicate label body 29
+
+[^dup]: duplicate label body 30
+
+[^dup]: duplicate label body 31
+
+[^dup]: duplicate label body 32
+
+[^dup]: duplicate label body 33
+
+[^dup]: duplicate label body 34
+
+[^dup]: duplicate label body 35
+
+[^dup]: duplicate label body 36
+
+[^dup]: duplicate label body 37
+
+[^dup]: duplicate label body 38
+
+[^dup]: duplicate label body 39
+
+[^multi]: first paragraph
+
+    indented second paragraph
+
+    - list inside a footnote body
+    - second item
+
+[^big]: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+
+[^table]: | a | b |
+| - | - |
+| 1 | 2 |
+
+[^code]:
+
+        indented code in a footnote
+
+[^empty]:
+
+[^next]: body follows immediately with no blank line
+
+[^f0]: body of footnote 0
+
+[^f1]: body of footnote 1
+
+[^f2]: body of footnote 2
+
+[^f3]: body of footnote 3
+
+[^f4]: body of footnote 4
+
+[^f5]: body of footnote 5
+
+[^f6]: body of footnote 6
+
+[^f7]: body of footnote 7
+
+[^f8]: body of footnote 8
+
+[^f9]: body of footnote 9
+
+[^f10]: body of footnote 10
+
+[^f11]: body of footnote 11
+
+[^f12]: body of footnote 12
+
+[^f13]: body of footnote 13
+
+[^f14]: body of footnote 14
+
+[^f15]: body of footnote 15
+
+[^f16]: body of footnote 16
+
+[^f17]: body of footnote 17
+
+[^f18]: body of footnote 18
+
+[^f19]: body of footnote 19
+
+[^f20]: body of footnote 20
+
+[^f21]: body of footnote 21
+
+[^f22]: body of footnote 22
+
+[^f23]: body of footnote 23
+
+[^f24]: body of footnote 24
+
+[^f25]: body of footnote 25
+
+[^f26]: body of footnote 26
+
+[^f27]: body of footnote 27
+
+[^f28]: body of footnote 28
+
+[^f29]: body of footnote 29
+
+[^f30]: body of footnote 30
+
+[^f31]: body of footnote 31
+
+[^f32]: body of footnote 32
+
+[^f33]: body of footnote 33
+
+[^f34]: body of footnote 34
+
+[^f35]: body of footnote 35
+
+[^f36]: body of footnote 36
+
+[^f37]: body of footnote 37
+
+[^f38]: body of footnote 38
+
+[^f39]: body of footnote 39
+
+[^f40]: body of footnote 40
+
+[^f41]: body of footnote 41
+
+[^f42]: body of footnote 42
+
+[^f43]: body of footnote 43
+
+[^f44]: body of footnote 44
+
+[^f45]: body of footnote 45
+
+[^f46]: body of footnote 46
+
+[^f47]: body of footnote 47
+
+[^f48]: body of footnote 48
+
+[^f49]: body of footnote 49
+
+[^f50]: body of footnote 50
+
+[^f51]: body of footnote 51
+
+[^f52]: body of footnote 52
+
+[^f53]: body of footnote 53
+
+[^f54]: body of footnote 54
+
+[^f55]: body of footnote 55
+
+[^f56]: body of footnote 56
+
+[^f57]: body of footnote 57
+
+[^f58]: body of footnote 58
+
+[^f59]: body of footnote 59
+
+[^f60]: body of footnote 60
+
+[^f61]: body of footnote 61
+
+[^f62]: body of footnote 62
+
+[^f63]: body of footnote 63
+
+[^f64]: body of footnote 64
+
+[^f65]: body of footnote 65
+
+[^f66]: body of footnote 66
+
+[^f67]: body of footnote 67
+
+[^f68]: body of footnote 68
+
+[^f69]: body of footnote 69
+
+[^f70]: body of footnote 70
+
+[^f71]: body of footnote 71
+
+[^f72]: body of footnote 72
+
+[^f73]: body of footnote 73
+
+[^f74]: body of footnote 74
+
+[^f75]: body of footnote 75
+
+[^f76]: body of footnote 76
+
+[^f77]: body of footnote 77
+
+[^f78]: body of footnote 78
+
+[^f79]: body of footnote 79
+
+[^f80]: body of footnote 80
+
+[^f81]: body of footnote 81
+
+[^f82]: body of footnote 82
+
+[^f83]: body of footnote 83
+
+[^f84]: body of footnote 84
+
+[^f85]: body of footnote 85
+
+[^f86]: body of footnote 86
+
+[^f87]: body of footnote 87
+
+[^f88]: body of footnote 88
+
+[^f89]: body of footnote 89
+
+[^f90]: body of footnote 90
+
+[^f91]: body of footnote 91
+
+[^f92]: body of footnote 92
+
+[^f93]: body of footnote 93
+
+[^f94]: body of footnote 94
+
+[^f95]: body of footnote 95
+
+[^f96]: body of footnote 96
+
+[^f97]: body of footnote 97
+
+[^f98]: body of footnote 98
+
+[^f99]: body of footnote 99
+
+[^f100]: body of footnote 100
+
+[^f101]: body of footnote 101
+
+[^f102]: body of footnote 102
+
+[^f103]: body of footnote 103
+
+[^f104]: body of footnote 104
+
+[^f105]: body of footnote 105
+
+[^f106]: body of footnote 106
+
+[^f107]: body of footnote 107
+
+[^f108]: body of footnote 108
+
+[^f109]: body of footnote 109
+
+[^f110]: body of footnote 110
+
+[^f111]: body of footnote 111
+
+[^f112]: body of footnote 112
+
+[^f113]: body of footnote 113
+
+[^f114]: body of footnote 114
+
+[^f115]: body of footnote 115
+
+[^f116]: body of footnote 116
+
+[^f117]: body of footnote 117
+
+[^f118]: body of footnote 118
+
+[^f119]: body of footnote 119
+
+[^f120]: body of footnote 120
+
+[^f121]: body of footnote 121
+
+[^f122]: body of footnote 122
+
+[^f123]: body of footnote 123
+
+[^f124]: body of footnote 124
+
+[^f125]: body of footnote 125
+
+[^f126]: body of footnote 126
+
+[^f127]: body of footnote 127
+
+[^f128]: body of footnote 128
+
+[^f129]: body of footnote 129
+
+[^f130]: body of footnote 130
+
+[^f131]: body of footnote 131
+
+[^f132]: body of footnote 132
+
+[^f133]: body of footnote 133
+
+[^f134]: body of footnote 134
+
+[^f135]: body of footnote 135
+
+[^f136]: body of footnote 136
+
+[^f137]: body of footnote 137
+
+[^f138]: body of footnote 138
+
+[^f139]: body of footnote 139
+
+[^f140]: body of footnote 140
+
+[^f141]: body of footnote 141
+
+[^f142]: body of footnote 142
+
+[^f143]: body of footnote 143
+
+[^f144]: body of footnote 144
+
+[^f145]: body of footnote 145
+
+[^f146]: body of footnote 146
+
+[^f147]: body of footnote 147
+
+[^f148]: body of footnote 148
+
+[^f149]: body of footnote 149
+
+trailing text

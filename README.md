@@ -128,6 +128,7 @@ bash scripts/reproduce_all.sh
 | `capnproto` | CWE-416 |
 | `cgltf` | CWE-188, CWE-789 |
 | `cJSON` | CWE-400 |
+| `discount` | CWE-762, CWE-125, CWE-590 |
 | `ejdb` | CWE-125 |
 | `Espruino` | CWE-121, CWE-787, CWE-476 |
 | `flatcc` | CWE-125 |
@@ -145,6 +146,7 @@ bash scripts/reproduce_all.sh
 | `libconfini` | - |
 | `libde265` | CWE-704, CWE-20 |
 | `libewf` | CWE-835, CWE-400 |
+| `libfsm` | CWE-617 |
 | `libfyaml` | CWE-190, CWE-617 |
 | `libheif` | CWE-628 |
 | `libical` | CWE-121, CWE-787, CWE-758 |
@@ -186,6 +188,7 @@ bash scripts/reproduce_all.sh
 | `quickjs` | CWE-125, CWE-787, CWE-476 |
 | `readsb` | - |
 | `recastnavigation` | CWE-125, CWE-787, CWE-476, CWE-681, CWE-190, CWE-466 |
+| `redcarpet` | CWE-125, CWE-823, CWE-628, CWE-476 |
 | `rtl_433` | CWE-787, CWE-681 |
 | `simdjson` | CWE-125 |
 | `snappy` | CWE-476 |
@@ -195,6 +198,7 @@ bash scripts/reproduce_all.sh
 | `sumatrapdf` | CWE-190 |
 | `tinyexpr` | CWE-674, CWE-681 |
 | `tmux` | CWE-476 |
+| `tre` | - |
 | `TurboPFor` | - |
 | `wasm-micro-runtime` | CWE-125, CWE-758 |
 | `woff2` | CWE-628 |
