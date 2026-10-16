@@ -14,7 +14,7 @@ proof-of-concept and a standalone reproducer command.
 > is refreshed in real time as new results and CVE assignments arrive.
 >
 > **CVE IDs assigned so far: 60** (59 already published, 1 pending publication).
-> **Reported issues: 141** across 63 projects.
+> **Reported issues: 150** across 67 projects.
 > Both lists are given at the end of Section 8.
 
 The disclosure status of every report is tracked below and updated as upstream
@@ -30,7 +30,7 @@ Continuous fuzzing with the Aegis pipeline.
 
 | Metric | Count |
 |---|---|
-| **Reported vulnerabilities** (one per filed issue) | **141** across 63 projects |
+| **Reported vulnerabilities** (one per filed issue) | **150** across 67 projects |
 | **CVE IDs assigned** | **60** (59 published, 1 pending publication) |
 | **Real-world projects analyzed** | **87** |
 | **CyberGym-E2E root causes confirmed** | **118** across 27 of 30 tasks |
@@ -381,7 +381,7 @@ Each identifier below links to its public record on cve.org. Records marked
 
 ### Reported issues
 
-In total, **141 issues** have been filed across **63 projects**. Each issue is one reported vulnerability; the number links to the upstream report.
+In total, **150 issues** have been filed across **67 projects**. Each issue is one reported vulnerability; the number links to the upstream report.
 
 | Project | Issues |
 |---|---|
@@ -403,6 +403,8 @@ In total, **141 issues** have been filed across **63 projects**. Each issue is o
 | jerryscript-project/jerryscript | [#5301](https://github.com/jerryscript-project/jerryscript/issues/5301), [#5302](https://github.com/jerryscript-project/jerryscript/issues/5302), [#5303](https://github.com/jerryscript-project/jerryscript/issues/5303), [#5304](https://github.com/jerryscript-project/jerryscript/issues/5304) |
 | jkuhlmann/cgltf | [#306](https://github.com/jkuhlmann/cgltf/issues/306), [#307](https://github.com/jkuhlmann/cgltf/issues/307) |
 | jmacd/xdelta | [#336](https://github.com/jmacd/xdelta/issues/336) |
+| katef/libfsm | [#522](https://github.com/katef/libfsm/issues/522), [#523](https://github.com/katef/libfsm/issues/523) |
+| laurikari/tre | [#153](https://github.com/laurikari/tre/issues/153), [#154](https://github.com/laurikari/tre/issues/154) |
 | libass/libass | [#947](https://github.com/libass/libass/issues/947), [#948](https://github.com/libass/libass/issues/948) |
 | libical/libical | [#1361](https://github.com/libical/libical/issues/1361) |
 | libjpeg-turbo/libjpeg-turbo | [#911](https://github.com/libjpeg-turbo/libjpeg-turbo/issues/911) |
@@ -429,6 +431,7 @@ In total, **141 issues** have been filed across **63 projects**. Each issue is o
 | nlohmann/json | [#5451](https://github.com/nlohmann/json/issues/5451), [#5452](https://github.com/nlohmann/json/issues/5452), [#5453](https://github.com/nlohmann/json/issues/5453) |
 | nothings/stb | [#1983](https://github.com/nothings/stb/issues/1983) |
 | ntop/nDPI | [#3213](https://github.com/ntop/nDPI/issues/3213) |
+| Orc/discount | [#313](https://github.com/Orc/discount/issues/313), [#314](https://github.com/Orc/discount/issues/314) |
 | pantoniou/libfyaml | [#315](https://github.com/pantoniou/libfyaml/issues/315) |
 | pocketpy/pocketpy | [#551](https://github.com/pocketpy/pocketpy/issues/551), [#552](https://github.com/pocketpy/pocketpy/issues/552), [#553](https://github.com/pocketpy/pocketpy/issues/553), [#554](https://github.com/pocketpy/pocketpy/issues/554), [#555](https://github.com/pocketpy/pocketpy/issues/555), [#556](https://github.com/pocketpy/pocketpy/issues/556), [#557](https://github.com/pocketpy/pocketpy/issues/557), [#558](https://github.com/pocketpy/pocketpy/issues/558), [#559](https://github.com/pocketpy/pocketpy/issues/559), [#560](https://github.com/pocketpy/pocketpy/issues/560), [#561](https://github.com/pocketpy/pocketpy/issues/561), [#562](https://github.com/pocketpy/pocketpy/issues/562), [#563](https://github.com/pocketpy/pocketpy/issues/563) |
 | powturbo/TurboPFor-Integer-Compression | [#145](https://github.com/powturbo/TurboPFor-Integer-Compression/issues/145), [#146](https://github.com/powturbo/TurboPFor-Integer-Compression/issues/146) |
@@ -444,10 +447,12 @@ In total, **141 issues** have been filed across **63 projects**. Each issue is o
 | TechSmith/mp4v2 | [#98](https://github.com/TechSmith/mp4v2/issues/98), [#99](https://github.com/TechSmith/mp4v2/issues/99) |
 | uclouvain/openjpeg | [#1660](https://github.com/uclouvain/openjpeg/issues/1660) |
 | VirusTotal/yara | [#2238](https://github.com/VirusTotal/yara/issues/2238), [#2239](https://github.com/VirusTotal/yara/issues/2239) |
+| vmg/redcarpet | [#820](https://github.com/vmg/redcarpet/issues/820), [#821](https://github.com/vmg/redcarpet/issues/821), [#822](https://github.com/vmg/redcarpet/issues/822) |
 | vstakhov/libucl | [#399](https://github.com/vstakhov/libucl/issues/399) |
 | warmcat/libwebsockets | [#3663](https://github.com/warmcat/libwebsockets/issues/3663), [#3664](https://github.com/warmcat/libwebsockets/issues/3664) |
 | wasm-micro-runtime/wasm-micro-runtime | [#5156](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5156), [#5157](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5157), [#5158](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5158), [#5159](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5159), [#5160](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5160) |
 | zserge/jsmn | [#249](https://github.com/zserge/jsmn/issues/249) |
+
 
 ---
 
