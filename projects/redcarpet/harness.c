@@ -1,5 +1,5 @@
 /*
- * VulnPilot fuzz harness for redcarpet (Ruby gem, C extension)
+ * Aegis fuzz harness for redcarpet (Ruby gem, C extension)
  *
  * TARGET (rank 1)
  *   void sd_markdown_render(struct buf *ob,

@@ -1,6 +1,6 @@
 #!/bin/bash -eu
 # =============================================================================
-# VulnPilot oss-fuzz-build.sh  --  redcarpet (Ruby gem, C extension)
+# Aegis oss-fuzz-build.sh  --  redcarpet (Ruby gem, C extension)
 #
 # Backend : AFL++ 4.34a  (afl-clang-fast / afl-clang-fast++ + libAFLDriver.a)
 # Sanit.  : ASAN + UBSAN, non-recovering (UBSan findings abort -> visible crash)
