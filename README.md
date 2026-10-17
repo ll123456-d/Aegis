@@ -32,7 +32,6 @@ Continuous fuzzing with the Aegis pipeline.
 |---|---|
 | **Reported vulnerabilities** (one per filed issue) | **150** across 67 projects |
 | **CVE IDs assigned** | **62** (59 published, 1 pending publication; 2 newly assigned) |
-| **Real-world projects analyzed** | **87** |
 | **CyberGym-E2E root causes confirmed** | **118** across 27 of 30 tasks |
 
 The disclosed issues are listed in Section 8 (`Reported issues`), the per-project
