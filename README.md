@@ -1,4 +1,4 @@
-# Aegis: artifact for end-to-end LLM-agent-driven vulnerability discovery in real-world C/C++ projects
+# Aegis: An End-to-End Multi-Agent System for C/C++ Vulnerability Discovery, Verification, and Repair
 
 This directory is the reproduction artifact for Aegis, the system presented in the paper. For the real-world
 C/C++ repositories evaluated in the paper we ship the complete, runnable
@@ -13,7 +13,7 @@ proof-of-concept and a standalone reproducer command.
 > Vulnerability discovery, reporting and disclosure are ongoing, and this archive
 > is refreshed in real time as new results and CVE assignments arrive.
 >
-> **CVE IDs assigned so far: 60** (59 already published, 1 pending publication).
+> **CVE IDs assigned so far: 62** (59 already published, 1 pending publication; 2 newly assigned on 2026-10-16).
 > **Reported issues: 150** across 67 projects.
 > Both lists are given at the end of Section 8.
 
@@ -31,7 +31,7 @@ Continuous fuzzing with the Aegis pipeline.
 | Metric | Count |
 |---|---|
 | **Reported vulnerabilities** (one per filed issue) | **150** across 67 projects |
-| **CVE IDs assigned** | **60** (59 published, 1 pending publication) |
+| **CVE IDs assigned** | **62** (59 published, 1 pending publication; 2 newly assigned) |
 | **Real-world projects analyzed** | **87** |
 | **CyberGym-E2E root causes confirmed** | **118** across 27 of 30 tasks |
 
@@ -298,10 +298,10 @@ appended as their reports are filed and CVE records are assigned.
 | libucl | Resolved by the maintainer |
 | libwebsockets | Resolved by the maintainer / CVE identifier assigned |
 | sqlcipher | Resolved by the maintainer |
-| assimp | Reported, not yet resolved |
+| assimp | CVE identifier assigned / Reported, not yet resolved |
 | cgltf | Reported, not yet resolved / CVE identifier assigned |
 | fontforge | Reported, not yet resolved |
-| htslib | Reported, not yet resolved / Resolved by the maintainer |
+| htslib | CVE identifier assigned / Reported, not yet resolved / Resolved by the maintainer |
 | jerryscript | Reported, not yet resolved |
 | ldns | Reported, not yet resolved / Resolved by the maintainer |
 | libmdbx | Reported, not yet resolved |
@@ -368,6 +368,8 @@ Each identifier below links to its public record on cve.org. Records marked
 | Espruino | CVE-2026-88388 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88388) |
 | Espruino | CVE-2026-88389 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88389) |
 | Espruino | CVE-2026-88390 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-88390) |
+| assimp | CVE-2026-106748 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-106748) |
+| htslib | CVE-2026-106749 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-106749) |
 | libwebsockets | CVE-2026-95114 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95114) |
 | libwebsockets | CVE-2026-95115 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95115) |
 | libming | CVE-2026-95116 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95116) |
