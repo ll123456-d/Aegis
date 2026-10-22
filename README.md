@@ -122,7 +122,6 @@ bash scripts/reproduce_all.sh
 |---|---|
 | `assimp` | CWE-125, CWE-843, CWE-617, CWE-789, CWE-787 |
 | `baresip` | CWE-130, CWE-20, CWE-787 |
-| `bddisasm` | - |
 | `Bento4` | CWE-122, CWE-476 |
 | `berry` | CWE-190 |
 | `BlueZ` | CWE-863 |
@@ -193,7 +192,6 @@ bash scripts/reproduce_all.sh
 | `poppler` | CWE-681 |
 | `prism` | CWE-476, CWE-191, CWE-125, CWE-674 |
 | `quickjs` | CWE-125, CWE-787, CWE-476 |
-| `readsb` | - |
 | `recastnavigation` | CWE-125, CWE-787, CWE-476, CWE-681, CWE-190, CWE-466 |
 | `redcarpet` | CWE-125, CWE-823, CWE-628, CWE-476 |
 | `rtl_433` | CWE-787, CWE-681 |
