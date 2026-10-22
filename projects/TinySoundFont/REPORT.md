@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-129, CWE-476, CWE-704, CWE-758
-**Upstream report**: (withheld)
+**Upstream report**: filed upstream (issue numbers are listed in Section 8 of the top-level README)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---
