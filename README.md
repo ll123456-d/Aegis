@@ -7,6 +7,12 @@ per-project Dockerfile, a seed corpus, an AFL++ dictionary, and a structured
 report describing every root cause we confirmed, together with a minimized
 proof-of-concept and a standalone reproducer command.
 
+Every artifact in this archive -- the fuzzing harness, the build script and the
+Docker-based fuzzing environment, the seed corpus, the AFL++ dictionary, the
+minimized proof-of-concept inputs, the crash replays, and the vulnerability
+reports -- was generated end-to-end by Aegis itself; none of these artifacts was
+written or edited by hand.
+
 > **This artifact is under continuous update.** We are still actively fuzzing
 > additional C/C++ repositories with the same pipeline and will keep adding new
 > project directories and disclosure results to this archive as they are produced.
