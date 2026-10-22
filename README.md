@@ -10,8 +10,7 @@ proof-of-concept and a standalone reproducer command.
 Every artifact in this archive -- the fuzzing harness, the build script and the
 Docker-based fuzzing environment, the seed corpus, the AFL++ dictionary, the
 minimized proof-of-concept inputs, the crash replays, and the vulnerability
-reports -- was generated end-to-end by Aegis itself; none of these artifacts was
-written or edited by hand.
+reports -- was generated end-to-end by Aegis itself.
 
 > **This artifact is under continuous update.** We are still actively fuzzing
 > additional C/C++ repositories with the same pipeline and will keep adding new
