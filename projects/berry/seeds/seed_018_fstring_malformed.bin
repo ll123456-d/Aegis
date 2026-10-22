@@ -1,0 +1,6 @@
+var a = f"{x"
+var b = f"{y=z}"
+var c = f"{"
+var d = f"{
+var e = f"{ {1:2} }"
+var g = f"{a:b:c}"

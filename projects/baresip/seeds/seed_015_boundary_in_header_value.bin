@@ -1,0 +1,10 @@
+bnd42
+--bnd42
+Content-Type: text/plain; x=--bnd42
+
+body
+--bnd42
+Content-Type: application/sdp
+
+v=0
+--bnd42--

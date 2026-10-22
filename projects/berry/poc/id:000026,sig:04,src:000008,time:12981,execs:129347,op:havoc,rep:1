@@ -1,0 +1,7 @@
+def f() end
+if true end
+if true else end
+while false end
+for i : 0..1 end
+do end
+class C 9223372036854775808try except .. as e, m end

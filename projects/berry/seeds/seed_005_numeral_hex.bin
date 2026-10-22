@@ -1,0 +1,6 @@
+var a = 0x10
+var b = 0X1A
+var c = 0x1a
+var d = 0xFFFFFFFFFFFFFFFF
+var e = 0x0
+var f = 0XDEADBEEFCAFEBABE

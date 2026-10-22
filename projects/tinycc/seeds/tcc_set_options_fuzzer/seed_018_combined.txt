@@ -1,0 +1,1 @@
+-DFOO -DBAR=2 -I. foo.c -o bar.o -O2 -g -Wall

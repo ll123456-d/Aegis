@@ -1,0 +1,1 @@
+-b -Wl;so -Wno-passwd @/etc/onu

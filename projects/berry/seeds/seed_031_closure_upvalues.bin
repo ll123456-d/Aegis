@@ -1,0 +1,14 @@
+def outer()
+  var a = 1
+  var b = 2
+  var c = 3
+  def mid()
+    var d = 4
+    def inner()
+      return a + b + c + d
+    end
+    return inner
+  end
+  return mid
+end
+var f = outer()

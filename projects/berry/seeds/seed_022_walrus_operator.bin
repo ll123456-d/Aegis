@@ -1,0 +1,13 @@
+var a = 1
+var b = (a := a + 1)
+def f()
+  var defer = 10
+  for i : 0..10
+    if (defer := defer - 1) == 0
+      defer = 10
+    end
+  end
+end
+class C var x def f() var v if (v := self.x) != nil return v end end end
+var l = [10, 11]
+var m = (l[0] := 42)

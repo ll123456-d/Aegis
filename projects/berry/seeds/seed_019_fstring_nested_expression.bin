@@ -1,0 +1,5 @@
+var f = def (x) return x*2 end
+var a = f"A = {f(3)}"
+var b = f"{[1,2,3][0]}"
+var c = f"{(1+2)*3}"
+var d = f"{1:2i}"

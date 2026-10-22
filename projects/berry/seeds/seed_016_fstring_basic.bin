@@ -1,0 +1,6 @@
+var a = "foobar{0}"
+var s1 = f""
+var s2 = f"A = {1+1}"
+var s3 = f"S = {a}"
+var s4 = f"raw braces {{ and }} end"
+var s5 = f"{a=}"

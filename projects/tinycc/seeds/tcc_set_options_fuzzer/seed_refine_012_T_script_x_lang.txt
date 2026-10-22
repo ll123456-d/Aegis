@@ -1,0 +1,1 @@
+-T /tmp/link.ld -x c -x assembler -x none -b elf -b elf64-x86-64 -b pe-i386 -b binary -b coff -e _start -r -nostdlib -Wl,-Ttext=0x400000

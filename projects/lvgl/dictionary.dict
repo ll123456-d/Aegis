@@ -1,0 +1,103 @@
+# AFL++ dictionary for the LVGL binary-font (binfont) loader.
+#
+# Every token below was taken from the Phase-1 walk of
+#   harness.c -> lv_binfont_create_from_buffer -> lv_binfont_create_ex
+#   -> load_font -> {read_label, load_cmaps, load_glyph, load_kern}
+# and from src/font/binfont_loader/lv_binfont_loader.c /
+# include/lvgl/font/lv_font_fmt_txt.h.
+#
+# The container is a sequence of <u32 length><4-byte ASCII label> table
+# headers, so the label bytes and the little-endian length fields are the
+# tokens that let AFL++ jump between parser states.
+
+# ---- table labels (read_label() 4-byte ASCII tags) ----
+head="head"
+cmap="cmap"
+loca="loca"
+glyf="glyf"
+kern="kern"
+
+# ---- combined table headers: u32 LE length + label ----
+head_len_44="\x2c\x00\x00\x00head"
+head_len_48="\x30\x00\x00\x00head"
+cmap_len_28="\x1c\x00\x00\x00cmap"
+cmap_len_164="\xa4\x00\x00\x00cmap"
+loca_len_204="\xcc\x00\x00\x00loca"
+loca_len_324="\x44\x01\x00\x00loca"
+glyf_len_3028="\xd4\x0b\x00\x00glyf"
+glyf_len_3404="\x4c\x0d\x00\x00glyf"
+kern_len_3316="\xf4\x0c\x00\x00kern"
+
+# ---- font_header_bin_t fields ----
+version_1="\x01\x00\x00\x00"
+tables_count_3="\x03\x00"
+tables_count_4="\x04\x00"
+font_size_8="\x08\x00"
+ascent_8_descent_m2="\x08\x00\xfe\xff"
+font_size_16="\x10\x00"
+# index_to_loc_format / glyph_id_format / advance_width_format / bits_per_pixel
+# / xy_bits / wh_bits / advance_width_bits / compression_id / subpixels_mode
+# / padding : the 10-byte trailing block of the header
+index_to_loc_u16="\x00\x00"
+index_to_loc_u32="\x01\x00"
+glyph_id_format_8="\x00\x00"
+glyph_id_format_16="\x01\x00"
+bits_per_pixel_1="\x01"
+bits_per_pixel_2="\x02"
+bits_per_pixel_3="\x03"
+bits_per_pixel_4="\x04"
+bits_per_pixel_8="\x08"
+xy_bits_0="\x00"
+xy_bits_4="\x04"
+xy_bits_5="\x05"
+xy_bits_32="\x20"
+wh_bits_4="\x04"
+wh_bits_5="\x05"
+advance_width_bits_0="\x00"
+advance_width_bits_8="\x08"
+advance_width_bits_9="\x09"
+advance_width_bits_200="\xc8"
+# compression_id: PLAIN / COMPRESSED / COMPRESSED_NO_PREFILTER
+bitmap_format_plain="\x00"
+bitmap_format_compressed="\x01"
+bitmap_format_no_prefilter="\x02"
+# the exact 10-byte trailing block of test_font_1.fnt (bpp4, xy4, wh4, aw9,
+# compressed, no subpixels)
+trailing_block_compressed="\x00\x00\x00\x04\x04\x04\x09\x01\x00\x00"
+trailing_block_plain="\x00\x00\x00\x04\x04\x04\x09\x00\x00\x00"
+# a full 40-byte zero header, the "no information" baseline
+header_zero_40="\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+
+# ---- cmap_table_bin_t.format_type ----
+cmap_fmt0_full="\x00"
+cmap_sparse_full="\x01"
+cmap_fmt0_tiny="\x02"
+cmap_sparse_tiny="\x03"
+
+# ---- kern table ----
+kern_format_pairs="\x00\x00\x00\x00"
+kern_format_classes="\x03\x00\x00\x00"
+kern_rows_1_cols_1="\x01\x01"
+kern_rows_2_cols_2="\x02\x02"
+kern_rows_61_cols_49="\x3d\x31"
+kern_mapping_len_1="\x01\x00"
+kern_mapping_len_155="\x9b\x00"
+kern_mapping_len_65535="\xff\xff"
+
+# ---- table payload counts ----
+cmaps_subtables_1="\x01\x00\x00\x00"
+cmaps_subtables_2="\x02\x00\x00\x00"
+cmaps_subtables_huge="\x00\x00\x00\x40"
+loca_count_0="\x00\x00\x00\x00"
+loca_count_2="\x02\x00\x00\x00"
+loca_count_96="\x60\x00\x00\x00"
+loca_count_155="\x9b\x00\x00\x00"
+loca_count_huge="\x00\x00\x00\x40"
+glyph_entries_huge="\x00\x00\x00\x40"
+
+# ---- glyph geometry probes ----
+glyph_box_0="\x00"
+glyph_box_4="\x04"
+glyph_box_200="\xc8"
+loca_offset_8="\x08\x00"
+loca_offset_0xffff="\xff\xff"

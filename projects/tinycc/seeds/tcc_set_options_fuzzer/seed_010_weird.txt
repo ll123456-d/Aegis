@@ -1,0 +1,4 @@
+@/nonexistent/listfile
+-D\
+A=1
+-tab	sep

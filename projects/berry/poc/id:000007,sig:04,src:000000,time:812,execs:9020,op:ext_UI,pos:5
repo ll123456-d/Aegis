@@ -1,0 +1,3 @@
+var n-9223372036854775808 = 7
+var a = f"{ f'{x}' }"
+var b = f"outer { f"mid { f'{x}' } mid" } outer"

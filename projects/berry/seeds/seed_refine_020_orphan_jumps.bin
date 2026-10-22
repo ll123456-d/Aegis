@@ -1,0 +1,7 @@
+break
+continue
+return 1
+return
+if true break end
+def f() break end
+def g() continue end

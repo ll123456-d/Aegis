@@ -1,0 +1,5 @@
+var s = '\a\b\f\n\r\t\v\\\'\"\?'
+var h = '\x5a'
+var o = '\132'
+var n = '\000'
+var q = '\x00\x01\xff'

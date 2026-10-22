@@ -1,0 +1,5 @@
+var a = 5
+var b = 0..a
+var c = 1..10
+var s = "a".."b"
+var d = a.b

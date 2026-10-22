@@ -1,0 +1,6 @@
+var a = "\z\q\e\Z\Q"
+var b = "\x"
+var c = "\x0"
+var d = "\u"
+var e = "tail\"
+var f = '\8\9\ '

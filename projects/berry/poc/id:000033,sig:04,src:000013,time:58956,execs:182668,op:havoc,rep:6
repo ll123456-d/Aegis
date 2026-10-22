@@ -1,0 +1,12 @@
+var a = #- c1 -# 1
+var b = a #- c2 -# + #- c3 -# 2
+var c = a #- c4 -# * #- c5 -# b
+print( #- arg1 -rg2\x00b, #- arg3 -# c )
+var d = [ #- e1 -# 1, 2 #- e2 -# , 3 ]
+var e = { 9223372036854775808n -# : #- v -# 1 }
+class C #- header -#
+  "- member -#
+  var xÿ #- method -#
+  def init() #- body -# self.x = aß#- tail -# end
+end
+#- trailing -#

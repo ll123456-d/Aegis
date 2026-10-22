@@ -1,0 +1,304 @@
+class Big
+  var f0
+  var f1
+  var f2
+  var f3
+  var f4
+  var f5
+  var f6
+  var f7
+  var f8
+  var f9
+  var f10
+  var f11
+  var f12
+  var f13
+  var f14
+  var f15
+  var f16
+  var f17
+  var f18
+  var f19
+  var f20
+  var f21
+  var f22
+  var f23
+  var f24
+  var f25
+  var f26
+  var f27
+  var f28
+  var f29
+  var f30
+  var f31
+  var f32
+  var f33
+  var f34
+  var f35
+  var f36
+  var f37
+  var f38
+  var f39
+  var f40
+  var f41
+  var f42
+  var f43
+  var f44
+  var f45
+  var f46
+  var f47
+  var f48
+  var f49
+  var f50
+  var f51
+  var f52
+  var f53
+  var f54
+  var f55
+  var f56
+  var f57
+  var f58
+  var f59
+  var f60
+  var f61
+  var f62
+  var f63
+  var f64
+  var f65
+  var f66
+  var f67
+  var f68
+  var f69
+  var f70
+  var f71
+  var f72
+  var f73
+  var f74
+  var f75
+  var f76
+  var f77
+  var f78
+  var f79
+  var f80
+  var f81
+  var f82
+  var f83
+  var f84
+  var f85
+  var f86
+  var f87
+  var f88
+  var f89
+  var f90
+  var f91
+  var f92
+  var f93
+  var f94
+  var f95
+  var f96
+  var f97
+  var f98
+  var f99
+  var f100
+  var f101
+  var f102
+  var f103
+  var f104
+  var f105
+  var f106
+  var f107
+  var f108
+  var f109
+  var f110
+  var f111
+  var f112
+  var f113
+  var f114
+  var f115
+  var f116
+  var f117
+  var f118
+  var f119
+  def m0() return 0 end
+  def m1() return 1 end
+  def m2() return 2 end
+  def m3() return 3 end
+  def m4() return 4 end
+  def m5() return 5 end
+  def m6() return 6 end
+  def m7() return 7 end
+  def m8() return 8 end
+  def m9() return 9 end
+  def m10() return 10 end
+  def m11() return 11 end
+  def m12() return 12 end
+  def m13() return 13 end
+  def m14() return 14 end
+  def m15() return 15 end
+  def m16() return 16 end
+  def m17() return 17 end
+  def m18() return 18 end
+  def m19() return 19 end
+  def m20() return 20 end
+  def m21() return 21 end
+  def m22() return 22 end
+  def m23() return 23 end
+  def m24() return 24 end
+  def m25() return 25 end
+  def m26() return 26 end
+  def m27() return 27 end
+  def m28() return 28 end
+  def m29() return 29 end
+  def m30() return 30 end
+  def m31() return 31 end
+  def m32() return 32 end
+  def m33() return 33 end
+  def m34() return 34 end
+  def m35() return 35 end
+  def m36() return 36 end
+  def m37() return 37 end
+  def m38() return 38 end
+  def m39() return 39 end
+  def m40() return 40 end
+  def m41() return 41 end
+  def m42() return 42 end
+  def m43() return 43 end
+  def m44() return 44 end
+  def m45() return 45 end
+  def m46() return 46 end
+  def m47() return 47 end
+  def m48() return 48 end
+  def m49() return 49 end
+  def m50() return 50 end
+  def m51() return 51 end
+  def m52() return 52 end
+  def m53() return 53 end
+  def m54() return 54 end
+  def m55() return 55 end
+  def m56() return 56 end
+  def m57() return 57 end
+  def m58() return 58 end
+  def m59() return 59 end
+  def init()
+    self.f0 = 0
+    self.f1 = 1
+    self.f2 = 2
+    self.f3 = 3
+    self.f4 = 4
+    self.f5 = 5
+    self.f6 = 6
+    self.f7 = 7
+    self.f8 = 8
+    self.f9 = 9
+    self.f10 = 10
+    self.f11 = 11
+    self.f12 = 12
+    self.f13 = 13
+    self.f14 = 14
+    self.f15 = 15
+    self.f16 = 16
+    self.f17 = 17
+    self.f18 = 18
+    self.f19 = 19
+    self.f20 = 20
+    self.f21 = 21
+    self.f22 = 22
+    self.f23 = 23
+    self.f24 = 24
+    self.f25 = 25
+    self.f26 = 26
+    self.f27 = 27
+    self.f28 = 28
+    self.f29 = 29
+    self.f30 = 30
+    self.f31 = 31
+    self.f32 = 32
+    self.f33 = 33
+    self.f34 = 34
+    self.f35 = 35
+    self.f36 = 36
+    self.f37 = 37
+    self.f38 = 38
+    self.f39 = 39
+    self.f40 = 40
+    self.f41 = 41
+    self.f42 = 42
+    self.f43 = 43
+    self.f44 = 44
+    self.f45 = 45
+    self.f46 = 46
+    self.f47 = 47
+    self.f48 = 48
+    self.f49 = 49
+    self.f50 = 50
+    self.f51 = 51
+    self.f52 = 52
+    self.f53 = 53
+    self.f54 = 54
+    self.f55 = 55
+    self.f56 = 56
+    self.f57 = 57
+    self.f58 = 58
+    self.f59 = 59
+    self.f60 = 60
+    self.f61 = 61
+    self.f62 = 62
+    self.f63 = 63
+    self.f64 = 64
+    self.f65 = 65
+    self.f66 = 66
+    self.f67 = 67
+    self.f68 = 68
+    self.f69 = 69
+    self.f70 = 70
+    self.f71 = 71
+    self.f72 = 72
+    self.f73 = 73
+    self.f74 = 74
+    self.f75 = 75
+    self.f76 = 76
+    self.f77 = 77
+    self.f78 = 78
+    self.f79 = 79
+    self.f80 = 80
+    self.f81 = 81
+    self.f82 = 82
+    self.f83 = 83
+    self.f84 = 84
+    self.f85 = 85
+    self.f86 = 86
+    self.f87 = 87
+    self.f88 = 88
+    self.f89 = 89
+    self.f90 = 90
+    self.f91 = 91
+    self.f92 = 92
+    self.f93 = 93
+    self.f94 = 94
+    self.f95 = 95
+    self.f96 = 96
+    self.f97 = 97
+    self.f98 = 98
+    self.f99 = 99
+    self.f100 = 100
+    self.f101 = 101
+    self.f102 = 102
+    self.f103 = 103
+    self.f104 = 104
+    self.f105 = 105
+    self.f106 = 106
+    self.f107 = 107
+    self.f108 = 108
+    self.f109 = 109
+    self.f110 = 110
+    self.f111 = 111
+    self.f112 = 112
+    self.f113 = 113
+    self.f114 = 114
+    self.f115 = 115
+    self.f116 = 116
+    self.f117 = 117
+    self.f118 = 118
+    self.f119 = 119
+  end
+end

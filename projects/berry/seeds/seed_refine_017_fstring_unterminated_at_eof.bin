@@ -1,0 +1,1 @@
+var a = f"no closing quote here { 1 + 2 }

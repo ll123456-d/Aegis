@@ -1,0 +1,2 @@
+-Wl,--version-script=/tmp/x.map,--gc-sections,-z,now,-rpath,/opt/lib,--defsym,foo=1,-soname,librefine.so.1,-e,_start,--no-undefined,--as-needed,-Bsymbolic,--build-id=none,-O1,
+-Wl, -Wl, -Wl,--whole-archive,-lrefine,--no-whole-archive

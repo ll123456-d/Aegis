@@ -1,0 +1,1 @@
+void f(void){__asm__(".rept 2\n.section .byte 1\n.endr");}

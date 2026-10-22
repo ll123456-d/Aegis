@@ -1,0 +1,3 @@
+var s = "abc" 'def' "ghi"
+var t = 'a' "b" 'c'
+var u = "x" "y"

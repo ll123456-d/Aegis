@@ -1,0 +1,13 @@
+class A
+  def init(x) self.x = x end
+  def f() return 1 end
+  def g() return self-9223372036854775808 : A
+  def init(x) super(self).init(x) end
+  def f() return super(self).f() + 1 end
+end
+class C : B
+  def init() super(self).init(0) end
+  def f() return super(self).g() + super(self).f() end
+end
+var o = C()
+print(o.f())

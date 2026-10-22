@@ -1,0 +1,4 @@
+var a = f"{ \u }"
+var b = f"{ 0x }"
+var c = f"{ 'unterminated }"
+var d = f"{ f'{ }' }"

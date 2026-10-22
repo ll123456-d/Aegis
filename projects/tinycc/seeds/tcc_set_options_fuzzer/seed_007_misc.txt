@@ -1,0 +1,1 @@
+-std=c11 -x c -M -MM -MD -MF dep.d -MP -w -pedantic -pipe -traditional

@@ -1,0 +1,4 @@
+OPTIONS * RTSP/1.0
+Session: 1234;timeout=60:x
+CSeq: 1
+

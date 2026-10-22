@@ -1,0 +1,14 @@
+var a = 1
+var b = 2
+var c = 3
+var r1 = a + b * c - a / b % c
+var r2 = a << b >> c & a | b ^ c
+var r3 = a < b < c
+var r4 = a == b != c
+var r5 = a && b || c && !a
+var r6 = -a + ~b
+var r7 = a .. b .. c
+var r8 = a ? b : c
+var r9 = a ? b ? c : a : b
+var r10 = (a + b) * (c - a) / (b % c)
+var r11 = a = b = c

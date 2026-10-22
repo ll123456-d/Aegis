@@ -1,0 +1,1 @@
+void f(void){C_asm__(""""""-L"""""""ce 8\n.s4\n");}

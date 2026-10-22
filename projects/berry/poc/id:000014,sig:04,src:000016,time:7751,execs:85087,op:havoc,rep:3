@@ -1,0 +1,10 @@
+var a = -92233720368547758083
+var b = 1.5
+var s = f"{{literal}} {a} {b:%.2f} {a:>5} {b:%.3e}"
+var t = 5
+var s = f"f'{a}{b}'
+var u = v = f"{a}".siz" + f"more {b}"
+var v = f"{a}".size()
+var w = f"{f'{a}'}"
+var x = f"{a:{a}}"
+var y = f"{a:>{a}}"

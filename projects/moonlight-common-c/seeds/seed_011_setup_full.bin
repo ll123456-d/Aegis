@@ -1,0 +1,6 @@
+SETUP rtsp://192.168.1.10:48010/stream RTSP/1.0
+CSeq: 4
+Transport: unicast;X-GS-ClientPort=50000-50001
+User-Agent: NVIDIA Shield
+Session: 1
+

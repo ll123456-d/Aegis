@@ -1,0 +1,25 @@
+class A
+  static a = 1
+  static var b, c = 3.5, d = [1], e = {}
+  var aa, ab
+  def init() self.aa = 1 end
+end
+class B : A
+  static a = A
+  static def g(x, y) return [x, y] end
+  def f() end
+  static b = 1
+  static c = A
+end
+class C
+  static class D
+    static def f() return 1 end
+    def g() return 2 end
+  end
+end
+class E
+  static var a = 1
+  static var b = _class
+  static var c = [_class.a, _class.b]
+  static def f(x) return _class end
+end

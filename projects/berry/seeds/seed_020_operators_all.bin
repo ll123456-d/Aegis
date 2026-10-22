@@ -1,0 +1,35 @@
+var a = 1
+var b = 2
+var c = 0
+c = a + b
+c = a - b
+c = a * b
+c = a / b
+c = a % b
+c = a < b
+c = a <= b
+c = a == b
+c = a != b
+c = a > b
+c = a >= b
+c = a & b
+c = a | b
+c = a ^ b
+c = a << b
+c = a >> b
+c = a && b
+c = a || b
+c = !a
+c = ~a
+c = -a
+c += 1
+c -= 1
+c *= 1
+c /= 1
+c %= 1
+c &= 1
+c |= 1
+c ^= 1
+c <<= 1
+c >>= 1
+var d = a .. b

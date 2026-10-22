@@ -1,0 +1,7 @@
+# line comment
+#-
+  multi-line comment block
+  spanning several lines
+-#
+var a = 1 # trailing comment
+#comment at EOF with no newline

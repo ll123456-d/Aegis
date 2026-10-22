@@ -1,0 +1,8 @@
+class A
+  var x
+  def init(x) self.x = x end
+  def tostring() return "A(" + str(self.x) + ")" end
+  def get() return self.x end
+  var y, z
+end
+var a = A(7)

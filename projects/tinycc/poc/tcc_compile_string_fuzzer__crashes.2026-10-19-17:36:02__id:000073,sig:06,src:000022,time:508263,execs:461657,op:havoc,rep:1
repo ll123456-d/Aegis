@@ -1,0 +1,4 @@
+typedef enum {A,B=5,C} E;
+struct S{unsigned aab'; int fo=0;ie='ab'  inE e;};
+typedef struct S T;
+int f(T*t){return t->b;}

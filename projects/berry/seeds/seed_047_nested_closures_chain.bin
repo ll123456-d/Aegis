@@ -1,0 +1,41 @@
+def L0() var a = 0
+  def L1() var b1 = 1
+  def L2() var b2 = 2
+  def L3() var b3 = 3
+  def L4() var b4 = 4
+  def L5() var b5 = 5
+  def L6() var b6 = 6
+  def L7() var b7 = 7
+  def L8() var b8 = 8
+  def L9() var b9 = 9
+  def L10() var b10 = 10
+  def L11() var b11 = 11
+  def L12() var b12 = 12
+  def L13() var b13 = 13
+  def L14() var b14 = 14
+  def L15() var b15 = 15
+  def L16() var b16 = 16
+  def L17() var b17 = 17
+  def L18() var b18 = 18
+  def L19() var b19 = 19
+  return a
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+  end
+end
