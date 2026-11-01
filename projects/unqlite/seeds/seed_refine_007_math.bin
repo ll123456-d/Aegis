@@ -1,0 +1,35 @@
+$nums = array(-4, -0.5, 0, 0.5, 2, 4, 9.5, 100);
+foreach($nums as $n){
+  print(abs($n));
+  print(sqrt(abs($n)));
+  print(exp($n));
+  print(floor($n));
+  print(ceil($n));
+  print(cos($n));
+  print(sin($n));
+  print(tan($n));
+  print(acos(0.5));
+  print(asin(0.5));
+  print(atan($n));
+  print(atan2($n, 2));
+  print(cosh($n));
+  print(sinh($n));
+  print(tanh($n));
+  print(log(abs($n)+1));
+  print(log10(abs($n)+1));
+  print(pow($n,2));
+  print(fmod($n,2));
+  print(hypot($n,3));
+  print(round($n, 2, JX9_ROUND_HALF_UP));
+}
+print(pi());
+print(PI);
+print(M_PI);
+print(M_E);
+print(dechex(255));
+print(decoct(64));
+print(decbin(10));
+print(hexdec("FF"));
+print(bindec("1010"));
+print(octdec("77"));
+print(base_convert("FF", 16, 2));

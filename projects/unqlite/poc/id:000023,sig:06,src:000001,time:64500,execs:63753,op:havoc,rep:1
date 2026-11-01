@@ -1,0 +1,1 @@
+$a = json_deco = json_decore(   [1]);de("{\"x\":[1,2,3]}"); print($a["x"][1]);

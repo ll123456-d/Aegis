@@ -1,0 +1,10 @@
+version 3
+FDS 0
+NewPPU 0
+palFlag false
+microphone 1
+fourscore 0
+binary 0
+port0 1
+port1 1
+|0|........|........||

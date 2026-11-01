@@ -1,0 +1,60 @@
+// H20: string-to-number conversion: parseInt/parseFloat/Number radix and edge paths.
+var out = [];
+function p(name, v) { out.push(name + "=" + String(v)); }
+
+p("pi_empty", parseInt("", 10));
+p("pi_space", parseInt("   42xyz", 10));
+p("pi_hex", parseInt("0x1f", 16));
+p("pi_0x", parseInt("0x1f", 0));
+p("pi_0x10_10", parseInt("0x10", 10));
+p("pi_radix2", parseInt("111", 2));
+p("pi_radix8", parseInt("077", 8));
+p("pi_radix36", parseInt("z", 36));
+p("pi_radix37", parseInt("10", 37));
+p("pi_radix1", parseInt("10", 1));
+p("pi_neg", parseInt("-0x10", 16));
+p("pi_plus", parseInt("+010", 10));
+p("pi_big", parseInt("9007199254740993", 10));
+p("pi_1e21", parseInt(1e21, 10));
+p("pi_bool", parseInt(true, 10));
+p("pi_arr", parseInt(["7x"], 10));
+p("pi_arr2", parseInt([12, 34], 10));
+p("pi_nbsp", parseInt("\u00a0 42", 10));
+p("pi_ls", parseInt("\u2028 42", 10));
+p("pi_bom", parseInt("\ufeff 42", 10));
+p("pi_nan", parseInt("NaN", 10));
+p("pi_undef_radix", parseInt("11", undefined));
+p("pi_null_radix", parseInt("11", null));
+
+p("pf_dot", parseFloat(".5e-3"));
+p("pf_inf", parseFloat("Infinity"));
+p("pf_ninf", parseFloat(" -Infinityx"));
+p("pf_e", parseFloat("1e"));
+p("pf_hex", parseFloat("0x10"));
+p("pf_junk", parseFloat(" 1.5abc"));
+p("pf_dots", parseFloat("1.2.3"));
+p("pf_nan", parseFloat("NaN"));
+p("pf_plus", parseFloat("+.75"));
+p("pf_ws", parseFloat("\u00a0\n\t3.25"));
+p("pf_obj", parseFloat({ toString: function () { return "2.75"; } }));
+p("pf_throw", (function () { try { return parseFloat({ toString: function () { throw new Error("x"); } }); } catch (e) { return "E:" + e.name; } })());
+
+var numCases = ["", " ", "0x10", "0b101", "0o17", "1e3", "Infinity", "-Infinity",
+                "\u00a0 12 \u2028", "12x", "x12", ".5", "+.5", "1.", "  -0 "];
+for (var i = 0; i < numCases.length; i++) {
+    p("num" + i, (1 / Number(numCases[i])) === -Infinity ? "-0" : String(Number(numCases[i])));
+}
+p("num_null", Number(null)); p("num_undef", Number(undefined));
+p("num_true", Number(true)); p("num_false", Number(false));
+p("num_arr0", Number([])); p("num_arr1", Number([7])); p("num_arr2", Number([1, 2]));
+p("num_obj", Number({}));
+p("num_vo", Number({ valueOf: function () { return 9; } }));
+p("num_vo_str", Number({ valueOf: function () { return "0x20"; } }));
+p("num_vo_throw", (function () { try { return Number({ valueOf: function () { throw new TypeError("t"); } }); } catch (e) { return "E:" + e.name; } })());
+p("num_date", Number(new Date(0)));
+
+p("isnan_obj", isNaN({ valueOf: function () { return 1; } }));
+p("isnan_nan", isNaN(NaN)); p("isnan_str", isNaN("abc"));
+p("isfinite_inf", isFinite(Infinity)); p("isfinite_str", isFinite("12"));
+p("isfinite_obj", isFinite({ valueOf: function () { return Infinity; } }));
+JSON.stringify(out);

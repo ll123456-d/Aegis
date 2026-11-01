@@ -1,0 +1,1 @@
+prit(sprint|int(sprintf("%s %d", "x", 42));f("%s!%d", "x",);2) 4

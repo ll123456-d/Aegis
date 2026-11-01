@@ -1,0 +1,57 @@
+
+try {
+  var m = new Map();
+  m.set('a', 1).set('b', 2).set(m, 3).set(NaN, 4).set(-0, 5);
+  m.get('a'); m.get(NaN); m.get(-0); m.has('b'); m.has('zzz');
+  m.size; m.delete('a'); m.size; m.clear(); m.size;
+  m.set('k', 'v');
+  m.forEach(function (v, k) { String(k) + '=' + v; });
+  var it = m.entries();
+  it.next(); it.next(); it.next();
+  var kt = m.keys(); kt.next(); kt.next();
+  var vt = m.values(); vt.next(); vt.next();
+  JSON.stringify(m);
+  String(m);
+  Object.keys(m); Object.getOwnPropertyNames(m);
+} catch (e) { String(e); }
+
+try {
+  var s = new Set([1, 2, 2, 3, NaN, NaN]);
+  s.add(4); s.add(1); s.has(2); s.has(NaN); s.delete(1); s.size;
+  s.forEach(function (v) { String(v); });
+  var si = s.values(); si.next(); si.next(); si.next(); si.next(); si.next();
+  var se = s.entries(); se.next();
+  s.clear(); s.size;
+  JSON.stringify(s);
+  String(s);
+  new Set('abc');
+} catch (e) { String(e); }
+
+try {
+  var key = {};
+  var key2 = function () {};
+  var wm = new WeakMap();
+  wm.set(key, 'v'); wm.set(key2, { a: 1 });
+  wm.get(key); wm.has(key2); wm.delete(key2); wm.has(key2);
+  var ws = new WeakSet();
+  ws.add(key); ws.add(key2); ws.has(key); ws.delete(key); ws.has(key);
+} catch (e) { String(e); }
+
+try { new Map([[1, 2], [3, 4]]); } catch (e) { String(e); }
+try { new Map(m); } catch (e) { String(e); }
+try { new Set(s); } catch (e) { String(e); }
+try { new Map(undefined); } catch (e) { String(e); }
+try { new Map(null); } catch (e) { String(e); }
+try { new WeakMap().set(1, 2); } catch (e) { String(e); }
+try { new WeakSet().add('str'); } catch (e) { String(e); }
+try { new Map([[1]]); } catch (e) { String(e); }
+try { new Map(1); } catch (e) { String(e); }
+try { var wm2 = new WeakMap(); wm2.set({}, 1); Duktape.gc(); } catch (e) { String(e); }
+
+/* Iteration syntax parsed at runtime. */
+try {
+  eval("var s2 = new Set([1,2,3]); var arr = [...s2];"
+     + " for (var v of s2) { } Array.from(s2);"
+     + " var m2 = new Map([[1,2]]); for (var [k, v] of m2) { } m2.forEach(function (v, k) {});"
+     + " s2[Symbol.iterator]().next();");
+} catch (e) { String(e); }

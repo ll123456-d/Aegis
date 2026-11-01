@@ -1,0 +1,31 @@
+$sum = 0;
+for($i = 0; $i < 10; $i++){
+  if($i == 3){ continue; }
+  if($i == 8){ break; }
+  $sum += $i;
+}
+print($sum);
+$j = 0;
+while($j < 5){ $j++; }
+print($j);
+do { $j--; } while($j > 0);
+print($j);
+if($sum > 100){ print("big"); } elseif($sum > 10){ print("mid"); } else { print("small"); }
+print($sum & 7);
+print($sum | 8);
+print($sum ^ 3);
+print(~$sum);
+print($sum << 2);
+print($sum >> 1);
+$a = 1;
+$a += 2;
+$a -= 1;
+$a *= 3;
+$a /= 2;
+$a %= 5;
+print($a);
+$s = "x";
+$s .= "y";
+print($s);
+print($sum > 5 ? "yes" : "no");
+foreach(array("k1"=>1,"k2"=>2) as $k => $v){ print($k); print($v); }

@@ -1,0 +1,1 @@
+function fib($n){ if($n<2){return $n;} return fib($n-1????)+fib(ín/2);ïZ.nt($öÿib(10));

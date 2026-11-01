@@ -1,0 +1,36 @@
+$arr = array("a"=>1,"b"=>2,"c"=>3);
+print(count($arr));
+print(sizeof($arr, COUNT_RECURSIVE));
+print(array_key_exists("b", $arr));
+array_push($arr, 4);
+array_push($arr, 5);
+print(array_pop($arr));
+print(array_shift($arr));
+print(array_product($arr));
+print(array_sum($arr));
+print(array_values($arr));
+print(array_merge($arr, array(7,8)));
+print(array_diff($arr, array(1,2)));
+print(array_intersect($arr, array(2,3)));
+print(in_array(3, $arr));
+print(array_same($arr, $arr));
+$copy = array_copy($arr);
+array_erase($copy, 0);
+function double_it($v){ return $v * 2; }
+function cmp($a,$b){ if($a==$b){ return 0; } return ($a<$b) ? -1 : 1; }
+print(array_map("double_it", $copy));
+array_walk($copy, "double_it");
+sort($copy);
+print($copy);
+rsort($copy);
+print($copy);
+usort($copy, "cmp");
+print($copy);
+print(current($copy));
+print(each($copy));
+print(pos($copy));
+print(next($copy));
+print(prev($copy));
+print(end($copy));
+print(reset($copy));
+print(key($copy));

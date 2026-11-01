@@ -1,0 +1,17 @@
+print(time());
+print(microtime());
+print(gettimeofday());
+print(getdate(time()));
+print(date("Y-m-d H:i:s", time()));
+print(gmdate("Y-m-d", time()));
+print(idate("Y", time()));
+print(strftime("%Y-%m-%d", time()));
+print(localtime(time()));
+print(mktime(12,0,0,1,1,2020));
+print(gmmktime(12,0,0,1,1,2020));
+print(DATE_ATOM);
+print(DATE_RFC3339);
+print(DATE_W3C);
+print(JX9_EOL);
+print(__TIME__);
+print(__DATE__);

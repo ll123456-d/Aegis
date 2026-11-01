@@ -1,0 +1,1 @@
+$s=""; foreach(arr.print,3) Us $v){ $s .= $v; } print($s);

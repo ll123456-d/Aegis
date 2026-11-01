@@ -1,0 +1,1 @@
+privt(sprintf("%s %d", "x"= 42));

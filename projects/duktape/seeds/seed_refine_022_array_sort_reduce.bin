@@ -1,0 +1,71 @@
+// H23: Array sort/reduce/iteration internals (sort had 1 queue hit).
+var out = [];
+function p(name, v) { out.push(name + "=" + JSON.stringify(v)); }
+function probe(fn) { try { return fn(); } catch (e) { return "E:" + e.name; } }
+
+p("sort_default", ["b", "a", "C", "10", "2"].sort());
+p("sort_numeric", [10, 2, 1, 33, 4].sort(function (a, b) { return a - b; }));
+p("sort_desc", [10, 2, 1, 33, 4].sort(function (a, b) { return b - a; }));
+p("sort_nan_cmp", [3, 1, 2].sort(function () { return NaN; }));
+p("sort_undef_cmp", [3, 1, 2].sort(function () { return undefined; }));
+p("sort_mixed", [undefined, 3, null, 1, , "2"].sort());
+p("sort_holes", [3, , 1, , 2].sort());
+p("sort_single", [7].sort(function (a, b) { return a - b; }));
+p("sort_empty", [].sort());
+p("sort_objects", [{ v: 2 }, { v: 1 }, { v: 3 }].sort(function (a, b) { return a.v - b.v; }).map(function (o) { return o.v; }));
+p("sort_throwing", probe(function () {
+    var a = [5, 4, 3, 2, 1];
+    try { a.sort(function (x, y) { throw new Error("cmp"); }); } catch (e) { return e.message + ":" + a.length; }
+}));
+p("sort_generic", probe(function () {
+    var o = { 0: "b", 1: "a", 2: "c", length: 3 };
+    Array.prototype.sort.call(o);
+    return o[0] + o[1] + o[2];
+}));
+p("sort_string", probe(function () { var s = "cba"; return Array.prototype.sort.call(s); }));
+
+function add(a, b) { return a + b; }
+p("reduce", [1, 2, 3, 4].reduce(add));
+p("reduce_init", [1, 2, 3].reduce(add, 10));
+p("reduce_empty", probe(function () { return [].reduce(add); }));
+p("reduce_empty_init", [].reduce(add, 0));
+p("reduce_one", [5].reduce(add));
+p("reduce_holes", [1, , 3].reduce(function (a, b) { return a + b; }));
+p("reduce_right", ["a", "b", "c"].reduceRight(function (a, b) { return a + b; }));
+p("reduce_throwing", probe(function () { return [1, 2].reduce(function () { throw new TypeError("r"); }); }));
+p("reduce_generic", probe(function () { return Array.prototype.reduce.call({ 0: "x", 1: "y", length: 2 }, function (a, b) { return a + b; }); }));
+
+p("some", [1, 2, 3].some(function (x) { return x === 2; }));
+p("some_holes", [1, , 3].some(function (x) { return typeof x === "undefined"; }));
+p("every", [2, 4, 6].every(function (x) { return x % 2 === 0; }));
+p("every_holes", [2, , 4].every(function (x) { return x > 0; }));
+p("forEach_this", (function () { var n = 0; [1, 2].forEach(function () { n += this.k; }, { k: 3 }); return n; })());
+p("map_holes", JSON.stringify([1, , 3].map(function (x) { return x * 2; })));
+p("filter", [1, 0, 2, "", 3].filter(function (x) { return x; }));
+p("filter_generic", probe(function () { return Array.prototype.filter.call("abc", function (c) { return c !== "b"; }).join(""); }));
+
+if (Array.prototype.findIndex) p("findIndex", [1, 3, 4].findIndex(function (x) { return x % 2 === 0; }));
+if (Array.prototype.find) p("find", [1, 3, 4].find(function (x) { return x > 2; }));
+if (Array.of) p("Array_of", Array.of(1, 2, 3));
+if (Array.from) p("Array_from", Array.from("abc"));
+if (Array.prototype.fill) p("fill", [1, 2, 3, 4].fill(9, 1, 3));
+if (Array.prototype.copyWithin) p("copyWithin", [1, 2, 3, 4, 5].copyWithin(0, 3));
+
+p("indexOf_nan", [NaN, 1].indexOf(NaN));
+p("indexOf_neg0", [-0, 1].indexOf(0));
+p("lastIndexOf", ["a", "b", "a"].lastIndexOf("a"));
+p("indexOf_pos", [1, 2, 1].indexOf(1, -2));
+
+p("concat", [1, 2].concat([3, 4], 5, [[6]]));
+p("concat_holes", JSON.stringify([, 1].concat([2, , 3])));
+p("slice_neg", [1, 2, 3, 4].slice(-2, -1));
+p("slice_inf", [1, 2, 3].slice(-Infinity, Infinity));
+p("splice", probe(function () { var a = [1, 2, 3, 4]; var r = a.splice(1, 2, "x", "y", "z"); return JSON.stringify([a, r]); }));
+p("splice_neg", probe(function () { var a = [1, 2, 3]; return JSON.stringify(a.splice(-2)); }));
+p("reverse", [1, 2, 3].reverse());
+p("join_undef", [1, null, undefined, 2].join("-"));
+p("join_sep", [1, 2].join(undefined));
+p("length_truncate", (function () { var a = [1, 2, 3, 4]; a.length = 2; return JSON.stringify(a); }));
+p("push_pop", (function () { var a = []; a.push(1, 2); a.unshift(0); return [a.pop(), a.shift(), a.length].join(","); }));
+p("arguments_like", probe(function () { return Array.prototype.slice.call(arguments, 1).join(","); }));
+JSON.stringify(out);

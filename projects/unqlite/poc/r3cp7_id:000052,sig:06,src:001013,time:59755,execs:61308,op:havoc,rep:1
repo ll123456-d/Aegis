@@ -1,0 +1,1 @@
+print(sprintf("%s %Fx" "",, 42));

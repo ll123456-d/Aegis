@@ -1,0 +1,53 @@
+# AFL++ dictionary for Mupen64Plus 64DD scan_and_expand_disk_format()
+# All multi-byte values are big-endian, matching big16()/big32().
+region_us="\x22\x63\xee\x56"
+region_jp="\xe8\x48\xd3\x16"
+region_dv="\x00\x00\x00\x00"
+sys_hdr_us_type0="\x22\x63\xee\x56\x00\x00"
+sys_hdr_us_type2="\x22\x63\xee\x56\x00\x02"
+sys_hdr_us_type6="\x22\x63\xee\x56\x00\x06"
+sys_hdr_us_type10="\x22\x63\xee\x56\x00\x10"
+sys_hdr_jp_type0="\xe8\x48\xd3\x16\x00\x00"
+sys_hdr_dv_type0="\x00\x00\x00\x00\x00\x00"
+ipl_blk_0001="\x00\x01"
+ipl_blk_max_10c3="\x10\xc3"
+ipl_blk_over_10c4="\x10\xc4"
+ipl_addr_80000000="\x80\x00\x00\x00"
+ipl_addr_80100000="\x80\x10\x00\x00"
+ipl_addr_max_807fffff="\x80\x7f\xff\xff"
+ipl_addr_over_80800000="\x80\x80\x00\x00"
+ram_start_ffff="\xff\xff"
+ram_start_dt0_058a="\x05\x8a"
+ram_start_dt1_07ae="\x07\xae"
+ram_start_dt2_09d2="\x09\xd2"
+ram_start_dt3_0bf6="\x0b\xf6"
+ram_start_dt4_0e1a="\x0e\x1a"
+ram_start_dt5_0ff8="\x0f\xf8"
+ram_start_dt6_10c4="\x10\xc4"
+ram_start_oob_fe00="\xfe\x00"
+rom_end_0000="\x00\x00"
+rom_end_0124="\x01\x24"
+rom_end_05a2="\x05\xa2"
+rom_end_ffff="\xff\xff"
+ram_end_0010="\x00\x10"
+ram_end_058a="\x05\x8a"
+sys_sector_232_repeat="\x22\x63\xee\x56\x00\x00\x00\x01"
+dev_sector_192_repeat="\x22\x63\xee\x56\x00\x02\x00\x01"
+# --- feedback refinement: disk-type rows 1-5 and RAM-end boundary ---
+sys_hdr_us_type1="\x22\x63\xee\x56\x00\x01"
+sys_hdr_us_type2="\x22\x63\xee\x56\x00\x02"
+sys_hdr_us_type3="\x22\x63\xee\x56\x00\x03"
+sys_hdr_us_type4="\x22\x63\xee\x56\x00\x04"
+sys_hdr_us_type5="\x22\x63\xee\x56\x00\x05"
+ram_end_ffff="\xff\xff"
+ram_end_dt0_058b="\x05\x8b"
+ram_start_zero="\x00\x00"
+
+# --- feedback refinement round 2: large-format disk-ID / dev-block / multi-LBA RAM ---
+id_pattern_5a="\x5a\x5a\x5a\x5a\x5a\x5a\x5a\x5a"  # uniform disk-ID block pattern used by accepted SDK/MAME seeds
+id_pattern_3c="\x3c\x3c\x3c\x3c\x3c\x3c\x3c\x3c"  # alternate uniform disk-ID pattern
+id_pattern_ff_prefix="\xff\xff\xff\xff"  # non-uniform disk-ID prefix that makes the scan reject a block
+ipl_addr_80200000="\x80\x20\x00\x00"  # corrupted last-record address for sector-repeat mismatch seeds
+ram_end_dt3_0c00="\x0c\x00"  # type-3 multi-LBA RAM end (0xBF6..0xC00)
+ram_end_dt0_0700="\x07\x00"  # type-0 multi-zone RAM end used by the boundary seed
+dev_hdr_us_type3_blk_0001="\x22\x63\xee\x56\x00\x03\x00\x01"  # 192-byte development header, type 3, block 1

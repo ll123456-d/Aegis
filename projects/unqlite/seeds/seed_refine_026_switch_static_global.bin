@@ -1,0 +1,27 @@
+$g = 10;
+function bump(){ static $n = 0; $n = $n + 1; return $n; }
+function readglobal(){ global $g; return $g; }
+function setglobal(){ global $g; $g = 77; return $g; }
+print(bump());
+print(bump());
+print(bump());
+print(readglobal());
+print(setglobal());
+print($g);
+for($i=0;$i<4;$i++){
+  switch($i){
+    case 0: print("zero"); break;
+    case 1: print("one"); break;
+    case 2: print("two");
+    default: print("fallthrough");
+  }
+}
+$s = "one";
+switch($s){ case "one": print("str-one"); break; default: print("other"); }
+$f = 1.5;
+switch($f){ case 1: print("int1"); break; case 1.5: print("float"); break; }
+$k = 0;
+do { $k = $k + 1; if($k == 2){ continue; } print($k); } while($k < 4);
+while(1){ break; }
+for($i=0;$i<3;$i++){ for($j=0;$j<3;$j++){ if($j==1){ continue; } if($i==2){ break; } print($i*10+$j); } }
+print($g);

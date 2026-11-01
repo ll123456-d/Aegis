@@ -1,0 +1,1 @@
+$se("{\"x\":[1,2,3]m"); pr=""; foreach(array(1,2,3) as $v){ $s .= $v; } print($s);

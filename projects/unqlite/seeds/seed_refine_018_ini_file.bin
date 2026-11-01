@@ -1,0 +1,14 @@
+$ini = "/tmp/unqlite_refine_ini.ini";
+$fp = fopen($ini, "w");
+fwrite($fp, "; leading comment\n[section]\nkey = value\nnum = 42\nfloat = 3.14\nbool = true\nempty =\nquoted = \"hello world\"\nsq = 'single'\narr[] = a\narr[] = b\n");
+fwrite($fp, "[second]\nx = 1\n");
+fwrite($fp, "bad line without equals\n");
+fclose($fp);
+print(parse_ini_file($ini));
+print(parse_ini_file($ini, true));
+print(parse_ini_file($ini, false, INI_SCANNER_RAW));
+print(parse_ini_file($ini, true, INI_SCANNER_NORMAL));
+$content = file_get_contents($ini);
+print(parse_ini_string($content, true));
+print(parse_ini_file("/no/such/unqlite.ini"));
+unlink($ini);

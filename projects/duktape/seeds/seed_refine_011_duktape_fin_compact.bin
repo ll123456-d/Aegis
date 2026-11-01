@@ -1,0 +1,50 @@
+
+try {
+  Duktape.gc();
+  var o = {};
+  Duktape.compact(o);
+  Duktape.compact({ a: [1, 2, 3], b: { c: 4 } });
+  Duktape.compact([1, 2, 3]);
+  Duktape.compact(new Uint8Array([1, 2, 3]));
+  Duktape.compact(Duktape.Buffer(8));
+
+  var obj = { name: 'first' };
+  Duktape.fin(obj, function (x) { String(x.name); });
+  Duktape.fin(obj, null);
+  Duktape.fin(obj, function (x) { String(x.name); });
+  var objArr = [];
+  for (var i = 0; i < 50; i++) {
+    var e = { idx: i };
+    Duktape.fin(e, function (x) { });
+    objArr.push(e);
+  }
+  objArr = null;
+  Duktape.gc();
+  Duktape.gc(true);
+  var a = []; for (var j = 0; j < 200; j++) { a.push({ j: j }); }
+  a = null;
+  Duktape.gc();
+  Duktape.enc('hex', 'still-alive');
+} catch (e) { String(e); }
+
+try {
+  var saved = Duktape.errCreate;
+  Duktape.errCreate = function (e) { e.extra = 1; return e; };
+  try { throw new Error('via errCreate'); } catch (e2) { String(e2.extra) + ':' + e2.message; }
+  try { null.x; } catch (e3) { String(e3.extra); }
+  Duktape.errCreate = saved;
+} catch (e) { String(e); }
+
+try {
+  var saved2 = Duktape.errThrow;
+  Duktape.errThrow = function (e) { if (e && typeof e === 'object') { e.seen = true; } return e; };
+  try { throw new TypeError('via errThrow'); } catch (e4) { String(e4.seen); }
+  try { throw 'string-error'; } catch (e5) { String(e5); }
+  Duktape.errThrow = saved2;
+} catch (e) { String(e); }
+
+try { Duktape.compact(1); } catch (e) { String(e); }
+try { Duktape.fin({}, 123); } catch (e) { String(e); }
+try { Duktape.fin({}, function () {}); Duktape.gc(); } catch (e) { String(e); }
+try { Duktape.fin(null, function () {}); } catch (e) { String(e); }
+try { Duktape.fin({}, function () {}); Duktape.fin({}, function () {}); Duktape.gc(); } catch (e) { String(e); }

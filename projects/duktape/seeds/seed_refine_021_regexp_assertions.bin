@@ -1,0 +1,93 @@
+// H22: regexp compiler/executor: lookahead, backreferences, classes, captures.
+var out = [];
+function p(name, v) { out.push(name + "=" + String(v)); }
+function t(src, flags, input) {
+    try { return new RegExp(src, flags).test(input); }
+    catch (e) { return "E:" + e.name; }
+}
+function ex(src, flags, input) {
+    try {
+        var r = new RegExp(src, flags);
+        var m = r.exec(input);
+        return m ? JSON.stringify([m[0], m[1], m[2], m.index, r.lastIndex]) : "null:" + r.lastIndex;
+    } catch (e) { return "E:" + e.name; }
+}
+
+p("la_pos", /(?=a)a/.test("a"));
+p("la_neg", /(?!a)b/.test("b"));
+p("la_neg2", /(?!a)b/.test("ab"));
+p("la_capture", ex("(?=(a+))a", "", "aaab"));
+p("la_nested", /(?=(?=a)a)a/.test("a"));
+p("la_alt", /(?:x|(?=y)y)z/.test("yz"));
+p("la_q", /a(?=b)/.test("ab"));
+p("la_fail", /a(?=b)/.test("ac"));
+
+p("br1", /(a)\1/.test("aa"));
+p("br1_fail", /(a)\1/.test("ab"));
+p("br_alt", /(a|b)\1/.test("bb"));
+p("br_nested", /((a)b)\2/.test("abb"));
+p("br_unmatched", /(a)?b\1/.test("b"));
+p("br_num", ex("(a)(b)\\2\\1", "", "abba"));
+
+p("greedy", /a+/.exec("aaa")[0]);
+p("lazy", /a+?/.exec("aaa")[0]);
+p("range_lazy", /a{2,3}?/.exec("aaaa")[0]);
+p("alternation", /ab|a/.exec("ab")[0]);
+p("empty_alt", /(?:)/.test("x"));
+p("class_neg", /[^a]/.test("b"));
+p("class_ranges", /[a-z0-9_]/.test("_"));
+p("class_esc", /[\d\w\s]/.test(" "));
+p("class_neg_esc", /[^\d]/.test("a"));
+p("dot_nl", /./.test("\n"));
+p("dot_nl_s", /[\s\S]/.test("\n"));
+p("anchor", /^abc$/.test("abc"));
+p("anchor_m", /^b/m.test("a\nb"));
+p("word_boundary", /\bfoo\b/.test(" a foo b "));
+p("nonword_boundary", /\Boo\B/.test("foo"));
+p("quest", /colou?r/.test("color"));
+p("star", /ab*c/.test("ac"));
+p("plus", /ab+c/.test("abbc"));
+p("escape_hex", /\x41/.test("A"));
+p("escape_uni", /\u0041/.test("A"));
+p("escape_ctrl", /\cJ/.test("\n"));
+
+// match / replace / split / search / exec interplay
+p("match", "a1b22c".match(/\d+/g).join("|"));
+p("match_nonglobal", JSON.stringify("a1".match(/(\d)/)));
+p("match_null", "abc".match(/z/));
+p("search", "abc".search(/b/));
+p("replace_str", "a1b2".replace(/\d/g, "#"));
+p("replace_fn", "a1b2".replace(/\d/g, function (m, off, s) { return "[" + m + off + "]"; }));
+p("replace_caps", "john smith".replace(/(\w+)\s(\w+)/, "$2, $1"));
+p("replace_dollar", "ab".replace(/b/, "[$&][$`][$']"));
+p("replace_dollar_lit", "a".replace(/a/, "$$"));
+p("split_re", "a1b2c".split(/\d/).join("|"));
+p("split_caps", JSON.stringify("a1b".split(/(\d)/)));
+p("split_empty", JSON.stringify("abc".split("")));
+p("split_limit", JSON.stringify("a,b,c".split(/,/, 2)));
+p("split_nomatch", JSON.stringify("abc".split(/z/)));
+p("exec_loop", (function () {
+    var r = /a/g, s = "aaa", n = 0, m;
+    while ((m = r.exec(s)) !== null) { n++; if (n > 10) break; }
+    return n + ":" + r.lastIndex;
+})());
+p("test_lastindex", (function () {
+    var r = /a/g; var a = r.test("aa"); var b = r.test("aa"); return r.lastIndex + ":" + a + b;
+})());
+p("sticky", t("a", "y", "ba"));
+p("flags_y", (function () { try { var r = new RegExp("a", "y"); return r.flags || "nof"; } catch (e) { return "E:" + e.name; } })());
+p("flag_u", (function () { try { return new RegExp("\\u{41}", "u").test("A"); } catch (e) { return "E:" + e.name; } })());
+p("lookbehind", t("(?<=a)b", "", "ab"));
+p("named_group", (function () { try { return new RegExp("(?<n>a)").exec("a")[1]; } catch (e) { return "E:" + e.name; } })());
+
+var bad = ["(", "[z-a]", "*", "\\", "(?<", "a{", "[a-", "\\1"];
+for (var i = 0; i < bad.length; i++) {
+    try { new RegExp(bad[i]); p("bad" + i, "ok"); }
+    catch (e) { p("bad" + i, "E:" + e.name); }
+}
+
+var src = "(?:[a-z]+)-(\\d{2,4})(?:-(?!x)([A-Za-z]+))?";
+p("complex", ex(src, "", "item-123-abc"));
+p("complex2", ex(src, "", "item-12"));
+p("complex_gi", "Item-123-ABC".replace(new RegExp(src, "gi"), "$2:$1"));
+JSON.stringify(out);

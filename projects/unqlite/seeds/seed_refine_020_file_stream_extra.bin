@@ -1,0 +1,26 @@
+$f = "/tmp/unqlite_refine_stream.csv";
+$fp = fopen($f, "w+");
+fwrite($fp, "name,age,note\nalice,30,\"hello, world\"\nbob,25,plain\n");
+rewind($fp);
+print(fgetcsv($fp));
+print(fgetcsv($fp, 0, ",", "\""));
+rewind($fp);
+while(!feof($fp)){ $row = fgetcsv($fp); print($row); }
+rewind($fp);
+print(fgets($fp, 4));
+print(fread($fp, 4096));
+rewind($fp);
+fpassthru($fp);
+rewind($fp);
+print(fstat($fp));
+print(ftell($fp));
+print(fseek($fp, 0, SEEK_SET));
+fclose($fp);
+$out = "/tmp/unqlite_refine_stream_out.csv";
+$ofp = fopen($out, "w");
+print(fputcsv($ofp, array("x", "y", "z")));
+print(fputcsv($ofp, array("a,b", "c\"d", 42), ",", "\""));
+print(fputcsv($ofp, array("semi;colon", "tab\there")));
+fclose($ofp);
+unlink($out);
+unlink($f);

@@ -1,0 +1,1 @@
+$s=""; foreach(array(1,,,,,,,,,,,,,,,,,,,,,,,,,,2,3) asllo world $v){ $s .= $v; } print($s);

@@ -1,0 +1,2 @@
+Aa = json_decode("{\"NNNNNNNNNNNNNNNNNx\":[1,2
+3]}"); print($a["x"][1]);

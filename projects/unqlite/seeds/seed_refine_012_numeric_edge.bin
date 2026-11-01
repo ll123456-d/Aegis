@@ -1,0 +1,19 @@
+$j = json_decode("{\"ints\":[0,1,-1,2147483647,-2147483648],\"floats\":[0.0,-0.0,1e10,1.5e-8],\"nested\":{\"a\":[[1,2],[3,4]]},\"str\":\"42\",\"n\":null,\"b\":true}");
+print($j["ints"][0]);
+print($j["ints"][3]);
+print($j["ints"][4]);
+print($j["floats"][2]);
+print($j["nested"]["a"][1][0]);
+print($j["str"]);
+print($j["n"]);
+print(json_encode($j));
+$arr = array();
+for($i=0;$i<5;$i++){ array_push($arr, $i*$i); }
+array_push($arr, 25);
+print($arr[5]);
+print(0x1F + 0755);
+print(1.5e3);
+print(9223372036854775807);
+print(-9223372036854775807);
+$m = array("x"=>json_decode("[1,2,3]"));
+print(json_encode($m));

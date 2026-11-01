@@ -1,0 +1,1 @@
+p=int(sprintf("%s %F", "x", 42));

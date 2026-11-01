@@ -1,0 +1,35 @@
+$a = array();
+$a["k1"] = array();
+$a["k1"]["k2"] = array();
+$a["k1"]["k2"]["k3"] = "deep";
+$a["k1"]["k2"][0] = 1;
+$a["k1"]["k2"][1] = 2.5;
+print($a["k1"]["k2"]["k3"]);
+$a[0] = "root0";
+$a[1] = array("b"=>array("c"=>array(1,2,3)));
+print($a[1]["b"]["c"][2]);
+$b = $a;
+$b["k1"]["k2"]["k3"] = "copy";
+print($a["k1"]["k2"]["k3"]);
+print($b["k1"]["k2"]["k3"]);
+for($i=0; $i<50; $i++){
+  $a["loop"][$i] = array("i"=>$i, "sq"=>$i*$i, "s"=>"v" . $i);
+}
+print(count($a["loop"]));
+print($a["loop"][49]["sq"]);
+$s = "";
+for($i=0;$i<20;$i++){ $s = $s . "0123456789"; }
+$a["long"] = $s;
+$a["long_copy"] = $a["long"];
+print(strlen($a["long"]));
+$h = array("a"=>1);
+$h["a"] = $h["a"] + 1;
+$h["a"] += 1;
+print($h["a"]);
+$n = array(array(array()));
+$n[0][0][0] = "assigned";
+print($n[0][0][0]);
+$mix = array(1, "s", 2.5, true, null);
+$mix[5] = array(6);
+$mix[6] = array(7, array(8, array(9)));
+print($mix[6][1][1][0]);

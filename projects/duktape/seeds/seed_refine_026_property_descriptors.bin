@@ -1,0 +1,109 @@
+// H27: property descriptor transitions, accessors, extensibility (deep paths).
+var out = [];
+function p(name, v) { out.push(name + "=" + String(v)); }
+function probe(fn) { try { return fn(); } catch (e) { return "E:" + e.name; } }
+
+var o = {};
+Object.defineProperty(o, "a", { value: 1, writable: false, enumerable: false, configurable: false });
+p("data", o.a);
+p("write_nonwritable", probe(function () { o.a = 2; return o.a; }));
+p("delete_nonconfigurable", probe(function () { "use strict"; delete o.a; return o.a; }));
+p("redefine_nonconfigurable", probe(function () { Object.defineProperty(o, "a", { value: 3 }); return "ok"; }));
+p("redefine_same", probe(function () { Object.defineProperty(o, "a", { value: 1 }); return o.a; }));
+p("enum_hidden", Object.keys(o).join(","));
+
+var acc = {};
+var backing = 10;
+Object.defineProperty(acc, "x", {
+    get: function () { return backing; },
+    set: function (v) { backing = v * 2; },
+    enumerable: true,
+    configurable: true
+});
+p("accessor_get", acc.x);
+acc.x = 5;
+p("accessor_set", acc.x);
+p("accessor_desc", (function () {
+    var d = Object.getOwnPropertyDescriptor(acc, "x");
+    return (typeof d.get) + ":" + (typeof d.set) + ":" + d.enumerable + ":" + d.configurable;
+})());
+p("data_desc", (function () {
+    var d = Object.getOwnPropertyDescriptor({ k: 1 }, "k");
+    return d.value + ":" + d.writable + ":" + d.enumerable + ":" + d.configurable;
+})());
+p("inherited_desc", Object.getOwnPropertyDescriptor(Object.create({ inherited: 1 }), "inherited"));
+
+p("accessor_to_data", probe(function () {
+    Object.defineProperty(acc, "x", { value: 99 });
+    return acc.x;
+}));
+p("data_to_accessor", probe(function () {
+    var d = { y: 1 };
+    Object.defineProperty(d, "y", { get: function () { return 2; } });
+    return d.y;
+}));
+
+var proto = { get g() { return this.v; }, set g(n) { this.v = n; } };
+var child = Object.create(proto);
+child.v = 3;
+p("proto_getter", child.g);
+child.g = 8;
+p("proto_setter", child.v + ":" + (child.hasOwnProperty("g")));
+
+var withProps = Object.create({ z: 1 }, {
+    own: { value: 2, enumerable: true },
+    hidden: { value: 3, enumerable: false },
+    computed: { get: function () { return 4; }, enumerable: true }
+});
+p("create_props", withProps.own + ":" + withProps.hidden + ":" + withProps.computed + ":" + withProps.z);
+p("own_names", Object.getOwnPropertyNames(withProps).join(","));
+p("keys", Object.keys(withProps).join(","));
+
+var dp = {};
+Object.defineProperties(dp, {
+    first: { value: 1, enumerable: true },
+    second: { get: function () { return 2; }, enumerable: true },
+    third: { value: 3 }
+});
+p("defineProperties", Object.keys(dp).join(",") + ":" + dp.second);
+
+var fr = { a: 1 };
+Object.freeze(fr);
+p("frozen", Object.isFrozen(fr) + ":" + Object.isExtensible(fr) + ":" + probe(function () { "use strict"; fr.a = 2; return fr.a; }));
+var seal = { b: 1 };
+Object.seal(seal);
+p("sealed", Object.isSealed(seal) + ":" + probe(function () { delete seal.b; return seal.b; }));
+var pe = {};
+Object.preventExtensions(pe);
+p("prevent_ext", Object.isExtensible(pe) + ":" + probe(function () { "use strict"; pe.n = 1; return pe.n; }));
+p("define_on_prevented", probe(function () { Object.defineProperty(pe, "n", { value: 1 }); return pe.n; }));
+
+var arr = [1, 2, 3];
+Object.defineProperty(arr, "length", { writable: false });
+p("arr_len_frozen", probe(function () { arr.push(4); return arr.length; }));
+p("arr_len_redefine", probe(function () { Object.defineProperty(arr, "length", { value: 1 }); return arr.length; }));
+
+function fn() {}
+fn.custom = 7;
+Object.defineProperty(fn, "hidden", { value: 8 });
+p("fn_props", fn.custom + ":" + fn.hidden + ":" + Object.keys(fn).join(","));
+p("arr_props", Object.getOwnPropertyNames([1, 2]).join(","));
+
+var nullProto = Object.create(null);
+nullProto.k = 1;
+p("null_proto", Object.getPrototypeOf(nullProto) + ":" + probe(function () { return nullProto.hasOwnProperty("k"); }));
+p("toString_key", (function () { var q = {}; q.toString = 1; return typeof q.toString; })());
+
+var getThrow = {};
+Object.defineProperty(getThrow, "boom", { get: function () { throw new RangeError("getter"); } });
+p("getter_throws", probe(function () { return getThrow.boom; }));
+var setOnly = {};
+Object.defineProperty(setOnly, "s", { set: function (v) { this.v = v; } });
+setOnly.s = 4;
+p("set_only", setOnly.v + ":" + setOnly.s);
+p("redefine_enum", (function () {
+    var e = {}; Object.defineProperty(e, "p", { value: 1, enumerable: false, configurable: true });
+    Object.defineProperty(e, "p", { enumerable: true });
+    return Object.keys(e).join(",");
+})());
+JSON.stringify(out);

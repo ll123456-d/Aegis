@@ -1,0 +1,24 @@
+print(implode(",", array("x"=>1,"y"=>2,"z"=>3)));
+print(implode("", array()));
+print(implode_recursive(";", array(array(1,2), array(3, array(4,5)))));
+print(join_recursive("+", array(array("a","b"), array("c"))));
+print(array_merge(array("x"=>1), array("y"=>2), array(3,4)));
+print(array_diff(array(1,2,3,4), array(2,4)));
+print(array_intersect(array(1,2,3,4), array(2,4,9)));
+print(array_same(array(1,2,3), array(1,2,3)));
+print(array_same(array(1,2), array(2,1)));
+function shout($v){ return "[" . $v . "]"; }
+function add($a, $b){ return $a + $b; }
+function nop($v, $k){ return $v; }
+$arr = array("x"=>1, "y"=>2, "z"=>3);
+print(array_map("shout", $arr));
+print(array_map("add", array(1,2,3), array(10,20,30)));
+$w = array(1,2,3);
+array_walk($w, "shout");
+array_walk($w, "nop");
+array_walk($w, "nop", "extra");
+print($w);
+print(implode_callback(",", $arr, "shout"));
+print(implode_callback("", $arr, "shout"));
+print(implode_callback("|", array(), "shout"));
+print(implode_callback(";", array(1,2,3), "add"));

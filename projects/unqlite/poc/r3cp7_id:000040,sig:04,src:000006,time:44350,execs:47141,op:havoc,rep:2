@@ -1,0 +1,1 @@
+$s=""; foreach(array(1,?,3) as $v){ $s .= $v; } pjint($s);

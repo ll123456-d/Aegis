@@ -1,0 +1,74 @@
+
+try {
+  var ab = new ArrayBuffer(64);
+  ab.byteLength;
+  var u8 = new Uint8Array(ab);
+  var i8 = new Int8Array(ab);
+  var u16 = new Uint16Array(ab);
+  var i16 = new Int16Array(ab);
+  var u32 = new Uint32Array(ab);
+  var i32 = new Int32Array(ab);
+  var f32 = new Float32Array(ab);
+  var f64 = new Float64Array(ab);
+  var u8c = new Uint8ClampedArray(ab);
+  for (var i = 0; i < 8; i++) { u8[i] = i * 7; }
+  u8[255] = 1;
+  u8[-1] = 2;
+  u8.subarray(1, 5);
+  u8.slice(1, 5);
+  u8.set([9, 8, 7], 2);
+  u8.set(u8.subarray(0, 4), 4);
+  u8.fill(3, 0, 4);
+  u8.copyWithin(0, 4);
+  u8.reverse();
+  u8.indexOf(9); u8.lastIndexOf(3);
+  u8.join('-'); u8.toString();
+  u8.byteLength; u8.byteOffset; u8.length; u8.buffer === ab;
+  u16.byteOffset; u16.length; u16.byteLength;
+  i8[0] = -128; i16[1] = -32768; u32[1] = 4294967295; i32[2] = -2147483648;
+  f32[2] = 1.5; f64[2] = -0.5; u8c[0] = 300; u8c[1] = -5;
+  ab.slice(0, 16).byteLength;
+  new Uint8Array([1, 2, 3]).set([4, 5], 1);
+  new Uint8Array(ab, 8, 4).length;
+  new Uint8Array(u8).length;
+  new Uint16Array(ab, 4, 2).byteOffset;
+  new Uint8Array(0).length;
+} catch (e) { String(e); }
+
+try {
+  var dv = new DataView(ab);
+  dv.byteLength; dv.byteOffset;
+  dv.getUint8(0); dv.setUint8(0, 255);
+  dv.getInt8(1); dv.setInt8(1, -1);
+  dv.getUint16(0, true); dv.setUint16(0, 65535, false);
+  dv.getInt16(0, true); dv.setInt16(0, -1, false);
+  dv.getUint32(4, true); dv.setUint32(4, 4294967295, true);
+  dv.getInt32(4, true); dv.setInt32(4, -1, true);
+  dv.getFloat32(8, true); dv.setFloat32(8, 1.5, true);
+  dv.getFloat64(16, true); dv.setFloat64(16, -0.5, true);
+} catch (e) { String(e); }
+
+try { u8.sort(); } catch (e) { String(e); }
+try { u8.sort(function (a, b) { return b - a; }); } catch (e) { String(e); }
+try { new Uint8Array(-1); } catch (e) { String(e); }
+
+/* Out-of-range, alignment and detach-like probes. */
+try { var dv2 = new DataView(new ArrayBuffer(4)); dv2.getUint32(4, true); } catch (e) { String(e); }
+try { var dv3 = new DataView(new ArrayBuffer(1)); dv3.getFloat64(0, false); } catch (e) { String(e); }
+try { new Uint8Array(new ArrayBuffer(4), 8); } catch (e) { String(e); }
+try { new Uint8Array(new ArrayBuffer(4), 0, 8); } catch (e) { String(e); }
+try { var bad = new Uint8Array(new ArrayBuffer(2)); bad.set([1, 2, 3]); } catch (e) { String(e); }
+try { var bad2 = new Uint8Array(new ArrayBuffer(2)); bad2.subarray(5); } catch (e) { String(e); }
+try { var bad3 = new Int32Array(new ArrayBuffer(6)); } catch (e) { String(e); }
+try { var bad4 = new Uint8Array(new ArrayBuffer(4)); bad4.fill(1, 10); } catch (e) { String(e); }
+try { var bad5 = new Uint8Array(new ArrayBuffer(4)); bad5.copyWithin(0, 10); } catch (e) { String(e); }
+
+/* ArrayBuffer detach/transfer and ES2015+ helpers, runtime-parsed. */
+try {
+  eval("var s = Int32Array.from([1,2,3], function (x) { return x * 3; });"
+     + " var sp = [...s]; s.map(function (v) { return v + 1; });"
+     + " s.filter(function (v) { return v > 1; }); Array.from(s);"
+     + " var ab2 = new ArrayBuffer(8); if (ab2.transfer) { ab2.transfer(); }"
+     + " var u = new Uint8Array(new ArrayBuffer(4)); if (u.buffer.detach) { u.buffer.detach(); } u[0];");
+} catch (e) { String(e); }
+try { eval("var dl = new DataView(new ArrayBuffer(8)); dl.setBigUint64(0, 1n, true);"); } catch (e) { String(e); }

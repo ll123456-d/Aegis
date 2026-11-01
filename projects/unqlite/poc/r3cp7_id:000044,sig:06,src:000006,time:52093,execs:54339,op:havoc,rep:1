@@ -1,0 +1,1 @@
+$s=""; foreacht="lello woÿ) as $v){ $s .= $v; } print($s);

@@ -1,0 +1,21 @@
+version 3
+emuVersion 25100
+rerecordCount 42
+palFlag 1
+NewPPU 1
+FDS 1
+RAMInitOption 3
+RAMInitSeed 7
+romFilename game.nes
+romChecksum 0XABABABABABABABABABABABABABABABAB
+guid 00000000-0000-0000-0000-000000000000
+fourscore 0
+microphone 0
+port0 1
+port1 1
+port2 0
+binary 0
+comment corpus seed
+subtitle hello world
+|0|........|........||
+|1|A.......|....B...||

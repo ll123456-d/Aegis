@@ -1,0 +1,55 @@
+
+try {
+  var text = '{"a":[1,2,{"b":"c"}],"__proto__":{"polluted":true},"n":null,"u":"\\uD800","big":1e308}';
+  JSON.parse(text);
+  JSON.parse(text, function (k, v) {
+    if (k === 'a') { return v; }
+    if (k === 'b') { return v + '!'; }
+    return v;
+  });
+  JSON.parse(text, function (k, v) { return k === 'b' ? undefined : v; });
+  JSON.parse('[1,2,3]', function (k, v) {
+    if (k === '0') { return { nested: v }; }
+    return v;
+  });
+  var lastKey = '';
+  JSON.parse('{"x":{"y":1}}', function (k, v) { lastKey = k; return v; });
+  lastKey;
+  JSON.parse('true'); JSON.parse('null'); JSON.parse('"-0"');
+  JSON.parse('"\uD800"').length;
+  JSON.parse('1e-999');
+  JSON.parse('[' + new Array(50).join('1,') + '1]').length;
+} catch (e) { String(e); }
+
+try {
+  var o = {
+    a: 1, b: [2, 3], c: { d: 4 }, e: undefined,
+    f: function () {}, g: new Date(0),
+    h: { toJSON: function () { return 'tj'; } },
+    i: { toJSON: function () { return undefined; } },
+    j: new Uint8Array([1, 2, 3])
+  };
+  JSON.stringify(o);
+  JSON.stringify(o, null, 2);
+  JSON.stringify(o, function (k, v) { return typeof v === 'number' ? v * 2 : v; });
+  JSON.stringify(o, ['a', 'c']);
+  JSON.stringify({ x: 1 }, null, '          ');
+  JSON.stringify([1, [2, [3, [4]]]]);
+  JSON.stringify('str'); JSON.stringify(1); JSON.stringify(null);
+  JSON.stringify(function () {}); JSON.stringify(undefined);
+  JSON.stringify({ a: { toJSON: function (key) { return key; } } });
+  var deep = {}; var cur = deep;
+  for (var i = 0; i < 200; i++) { cur.n = {}; cur = cur.n; }
+  JSON.stringify(deep).length;
+} catch (e) { String(e); }
+
+try { JSON.stringify({ x: 1 }, null, 100); } catch (e) { String(e); }
+
+/* Error paths at the end: each one throws inside its own try. */
+try { JSON.parse('[1,]'); } catch (e) { e.name + ':' + e.message; }
+try { JSON.parse('{'); } catch (e) { e.name; }
+try { JSON.parse('{"a":}'); } catch (e) { e.name + ':' + e.message; }
+try { JSON.parse(undefined); } catch (e) { e.name; }
+try { var c = {}; c.self = c; JSON.stringify(c); } catch (e) { e.name; }
+try { JSON.stringify({ a: 1 }, function () { throw new Error('replacer'); }); } catch (e) { String(e); }
+try { JSON.parse('{"a":1}', function () { throw new Error('reviver'); }); } catch (e) { String(e); }

@@ -1,0 +1,89 @@
+# AFL++ dictionary for the FCEUX FM2 movie parser (LoadFM2).
+# Tokens discovered in Phase 1: src/movie.cpp (header keys, state-machine
+# delimiters, binary-chunk marker) and src/utils/guid.cpp / xstring.cpp
+# (GUID, base64 and hex value prefixes). Escapes use AFL \xNN syntax.
+
+# --- file-format gates -------------------------------------------------
+fm2_magic="version 3\x0a"
+fcm_magic="FCM"
+version_space="version "
+version_no_nl="version 3"
+
+# --- header keys -------------------------------------------------------
+kw_version="version "
+kw_emuversion="emuVersion "
+kw_rerecordcount="rerecordCount "
+kw_palflag="palFlag "
+kw_newppu="NewPPU "
+kw_fds="FDS "
+kw_raminitoption="RAMInitOption "
+kw_raminitseed="RAMInitSeed "
+kw_romfilename="romFilename "
+kw_romchecksum="romChecksum "
+kw_guid="guid "
+kw_fourscore="fourscore "
+kw_microphone="microphone "
+kw_port0="port0 "
+kw_port1="port1 "
+kw_port2="port2 "
+kw_binary="binary "
+kw_comment="comment "
+kw_subtitle="subtitle "
+kw_savestate="savestate "
+kw_saveram="saveram "
+kw_length="length "
+
+# --- delimiters / whitespace ------------------------------------------
+nl="\x0a"
+crlf="\x0d\x0a"
+tab="\x09"
+space=" "
+double_space="  "
+pipe="|"
+double_pipe="||"
+record_start="|0|"
+record_joy="........"
+record_blank_joy="||"
+
+# --- values / boolean toggles -----------------------------------------
+val_zero="0\x0a"
+val_one="1\x0a"
+val_two="2\x0a"
+val_neg_one="-1"
+val_neg_two="-2"
+val_neg_five="-5"
+
+# --- binary frame chunk ------------------------------------------------
+binary_on="binary 1\x0a"
+binary_off="binary 0\x0a"
+binary_chunk="binary 1\x0a|"
+length_neg="length -"
+length_zero="length 0\x0a"
+gamepad_ports="port0 1\x0aport1 1\x0a"
+zapper_ports="port0 2\x0aport1 2\x0a"
+fourscore_on="fourscore 1\x0a"
+
+# --- GUID value shapes (8-4-4-4-12 and malformed variants) ------------
+guid_empty="guid\x0a"
+guid_short_zero="guid 0\x0a"
+guid_one_char="guid A\x0a"
+guid_hex8="guid DEADBEEF\x0a"
+guid_nodash32="guid DEADBEEF0123456789ABCDEF012345678\x0a"
+guid_groups25="guid DEADBEEF-1234-5678-9ABC\x0a"
+guid_full="guid DEADBEEF-1234-5678-9ABC-DEF012345678\x0a"
+guid_zero36="guid 00000000-0000-0000-0000-000000000000\x0a"
+guid_dashes="-----"
+
+# --- savestate / saveram / romChecksum encodings ----------------------
+base64_prefix="base64:"
+base64_pad1="base64:AAAA="
+base64_pad2="base64:AAA="
+base64_invalid="base64:!!!!"
+hex_prefix="0X"
+hex_deadbeef="0XDEADBEEF"
+hex_short="0XAB"
+
+# --- byte-level edge tokens -------------------------------------------
+nul="\x00"
+xff="\xff"
+x80="\x80"

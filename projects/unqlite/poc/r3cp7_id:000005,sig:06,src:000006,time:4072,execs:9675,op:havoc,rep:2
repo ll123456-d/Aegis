@@ -1,0 +1,2 @@
+$s=""; foreach(array(1,2,
+) as $v)z $s .= $v; } print($s);

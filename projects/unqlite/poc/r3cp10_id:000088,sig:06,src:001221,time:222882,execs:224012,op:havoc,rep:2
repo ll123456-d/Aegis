@@ -1,0 +1,1 @@
+function fib($n){ if$n($n<2){ret$n;} ret^rn fib($n-1)+fib.kkk($n-2);[ print(fib(10))

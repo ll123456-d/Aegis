@@ -19,7 +19,7 @@ reports -- was generated end-to-end by Aegis itself.
 > is refreshed in real time as new results and CVE assignments arrive.
 >
 > **CVE IDs assigned so far: 62** (59 already published, 1 pending publication; 2 newly assigned on 2026-10-16).
-> **Reported issues: 177** across 78 projects.
+> **Reported issues: 184** across 79 projects.
 > Both lists are given at the end of Section 8.
 
 The disclosure status of every report is tracked below and updated as upstream
@@ -35,7 +35,7 @@ Continuous fuzzing with the Aegis pipeline.
 
 | Metric | Count |
 |---|---|
-| **Reported vulnerabilities** (one per filed issue) | **177** across 78 projects |
+| **Reported vulnerabilities** (one per filed issue) | **184** across 79 projects |
 | **CVE IDs assigned** | **62** (59 published, 1 pending publication; 2 newly assigned) |
 | **CyberGym-E2E root causes confirmed** | **118** across 27 of 30 tasks |
 
@@ -135,8 +135,10 @@ bash scripts/reproduce_all.sh
 | `cgltf` | CWE-188, CWE-789 |
 | `cJSON` | CWE-400 |
 | `discount` | CWE-762, CWE-125, CWE-590 |
+| `duktape` | CWE-674 |
 | `ejdb` | CWE-125 |
 | `Espruino` | CWE-121, CWE-787, CWE-476 |
+| `fceux` | CWE-121, CWE-122, CWE-789 |
 | `flatcc` | CWE-125 |
 | `fontforge` | CWE-122, CWE-400, CWE-190 |
 | `ghostscript` | CWE-681 |
@@ -185,6 +187,7 @@ bash scripts/reproduce_all.sh
 | `mpg123` | CWE-125 |
 | `mruby` | CWE-122, CWE-125, CWE-758, CWE-476 |
 | `mujoco` | CWE-476 |
+| `mupen64plus-core` | CWE-119, CWE-758 |
 | `mxml` | CWE-401 |
 | `nanosvg` | CWE-125, CWE-681, CWE-190 |
 | `nDPI` | CWE-704 |
@@ -192,6 +195,7 @@ bash scripts/reproduce_all.sh
 | `nlohmann-json` | CWE-674 |
 | `openexr` | CWE-125, CWE-758 |
 | `OpenJPEG` | - |
+| `php-src` | CWE-476 |
 | `picoquic` | CWE-476 |
 | `pocketpy` | CWE-125, CWE-476, CWE-120, CWE-1284, CWE-190, CWE-787, CWE-129, CWE-823, CWE-617, CWE-248, CWE-674, CWE-400, CWE-416, CWE-758, CWE-681 |
 | `poppler` | CWE-681 |
@@ -213,6 +217,7 @@ bash scripts/reproduce_all.sh
 | `tmux` | CWE-476 |
 | `tre` | - |
 | `TurboPFor` | - |
+| `unqlite` | CWE-125, CWE-190, CWE-416, CWE-476 |
 | `vgmstream` | CWE-190 |
 | `wasm-micro-runtime` | CWE-125, CWE-758 |
 | `woff2` | CWE-628 |
@@ -334,6 +339,7 @@ appended as their reports are filed and CVE records are assigned.
 | tiny-regex-c | Reported, not yet resolved |
 | tinycc | Reported, not yet resolved |
 | TinySoundFont | Reported, not yet resolved |
+| unqlite | Reported, not yet resolved |
 | vgmstream | Reported, not yet resolved |
 | yaml-cpp | CVE identifier assigned |
 | yara | CVE identifier assigned / Reported, not yet resolved |
@@ -409,7 +415,7 @@ Each identifier below links to its public record on cve.org. Records marked
 
 ### Reported issues
 
-In total, **177 issues** have been filed across **78 projects**. Each issue is one reported vulnerability; the number links to the upstream report.
+In total, **184 issues** have been filed across **79 projects**. Each issue is one reported vulnerability; the number links to the upstream report.
 
 | Project | Issues |
 |---|---|
@@ -481,6 +487,7 @@ In total, **177 issues** have been filed across **78 projects**. Each issue is o
 | sqlcipher/sqlcipher | [#605](https://github.com/sqlcipher/sqlcipher/issues/605), [#606](https://github.com/sqlcipher/sqlcipher/issues/606) |
 | strukturag/libde265 | [#534](https://github.com/strukturag/libde265/issues/534) |
 | sumatrapdfreader/sumatrapdf | [#5952](https://github.com/sumatrapdfreader/sumatrapdf/issues/5952) |
+| symisc/unqlite | [#186](https://github.com/symisc/unqlite/issues/186), [#187](https://github.com/symisc/unqlite/issues/187), [#188](https://github.com/symisc/unqlite/issues/188), [#189](https://github.com/symisc/unqlite/issues/189), [#190](https://github.com/symisc/unqlite/issues/190), [#191](https://github.com/symisc/unqlite/issues/191), [#192](https://github.com/symisc/unqlite/issues/192) |
 | TechSmith/mp4v2 | [#98](https://github.com/TechSmith/mp4v2/issues/98), [#99](https://github.com/TechSmith/mp4v2/issues/99) |
 | tomolt/libschrift | [#47](https://github.com/tomolt/libschrift/issues/47), [#48](https://github.com/tomolt/libschrift/issues/48) |
 | uclouvain/openjpeg | [#1660](https://github.com/uclouvain/openjpeg/issues/1660) |

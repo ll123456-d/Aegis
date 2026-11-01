@@ -1,0 +1,16 @@
+$vals = array("abc", "ABC", "a1", "123", "0x1A", " ", "\t\n", "!@#", "a b", "");
+foreach($vals as $v){
+  print(ctype_alnum($v));
+  print(ctype_alpha($v));
+  print(ctype_cntrl($v));
+  print(ctype_digit($v));
+  print(ctype_xdigit($v));
+  print(ctype_graph($v));
+  print(ctype_print($v));
+  print(ctype_punct($v));
+  print(ctype_space($v));
+  print(ctype_lower($v));
+  print(ctype_upper($v));
+}
+print(parse_ini_string("name=unqlite\nversion=2\nflag=1\n"));
+print(parse_ini_string("a = \"quoted\"\n[b]\nc=3\n", INI_SCANNER_RAW));

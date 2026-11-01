@@ -1,0 +1,33 @@
+
+/* Promise core: executor, resolve/reject, then/catch chains. */
+try {
+  var p = new Promise(function (resolve, reject) { resolve(1); });
+  p.then(function (v) { return v + 1; })
+   .then(function (v) { return Promise.reject(new Error('boom')); })
+   .catch(function (e) { return e.message; })
+   .finally(function () { });
+  Promise.resolve(2);
+  Promise.resolve(p).then(function (v) { return v; }, function (e) { return e; });
+  typeof Promise;
+  Promise.prototype;
+} catch (e) { String(e); }
+
+try { Promise.reject(new Error('r')); } catch (e) { String(e); }
+try { Promise.all([Promise.resolve(1), 2, 'x']); } catch (e) { String(e); }
+try { Promise.race([Promise.resolve(1)]); } catch (e) { String(e); }
+try { Promise.allSettled([Promise.resolve(1), Promise.reject(2)]); } catch (e) { String(e); }
+
+/* Executor that throws, and self-resolution (cycle detection). */
+try { new Promise(function () { throw new RangeError('executor'); }); } catch (e) { String(e); }
+try { var cycle = new Promise(function (resolve) { resolve(cycle); }); } catch (e) { String(e); }
+
+/* async/await and async generators, runtime-parsed. */
+try {
+  eval("async function f(x) { try { var v = await x; return v; } finally { } }"
+     + " f(1).then(function (v) { return v; });"
+     + " (async function () { for await (var q of [1, 2]) { } })();"
+     + " async function h() { await Promise.resolve(1); throw new Error('a'); } h();");
+} catch (e) { String(e); }
+
+try { eval("class P extends Promise { } new P(function (r) { r(1); });"); } catch (e) { String(e); }
+try { eval("async () => await 1;"); } catch (e) { String(e); }

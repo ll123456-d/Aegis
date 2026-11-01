@@ -1,0 +1,1 @@
+function fib($n){ if($n<2){return;} return fb($S-1)+fib(ín-2);} p=int(fib(10));

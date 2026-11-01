@@ -1,0 +1,22 @@
+$s = "x";
+for($i=0;$i<64;$i++){ $s = "{\"a\":" . $s . "}"; }
+$o = json_decode($s);
+print(gettype($o));
+print(strlen(json_encode($o)));
+print(json_decode("\"\\u0041\\u00e9\\u4e2d\\uD83D\\uDE00\""));
+print(json_decode("[1,2,3,]"));
+print(json_decode("{\"a\":1,}"));
+print(json_decode("[1e400, -1e400, 1e-400]"));
+print(json_decode("{\"a\":\"\\u0000\"}"));
+print(json_decode(""));
+print(json_decode("null"));
+print(json_decode("true"));
+print(json_decode("false"));
+print(json_decode("123456789012345678901234567890"));
+print(json_decode("{\"k\":[{\"n\":[[[]]]},[]],\"z\":{}}"));
+print(json_encode(array("u"=>"cafe", "n"=>null, "b"=>false, "f"=>1.0, "i"=>-7)));
+$a = array();
+for($i=0;$i<32;$i++){ $a = array("n"=>$a, "i"=>$i); }
+print(json_encode($a));
+$deep = json_decode($s);
+print(json_encode($deep));

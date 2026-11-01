@@ -1,0 +1,1 @@
+function fib($n){ if$n($n<2){ret$n;} return fib($n-,)+fib($n-2);¤ print(fib(10))

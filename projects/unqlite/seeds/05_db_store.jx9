@@ -1,0 +1,1 @@
+db_create("col"); db_store("col", array("a"=>1)); print(db_total_records("col"));

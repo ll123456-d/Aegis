@@ -1,0 +1,76 @@
+// H18: Function.prototype.bind - partial application, bound this, construct.
+var out = [];
+function probe(fn) { try { return fn(); } catch (e) { return "E:" + e.name; } }
+
+function Point(x, y) { this.x = x; this.y = y; }
+Point.prototype.sum = function () { return this.x + this.y; };
+
+out.push(probe(function () {
+    var bound = Point.bind({ tag: "this" }, 10);
+    var p = new bound(20);
+    return JSON.stringify([p instanceof Point, p.x, p.y, p.sum(), typeof p.tag]);
+}));
+out.push(probe(function () { return Point.bind({ tag: "T" })(1, 2).tag; }));
+
+out.push(probe(function () {
+    var slice = Array.prototype.slice.bind([1, 2, 3, 4], 1);
+    return JSON.stringify(slice(3));
+}));
+
+out.push(probe(function () {
+    var twice = Point.bind({ a: 1 }).bind({ b: 2 }, 5);
+    var p = new twice(6);
+    return JSON.stringify([p.x, p.y, typeof p.b, typeof p.a]);
+}));
+
+out.push(probe(function () { return Math.max.bind(null, 3, 9)(1, 100); }));
+
+out.push(probe(function () {
+    Function.prototype.bind.call({}, null);
+    return "no-throw";
+}));
+out.push(probe(function () {
+    Function.prototype.bind.call(null, null);
+    return "no-throw";
+}));
+
+function collect() { return Array.prototype.slice.call(arguments); }
+out.push(probe(function () { return JSON.stringify(collect.bind(undefined, "a", "b")("c", "d")); }));
+
+function Greeter(name) { this.name = name; }
+Greeter.prototype.hello = function () { return "hi " + this.name; };
+out.push(probe(function () {
+    var G = Greeter.bind(null);
+    var g = new G("duk");
+    return JSON.stringify([g.hello(), g instanceof Greeter]);
+}));
+
+function thrower() { throw new Error("bound"); }
+out.push(probe(function () { thrower.bind(null, 1, 2, 3)(); }));
+
+function ArgCheck() { return arguments.length + ":" + Array.prototype.join.call(arguments, ","); }
+out.push(probe(function () { return ArgCheck.bind(null, 0, 1)("x", "y", "z"); }));
+
+out.push(probe(function () {
+    var f = function () { return this && this.v; };
+    var bf = f.bind({ v: 42 });
+    return JSON.stringify([bf(), bf.call({ v: 1 }), bf.apply({ v: 2 })]);
+}));
+
+out.push(probe(function () {
+    var b = Point.bind(null, 1, 2);
+    return [typeof b.prototype, b.length, typeof b.name].join(",");
+}));
+
+// bind over native constructors and closures with mutable state
+out.push(probe(function () {
+    var counter = 0;
+    var inc = function (k) { counter += k; return counter; }.bind(null, 2);
+    return [inc(), inc(), inc(10)].join(",");
+}));
+out.push(probe(function () {
+    var A = Array.bind(null);
+    var a = new A(1, 2, 3);
+    return JSON.stringify([a.length, a[2], a instanceof Array]);
+}));
+out.push(JSON.stringify(out));

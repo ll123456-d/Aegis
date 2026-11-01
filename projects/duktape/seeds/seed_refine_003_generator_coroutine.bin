@@ -1,0 +1,45 @@
+
+/* Generator syntax is parsed at runtime so an unsupported build yields a
+ * catchable SyntaxError instead of killing the whole seed. */
+try {
+  eval("function* g(n) { for (var i = 0; i < n; i++) { try { yield i; } finally { } } return 'done'; }"
+     + " var it = g(3); var out = []; out.push(it.next().value); out.push(it.next().value);"
+     + " it.return(1); it.throw(new Error('x')); out.join('-');");
+} catch (e) { String(e); }
+
+try {
+  eval("function* inner() { yield 1; yield 2; }"
+     + " function* outer() { yield* inner(); yield* inner(); }"
+     + " var it2 = outer(); var r = []; var s; while (!(s = it2.next()).done) { r.push(s.value); } r.join(',');");
+} catch (e) { String(e); }
+
+try {
+  eval("function* g2() { yield 1; yield 2; yield 3; }"
+     + " var acc = 0; for (var v of g2()) { acc += v; } acc;");
+} catch (e) { String(e); }
+
+try {
+  eval("function* gi() { var x = yield 1; yield x * 2; } var i3 = gi(); i3.next(); i3.next(21);");
+} catch (e) { String(e); }
+
+try { eval("async function ag() { yield 1; await 1; }"); } catch (e) { String(e); }
+try { eval("async function* ag2() { yield 1; }"); } catch (e) { String(e); }
+
+/* Duktape's own coroutine built-in: threads, resume/yield, error and finish. */
+try {
+  var t = new Duktape.Thread(function (x) {
+    var y = Duktape.Thread.yield(x + 1);
+    Duktape.Thread.yield(y * 2);
+    return 'end';
+  });
+  Duktape.Thread.resume(t, 10);
+  Duktape.Thread.resume(t, 20);
+  Duktape.Thread.resume(t);
+} catch (e) { String(e); }
+
+try { Duktape.Thread.resume(new Duktape.Thread(function () { throw new Error('in-thread'); })); }
+catch (e) { String(e); }
+
+try { new Duktape.Thread(function () { Duktape.Thread.yield(1); }); } catch (e) { String(e); }
+try { Duktape.Thread.yield(1); } catch (e) { String(e); }
+try { Duktape.Thread.resume(null); } catch (e) { String(e); }

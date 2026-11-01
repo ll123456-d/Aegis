@@ -1,0 +1,57 @@
+
+try {
+  var d = new Date(0);
+  d.getTime(); d.valueOf(); d.getUTCFullYear(); d.getUTCMonth(); d.getUTCDate();
+  d.getUTCDay(); d.getUTCHours(); d.getUTCMinutes(); d.getUTCSeconds();
+  d.getUTCMilliseconds(); d.getTimezoneOffset();
+  d.toISOString(); d.toUTCString(); d.toString(); d.toJSON();
+  new Date(2016, 0, 2, 3, 4, 5, 6).toISOString();
+  new Date('2016-01-02T03:04:05.678Z').toISOString();
+  new Date('2016-01-02T03:04:05.678+05:30').toISOString();
+  new Date('1970-01-01').valueOf();
+  Date.UTC(1, 2, 3, 4, 5, 6, 7);
+  Date.parse('Thu, 01 Jan 1970 00:00:00 GMT');
+  Date.now();
+} catch (e) { String(e); }
+
+try { new Date(NaN).toString(); } catch (e) { String(e); }
+try { new Date(NaN).toJSON(); } catch (e) { String(e); }
+try { new Date(NaN).toISOString(); } catch (e) { String(e); }
+try { new Date(Infinity).toString(); } catch (e) { String(e); }
+try { new Date(Infinity).toJSON(); } catch (e) { String(e); }
+try { new Date(8.64e15).toISOString(); } catch (e) { String(e); }
+try { new Date(8.64e15 + 1).toISOString(); } catch (e) { String(e); }
+try { new Date(-8.64e15).toISOString(); } catch (e) { String(e); }
+try { new Date(Date.UTC(275760, 8, 13)).toISOString(); } catch (e) { String(e); }
+try { Date.parse('2016-02-30T00:00:00Z'); } catch (e) { String(e); }
+try { d.toLocaleString(); } catch (e) { String(e); }
+
+try {
+  var n = 1234.5678;
+  n.toFixed(0); n.toFixed(20);
+  n.toPrecision(1); n.toPrecision(21);
+  n.toExponential(0); n.toExponential(20);
+  (255).toString(16); (255).toString(2); (255).toString(36);
+  (-0).toString(); (-0).toFixed(2);
+  (1e21).toString(); (1e-7).toString(); (1e-6).toString();
+  (0.1 + 0.2).toString(); (0.1 + 0.2).toFixed(20);
+  String(1e21); String(-0); String(1e-7);
+} catch (e) { String(e); }
+
+try {
+  Number.MAX_VALUE; Number.MIN_VALUE; Number.EPSILON;
+  Number.MAX_SAFE_INTEGER; Number.MIN_SAFE_INTEGER; Number.POSITIVE_INFINITY;
+  Number.NaN; Number.isNaN(NaN); Number.isFinite(1 / 0); Number.isInteger(1.0);
+  Number.isSafeInteger(9007199254740991);
+  parseInt('0x10', 16); parseInt('  42px', 10); parseInt('zz', 36);
+  parseFloat('1e309'); parseFloat('.5e-3'); parseFloat('Infinity');
+  isNaN('x'); isFinite('x');
+} catch (e) { String(e); }
+
+try { n.toFixed(100); } catch (e) { String(e); }
+try { n.toPrecision(100); } catch (e) { String(e); }
+try { n.toFixed(200); } catch (e) { String(e); }
+try { n.toPrecision(0); } catch (e) { String(e); }
+try { (1).toFixed(-1); } catch (e) { String(e); }
+try { n.toLocaleString(); } catch (e) { String(e); }
+try { eval("2 ** 53; 9007199254740993n; 1_000_000;"); } catch (e) { String(e); }

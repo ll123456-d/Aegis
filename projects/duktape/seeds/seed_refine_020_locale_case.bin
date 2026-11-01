@@ -1,0 +1,48 @@
+// H21: Unicode case conversion tables and localeCompare (0 queue hits).
+var out = [];
+function p(name, v) { out.push(name + "=" + String(v)); }
+
+p("lc_a", "a".localeCompare("b"));
+p("lc_b", "b".localeCompare("a"));
+p("lc_eq", "a".localeCompare("a"));
+p("lc_case", "A".localeCompare("a"));
+p("lc_uml", "\u00e4".localeCompare("z"));
+p("lc_uml2", "z".localeCompare("\u00e4"));
+p("lc_undefined", "a".localeCompare(undefined));
+p("lc_null", "a".localeCompare(null));
+p("lc_num", "10".localeCompare("9"));
+p("lc_long", "abc".localeCompare("abd"));
+p("lc_loc", "a".localeCompare("b", "en"));
+p("lc_loc2", "\u00e4".localeCompare("a", "de"));
+
+p("up_uml", "\u00e4\u00f6\u00fc\u00df".toUpperCase());
+p("low_uml", "\u00c4\u00d6\u00dc".toLowerCase());
+p("low_sigma", "\u03a3".toLowerCase());
+p("low_sigma_word", "\u03a3\u039f\u03a6\u039f\u03a3".toLowerCase());
+p("up_greek", "\u03c3\u03c2\u03b1".toUpperCase());
+p("low_cyr", "\u041f\u0440\u0438\u0432\u0435\u0442".toLowerCase());
+p("up_cyr", "\u041f\u0440\u0438\u0432\u0435\u0442".toUpperCase());
+p("low_turk", "\u0130I\u0131".toLowerCase());
+p("up_turk", "i\u0131".toUpperCase());
+p("low_latin_ext", "\u00c5\u00c9\u00ce\u00d5\u00dc\u00dd".toLowerCase());
+p("up_sharp_s", "\u00df".toUpperCase());
+p("low_ligature", "\u01e2\u01e3".toLowerCase());
+p("case_methods", "AbC".toLocaleLowerCase ? "yes" : "no");
+try { p("low_locale", "\u00c4BC".toLocaleLowerCase()); } catch (e) { p("low_locale", "E:" + e.name); }
+try { p("up_locale", "\u00e4bc".toLocaleUpperCase()); } catch (e) { p("up_locale", "E:" + e.name); }
+
+// case-insensitive matching must use the same Unicode case tables
+p("re_i_ascii", /abc/i.test("ABC"));
+p("re_i_latin", /\u00e4/i.test("\u00c4"));
+p("re_i_greek", /\u03c3/i.test("\u03a3"));
+p("re_i_cyr", /\u043f\u0440\u0438/i.test("\u041f\u0420\u0418"));
+p("re_gi", "AbC\u00c4".replace(/[a-z\u00c4]/gi, "#"));
+p("re_class_case", /[\u00c0-\u00ff]/i.test("\u00e9"));
+p("re_boundary_uni", /\b\u00e9\b/.test(" \u00e9 "));
+
+p("slice_up", "\u00e4bc".toUpperCase().charAt(0));
+p("code_after_case", "\u00c4".toLowerCase().charCodeAt(0));
+p("split_case", "\u00c4B\u00c4".toLowerCase().split("\u00e4").length);
+p("json_uni", JSON.stringify("\u00e4\u03a3\u041f"));
+p("json_parse", JSON.parse('"\\u00e4\\u03a3"').toUpperCase());
+JSON.stringify(out);

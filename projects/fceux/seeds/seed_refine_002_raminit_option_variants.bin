@@ -1,0 +1,12 @@
+version 3
+FDS 1
+RAMInitOption 0
+RAMInitSeed 0
+RAMInitValue 0
+RAMInitOption 2
+RAMInitSeed 4294967295
+RAMInitValue 0X00FF
+RAMInitOption 3
+RAMInitValue
+port0 1
+|0|........||

@@ -1,0 +1,7 @@
+version 3
+FDS 1
+RAMInitOption 1
+RAMInitSeed 123456
+RAMInitValue DEADBEEF
+port0 1
+|0|........||

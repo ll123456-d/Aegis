@@ -1,0 +1,7 @@
+$s=""; foreach(array(1,
+
+
+
+
+
+);1)+f $s .= $v; } print($s);rinl(

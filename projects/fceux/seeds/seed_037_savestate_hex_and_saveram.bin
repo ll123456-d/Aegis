@@ -1,0 +1,3 @@
+version 3
+savestate 0XDEADBEEF
+saveram 0X00FF

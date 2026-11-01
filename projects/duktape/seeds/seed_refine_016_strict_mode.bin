@@ -1,0 +1,58 @@
+// H17: strict-mode directive prologue, compiler strict flags, executor checks.
+var out = [];
+function probe(fn) { try { return fn(); } catch (e) { return "E:" + e.name; } }
+
+function strictThis() { "use strict"; return this; }
+out.push(probe(function () { return strictThis() === undefined; }));
+
+function strictArgs(a, b) { "use strict"; a = 99; return [a, arguments[0], arguments.length]; }
+out.push(JSON.stringify(strictArgs(1, 2)));
+
+function sloppyArgs(a) { a = 7; return arguments[0]; }
+out.push(sloppyArgs(1));
+
+function strictDelete(o) { "use strict"; delete o.x; return "ok"; }
+out.push(probe(function () { return strictDelete({ x: 1 }); }));
+
+function strictWrite() { "use strict"; undeclared_global_xyz = 1; return "ok"; }
+out.push(probe(strictWrite));
+
+function strictFrozen() {
+    "use strict";
+    var o = {};
+    Object.defineProperty(o, "q", { value: 1, writable: false, configurable: false });
+    o.q = 2;
+    return o.q;
+}
+out.push(probe(strictFrozen));
+
+function strictEvalScope() { "use strict"; eval("var hidden = 1;"); return typeof hidden; }
+out.push(strictEvalScope());
+
+var probes = [
+    "'use strict'; with ({}) { }",
+    "'use strict'; delete x;",
+    "'use strict'; var y = 010;",
+    "'use strict'; function f2(a, a) { return a; } f2(1, 2);",
+    "'use strict'; arguments = 1;",
+    "'use strict'; eval = 1;",
+    "'use strict'; var o = { get p() { return 1; }, set p(v) { } }; o.p = 2; o.p;",
+    "'use strict'; this;",
+    "'use strict'; (function () { return this; })();",
+    "'use strict'; \"\\101\";",
+    "'use strict'; var z = 08;",
+    "function f3() { 'use strict'; return typeof this; } f3();",
+    "function f4() { return this; } f4();",
+    "var o2 = {}; Object.preventExtensions(o2); o2.newProp = 1; o2.newProp;",
+    "\"use strict\"; var o3 = {}; Object.preventExtensions(o3); o3.newProp = 1;"
+];
+for (var i = 0; i < probes.length; i++) {
+    out.push(probe(function () { return typeof eval(probes[i]) + ":" + i; }));
+}
+
+var sf = new Function("'use strict'; return typeof this;");
+out.push(probe(sf));
+out.push(probe(function () { return typeof (function () { "use strict"; return arguments.callee; }); }));
+
+out.push(out.length);
+JSON.stringify(out);
