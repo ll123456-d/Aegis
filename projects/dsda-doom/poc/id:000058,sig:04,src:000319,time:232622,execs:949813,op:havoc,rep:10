@@ -1,0 +1,8 @@
+meta = 1 false|| 3 == 4 != 5 >= 6 <= .5e30x1F 077with\slash 0x1F 0777 .5€ÿ. 1c3 ˆrue false;
+deep { a { b = -1; } c = 2; }
+namespace = "dsda";
+linudef { id = 1; }
+sidedef {&sector = 0; }
+vertex { x = .5; y»»»»»»»»»»»»»»»»»»»»»»»»»»»» = 5.; }
+sector { …ravity = 1000.5; }
+thing { alpha = 0.5; }

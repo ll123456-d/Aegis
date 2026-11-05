@@ -1,0 +1,11 @@
+namespace = "dsda";
+linedef { id = 0; v1 = 0; v2 = 1; sidefront = 0; }
+sidedef { sector = 0; }
+vertex { x = 0.0; y = 0.0; }
+vertex { x = 1; y = 2; }
+vertex { x = +1.5; y = -2.5; }
+vertex { x = 1.5e3; y = -1.5e3; }
+vertex { x = -0.0; y = 0x10; }
+vertex { x = .5; y = 5.; }
+sector { heightfloor = 0; heightceiling = 128; lightlevel = 160; }
+thing { x = 0.0; y = 0.0; type = 1; }

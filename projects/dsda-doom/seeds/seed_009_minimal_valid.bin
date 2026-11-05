@@ -1,0 +1,6 @@
+namespace = "dsda";
+linedef {}
+sidedef {}
+vertex {}
+sector {}
+thing {}

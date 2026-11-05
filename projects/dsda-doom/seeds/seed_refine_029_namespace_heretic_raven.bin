@@ -1,0 +1,6 @@
+namespace = "heretic";
+linedef { id = 0; v1 = 0; v2 = 1; sidefront = 0; }
+sidedef { sector = 0; texturetop = "TOP"; texturebottom = "BOT"; texturemiddle = "MID"; }
+vertex { x = 0.0; y = 0.0; }
+sector { heightfloor = 0; heightceiling = 128; lightlevel = 160; texturefloor = "FLOOR"; textureceiling = "CEIL"; }
+thing { x = 1.5; y = -2.5; angle = 90; type = 1; }

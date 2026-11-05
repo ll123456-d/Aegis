@@ -1,0 +1,9 @@
+import (
+    f = "fnc.um"
+    m = "mat.um"
+    u = "utf8.um"
+)
+
+fn main() {
+    printf("%d\n", 1)
+}

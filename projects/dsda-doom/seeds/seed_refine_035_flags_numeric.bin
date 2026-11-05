@@ -1,0 +1,6 @@
+namespace = "dsda";
+linedef { id = 0; v1 = 0; v2 = 1; }
+sidedef { sector = 0; }
+vertex { x = 0.0; y = 0.0; }
+sector { heightfloor = 0; heightceiling = 64; }
+thing { x = 0.0; y = 0.0; type = 1; blocking = 0; ambush = 1; friend = -1; }

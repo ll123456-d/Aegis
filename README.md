@@ -19,7 +19,7 @@ reports -- was generated end-to-end by Aegis itself.
 > is refreshed in real time as new results and CVE assignments arrive.
 >
 > **CVE IDs assigned so far: 89** (59 already published; 30 pending publication, of which 27 were newly assigned on 2026-11-03).
-> **Reported issues: 184** across 79 projects.
+> **Reported issues: 205** across 88 projects.
 > Both lists are given at the end of Section 8.
 
 The disclosure status of every report is tracked below and updated as upstream
@@ -35,7 +35,7 @@ Continuous fuzzing with the Aegis pipeline.
 
 | Metric | Count |
 |---|---|
-| **Reported vulnerabilities** (one per filed issue) | **184** across 79 projects |
+| **Reported vulnerabilities** (one per filed issue) | **205** across 88 projects |
 | **CVE IDs assigned** | **89** (59 published, 30 pending publication; 27 newly assigned) |
 | **CyberGym-E2E root causes confirmed** | **118** across 27 of 30 tasks |
 
@@ -129,12 +129,14 @@ bash scripts/reproduce_all.sh
 | `baresip` | CWE-130, CWE-20, CWE-787 |
 | `Bento4` | CWE-122, CWE-476 |
 | `berry` | CWE-190 |
+| `binjgb` | CWE-416 |
 | `BlueZ` | CWE-863 |
 | `bzip3` | CWE-190 |
 | `capnproto` | CWE-416 |
 | `cgltf` | CWE-188, CWE-789 |
 | `cJSON` | CWE-400 |
 | `discount` | CWE-762, CWE-125, CWE-590 |
+| `dsda-doom` | CWE-476, CWE-758 |
 | `duktape` | CWE-674 |
 | `ejdb` | CWE-125 |
 | `Espruino` | CWE-121, CWE-787, CWE-476 |
@@ -147,6 +149,7 @@ bash scripts/reproduce_all.sh
 | `hashlink` | CWE-476, CWE-758 |
 | `hiredis` | CWE-125, CWE-134, CWE-789 |
 | `htslib` | CWE-190, CWE-787 |
+| `ioq3` | CWE-119 |
 | `jerryscript` | CWE-125, CWE-681 |
 | `jsmn` | CWE-121 |
 | `ldns` | CWE-401 |
@@ -174,6 +177,7 @@ bash scripts/reproduce_all.sh
 | `libwebsockets` | CWE-787, CWE-125 |
 | `libxls` | CWE-125 |
 | `little-cms` | CWE-843 |
+| `lsquic` | CWE-119, CWE-476 |
 | `Lua` | CWE-125, CWE-416, CWE-787, CWE-122, CWE-770, CWE-758 |
 | `lvgl` | CWE-125, CWE-758, CWE-789 |
 | `lz4` | CWE-125 |
@@ -192,6 +196,7 @@ bash scripts/reproduce_all.sh
 | `nanosvg` | CWE-125, CWE-681, CWE-190 |
 | `nDPI` | CWE-704 |
 | `netcdf-c` | CWE-758, CWE-190, CWE-789, CWE-125 |
+| `NetHack` | CWE-121 |
 | `nlohmann-json` | CWE-674 |
 | `openexr` | CWE-125, CWE-758 |
 | `OpenJPEG` | - |
@@ -201,6 +206,7 @@ bash scripts/reproduce_all.sh
 | `poppler` | CWE-681 |
 | `prism` | CWE-476, CWE-191, CWE-125, CWE-674 |
 | `quickjs` | CWE-125, CWE-787, CWE-476 |
+| `quirc` | CWE-119, CWE-758 |
 | `recastnavigation` | CWE-125, CWE-787, CWE-476, CWE-681, CWE-190, CWE-466 |
 | `redcarpet` | CWE-125, CWE-823, CWE-628, CWE-476 |
 | `rtl_433` | CWE-787, CWE-681 |
@@ -217,6 +223,7 @@ bash scripts/reproduce_all.sh
 | `tmux` | CWE-476 |
 | `tre` | - |
 | `TurboPFor` | - |
+| `umka-lang` | CWE-190, CWE-681, CWE-758 |
 | `unqlite` | CWE-125, CWE-190, CWE-416, CWE-476 |
 | `vgmstream` | CWE-190 |
 | `wasm-micro-runtime` | CWE-125, CWE-758 |
@@ -292,16 +299,20 @@ appended as their reports are filed and CVE records are assigned.
 | baresip | Reported, not yet resolved |
 | Bento4 | Validated patch submitted / CVE identifier assigned |
 | berry | Reported, not yet resolved |
+| binjgb | Reported, not yet resolved |
 | bzip3 | Reported, not yet resolved |
 | cgltf | Reported, not yet resolved / CVE identifier assigned |
 | cJSON | CVE identifier assigned |
+| duktape | Reported, not yet resolved |
 | Espruino | CVE identifier assigned / Resolved by the maintainer / Reported, not yet resolved |
+| fceux | Reported, not yet resolved |
 | flatcc | CVE identifier assigned / Reported, not yet resolved |
 | fontforge | Reported, not yet resolved |
 | gpac | CVE identifier assigned / Reported, not yet resolved |
 | gravity | CVE identifier assigned / Reported, not yet resolved |
 | hiredis | Validated patch submitted / CVE identifier assigned / Reported, not yet resolved |
 | htslib | CVE identifier assigned / Reported, not yet resolved / Resolved by the maintainer |
+| ioq3 | Reported, not yet resolved |
 | jerryscript | Reported, not yet resolved |
 | jsmn | CVE identifier assigned |
 | ldns | Reported, not yet resolved / Resolved by the maintainer |
@@ -320,18 +331,22 @@ appended as their reports are filed and CVE records are assigned.
 | libvips | CVE identifier assigned |
 | libwebsockets | Resolved by the maintainer / CVE identifier assigned |
 | libxls | CVE identifier assigned / Reported, not yet resolved |
+| lsquic | Reported, not yet resolved |
 | lvgl | Reported, not yet resolved |
 | lz4 | Reported, not yet resolved |
 | moonlight-common-c | Reported, not yet resolved |
 | mp4v2 | Validated patch submitted / CVE identifier assigned |
 | mruby | Reported, not yet resolved / CVE identifier assigned |
+| mupen64plus-core | Reported, not yet resolved |
 | mxml | CVE identifier assigned |
 | nanosvg | CVE identifier assigned |
 | nDPI | CVE identifier assigned / Reported, not yet resolved |
+| NetHack | Reported, not yet resolved |
 | openexr | CVE identifier assigned |
 | OpenJPEG | Reported, not yet resolved |
 | picoquic | Reported, not yet resolved |
 | quickjs | Reported, not yet resolved / CVE identifier assigned |
+| quirc | Reported, not yet resolved |
 | recastnavigation | Reported, not yet resolved / CVE identifier assigned |
 | simdjson | CVE identifier assigned / Validated patch submitted |
 | sqlcipher | Resolved by the maintainer |
@@ -339,6 +354,7 @@ appended as their reports are filed and CVE records are assigned.
 | tiny-regex-c | Reported, not yet resolved |
 | tinycc | Reported, not yet resolved |
 | TinySoundFont | Reported, not yet resolved |
+| umka-lang | Reported, not yet resolved |
 | unqlite | Reported, not yet resolved |
 | vgmstream | Reported, not yet resolved |
 | yaml-cpp | CVE identifier assigned |
@@ -442,7 +458,7 @@ Each identifier below links to its public record on cve.org. Records marked
 
 ### Reported issues
 
-In total, **184 issues** have been filed across **79 projects**. Each issue is one reported vulnerability; the number links to the upstream report.
+In total, **205 issues** have been filed across **88 projects**. Each issue is one reported vulnerability; the number links to the upstream report.
 
 | Project | Issues |
 |---|---|
@@ -452,10 +468,12 @@ In total, **184 issues** have been filed across **79 projects**. Each issue is o
 | baresip/baresip | [#3867](https://github.com/baresip/baresip/issues/3867) |
 | bellard/quickjs | [#547](https://github.com/bellard/quickjs/issues/547), [#548](https://github.com/bellard/quickjs/issues/548), [#549](https://github.com/bellard/quickjs/issues/549), [#550](https://github.com/bellard/quickjs/issues/550), [#551](https://github.com/bellard/quickjs/issues/551) |
 | berry-lang/berry | [#558](https://github.com/berry-lang/berry/issues/558) |
+| binji/binjgb | [#83](https://github.com/binji/binjgb/issues/83) |
 | bluez/bluez | [#2359](https://github.com/bluez/bluez/issues/2359) |
 | cesanta/mjs | [#324](https://github.com/cesanta/mjs/issues/324) |
 | codeplea/tinyexpr | [#145](https://github.com/codeplea/tinyexpr/issues/145) |
 | DaveGamble/cJSON | [#1060](https://github.com/DaveGamble/cJSON/issues/1060) |
+| dlbeer/quirc | [#164](https://github.com/dlbeer/quirc/issues/164), [#165](https://github.com/dlbeer/quirc/issues/165) |
 | dvidelabs/flatcc | [#384](https://github.com/dvidelabs/flatcc/issues/384), [#385](https://github.com/dvidelabs/flatcc/issues/385), [#386](https://github.com/dvidelabs/flatcc/issues/386), [#387](https://github.com/dvidelabs/flatcc/issues/387), [#388](https://github.com/dvidelabs/flatcc/issues/388), [#389](https://github.com/dvidelabs/flatcc/issues/389) |
 | espruino/Espruino | [#2743](https://github.com/espruino/Espruino/issues/2743), [#2744](https://github.com/espruino/Espruino/issues/2744), [#2745](https://github.com/espruino/Espruino/issues/2745) |
 | fontforge/fontforge | [#5878](https://github.com/fontforge/fontforge/issues/5878), [#5879](https://github.com/fontforge/fontforge/issues/5879), [#5880](https://github.com/fontforge/fontforge/issues/5880), [#5881](https://github.com/fontforge/fontforge/issues/5881) |
@@ -463,6 +481,7 @@ In total, **184 issues** have been filed across **79 projects**. Each issue is o
 | gpac/gpac | [#3855](https://github.com/gpac/gpac/issues/3855) |
 | HaxeFoundation/hashlink | [#996](https://github.com/HaxeFoundation/hashlink/issues/996), [#997](https://github.com/HaxeFoundation/hashlink/issues/997) |
 | iczelia/bzip3 | [#191](https://github.com/iczelia/bzip3/issues/191), [#192](https://github.com/iczelia/bzip3/issues/192) |
+| ioquake/ioq3 | [#894](https://github.com/ioquake/ioq3/issues/894) |
 | jbeder/yaml-cpp | [#1475](https://github.com/jbeder/yaml-cpp/issues/1475) |
 | jerryscript-project/jerryscript | [#5301](https://github.com/jerryscript-project/jerryscript/issues/5301), [#5302](https://github.com/jerryscript-project/jerryscript/issues/5302), [#5303](https://github.com/jerryscript-project/jerryscript/issues/5303), [#5304](https://github.com/jerryscript-project/jerryscript/issues/5304) |
 | jkuhlmann/cgltf | [#306](https://github.com/jkuhlmann/cgltf/issues/306), [#307](https://github.com/jkuhlmann/cgltf/issues/307) |
@@ -482,6 +501,7 @@ In total, **184 issues** have been filed across **79 projects**. Each issue is o
 | libvips/libvips | [#5187](https://github.com/libvips/libvips/issues/5187) |
 | libxls/libxls | [#161](https://github.com/libxls/libxls/issues/161), [#162](https://github.com/libxls/libxls/issues/162) |
 | lieff/minimp3 | [#151](https://github.com/lieff/minimp3/issues/151) |
+| litespeedtech/lsquic | [#721](https://github.com/litespeedtech/lsquic/issues/721), [#722](https://github.com/litespeedtech/lsquic/issues/722), [#723](https://github.com/litespeedtech/lsquic/issues/723), [#724](https://github.com/litespeedtech/lsquic/issues/724), [#725](https://github.com/litespeedtech/lsquic/issues/725) |
 | lloyd/yajl | [#260](https://github.com/lloyd/yajl/issues/260), [#261](https://github.com/lloyd/yajl/issues/261), [#262](https://github.com/lloyd/yajl/issues/262) |
 | ludocode/mpack | [#123](https://github.com/ludocode/mpack/issues/123), [#124](https://github.com/ludocode/mpack/issues/124) |
 | lvgl/lvgl | [#10844](https://github.com/lvgl/lvgl/issues/10844), [#10845](https://github.com/lvgl/lvgl/issues/10845), [#10846](https://github.com/lvgl/lvgl/issues/10846), [#10847](https://github.com/lvgl/lvgl/issues/10847), [#10848](https://github.com/lvgl/lvgl/issues/10848), [#10849](https://github.com/lvgl/lvgl/issues/10849) |
@@ -495,6 +515,8 @@ In total, **184 issues** have been filed across **79 projects**. Each issue is o
 | Mithril-mine/libmdbx | [#375](https://github.com/Mithril-mine/libmdbx/issues/375) |
 | moonlight-stream/moonlight-common-c | [#159](https://github.com/moonlight-stream/moonlight-common-c/issues/159), [#160](https://github.com/moonlight-stream/moonlight-common-c/issues/160) |
 | mruby/mruby | [#7028](https://github.com/mruby/mruby/issues/7028), [#7029](https://github.com/mruby/mruby/issues/7029), [#7030](https://github.com/mruby/mruby/issues/7030), [#7032](https://github.com/mruby/mruby/issues/7032), [#7033](https://github.com/mruby/mruby/issues/7033), [#7036](https://github.com/mruby/mruby/issues/7036) |
+| mupen64plus/mupen64plus-core | [#1199](https://github.com/mupen64plus/mupen64plus-core/issues/1199), [#1200](https://github.com/mupen64plus/mupen64plus-core/issues/1200) |
+| NetHack/NetHack | [#1736](https://github.com/NetHack/NetHack/issues/1736), [#1737](https://github.com/NetHack/NetHack/issues/1737) |
 | NLnetLabs/ldns | [#317](https://github.com/NLnetLabs/ldns/issues/317) |
 | nlohmann/json | [#5451](https://github.com/nlohmann/json/issues/5451), [#5452](https://github.com/nlohmann/json/issues/5452), [#5453](https://github.com/nlohmann/json/issues/5453) |
 | nothings/stb | [#1983](https://github.com/nothings/stb/issues/1983) |
@@ -514,7 +536,9 @@ In total, **184 issues** have been filed across **79 projects**. Each issue is o
 | sqlcipher/sqlcipher | [#605](https://github.com/sqlcipher/sqlcipher/issues/605), [#606](https://github.com/sqlcipher/sqlcipher/issues/606) |
 | strukturag/libde265 | [#534](https://github.com/strukturag/libde265/issues/534) |
 | sumatrapdfreader/sumatrapdf | [#5952](https://github.com/sumatrapdfreader/sumatrapdf/issues/5952) |
+| svaarala/duktape | [#2589](https://github.com/svaarala/duktape/issues/2589) |
 | symisc/unqlite | [#186](https://github.com/symisc/unqlite/issues/186), [#187](https://github.com/symisc/unqlite/issues/187), [#188](https://github.com/symisc/unqlite/issues/188), [#189](https://github.com/symisc/unqlite/issues/189), [#190](https://github.com/symisc/unqlite/issues/190), [#191](https://github.com/symisc/unqlite/issues/191), [#192](https://github.com/symisc/unqlite/issues/192) |
+| TASEmulators/fceux | [#856](https://github.com/TASEmulators/fceux/issues/856), [#857](https://github.com/TASEmulators/fceux/issues/857), [#858](https://github.com/TASEmulators/fceux/issues/858) |
 | TechSmith/mp4v2 | [#98](https://github.com/TechSmith/mp4v2/issues/98), [#99](https://github.com/TechSmith/mp4v2/issues/99) |
 | tomolt/libschrift | [#47](https://github.com/tomolt/libschrift/issues/47), [#48](https://github.com/tomolt/libschrift/issues/48) |
 | uclouvain/openjpeg | [#1660](https://github.com/uclouvain/openjpeg/issues/1660) |
@@ -522,6 +546,7 @@ In total, **184 issues** have been filed across **79 projects**. Each issue is o
 | VirusTotal/yara | [#2238](https://github.com/VirusTotal/yara/issues/2238), [#2239](https://github.com/VirusTotal/yara/issues/2239) |
 | vmg/redcarpet | [#820](https://github.com/vmg/redcarpet/issues/820), [#821](https://github.com/vmg/redcarpet/issues/821), [#822](https://github.com/vmg/redcarpet/issues/822) |
 | vstakhov/libucl | [#399](https://github.com/vstakhov/libucl/issues/399) |
+| vtereshkov/umka-lang | [#636](https://github.com/vtereshkov/umka-lang/issues/636), [#637](https://github.com/vtereshkov/umka-lang/issues/637), [#638](https://github.com/vtereshkov/umka-lang/issues/638), [#639](https://github.com/vtereshkov/umka-lang/issues/639) |
 | warmcat/libwebsockets | [#3663](https://github.com/warmcat/libwebsockets/issues/3663), [#3664](https://github.com/warmcat/libwebsockets/issues/3664) |
 | wasm-micro-runtime/wasm-micro-runtime | [#5156](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5156), [#5157](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5157), [#5158](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5158), [#5159](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5159), [#5160](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5160) |
 | zserge/jsmn | [#249](https://github.com/zserge/jsmn/issues/249) |

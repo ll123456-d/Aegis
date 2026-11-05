@@ -1,0 +1,12 @@
+namespace = "heretic";
+linedef { id = 0; }
+sidedef { sector = 0; }
+vertex { x = 0.0; y = 0.0; }
+sector { heightfloor = 0; }
+thing { x = 0.0; y = 0.0; type = 1; }
+namespace = "doom";
+linedef { id = 1; }
+sidedef { sector = 0; }
+vertex { x = 1.0; y = 1.0; }
+sector { heightfloor = 1; }
+thing { x = 1.0; y = 1.0; type = 2; }

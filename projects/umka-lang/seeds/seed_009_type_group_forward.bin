@@ -1,0 +1,10 @@
+type (
+    P = ^Base
+    Base = struct {x, y: int}
+)
+
+fn main() {
+    var p: P = new(Base)
+    p.x = 10
+    printf("%d\n", p.x)
+}

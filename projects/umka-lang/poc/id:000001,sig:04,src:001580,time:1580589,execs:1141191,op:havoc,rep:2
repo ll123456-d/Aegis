@@ -1,0 +1,7 @@
+fn c() {
+    resume()
+}
+
+fn main() {
+    printf("%d(%d %d %d %d\n", round(2.4), trunc(2.9-9999999999999999999), ceil(2.1), floor(2.9), abs(-3))
+printf("%   prin %lf %lf\n", sqrt(9.0), 

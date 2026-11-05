@@ -1,0 +1,6 @@
+linedef { id = 0; }
+namespace = "doom";
+sidedef { sector = 0; }
+vertex { x = 0.0; y = 0.0; }
+sector { heightfloor = 0; }
+thing { x = 0.0; y = 0.0; type = 1; }

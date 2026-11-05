@@ -1,0 +1,25 @@
+type Animal = interface {
+    name(): str
+}
+
+type Dog = struct {n: str}
+fn (d: ^Dog) name(): str { return d.n }
+
+type Cat = struct {n: str}
+fn (c: ^Cat) name(): str { return c.n }
+
+fn describe(a: Animal) {
+    switch v := type (a) {
+        case ^Dog:
+            printf("dog %s\n", v.n)
+        case ^Cat:
+            printf("cat %s\n", v.n)
+        default:
+            printf("unknown\n")
+    }
+}
+
+fn main() {
+    describe(Dog{"rex"})
+    describe(Cat{"tom"})
+}

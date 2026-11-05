@@ -1,0 +1,59 @@
+import "std.um"
+
+// Every Umka keyword used in a syntactically valid context.
+type Kind = enum {
+    low
+    high
+}
+
+type Shape = interface {
+    area(): real
+}
+
+type Box = struct {
+    w, h: real
+}
+
+type WeakInt = weak ^int
+
+fn (b: ^Box) area(): real {
+    return b.w * b.h
+}
+
+const (
+    answer = 42
+    greeting = "hello"
+)
+
+var (
+    global: int = 1
+    names: []str = {"a", "b"}
+    alias: Kind = .high
+)
+
+fn classify(x: int): str {
+    switch x {
+        case 0:
+            return "zero"
+        default:
+            return "many"
+    }
+    return "none"
+}
+
+fn main() {
+    s := "abc"
+    for i, c in s {
+        if c == 'a' {
+            continue
+        } else {
+            break
+        }
+    }
+    m := map[str]int{"a": 1}
+    for k, v in m {
+        printf("%s %d\n", k, v)
+    }
+    var p: ^int = &global
+    printf("%d %s %s\n", p^, greeting, classify(global))
+}

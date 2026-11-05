@@ -1,0 +1,4 @@
+import "trailing_dot."
+
+fn main() {
+}

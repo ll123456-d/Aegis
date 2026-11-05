@@ -1,0 +1,17 @@
+const (
+    a = 1
+    b
+    c
+    d = a + b + c
+    e = "prefix"
+    f = 2.5 * 4.0
+    g = true && false
+    h = 'A'
+)
+const single = 0x10
+
+fn main() {
+    printf("%d %d %d\n", a, b, c)
+    printf("%d %s %lf %v %c\n", d, e, f, g, h)
+    printf("%d\n", single)
+}

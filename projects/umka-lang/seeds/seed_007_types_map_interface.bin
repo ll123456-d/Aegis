@@ -1,0 +1,21 @@
+type Stringer = interface {
+    str(): str
+}
+
+type Name = struct {
+    value: str
+}
+
+fn (n: ^Name) str(): str {
+    return n.value
+}
+
+fn main() {
+    m := map[str]int{"one": 1, "two": 2}
+    m["three"] = 3
+    for k, v in m {
+        printf("%s=%d\n", k, v)
+    }
+    var s: Stringer = Name{"umka"}
+    printf("%s\n", s.str())
+}

@@ -1,0 +1,4 @@
+import "does_not_exist_umka_module.um"
+
+fn main() {
+}

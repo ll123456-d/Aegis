@@ -1,0 +1,5 @@
+linedef {}
+sidedef {}
+vertex { x = 0; y = 0; }
+sector { gravity = -9.8; xthrust = -1.5; ythrust = -0.0; frictionfactor = -0.25; movefactor = +2.0; }
+thing {}

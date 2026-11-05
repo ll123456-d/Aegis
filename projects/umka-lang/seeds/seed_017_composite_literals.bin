@@ -1,0 +1,19 @@
+type Vec = struct {x, y: real}
+type M = map[str][]int
+
+fn main() {
+    arr := [3]int{1, 2, 3}
+    dyn := []str{"a", "b"}
+    mp := map[str]int{"one": 1, "two": 2}
+    nested := map[[2]int]str{
+        {1, 2}: "pair",
+    }
+    v := Vec{x: 1.0, y: 2.0}
+    v2 := Vec{3.0, 4.0}
+    m := M{"k": {1, 2, 3}}
+    f := fn (a: int): int { return a * 2 }
+    g := 10
+    h := fn (a: int): int |g| { return a + g }
+    printf("%v %v %v %v %v %v %d\n", arr, dyn, mp, nested, v, v2, m["k"][0])
+    printf("%d %d\n", f(3), h(1))
+}

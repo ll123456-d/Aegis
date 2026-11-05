@@ -1,0 +1,3 @@
+fn ghost(x: int): int
+fn main() {
+}

@@ -1,0 +1,24 @@
+/* Multi-line comment with operators: + - * / % << >> && || ~ */
+// Single-line comment
+const (
+    dec = 100_000_000
+    hex = 0xDEAD_BEEF
+    hexLow = 0xffff
+    real1 = 3.14
+    real2 = 2.6e-5
+    real3 = 7e8
+    chr1 = '\n'
+    chr2 = '\t'
+    chr3 = '\\'
+    chr4 = '\x41'
+    chr5 = '\0'
+    s1 = "hello \"world\"\n"
+    s2 = `raw multi
+line \ string`
+)
+
+fn main() {
+    printf("%d %d %d %lf %lf %lf\n", dec, hex, hexLow, real1, real2, real3)
+    printf("%c %c %c %c %c\n", chr1, chr2, chr3, chr4, chr5)
+    printf("%s\n%s\n", s1, s2)
+}

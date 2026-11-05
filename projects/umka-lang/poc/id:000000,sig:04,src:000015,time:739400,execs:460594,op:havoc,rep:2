@@ -1,0 +1,14 @@
+fn add(a, b: int): int {
+    return a + b
+}
+
+fn main() {
+    x := 1 + 2 * 3 - 4 / 2 % 3
+y := (1 + 2) * (3 - 4)<< 2) ~ (x >> 1) ~ 0x10
+    b := x > 0 && y < 0 || !(z == 0)
+c := b ? add(x, y) : -x
+    p := &x
+    x = p^ + 1
+    s := struct {a: int}{a: 42}
+    printf("%d %d %d %v %d %d\n", x, y, z, b, c, s.a)
+}

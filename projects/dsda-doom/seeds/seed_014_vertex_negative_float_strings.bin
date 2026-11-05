@@ -1,0 +1,6 @@
+linedef {}
+sidedef {}
+vertex { x = -1.5; y = -1.5e3; }
+vertex { x = +2.25; y = -0.0; }
+sector {}
+thing {}

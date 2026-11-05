@@ -1,0 +1,9 @@
+import "std.um"
+
+fn main() {
+    std::assert(true, "ok")
+    s := std::itoa(42)
+    printf("%s\n", s)
+    x := std::atoi("17")
+    printf("%d\n", x)
+}

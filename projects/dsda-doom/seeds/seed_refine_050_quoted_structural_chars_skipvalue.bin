@@ -1,0 +1,8 @@
+namespace = "dsda";
+meta = "} = ; // /* */";
+meta2 = "brace } and = and ; inside one string";
+linedef { id = 0; v1 = 0; v2 = 1; sidefront = 0; }
+sidedef { sector = 0; }
+vertex { x = 0.0; y = 0.0; }
+sector { heightfloor = 0; heightceiling = 128; }
+thing { x = 0.0; y = 0.0; type = 1; }

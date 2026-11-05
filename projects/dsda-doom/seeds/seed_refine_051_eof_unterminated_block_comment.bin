@@ -1,0 +1,4 @@
+namespace = "dsda";
+linedef { id = 0; v1 = 0; v2 = 1; sidefront = 0; }
+/* unterminated block comment runs to EOF
+still comment, braces { } and quotes " and = ; are inert

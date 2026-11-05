@@ -1,0 +1,46 @@
+namespace = "dsda";
+linedef { id = 0; v1 = 0; v2 = 1; sidefront = 0; }
+sidedef { sector = 0; }
+vertex { x = 0.0; y = 0.0; }
+sector { heightfloor = 0; heightceiling = 128; lightlevel = 160; }
+thing {
+  id = 0;
+  angle = 1;
+  type = -1;
+  special = 7;
+  arg0 = 0x10;
+  arg1 = 017;
+  arg2 = 2147483647;
+  arg3 = -7;
+  arg4 = 100;
+  floatbobphase = 0;
+  x = 0.5;
+  y = 3;
+  height = -0.0;
+  gravity = 9.5;
+  health = -1.5;
+  scalex = 7.75;
+  scaley = 0;
+  scale = 1.5;
+  alpha = -2.5;
+  skill1 = true;
+  skill2 = true;
+  skill3 = true;
+  skill4 = true;
+  skill5 = true;
+  ambush = true;
+  single = true;
+  dm = true;
+  coop = true;
+  friend = true;
+  dormant = true;
+  class1 = true;
+  class2 = true;
+  class3 = true;
+  standing = true;
+  strifeally = true;
+  translucent = true;
+  invisible = true;
+  countsecret = true;
+  arg0str = "arg string";
+}

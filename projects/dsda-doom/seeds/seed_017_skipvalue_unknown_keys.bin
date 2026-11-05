@@ -1,0 +1,7 @@
+meta = 123;
+extra { a = 1; inner { b = 2; } tail = 3; }
+linedef { unknown_scalar = 7; unknown_block { q = 3; } tail = 1; }
+sidedef { sector = 0; }
+vertex { x = 0; y = 0; }
+sector { mysterious = 5; nested { z = 1; } tail = 2; }
+thing { type = 1; }

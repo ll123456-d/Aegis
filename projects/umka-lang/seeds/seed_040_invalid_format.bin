@@ -1,0 +1,3 @@
+fn main() {
+    printf("%q %d\n", 1, 2)
+}

@@ -1,0 +1,28 @@
+fn cmp(a, b: ^int): int {
+    return a^ - b^
+}
+
+fn main() {
+    p := new(int)
+    p^ = 5
+    a := make([]int, 3)
+    a = append(a, 4)
+    a = append(a, a)
+    a = insert(a, 1, 9)
+    a = delete(a, 0)
+    a = slice(a, 1, 2)
+    b := []int{3, 1, 2}
+    sort(b, cmp)
+    sort(b, true)
+    c := copy(a)
+    m := make(map[str]int)
+    m["x"] = 1
+    m = delete(m, "x")
+    k := keys(m)
+    ok := valid(a)
+    vk := validkey(m, "x")
+    n := len(a)
+    cp := cap(a)
+    sz := sizeof(int)
+    printf("%d %d %d %v %v %d %d %d\n", n, cp, sz, ok, vk, len(k), len(c), p^)
+}
