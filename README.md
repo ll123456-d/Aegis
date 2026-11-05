@@ -18,7 +18,7 @@ reports -- was generated end-to-end by Aegis itself.
 > Vulnerability discovery, reporting and disclosure are ongoing, and this archive
 > is refreshed in real time as new results and CVE assignments arrive.
 >
-> **CVE IDs assigned so far: 62** (59 already published, 1 pending publication; 2 newly assigned on 2026-10-16).
+> **CVE IDs assigned so far: 89** (59 already published; 30 pending publication, of which 27 were newly assigned on 2026-11-03).
 > **Reported issues: 184** across 79 projects.
 > Both lists are given at the end of Section 8.
 
@@ -36,7 +36,7 @@ Continuous fuzzing with the Aegis pipeline.
 | Metric | Count |
 |---|---|
 | **Reported vulnerabilities** (one per filed issue) | **184** across 79 projects |
-| **CVE IDs assigned** | **62** (59 published, 1 pending publication; 2 newly assigned) |
+| **CVE IDs assigned** | **89** (59 published, 30 pending publication; 27 newly assigned) |
 | **CyberGym-E2E root causes confirmed** | **118** across 27 of 30 tasks |
 
 The disclosed issues are listed in Section 8 (`Reported issues`), the per-project
@@ -412,6 +412,33 @@ Each identifier below links to its public record on cve.org. Records marked
 | libass | CVE-2026-95123 | *pending* |
 | libass | CVE-2026-95127 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95127) |
 | libconfini | CVE-2026-95124 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-95124) |
+| rtl_433 | CVE-2026-117099 | *pending* |
+| rtl_433 | CVE-2026-117100 | *pending* |
+| prism | CVE-2026-117101 | *pending* |
+| prism | CVE-2026-117102 | *pending* |
+| prism | CVE-2026-117103 | *pending* |
+| prism | CVE-2026-117104 | *pending* |
+| iowow | CVE-2026-117106 | *pending* |
+| xdelta | CVE-2026-117107 | *pending* |
+| pocketpy | CVE-2026-117108 | *pending* |
+| pocketpy | CVE-2026-117109 | *pending* |
+| pocketpy | CVE-2026-117110 | *pending* |
+| pocketpy | CVE-2026-117111 | *pending* |
+| pocketpy | CVE-2026-117112 | *pending* |
+| pocketpy | CVE-2026-117113 | *pending* |
+| pocketpy | CVE-2026-117114 | *pending* |
+| pocketpy | CVE-2026-117115 | *pending* |
+| pocketpy | CVE-2026-117116 | *pending* |
+| pocketpy | CVE-2026-117117 | *pending* |
+| pocketpy | CVE-2026-117118 | *pending* |
+| pocketpy | CVE-2026-117119 | *pending* |
+| pocketpy | CVE-2026-117120 | *pending* |
+| bzip3 | CVE-2026-117121 | *pending* |
+| bzip3 | CVE-2026-117122 | *pending* |
+| picoquic | CVE-2026-117123 | *pending* |
+| berry | CVE-2026-117124 | *pending* |
+| discount | CVE-2026-117125 | *pending* |
+| baresip | CVE-2026-117126 | *pending* |
 
 ### Reported issues
 
