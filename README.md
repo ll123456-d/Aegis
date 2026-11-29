@@ -460,6 +460,8 @@ Each identifier below links to its public record on cve.org. Records marked
 
 In total, **205 issues** have been filed across **88 projects**. Each issue is one reported vulnerability; the number links to the upstream report.
 
+**Note:** to avoid revealing identity information, some issue links below are not accessible.
+
 | Project | Issues |
 |---|---|
 | AcademySoftwareFoundation/openexr | [#2612](https://github.com/AcademySoftwareFoundation/openexr/issues/2612) |
