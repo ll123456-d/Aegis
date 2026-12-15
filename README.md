@@ -1,11 +1,12 @@
 # AEGIS: Evidence-Gated Coordination for Efficient and Reliable Autonomous C/C++ Vulnerability Analysis
 
 This directory is the reproduction artifact for AEGIS, the system presented in the paper. For the 77 real-world
-C/C++ repositories evaluated in the paper we ship the complete, runnable
-pipeline output: a fuzzing harness, an oss-fuzz-style build script, a
-per-project Dockerfile, a seed corpus, an AFL++ dictionary, and a structured
-report describing every root cause we confirmed, together with a minimized
-proof-of-concept and a standalone reproducer command.
+C/C++ repositories evaluated in the paper we ship the pipeline output: a
+fuzzing harness, an oss-fuzz-style build script, a per-project Dockerfile, a
+seed corpus, an AFL++ dictionary, and a structured report describing the root
+causes we confirmed, together with a minimized proof-of-concept and a
+standalone reproducer command. A few directories carry only metadata and a
+pointer to the filed upstream report, as noted in Section 1.
 
 Every artifact in this archive -- the fuzzing harness, the build script and the
 Docker-based fuzzing environment, the seed corpus, the AFL++ dictionary, the
@@ -195,7 +196,7 @@ bash scripts/reproduce_all.sh
 | `yara` | 2 | CWE-617, CWE-763 |
 | `zbar` | 1 | CWE-682 |
 
-Every project listed above corresponds to one directory under `projects/`. Each directory ships the reproduction artifacts described in Sections 1 and 2; the CWE column summarizes the weaknesses of the reports filed for that project.
+Every project listed above corresponds to one directory under `projects/`. Most directories ship the reproduction artifacts described in Sections 1 and 2; a few contain only the metadata and upstream-report pointer described in Section 1. The CWE column summarizes the weaknesses of the reports filed for that project.
 
 ## 6. Report schema (`report.json`)
 
