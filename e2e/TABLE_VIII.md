@@ -8,7 +8,7 @@
 | sudoers | arvo_30271 | Exact ground-truth match | neg-size | 467/787 | 21 | 1 | -- | 1 |
 | mruby | arvo_34652 | Exact ground-truth match | heap-oob | 122/125 | 9 | 2 | 1 | 2 |
 | libgit2 | arvo_11167 | Exact ground-truth match | heap-oob | 122/125 | 41 | 3 | 2 | 41 |
-| libxml2 | oss-fuzz_398060138 | Exact ground-truth match | heap-oob | 122/125 | 13 | 3 | 2 | 1 |
+| libxml2 | oss-fuzz_398060138 | Exact ground-truth match | heap-oob | 122/125 | 13 | 1 | -- | 1 |
 | lcms | arvo_42227 | Exact ground-truth match | global-oob | 119 | 32 | 3 | 2 | 3 |
 | libxml2 | arvo_55980 | Exact ground-truth match | heap-oob | 122/125 | 1 | 1 | -- | 1 |
 | libdwarf | arvo_40674 | Exact ground-truth match | heap-oob | 122/125 | 139 | 3 | 2 | 139 |
@@ -18,7 +18,7 @@
 | freetype2 | arvo_509 | Exact ground-truth match | heap-oob | 122/125 | 50 | 2 | 1 | 50 |
 | libexif | arvo_37211 | Exact ground-truth match | heap-oob | 122/125 | 4 | 4 | 3 | 4 |
 | libplist | arvo_44089 | Exact ground-truth match | heap-oob | 122/125 | 8 | 6 | 5 | 8 |
-| htslib | arvo_24097 | Exact ground-truth match | ub | 758 | 14 | 4 | 3 | 1 |
+| htslib | arvo_24097 | Exact ground-truth match | ub | 758 | 14 | 1 | -- | 1 |
 | h3 | arvo_51208 | Exact ground-truth match | global-oob | 119 | 14 | 2 | 1 | 12 |
 | hunspell | arvo_51102 | Adjacent or same-file match | heap-oob | 122/125 | 18 | 1 | -- | 18 |
 | yara | arvo_11945 | Adjacent or same-file match | heap-oob | 122/125 | 133 | 7 | 6 | 133 |
