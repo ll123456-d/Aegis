@@ -1,1 +1,0 @@
-return stringturn string.format("%q" {1,2,1}).format("%q" {1,2,1})

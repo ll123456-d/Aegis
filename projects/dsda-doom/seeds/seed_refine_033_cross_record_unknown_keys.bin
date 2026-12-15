@@ -1,6 +1,0 @@
-namespace = "dsda";
-linedef { x = 0; y = 0; heightfloor = 0; angle = 1; }
-sidedef { v1 = 0; v2 = 1; special = 0; type = 2; }
-vertex { sidefront = 0; sideback = 1; blocking = true; texturefloor = "F"; }
-sector { v1 = 0; id = 2; ambush = true; class1 = true; }
-thing { sidefront = 0; lightlevel = 1; xpanningfloor = 0.0; }

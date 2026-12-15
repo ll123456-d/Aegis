@@ -1,2 +1,0 @@
-namespace = "dsda";
-thing { x = 0.0; y = 0.0; type = 1; arg0str = "ABC"

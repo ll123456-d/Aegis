@@ -1,1 +1,0 @@
-SELECT x'0102', x'deadbeef';SELECT 'abc' 'def' 'ghi';SELECT 'it''s' AS q;SELECT "dbl" , [br], `bt`;SELECT x'zz';SELECT 0b101;

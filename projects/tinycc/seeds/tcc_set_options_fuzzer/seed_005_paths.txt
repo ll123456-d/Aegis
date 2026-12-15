@@ -1,1 +1,0 @@
--nostdinc -nostdlib -isystem /usr/include -L/usr/lib

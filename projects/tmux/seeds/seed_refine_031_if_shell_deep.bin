@@ -1,1 +1,0 @@
-if-shell -bF "#{==:#{host},x}" "true" "false"

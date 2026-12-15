@@ -1,6 +1,0 @@
-print(string.format("%"))
-print(string.format("%z", 1))
-print(string.format("%5q", "x"))
-print(string.format("%9999999999d", 1))
-print(string.format("%-+ #0-+d", 1))
-print(string.format("%%.%s", "x"))

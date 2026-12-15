@@ -1,3 +1,0 @@
-%if #{S=#{W=#{window_index}}}
-display ok
-%endif

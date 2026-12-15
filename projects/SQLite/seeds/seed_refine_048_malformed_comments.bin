@@ -1,2 +1,0 @@
-SELECT 1;SELECT 2 /* mid comment */ ;-- line comment
-SELECT 3;SELECT 4 /* nested /* comment */ still */ ;SELECT 5 /* unclosed comment at end

@@ -1,1 +1,0 @@
-list-keys -T prefix -N "note" -F "#{key}"

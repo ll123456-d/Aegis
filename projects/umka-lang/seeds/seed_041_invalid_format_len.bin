@@ -1,3 +1,0 @@
-fn main() {
-    printf("%ls\n", "x")
-}

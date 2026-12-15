@@ -1,6 +1,0 @@
-namespace = "dsda";
-vertex { x = 1; y = +1.5; }
-sector { heightfloor = 0; rotationfloor = 1; rotationceiling = -9.8; }
-thing { x = .5; y = 5.; angle = -0.0; height = 0x10; }
-linedef { id = 0; alpha = 1; }
-sidedef { sector = 0; }

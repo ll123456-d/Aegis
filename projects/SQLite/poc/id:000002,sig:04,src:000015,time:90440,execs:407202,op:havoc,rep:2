@@ -1,1 +1,0 @@
-SELECT ?1;SELECT ?;SELECT :name;SELECT @name;SELECT $name;SELECT #name;SELECT count(1+2);SEnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnELECT :a::b;

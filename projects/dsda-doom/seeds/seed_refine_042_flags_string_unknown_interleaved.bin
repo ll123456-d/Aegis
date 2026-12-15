@@ -1,6 +1,0 @@
-namespace = "dsda";
-linedef { id = 0; unknownflag1 = 5; blocking = "true"; unknownflag2 = 6; secret = "false"; }
-sidedef { sector = 0; }
-vertex { x = 0.0; y = 0.0; }
-sector { heightfloor = 0; }
-thing { x = 0.0; y = 0.0; type = 1; }

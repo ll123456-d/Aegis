@@ -1,1 +1,0 @@
-@/etc/hostname @/etc/passwd @/etc/os-release @/proc/self/status @/etc/hosts -nostdinc -DREFINE=1

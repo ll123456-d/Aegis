@@ -1,1 +1,0 @@
-CREATE TABLE sq(id INTEGER PRIMARY KEY AUTOINCREMENT, v TEXT);INSERT INTO sq(v) VALUES('a'),('b'),('c');DELETE FROM sq;INSERT INTO sq(v) VALUES('x');SELECT * FROM sqlite_sequence;SELECT id FROM sq;UPDATE sqlite_sequence SET seq=100 WHERE name='sq';INSERT INTO sq(v) VALUES('y');SELECT id FROM sq;

@@ -1,1 +1,0 @@
-CREATE TABLE src(a INT, b TEXT);VALUES(1,'one'),(2,'two'),(3,'three');CREATE TABLE ct1 AS SELECT * FROM src;CREATE TABLE ct2 AS SELECT a, upper(b) AS ub FROM src WHERE a>1;CREATE TABLE ct3 AS SELECT count(*), avg(a) FROM src;CREATE TABLE ct4 AS SELECT * FROM src WHERE 0;SELECT count(*) FROM ct1;SELECT count(*) FROM ct2;SELECT cou nt(*) FROM ct3;SELECT count(*) FROM ct4;

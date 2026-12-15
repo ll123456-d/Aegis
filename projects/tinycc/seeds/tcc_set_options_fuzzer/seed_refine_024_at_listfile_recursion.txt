@@ -1,2 +1,0 @@
-@ @@ @@@ @a @ab @a@b @a@@b @	@
-@ @-Wl,@,--defsym,@x -Wl,@,@@,@a -D@=1 -I@ -L@ -l@ @@ @/nonexistent/vp_seed024.lst @/tmp/vp_seed024.lst @@/tmp/vp_seed024.lst

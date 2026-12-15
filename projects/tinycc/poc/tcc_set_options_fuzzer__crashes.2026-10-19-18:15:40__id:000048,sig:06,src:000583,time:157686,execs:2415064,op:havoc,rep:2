@@ -1,3 +1,0 @@
--DF,--soname=i-b -Wl,--soname=OO -DBAR=2 -I. f -Woo.c -o b -O2 -Wo -Wall
-b -O2 -go.c -Wall
-g -Walltus @/etc/hosts -nostdinc -D

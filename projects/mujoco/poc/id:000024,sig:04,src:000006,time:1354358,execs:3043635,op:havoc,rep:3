@@ -1,1 +1,0 @@
-ããããããããããããããããããããããã<mujoco><size njmax="1000" nstack="100008"/><worldbody><body>8joint type="hinge" axis="0 0 1"/><geom type="box" size="0.1 0.1 0.1"/></body></worldbody></mujoco>

@@ -1,6 +1,0 @@
-homepage: "https://github.com/TinyCC/tinycc"
-language: c
-sanitizers: [address, undefined]
-fuzzing_engines: [afl]
-architectures: [x86_64]
-main_repo: "https://github.com/TinyCC/tinycc"

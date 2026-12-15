@@ -1,5 +1,0 @@
-RTSP/1.0 200 OK
-CSeq: 2
-Content-Length: 5
-
-hello

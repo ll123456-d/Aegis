@@ -1,1 +1,0 @@
-ATTACH ':memory:' AS aux;CREATE TABLE main.m(x INT);CREATE TABLE aux.a(y INT);INSERT INTO main.m VALUES(1),(2);INSERT INTO aux.a VALUES(10),(20);SELECT * FROM main.m JOIN aux.a ON m.x*10=a.y;SELECT name FROM temp.sqlite_schema;PRAGMA main.table_info('m');PRAGMA aux.table_info('a');SELECT name FROM main.sqlite_schema UNION ALL SELECT name FROM aux.sqlite_schema;DETACH aux;

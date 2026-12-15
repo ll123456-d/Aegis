@@ -1,1 +1,0 @@
--DSTR="a b c" -DCH='x' -Wl,-rpath,/tmp

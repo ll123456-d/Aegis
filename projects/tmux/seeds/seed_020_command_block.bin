@@ -1,1 +1,0 @@
-if-shell "true" { display "a" ; display "b" }

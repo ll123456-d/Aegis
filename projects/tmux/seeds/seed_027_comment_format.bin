@@ -1,4 +1,0 @@
-%if #{a}
-# comment between
-display ok
-%endif

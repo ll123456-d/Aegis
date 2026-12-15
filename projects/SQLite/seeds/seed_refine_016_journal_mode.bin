@@ -1,1 +1,0 @@
-CREATE TABLE j(x INT);INSERT INTO j VALUES(1);PRAGMA journal_mode=OFF;PRAGMA journal_mode=MEMORY;PRAGMA journal_mode=TRUNCATE;PRAGMA journal_mode=PERSIST;PRAGMA journal_mode=DELETE;PRAGMA journal_mode=WAL;PRAGMA journal_mode;PRAGMA wal_checkpoint;SELECT * FROM j;

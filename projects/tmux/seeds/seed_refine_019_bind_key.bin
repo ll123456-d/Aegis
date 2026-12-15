@@ -1,1 +1,0 @@
-bind-key -T prefix x send-keys h

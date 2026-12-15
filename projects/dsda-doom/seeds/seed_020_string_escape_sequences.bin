@@ -1,6 +1,0 @@
-namespace = "dsda";
-linedef { moreids = "a\nb\tc\x41\101\"d\\e"; arg0str = "tab\there"; }
-sidedef { sector = 0; }
-vertex { x = 0; y = 0; }
-sector { colormap = "CM\?\a\b\f\v\r"; }
-thing { arg0str = "quote\"slash\\"; }

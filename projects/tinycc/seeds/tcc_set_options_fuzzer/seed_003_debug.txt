@@ -1,1 +1,0 @@
--g -g3 -gdwarf -gdwarf-4

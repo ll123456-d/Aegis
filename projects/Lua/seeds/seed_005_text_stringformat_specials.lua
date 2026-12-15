@@ -1,8 +1,0 @@
-print(string.format("%f", 0/0))
-print(string.format("%f", 1e308))
-print(string.format("%q", "a\"b\nc"))
-print(string.format("%q", {1,2,3}))
-print(string.format("%p", {}))
-print(string.format("%.99f", 1.0))
-print(string.format("%c", 65))
-print(string.format("%d", -9223372036854775807-1))

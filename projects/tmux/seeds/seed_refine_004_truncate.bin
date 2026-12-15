@@ -1,3 +1,0 @@
-%if #{=5:#{session_name}}
-display ok
-%endif

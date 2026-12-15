@@ -1,3 +1,0 @@
-%if #{s/foo/bar/:foo}
-display ok
-%endif

@@ -1,5 +1,0 @@
-linedef {}
-sidedef { texturetop = "TEXTURE1"; texturebottom = "A_VERY_LONG_TEXTURE_NAME_THAT_IS_TRUNCATED"; texturemiddle = ""; }
-vertex { x = 0; y = 0; }
-sector {}
-thing {}

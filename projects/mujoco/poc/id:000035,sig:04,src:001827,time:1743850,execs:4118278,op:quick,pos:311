@@ -1,1 +1,0 @@
-<mujoco model="cust"><custom><numeric name="R1" size="4" data="1 2 3 4"/><numeric name="n2" data="0.1 0.2"/><text name="t1" data="hed"/><tuple name="tup1"><element objtype="body" objname="b1" prm="0"/><element objtype="body" objname="b1" prm="0"/>=t ='hi1binge" />ggŞ</tuple></custom><worldbody><body name="b1">=joint type="hinge" />ggöööööötype="b</body></worldbody></mujoco>

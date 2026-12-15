@@ -1,1 +1,0 @@
-display-message -p -d 1000 -v "hello #{host}"

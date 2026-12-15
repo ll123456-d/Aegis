@@ -1,1 +1,0 @@
-PRAGMA auto_vacuum=FULL;PRAGMA auto_vacuum;CREATE TABLE av(x INT, y TEXT);INSERT INTO av VALUES(1,'aaaa'),(2,'bbbb'),(3,'cccc'),(4,'dddd');DELETE FROM av WHERE x IN (1,2);PRAGMA incremental_vacuum;INSERT INTO av VALUES(5,'eeee');DELETE FROM av WHERE x=5;PRAGMA incremental_vacuum(10);PRAGMA freelist_count;SELECT * FROM av ORDER BY x;

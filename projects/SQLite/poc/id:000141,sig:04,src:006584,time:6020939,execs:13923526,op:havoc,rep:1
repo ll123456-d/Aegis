@@ -1,1 +1,0 @@
-CREATE TABLE ups(a INT PRIMARY KEY, b TEXT);INSERT INTO ups VALUES(1,'one'),(2,'two');INSERT INTO ups(a,b) VALUES(1,'ONE'),(3,'three')  ON CONFLICT(a) WHERE a>0 DO UPDATE SET b=excluded.b WHERE ups.b<>excluded.b  RETURNING a, b;SELECT * FROM ups ORDER @Y a;

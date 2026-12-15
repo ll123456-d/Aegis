@@ -1,3 +1,0 @@
-type S = struct {x: }
-fn main() {
-}

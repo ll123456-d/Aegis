@@ -1,1 +1,0 @@
-CREATE TABLE ar(a INT, b TEXT);CREATE INDEX ar_idx ON ar(a);INSERT INTO ar VALUES(1,'x'),(2,'y'),(3,'z');ANALYZE ar;ANALYZE;REINDEX ar_idx;SELECT name FROM sqlite_master ORDER BY type, name;SELECT * FROM sqlite_stat1;

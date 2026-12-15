@@ -1,3 +1,0 @@
-%if #{d:12345}
-display ok
-%endif

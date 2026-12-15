@@ -1,8 +1,0 @@
-version 3
-port0	1
-port1		1
-fourscore  0
-romFilename	foo.nes
-comment 
-unknownkey x
-|0|........|........||

@@ -1,5 +1,0 @@
-%if 1
-%if #{a}
-display x
-%endif
-%endif

@@ -1,1 +1,0 @@
-CREATE TABLE pt(x INT, y INT);INSERT INTO pt VALUES(1,2);CREATE INDEX pt_idx ON pt(x);PRAGMA table_info('pt');PRAGMA main.table_info('pt');PRAGMA table_info('nosuch');PRAGMA index_list('nosuch');PRAGMA index_info('pt_idx');PRAGMA foreign_key_list('pt');PRAGMA foreign_key_check;PRAGMA foreign_key_check('pt');PRAGMA integrity_check;PRAGMA quick_check(1);PRAGMA integrity_check(1);

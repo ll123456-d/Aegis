@@ -1,9 +1,0 @@
-meta = 1 && 2 || 3 == 4 != 5 >= 6 <= 7 << 8 >> 9;
-alt = $dollar _under ident/with\slash 0x1F 0777 .5 5. 1e3 true false;
-deep { a { b = -1; } c = 2; }
-namespace = "dsda";
-linedef { id = 1; }
-sidedef { sector = 0; }
-vertex { x = .5; y = 5.; }
-sector { gravity = 1000.5; }
-thing { alpha = 0.5; }

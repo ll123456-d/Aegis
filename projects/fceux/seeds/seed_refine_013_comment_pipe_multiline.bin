@@ -1,6 +1,0 @@
-version 3
-binary 0
-comment first|second|third
-comment another,id,0,name
-port0 1
-|0|........||

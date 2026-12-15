@@ -1,3 +1,0 @@
-g3 -g-o s #ifdef @/etc/hosts -nostdinc -DREFINEt
--du -gg-o t
--d- -g3 -gu

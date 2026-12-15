@@ -1,3 +1,0 @@
-%if #{E:session_name}
-display ok
-%endif

@@ -1,1 +1,0 @@
-<mujoco><size njmax="13377"/><worldbody><body>8joint type="hinge" axis="0 0 "/><geom type="box" size="0.1 0.1 0.1"/></body></worldbody></mujoco>

@@ -1,1 +1,0 @@
-void f(void){__asm__(".rept 4='ab'; in(rnt i=0;iöö;'a-Wp,'3 i\n.byte 1\n.endr");}

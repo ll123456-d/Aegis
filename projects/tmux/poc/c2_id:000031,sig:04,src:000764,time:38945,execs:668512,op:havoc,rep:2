@@ -1,3 +1,0 @@
-%if #{L=showenv:#{host}@x}
-a
-%eliÿÿ

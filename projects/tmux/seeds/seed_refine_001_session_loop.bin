@@ -1,3 +1,0 @@
-%if #{S=#{session_name}}
-display ok
-%endif

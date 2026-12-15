@@ -1,1 +1,0 @@
-SELECT ?1;SELECT ?;SELECT :name;SELECT @name;SELECT $name;SELECT #name;SELECT $name(1+2);SELECT :name||@name;SELECT ?2+?3;SELECT :a::b;

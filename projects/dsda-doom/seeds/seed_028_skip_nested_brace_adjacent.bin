@@ -1,7 +1,0 @@
-meta { a { b = 1; } }
-namespace = "dsda";
-linedef { id = 1; }
-sidedef { sector = 0; }
-vertex { x = 0; y = 0; }
-sector { heightfloor = 0; }
-thing { type = 1; }

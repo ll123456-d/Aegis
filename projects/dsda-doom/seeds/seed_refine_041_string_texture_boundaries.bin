@@ -1,6 +1,0 @@
-namespace = "dsda";
-sidedef { sector = 0; texturetop = "ABCDEFGH"; texturemiddle = "ABCDEFGHI"; texturebottom = ""; }
-linedef { id = 0; moreids = "1 2 3 4611686018427387904"; arg0str = "a\"b\\c\n"; }
-vertex { x = 0.0; y = 0.0; }
-sector { heightfloor = 0; texturefloor = "\x41\101"; }
-thing { x = 0.0; y = 0.0; type = 1; }

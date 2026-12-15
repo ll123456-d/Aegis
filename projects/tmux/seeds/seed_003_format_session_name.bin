@@ -1,3 +1,0 @@
-%if #{session_name}
-new-session -d -s foo
-%endif

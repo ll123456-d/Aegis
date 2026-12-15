@@ -1,1 +1,0 @@
-<mujoco model="plug"><extension><plugin name="mujoco.elasticity.cable"/></extension><worldbody><body name="b1"><joint type="hinge" axis="0 0 1"/><geom name="g1" type="capsule" size="0.05 0.5"/><plugin instance="mujoco.elasticity.cable" config="cable:2"/></body></worldbody></mujoco>

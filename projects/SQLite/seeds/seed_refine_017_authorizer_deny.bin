@@ -1,1 +1,0 @@
-CREATE TABLE ad(x INT);INSERT INTO ad VALUES(1);PRAGMA table_info(ad);PRAGMA vdbe_trace=ON;

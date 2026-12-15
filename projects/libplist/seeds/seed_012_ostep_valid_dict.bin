@@ -1,8 +1,0 @@
-{
-    name = "libplist";
-    version = 260;
-    ratio = 2.5;
-    flag = true;
-    items = ( "a", 1 );
-    blob = <010203>;
-}

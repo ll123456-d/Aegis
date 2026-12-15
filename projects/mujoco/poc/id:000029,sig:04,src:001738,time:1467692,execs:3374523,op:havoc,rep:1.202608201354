@@ -1,2 +1,0 @@
-<mujoco model="cust"><custom>nu><numeric name="n2" data="0.1 0.2"/>Atex<tuple name="t‚p1"><element objtype="body" objname="b1" prm="0"/>Belm="1 2"/></tuple></custom><worldbody><body name="b1">s="1F-8"?>
-<!isiowolname="g1" type="box" size="0.1"/></body></worldbody></mujoco>

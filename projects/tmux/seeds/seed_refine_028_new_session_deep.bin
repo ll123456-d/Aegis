@@ -1,1 +1,0 @@
-new-session -A -s main -c /tmp -x 120 -y 40

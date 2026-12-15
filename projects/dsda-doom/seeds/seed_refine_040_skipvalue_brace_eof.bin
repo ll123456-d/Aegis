@@ -1,3 +1,0 @@
-namespace = "dsda";
-sidedef { sector = 0; }
-unknownblock { { x = 1; } "str" 5 }

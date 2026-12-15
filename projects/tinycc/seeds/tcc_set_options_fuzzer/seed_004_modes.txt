@@ -1,1 +1,0 @@
--static -shared -rdynamic -pthread -c
