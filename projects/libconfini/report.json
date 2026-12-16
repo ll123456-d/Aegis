@@ -1,0 +1,39 @@
+{
+ "schema_version": 2,
+ "task_id": "03050f8278cd4b1b",
+ "project": "libconfini 1.16.4",
+ "summary_en": "Fuzzing of libconfini 1.16.4 confirmed one real vulnerability: strip_ini_cache() unconditionally executes `ini_source[ini_length] = '\\0'` (src/confini.c:2621), and when the buffer is allocated per the library's own bundled utility load_ini_buffer.h contract (malloc(ini_length)), any non-empty input writes 1 byte past the end of the heap allocation, triggering an AddressSanitizer heap-buffer-overflow WRITE. Two crash inputs ('[' and a newline) share the same root cause and are both ASAN-confirmed and stably reproducible.",
+ "vulnerabilities": [
+  {
+   "id": "vuln-1",
+   "title_en": "Heap buffer overflow in libconfini strip_ini_cache: unconditional 1-byte write at ini_source[ini_length]",
+   "severity": "high",
+   "type": "heap-buffer-overflow",
+   "sanitizer": "AddressSanitizer",
+   "location": "src/confini.c:2621:25 in strip_ini_cache",
+   "cwe": "CWE-122",
+   "root_cause_en": "strip_ini_cache() executes `ini_source[ini_length] = '\\0'` (src/confini.c:2621) as its first statement, appending a NUL terminator at the end of the caller's buffer before any bounds check. The function's own documentation (src/confini.c:2556-2570) requires the caller to provide a buffer of at least ini_length+1 bytes, but the library's own bundled utility example examples/utilities/load_ini_buffer.h allocates exactly `malloc(ini_length)` bytes. So any consumer who follows the official example contract over-writes the heap by exactly 1 byte (always a '\\0') past the end of the allocation on every non-empty input. AddressSanitizer reports the write landing '0 bytes to the right of N-byte region'.",
+   "impact_en": "Any application that uses the library the way the bundled load_ini_buffer.h utility does will deterministically corrupt 1 heap byte immediately after the input allocation on every non-empty INI parse. The written value is always NUL, but it tramples adjacent heap chunk metadata/redzones, causing crashes (DoS), heap-layout corruption, and potentially feeding further out-of-bounds access or undefined behavior.",
+   "remediation_en": "Fix the contract mismatch at the library level: (1) correct the bundled utility examples/utilities/load_ini_buffer.h to allocate `malloc(ini_length + 1)` so it matches the documented API requirement (ini_length+1 bytes); (2) make the `ini_source[ini_length] = '\\0'` write safe — enforce and document that callers must pass a buffer with capacity >= ini_length+1 and fix every bundled caller; if the API cannot change, validate ini_length against the actual buffer capacity at entry; (3) also fix the UTF-8 BOM probe (src/confini.c:2636-2640), which can read out of bounds for ini_length < 3, by gating the probe behind an `ini_length >= 3` check.",
+   "exploitation_en": "Any application that uses the library the way the bundled load_ini_buffer.h utility does will deterministically corrupt 1 heap byte immediately after the input allocation on every non-empty INI parse. The written value is always NUL, but it tramples adjacent heap chunk metadata/redzones, causing crashes (DoS), heap-layout corruption, and potentially feeding further out-of-bounds access or undefined behavior.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Primary trigger: 1-byte input '[' (0x5b) → INI_DEFAULT_FORMAT branch",
+     "poc_hex": "5b",
+     "poc_file": "crash-1e5c2f367f02e47a8c160cda1cd9d91decbac441",
+     "poc_note_en": "The crash file is exactly 1 byte: 0x5b. The harness allocates a malloc(size)=1-byte buffer, copies the byte in, then calls strip_ini_cache with ini_length=1; the function writes ini_source[1]='\\0', which lands past the 1-byte allocation. First byte 0x5b & 1 == 1 selects the INI_DEFAULT_FORMAT dialect branch.",
+     "terminal_output": "=================================================================\n==692673==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x602000000051 at pc 0x55ef59ca6731 bp 0x7ffe768c2390 sp 0x7ffe768c2388\nWRITE of size 1 at 0x602000000051 thread T0\n    #0 0x55ef59ca6730 in strip_ini_cache /src/libconfini/src/confini.c:2621:25\n    #1 0x55ef59ca292a in LLVMFuzzerTestOneInput /tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/harness.c:182:2\n    #2 0x55ef59bcb3a3 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0x4c3a3)\n    #3 0x55ef59bb511f in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0x3611f)\n    #4 0x55ef59bbae76 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0x3be76)\n    #5 0x55ef59be4c92 in main (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0x65c92)\n\n0x602000000051 is located 0 bytes to the right of 1-byte region [0x602000000050,0x602000000051)\nallocated by thread T0 here:\n    #0 0x55ef59c67a1e in malloc (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0xe8a1e)\n    #1 0x55ef59ca281a in LLVMFuzzerTestOneInput /tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/harness.c:142:16\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow .../src/confini.c:2621:25 in strip_ini_cache\n==692673==ABORTING",
+     "exit_code": 134
+    },
+    {
+     "path_name_en": "Duplicate trigger: 1-byte input LF (0x0a) → INI_UNIXLIKE_FORMAT branch (same root cause)",
+     "poc_hex": "0a",
+     "poc_file": "crash-adc83b19e793491b1c6ea0fd8b46cd9f32e592fc",
+     "poc_note_en": "The crash file is exactly 1 byte: 0x0a (newline). Identical to the primary trigger: strip_ini_cache writes ini_source[1]='\\0' past a 1-byte allocation. First byte 0x0a & 1 == 0 selects the INI_UNIXLIKE_FORMAT dialect branch, confirming the defect is dialect-independent and fires on every non-empty input.",
+     "terminal_output": "=================================================================\n==692678==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x602000000051 at pc 0x55c4d1e77731 bp 0x7ffd20888bb0 sp 0x7ffd20888ba8\nWRITE of size 1 at 0x602000000051 thread T0\n    #0 0x55c4d1e77730 in strip_ini_cache /src/libconfini/src/confini.c:2621:25\n    #1 0x55c4d1e7392a in LLVMFuzzerTestOneInput /tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/harness.c:182:2\n    #2 0x55c4d1d9c3a3 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0x4c3a3)\n    #3 0x55c4d1d8611f in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0x3611f)\n    #4 0x55c4d1d8be76 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0x3be76)\n    #5 0x55c4d1db5c92 in main (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0x65c92)\n\n0x602000000051 is located 0 bytes to the right of 1-byte region [0x602000000050,0x602000000051)\nallocated by thread T0 here:\n    #0 0x55c4d1e38a1e in malloc (/tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/build/confini_fuzzer+0xe8a1e)\n    #1 0x55c4d1e7381a in LLVMFuzzerTestOneInput /tmp/vulnpilot_v2/tasks/03050f8278cd4b1b/harness.c:142:16\n\nSUMMARY: AddressSanitizer: heap-buffer-overflow .../src/confini.c:2621:25 in strip_ini_cache\n==692678==ABORTING",
+     "exit_code": 134
+    }
+   ]
+  }
+ ]
+}

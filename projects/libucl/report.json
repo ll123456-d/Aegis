@@ -1,0 +1,51 @@
+{
+ "schema_version": 2,
+ "task_id": "349613a28e4e40b4",
+ "project": "libucl 0.9.4",
+ "summary_en": "Fuzzing of libucl 0.9.4 (UCL/JSON text parser, MessagePack decoder and S-expression parser via the ucl_parser_add_chunk_full / ucl_parser_add_string entry points) produced several hundred AFL crash files (signal SIGILL). Independent replay of every crash file confirms a single root cause: the bundled murmur-style hash in mum.h dereferences potentially-unaligned object-key pointers via (uint64_t*)/(uint32_t*) casts, which is undefined behavior per the C standard (misaligned access). In the OSS-Fuzz/AFL build with trap-mode UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all) this UB aborts with SIGILL (exit 132); under a recoverable UBSAN build it prints the 'load of misaligned address' diagnostic. No AddressSanitizer-detectable memory corruption (no OOB read/write) was found, so this is classified as a low-severity undefined-behavior / robustness issue. The MessagePack and S-expression paths produced no crashes.",
+ "vulnerabilities": [
+  {
+   "id": "vuln-1",
+   "title_en": "Unaligned 4/8-byte reads in libucl's mum.h hash function on unaligned object keys (UBSAN misaligned-load; SIGILL DoS in sanitizer builds)",
+   "severity": "low",
+   "type": "undefined-behavior",
+   "sanitizer": "UndefinedBehaviorSanitizer",
+   "location": "src/mum.h:246,255,260 in _mum_hash_aligned (reached via ucl_hash_func -> mum_hash from the UCL text parser)",
+   "cwe": "CWE-843",
+   "root_cause_en": "libucl bundles a murmur-style hash implementation, mum.h. When the parser looks up or inserts an object key, ucl_hash_func() (src/ucl_hash.c:102) calls mum_hash(o->key, o->keylen) to hash the key. On x86-64 _MUM_UNALIGNED_ACCESS is defined to 1, so _mum_hash_default always calls _mum_hash_aligned, which treats the key buffer as uint64_t*/uint32_t* and reads 4 or 8 bytes directly at the key's current position (mum.h:246/255 load uint64_t, mum.h:260 loads uint32_t). When the key's offset inside the parser's input chunk (a malloc'd buffer) is not a multiple of 4/8, the pointer is misaligned, which is undefined behavior per the C standard. UBSAN's alignment check reports 'load of misaligned address'; because the OSS-Fuzz/AFL build used for this fuzzing run enables -fsanitize=address,undefined -fno-sanitize-recover=all (trap mode), this UB aborts the process with SIGILL (exit 132). Note this is only a misaligned access, not an out-of-bounds read: ASAN reports nothing for any crash sample, and mainstream x86-64 release builds tolerate unaligned loads in hardware, so they do not actually crash or corrupt memory.",
+   "impact_en": "Parsing an untrusted config file whose keys land at unaligned offsets aborts UBSAN-instrumented builds (especially trap-mode builds such as OSS-Fuzz) with SIGILL — a denial-of-service vector. It may also fault on strict-alignment platforms (e.g. some ARM cores). There is no effect on mainstream x86-64 release builds, and no memory corruption or information disclosure.",
+   "remediation_en": "Do not dereference potentially-unaligned key pointers via (uint64_t*)/(uint32_t*) casts in the hash function. Copy the bytes into a local aligned uint64_t/uint32_t variable with memcpy before reading (memcpy is defined and safe for unaligned access), or fix the branch logic in _mum_hash_default so that memcpy-based reads are used even when _MUM_UNALIGNED_ACCESS=1, avoiding misaligned cast dereferences.",
+   "exploitation_en": "Parsing an untrusted config file whose keys land at unaligned offsets aborts UBSAN-instrumented builds (especially trap-mode builds such as OSS-Fuzz) with SIGILL — a denial-of-service vector. It may also fault on strict-alignment platforms (e.g. some ARM cores). There is no effect on mainstream x86-64 release builds, and no memory corruption or information disclosure.",
+   "trigger_paths": [
+    {
+     "path_name_en": "Primary trigger: ucl_parser_add_chunk_full(UCL_PARSE_AUTO) parses 198-byte UCL/JSON (uint32_t tail-block load at mum.h:260)",
+     "poc_file": "id:000190,sig:04,src:001913,time:434934,execs:3243894,op:havoc,rep:6",
+     "terminal_output": "--- Recoverable UBSAN build (UBSAN_OPTIONS=print_stacktrace=1) ---\n/src/libucl/src/mum.h:260:19: runtime error: load of misaligned address 0x6110000000c3 for type 'uint32_t' (aka 'unsigned int'), which requires 4 byte alignment\n    #0 0x5555556b8789 in _mum_hash_aligned  src/mum.h:260:19\n    #1 0x5555556b8789 in _mum_hash_default  src/mum.h:347:12\n    #2 0x5555556b8789 in mum_hash          src/mum.h:437:9\n    #3 0x5555556c47c4 in ucl_state_machine src/ucl_parser.c:2662:7\n    #4 0x5555556bb010 in ucl_parser_add_chunk_full src/ucl_parser.c:3093:12\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mum.h:260:19\n\n--- Trap-mode UBSAN AFL fuzzer (./build/out/ucl_auto_fuzzer <poc>) ---\nRunning LLVMFuzzerInitialize ...\ncontinue...\nIllegal instruction (core dumped)\nEXIT=132 (SIGILL)",
+     "exit_code": 132,
+     "poc_hex": "7b0a226b65ff31223a2076616c75653b0a226b657931223a2076616c7565323b0a226b657931223a20227661220a226b6579797974797979797979798d79797979797979797979797979797979797979797932223a202d31652d3130316b626d3a202c0a226b6579657931223a203078726565660a226b657a31223a202d316f620a2e7f6e6331223a6528676c6f623d747275652c736f6d657468696e202c0a226b6579657931223a203078720a226b657a31223a202f31652d3130316b626d61220a220a22"
+    },
+    {
+     "path_name_en": "ucl_parser_add_chunk_full(UCL_PARSE_AUTO) parses 161-byte UCL/JSON (uint64_t tail-block load at mum.h:255)",
+     "poc_file": "id:000191,sig:04,src:000807,time:479045,execs:3686553,op:havoc,rep:7",
+     "terminal_output": "--- Recoverable UBSAN build (UBSAN_OPTIONS=print_stacktrace=1) ---\n/src/libucl/src/mum.h:255:26: runtime error: load of misaligned address 0x60f0000000c5 for type 'uint64_t' (aka 'unsigned long'), which requires 8 byte alignment\n    #0 0x5555556b8096 in _mum_hash_aligned  src/mum.h:255:26\n    #1 0x5555556b8096 in _mum_hash_default  src/mum.h:347:12\n    #2 0x5555556b8096 in mum_hash          src/mum.h:437:9\n    #3 0x5555556c47c4 in ucl_state_machine src/ucl_parser.c:2662:7\n    #4 0x5555556bb010 in ucl_parser_add_chunk_full src/ucl_parser.c:3093:12\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mum.h:255:26\n\n--- Trap-mode UBSAN AFL fuzzer (./build/out/ucl_auto_fuzzer <poc>) ---\nIllegal instruction (core dumped)\nEXIT=132 (SIGILL)",
+     "exit_code": 132,
+     "poc_hex": "2f2a0a202a2d506b6777777777777777777777777777775a7777777777777777775c5c225c7537d5d5d5d5d5d5d5d5d5d5d5d56e660a202a2f0a0a237061636b616765736974652d616d6f72672f706b746564740a23702f6c61746573740a7061636b616765736974653a2068746c7564655f6469722f707269312e636f6e66220a2e2e6f72672f706b672d746573742f247b4142497d2f6c61746573740a"
+    },
+    {
+     "path_name_en": "ucl_parser_add_string parses 42-byte UCL (uint32_t tail-block load at mum.h:260)",
+     "poc_file": "id:000194,sig:04,src:001566,time:352950,execs:2567955,op:havoc,rep:1",
+     "terminal_output": "--- Recoverable UBSAN build (UBSAN_OPTIONS=print_stacktrace=1) ---\n/src/libucl/src/mum.h:260:19: runtime error: load of misaligned address 0x6040000000a9 for type 'uint32_t' (aka 'unsigned int'), which requires 4 byte alignment\n    #0 0x5555556b8789 in _mum_hash_aligned  src/mum.h:260:19\n    #1 0x5555556b8789 in _mum_hash_default  src/mum.h:347:12\n    #2 0x5555556b8789 in mum_hash          src/mum.h:437:9\n    #3 0x5555556c47c4 in ucl_state_machine src/ucl_parser.c:2662:7\n    #4 0x5555556bb010 in ucl_parser_add_chunk_full src/ucl_parser.c:3093:12\n    #5 ... in ucl_parser_add_string_priority src/ucl_parser.c:3187 / ucl_parser_add_string src/ucl_parser.c:3198\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mum.h:260:19\n\n--- Trap-mode UBSAN AFL fuzzer (./build/out/ucl_add_string_fuzzer <poc>) ---\nIllegal instruction (core dumped)\nEXIT=132 (SIGILL)",
+     "exit_code": 132,
+     "poc_hex": "31208033207b092e696e6865726974202231228033207b092e696e686572697420616d20000065323b1d"
+    },
+    {
+     "path_name_en": "ucl_parser_add_string parses 309-byte UCL; .inherit handler drives ucl_hash_search (uint64_t unroll-loop load at mum.h:246)",
+     "poc_file": "id:000193,sig:04,src:000983,time:352575,execs:2564883,op:havoc,rep:3",
+     "terminal_output": "--- Recoverable UBSAN build (UBSAN_OPTIONS=print_stacktrace=1) ---\n/src/libucl/src/mum.h:246:27: runtime error: load of misaligned address 0x6120000000e9 for type 'uint64_t' (aka 'unsigned long'), which requires 8 byte alignment\n    #0 0x5555557008f7 in _mum_hash_aligned  src/mum.h:246:27\n    #1 0x5555557008f7 in _mum_hash_default  src/mum.h:347:12\n    #2 0x5555557008f7 in mum_hash          src/mum.h:437:9\n    #3 0x5555557008f7 in ucl_hash_func     src/ucl_hash.c:104:9\n    #4 0x5555556f3f94 in kh_get_ucl_hash_node src/ucl_hash.c:116:1\n    #5 0x5555556f3106 in ucl_hash_search    src/ucl_hash.c:483:7\n    #6 0x5555557140ef in ucl_object_lookup_len src/ucl_util.c:2665:8\n    #7 0x5555557137d1 in ucl_inherit_handler src/ucl_util.c:1937:11\n    #8 0x5555556cdbd8 in ucl_state_machine src/ucl_parser.c:2716:12\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mum.h:246:27\n\n--- Trap-mode UBSAN AFL fuzzer (./build/out/ucl_add_string_fuzzer <poc>) ---\nIllegal instruction (core dumped)\nEXIT=132 (SIGILL)",
+     "exit_code": 132,
+     "poc_hex": "73656374696f6e20626c6168207b202320746573ca0a09706172806d203d202276616c7565220a7d0a73656374696f6e2074657374207b0a096b6579203d20746573743b0a0973756273656374696f6e2074657374737562207b0a0909666c6167206f6e3b0a090973756273756273656374696f6e207465737473756273756231207465737420204b737562320a092e696e6865726974202020202020202020202020202020207b0a6e2080222420310a226b657931223a27747375652037342b7320322c20335d3b0a09097d0a097d0a7d0a0a73656374696f6e207465737473756232207465737420204b73756232207b0a6e20666f6f696f6e20666f6f200970610a0a0a73656374696f6e20666f6f207b2023207440007472616d203d203132332e323b0a2071756572792079203d205b5d0a"
+    }
+   ]
+  }
+ ]
+}
