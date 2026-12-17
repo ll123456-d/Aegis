@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-190, CWE-119
-**Upstream report**: [#446](https://github.com/marcobambini/gravity/issues/446), [#447](https://github.com/marcobambini/gravity/issues/447), [#448](https://github.com/marcobambini/gravity/issues/448)
 **Evidence type**: ASAN, UBSAN
 
 ---

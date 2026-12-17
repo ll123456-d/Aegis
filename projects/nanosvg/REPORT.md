@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-681
-**Upstream report**: [#292](https://github.com/memononen/nanosvg/issues/292), [#293](https://github.com/memononen/nanosvg/issues/293), [#294](https://github.com/memononen/nanosvg/issues/294)
 **Evidence type**: UBSAN
 
 ---

@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-476, CWE-758
-**Upstream report**: [#996](https://github.com/HaxeFoundation/hashlink/issues/996)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

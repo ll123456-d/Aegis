@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-476
-**Upstream report**: [#3855](https://github.com/gpac/gpac/issues/3855)
 **Evidence type**: ASAN
 
 ---

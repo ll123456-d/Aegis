@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-190, CWE-617
-**Upstream report**: [#315](https://github.com/pantoniou/libfyaml/issues/315)
 **Evidence type**: None, UndefinedBehaviorSanitizer
 
 ---

@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125
-**Upstream report**: [#605](https://github.com/sqlcipher/sqlcipher/issues/605), [#606](https://github.com/sqlcipher/sqlcipher/issues/606)
 **Evidence type**: ASAN
 
 ---

@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-787
-**Upstream report**: [#547](https://github.com/bellard/quickjs/issues/547), [#548](https://github.com/bellard/quickjs/issues/548), [#549](https://github.com/bellard/quickjs/issues/549), [#550](https://github.com/bellard/quickjs/issues/550), [#551](https://github.com/bellard/quickjs/issues/551)
 **Evidence type**: ASAN
 
 ---

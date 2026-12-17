@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-190
-**Upstream report**: [#191](https://github.com/iczelia/bzip3/issues/191), [#192](https://github.com/iczelia/bzip3/issues/192)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-617, CWE-704, CWE-758
-**Upstream report**: [#324](https://github.com/cesanta/mjs/issues/324)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer, none
 
 ---

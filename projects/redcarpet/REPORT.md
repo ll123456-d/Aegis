@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125 (Out-of-bounds Read) / CWE-823 (Use of Out-of-range Pointer Offset), CWE-628 (Function Call with Incorrectly Specified Arguments) / CWE-476 (NULL Pointer), CWE-823 (Use of Out-of-range Pointer Offset) / CWE-125 (Out-of-bounds Read)
-**Upstream report**: [#820](https://github.com/vmg/redcarpet/issues/820), [#821](https://github.com/vmg/redcarpet/issues/821), [#822](https://github.com/vmg/redcarpet/issues/822)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---

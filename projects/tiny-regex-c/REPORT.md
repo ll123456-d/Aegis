@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125
-**Upstream report**: [#104](https://github.com/kokke/tiny-regex-c/issues/104)
 **Evidence type**: AddressSanitizer
 
 ---

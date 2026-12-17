@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-121, CWE-787, CWE-476
-**Upstream report**: [#2743](https://github.com/espruino/Espruino/issues/2743), [#2744](https://github.com/espruino/Espruino/issues/2744), [#2745](https://github.com/espruino/Espruino/issues/2745)
 **Evidence type**: ASAN
 
 ---

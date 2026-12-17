@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125
-**Upstream report**: [#375](https://github.com/Mithril-mine/libmdbx/issues/375)
 **Evidence type**: ASAN
 
 ---

@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-476
-**Upstream report**: [#178](https://github.com/google/wuffs/issues/178)
 **Evidence type**: UBSAN
 
 ---

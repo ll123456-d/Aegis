@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: -
-**Upstream report**: [#145](https://github.com/powturbo/TurboPFor-Integer-Compression/issues/145), [#146](https://github.com/powturbo/TurboPFor-Integer-Compression/issues/146)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---

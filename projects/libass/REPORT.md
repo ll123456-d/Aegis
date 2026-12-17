@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-190, CWE-681
-**Upstream report**: [#947](https://github.com/libass/libass/issues/947), [#948](https://github.com/libass/libass/issues/948)
 **Evidence type**: UBSAN
 
 ---

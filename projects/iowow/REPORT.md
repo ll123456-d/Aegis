@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125
-**Upstream report**: [PR #61](https://github.com/Softmotions/iowow/pull/61)
 **Evidence type**: AddressSanitizer
 
 ---

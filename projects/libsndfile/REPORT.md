@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-704, CWE-190
-**Upstream report**: [#1150](https://github.com/libsndfile/libsndfile/issues/1150), [#1151](https://github.com/libsndfile/libsndfile/issues/1151)
 **Evidence type**: UBSAN
 
 ---

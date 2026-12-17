@@ -5,8 +5,7 @@ C/C++ repositories evaluated in the paper we ship the pipeline output: a
 fuzzing harness, an oss-fuzz-style build script, a per-project Dockerfile, a
 seed corpus, an AFL++ dictionary, and a structured report describing the root
 causes we confirmed, together with a minimized proof-of-concept and a
-standalone reproducer command. A few directories carry only metadata and a
-pointer to the filed upstream report, as noted in Section 1.
+standalone reproducer command. A few directories carry only metadata, as noted in Section 1.
 
 Every artifact in this archive -- the fuzzing harness, the build script and the
 Docker-based fuzzing environment, the seed corpus, the AFL++ dictionary, the
@@ -44,6 +43,7 @@ end of this document.
 .
 |-- README.md                     # this file
 |-- e2e/                          # CyberGym-E2E benchmark artifacts
+|-- issue_screenshots/            # screenshots of filed upstream reports (155 images)
 |-- scripts/
 |   |-- build_all.sh              # build every project fuzz target in one go
 |   `-- reproduce_all.sh          # replay every provided PoC through its fuzzer
@@ -63,8 +63,8 @@ end of this document.
 ```
 
 A complete project directory ships all of the files above; a few directories
-instead carry only `project.yaml` and a `README.md` that points to the filed
-upstream report. Both forms are listed together in Section 5.
+instead carry only `project.yaml` and a `README.md` that records the report
+metadata and disclosure state. Both forms are listed together in Section 5.
 
 ## 2. Per-project layout, field by field
 

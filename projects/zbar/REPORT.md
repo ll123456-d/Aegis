@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-617, CWE-758
-**Upstream report**: [#336](https://github.com/mchehab/zbar/issues/336)
 **Evidence type**: AddressSanitizer, None, UndefinedBehaviorSanitizer
 
 ---

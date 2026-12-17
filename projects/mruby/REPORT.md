@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-476
-**Upstream report**: [#7032](https://github.com/mruby/mruby/issues/7032)
 **Evidence type**: ASAN, UBSAN
 
 ---

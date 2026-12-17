@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-476
-**Upstream report**: [#2612](https://github.com/AcademySoftwareFoundation/openexr/issues/2612)
 **Evidence type**: UBSAN
 
 ---

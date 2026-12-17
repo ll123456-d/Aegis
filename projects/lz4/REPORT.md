@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125
-**Upstream report**: [#1783](https://github.com/lz4/lz4/issues/1783)
 **Evidence type**: ASAN
 
 ---

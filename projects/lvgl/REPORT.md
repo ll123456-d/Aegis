@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-758, CWE-789
-**Upstream report**: [#10844](https://github.com/lvgl/lvgl/issues/10844), [#10845](https://github.com/lvgl/lvgl/issues/10845), [#10846](https://github.com/lvgl/lvgl/issues/10846), [#10847](https://github.com/lvgl/lvgl/issues/10847), [#10848](https://github.com/lvgl/lvgl/issues/10848), [#10849](https://github.com/lvgl/lvgl/issues/10849)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---

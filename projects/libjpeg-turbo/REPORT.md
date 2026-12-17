@@ -2,7 +2,6 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-369
-**Upstream report**: [#911](https://github.com/libjpeg-turbo/libjpeg-turbo/issues/911)
 **Evidence type**: UBSAN
 
 ---

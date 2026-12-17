@@ -2,7 +2,6 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-617
-**Upstream report**: [#522](https://github.com/katef/libfsm/issues/522), [#523](https://github.com/katef/libfsm/issues/523)
 **Evidence type**: AddressSanitizer
 
 ---
