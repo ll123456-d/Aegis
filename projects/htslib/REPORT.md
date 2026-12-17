@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-190, CWE-789, CWE-617
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#2088](https://github.com/samtools/htslib/issues/2088), [#2090](https://github.com/samtools/htslib/issues/2090), [#2091](https://github.com/samtools/htslib/issues/2091)
 **Evidence type**: UBSAN, ASAN
 
 ---

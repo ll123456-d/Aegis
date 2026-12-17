@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-401
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#317](https://github.com/NLnetLabs/ldns/issues/317)
 **Evidence type**: LSAN
 
 ---

@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#2815](https://github.com/simdjson/simdjson/issues/2815)
 **Evidence type**: ASAN
 
 ---

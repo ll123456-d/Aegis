@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-674 (Uncontrolled Recursion); CWE-121 (Stack-based Buffer Overflow), CWE-789 (Memory Allocation with Excessive Size Value); CWE-190 (Integer Overflow or Wraparound)
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#123](https://github.com/ludocode/mpack/issues/123), [#124](https://github.com/ludocode/mpack/issues/124)
 **Evidence type**: AddressSanitizer
 
 ---

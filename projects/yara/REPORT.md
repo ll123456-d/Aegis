@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-617, CWE-763
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#2238](https://github.com/VirusTotal/yara/issues/2238), [#2239](https://github.com/VirusTotal/yara/issues/2239)
 **Evidence type**: ASAN
 
 ---

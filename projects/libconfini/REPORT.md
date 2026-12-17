@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-122
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#20](https://github.com/madmurphy/libconfini/issues/20)
 **Evidence type**: ASAN
 
 ---

@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-704 (Incorrect Type Conversion or Cast) / CWE-20 (Improper Input Validation)
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#534](https://github.com/strukturag/libde265/issues/534)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

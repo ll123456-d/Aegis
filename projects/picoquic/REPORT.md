@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-476 (NULL Pointer Dereference); related CWE-690 (Unchecked Return Value to NULL Pointer Dereference)
-**Upstream report**: (withheld)
+**Upstream report**: [#2284](https://github.com/private-octopus/picoquic/issues/2284)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

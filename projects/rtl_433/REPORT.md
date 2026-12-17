@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-681, CWE-787
-**Upstream report**: (withheld)
+**Upstream report**: [#3725](https://github.com/merbanan/rtl_433/issues/3725), [#3726](https://github.com/merbanan/rtl_433/issues/3726)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-191 (integer underflow) leading to CWE-125 (out-of-bounds read), CWE-476, CWE-674 (Uncontrolled Recursion)
-**Upstream report**: (withheld)
+**Upstream report**: [#4249](https://github.com/ruby/prism/issues/4249), [#4250](https://github.com/ruby/prism/issues/4250), [#4251](https://github.com/ruby/prism/issues/4251), [#4252](https://github.com/ruby/prism/issues/4252)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---

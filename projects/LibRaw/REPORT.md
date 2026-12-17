@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-681
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#844](https://github.com/LibRaw/LibRaw/issues/844)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

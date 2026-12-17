@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-674, CWE-681
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#145](https://github.com/codeplea/tinyexpr/issues/145)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---

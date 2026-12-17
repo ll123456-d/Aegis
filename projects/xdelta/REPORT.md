@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-469 / CWE-758
-**Upstream report**: (withheld)
+**Upstream report**: [#336](https://github.com/jmacd/xdelta/issues/336)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

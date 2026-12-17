@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-758
-**Upstream report**: (withheld)
+**Upstream report**: [#5156](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5156), [#5157](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5157), [#5158](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5158), [#5159](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5159), [#5160](https://github.com/wasm-micro-runtime/wasm-micro-runtime/issues/5160)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---

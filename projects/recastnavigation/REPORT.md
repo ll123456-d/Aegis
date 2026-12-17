@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-787, CWE-476
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#829](https://github.com/recastnavigation/recastnavigation/issues/829), [#830](https://github.com/recastnavigation/recastnavigation/issues/830), [#831](https://github.com/recastnavigation/recastnavigation/issues/831), [#832](https://github.com/recastnavigation/recastnavigation/issues/832), [#833](https://github.com/recastnavigation/recastnavigation/issues/833), [#834](https://github.com/recastnavigation/recastnavigation/issues/834), [#835](https://github.com/recastnavigation/recastnavigation/issues/835), [#836](https://github.com/recastnavigation/recastnavigation/issues/836), [#837](https://github.com/recastnavigation/recastnavigation/issues/837), [#838](https://github.com/recastnavigation/recastnavigation/issues/838), [#839](https://github.com/recastnavigation/recastnavigation/issues/839)
 **Evidence type**: ASAN, UBSAN
 
 ---

@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-130 (Improper Handling of Length Parameter Inconsistency) / CWE-20 (Improper Input Validation), CWE-787 (Out-of-bounds Write) / CWE-193 (Off-by-one Error)
-**Upstream report**: (withheld)
+**Upstream report**: [#3867](https://github.com/baresip/baresip/issues/3867)
 **Evidence type**: AddressSanitizer, libre
 
 ---

@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-190, CWE-416, CWE-476
-**Upstream report**: filed upstream (issue numbers are listed in Section 8 of the top-level README)
+**Upstream report**: [#186](https://github.com/symisc/unqlite/issues/186), [#188](https://github.com/symisc/unqlite/issues/188), [#189](https://github.com/symisc/unqlite/issues/189), [#190](https://github.com/symisc/unqlite/issues/190), [#191](https://github.com/symisc/unqlite/issues/191), [#192](https://github.com/symisc/unqlite/issues/192)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---

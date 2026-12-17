@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-121, CWE-125
-**Upstream report**: (withheld)
+**Upstream report**: [#153](https://github.com/laurikari/tre/issues/153), [#154](https://github.com/laurikari/tre/issues/154)
 **Evidence type**: ASAN
 
 ---

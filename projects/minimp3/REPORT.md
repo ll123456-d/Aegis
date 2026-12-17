@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-190, CWE-789
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#151](https://github.com/lieff/minimp3/issues/151)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---

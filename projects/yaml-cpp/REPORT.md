@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-822
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#1475](https://github.com/jbeder/yaml-cpp/issues/1475)
 **Evidence type**: ASAN
 
 ---

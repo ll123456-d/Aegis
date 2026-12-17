@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125, CWE-190, CWE-401
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#260](https://github.com/lloyd/yajl/issues/260), [#261](https://github.com/lloyd/yajl/issues/261), [#262](https://github.com/lloyd/yajl/issues/262)
 **Evidence type**: AddressSanitizer, LeakSanitizer, UndefinedBehaviorSanitizer
 
 ---

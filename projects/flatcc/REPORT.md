@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-122, CWE-401, CWE-617
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#384](https://github.com/dvidelabs/flatcc/issues/384), [#385](https://github.com/dvidelabs/flatcc/issues/385), [#386](https://github.com/dvidelabs/flatcc/issues/386), [#387](https://github.com/dvidelabs/flatcc/issues/387), [#388](https://github.com/dvidelabs/flatcc/issues/388), [#389](https://github.com/dvidelabs/flatcc/issues/389)
 **Evidence type**: ASAN, ASSERT, LSAN
 
 ---

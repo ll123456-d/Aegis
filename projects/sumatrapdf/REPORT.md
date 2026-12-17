@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-190
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#5952](https://github.com/sumatrapdfreader/sumatrapdf/issues/5952)
 **Evidence type**: UBSAN
 
 ---

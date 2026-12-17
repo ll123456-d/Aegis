@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-190 (Integer Overflow or Wraparound), CWE-369 (Divide By Zero) / CWE-681 (Incorrect Conversion between Numeric Types)
-**Upstream report**: (withheld)
+**Upstream report**: [#47](https://github.com/tomolt/libschrift/issues/47), [#48](https://github.com/tomolt/libschrift/issues/48)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

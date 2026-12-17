@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-762 (Mismatched Memory Management Routines); secondary: CWE-125 (Out-of-bounds Read), CWE-590 (Free of Memory not on the Heap)
-**Upstream report**: (withheld)
+**Upstream report**: [#313](https://github.com/Orc/discount/issues/313)
 **Evidence type**: AddressSanitizer
 
 ---

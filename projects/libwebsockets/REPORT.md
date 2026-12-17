@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-787, CWE-125
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#3663](https://github.com/warmcat/libwebsockets/issues/3663), [#3664](https://github.com/warmcat/libwebsockets/issues/3664)
 **Evidence type**: UBSAN
 
 ---

@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-190
-**Upstream report**: (withheld)
+**Upstream report**: [#2048](https://github.com/vgmstream/vgmstream/issues/2048), [#2049](https://github.com/vgmstream/vgmstream/issues/2049), [#2050](https://github.com/vgmstream/vgmstream/issues/2050)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

@@ -2,7 +2,7 @@
 
 **Reproduced from**: oss-fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-843
-**Upstream report**: (withheld for double-blind review)
+**Upstream report**: [#399](https://github.com/vstakhov/libucl/issues/399)
 **Evidence type**: UBSAN
 
 ---

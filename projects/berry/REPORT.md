@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-190
-**Upstream report**: (withheld)
+**Upstream report**: [#558](https://github.com/berry-lang/berry/issues/558)
 **Evidence type**: UndefinedBehaviorSanitizer
 
 ---

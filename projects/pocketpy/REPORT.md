@@ -2,7 +2,7 @@
 
 **Reproduced from**: fuzz harness / build script / seed corpus in this directory
 **Weakness class**: CWE-125 (Out-of-bounds Read), CWE-125 (Out-of-bounds Read), CWE-476 (NULL Pointer Dereference), CWE-120, CWE-1284 (Improper Validation of Specified Quantity in Input), CWE-190, CWE-787, CWE-190 (Integer Overflow or Wraparound), CWE-190 (Integer Overflow or Wraparound), CWE-758, CWE-190 (Integer Overflow), CWE-787 (Out-of-bounds Write), CWE-416 (Use After Free), CWE-125, CWE-617 (Reachable Assertion), CWE-248, CWE-674 (Uncontrolled Recursion), CWE-400, CWE-681 (Incorrect Conversion between Numeric Types), CWE-476, CWE-787 (Out-of-bounds Write), CWE-787 (Out-of-bounds Write), CWE-129 (Improper Validation of Array Index), CWE-823
-**Upstream report**: (withheld)
+**Upstream report**: [#551](https://github.com/pocketpy/pocketpy/issues/551), [#552](https://github.com/pocketpy/pocketpy/issues/552), [#553](https://github.com/pocketpy/pocketpy/issues/553), [#554](https://github.com/pocketpy/pocketpy/issues/554), [#555](https://github.com/pocketpy/pocketpy/issues/555), [#556](https://github.com/pocketpy/pocketpy/issues/556), [#557](https://github.com/pocketpy/pocketpy/issues/557), [#558](https://github.com/pocketpy/pocketpy/issues/558), [#559](https://github.com/pocketpy/pocketpy/issues/559), [#560](https://github.com/pocketpy/pocketpy/issues/560), [#561](https://github.com/pocketpy/pocketpy/issues/561), [#562](https://github.com/pocketpy/pocketpy/issues/562), [#563](https://github.com/pocketpy/pocketpy/issues/563)
 **Evidence type**: AddressSanitizer, UndefinedBehaviorSanitizer
 
 ---
