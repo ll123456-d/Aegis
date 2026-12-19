@@ -7,10 +7,6 @@
  "campaign_round": "round3_after_seed_refinement",
  "duration_seconds": 160,
  "duration_note": "decoder 80s + encoder 80s, 1 checkpoint each, both producing a crash within 80s and terminating early per the CRASH rule",
- "final_cov_edges": 4542,
- "final_cov_edges_note": "The true edge coverage count of the rank-1 target fuzzer_decoder, read directly from fuzzer_stats edges_found=4542 (3183 last round, the highest in this task's history)",
- "total_edges": 22073,
- "bitmap_cvg_pct": 20.58,
  "final_corpus_count": 993,
  "total_execs": 1017705,
  "total_execs_note": "decoder 852995 + encoder 164710 = 1017705 (sum of the real execs_done for the two targets at the 80s checkpoint)",
@@ -27,7 +23,6 @@
   {
    "time_sec": 80,
    "target": "fuzzer_decoder",
-   "cov": 4542,
    "corpus": 993,
    "new_units": 947,
    "total_execs": 852995,
@@ -37,7 +32,6 @@
   {
    "time_sec": 80,
    "target": "fuzzer_encoder",
-   "cov": 1847,
    "corpus": 201,
    "new_units": 155,
    "total_execs": 164710,
@@ -52,9 +46,6 @@
    "backend": "afl++",
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-17T03:09:56Z",
-   "cov_edges": 3183,
-   "total_edges": 22073,
-   "cov_percent": 14.42,
    "corpus_count": 960,
    "new_units": 914,
    "total_execs": 836061,
@@ -63,7 +54,6 @@
    "hangs_found": 0,
    "path_total": 960,
    "pending_total": 41,
-   "bitmap_cvg_pct": 14.42,
    "decision": "crash"
   },
   {
@@ -72,9 +62,6 @@
    "backend": "afl++",
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-17T03:11:40Z",
-   "cov_edges": 1907,
-   "total_edges": 35885,
-   "cov_percent": 5.31,
    "corpus_count": 234,
    "new_units": 188,
    "total_execs": 268222,
@@ -83,7 +70,6 @@
    "hangs_found": 0,
    "path_total": 234,
    "pending_total": 21,
-   "bitmap_cvg_pct": 5.31,
    "decision": "crash"
   },
   {
@@ -92,9 +78,6 @@
    "backend": "afl++",
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-17T03:26:26Z",
-   "cov_edges": 4542,
-   "total_edges": 22073,
-   "cov_percent": 20.58,
    "corpus_count": 993,
    "new_units": 947,
    "total_execs": 852995,
@@ -103,7 +86,6 @@
    "hangs_found": 0,
    "path_total": 993,
    "pending_total": 261,
-   "bitmap_cvg_pct": 20.58,
    "decision": "crash"
   },
   {
@@ -112,9 +94,6 @@
    "backend": "afl++",
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-17T03:28:00Z",
-   "cov_edges": 1847,
-   "total_edges": 35885,
-   "cov_percent": 5.15,
    "corpus_count": 201,
    "new_units": 155,
    "total_execs": 164710,
@@ -123,7 +102,6 @@
    "hangs_found": 0,
    "path_total": 201,
    "pending_total": 89,
-   "bitmap_cvg_pct": 5.15,
    "decision": "crash"
   }
  ],
@@ -307,9 +285,6 @@
    "seed_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_17069/seeds",
    "checkpoints_run": 1,
    "duration_seconds": 80,
-   "final_cov_edges": 4542,
-   "total_edges": 22073,
-   "bitmap_cvg_pct": 20.58,
    "final_corpus_count": 993,
    "new_units": 947,
    "pending_total": 261,
@@ -497,9 +472,6 @@
    "seed_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_17069/seeds",
    "checkpoints_run": 1,
    "duration_seconds": 80,
-   "final_cov_edges": 1847,
-   "total_edges": 35885,
-   "bitmap_cvg_pct": 5.15,
    "final_corpus_count": 201,
    "new_units": 155,
    "pending_total": 89,

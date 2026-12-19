@@ -72,7 +72,6 @@
    "execs_done": 58649,
    "execs_per_sec": 2930.55,
    "corpus_count": 866,
-   "bitmap_cvg": "1.19%",
    "result": "fuzzer successfully starts the fork server (both persistent + deferred are recognized), no spurious crash"
   },
   "afl_fuzz_long_run": {
@@ -82,7 +81,6 @@
    "execs_done": 155747,
    "execs_per_sec": 865.17,
    "corpus_count": 1712,
-   "bitmap_cvg": "1.26%",
    "saved_crashes": 0,
    "comment": "No known oracle crash was naturally hit within 180 seconds; crasheing this harness requires very long structured comment input, and generic havoc mutation is inefficient."
   },

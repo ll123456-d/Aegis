@@ -1069,7 +1069,6 @@
     "evidence": "AddressSanitizer requested allocation size 0x1fc8ef7fca0 exceeds max 0x10000000000 /src/assimp/code/AssetLib/Q3D/Q3DLoader.cpp:141:15 -> V7/RC7"
    }
   ],
-  "coverage_check": "fuzz_report crash_files 71 = crash_inventory 71 = findings crash_files union 71; no missing, no extra. status distribution: 11 confirmed_vul + 1 ub_issue. No harness_crash / environment_crash / false_positive / benign / unverified entries.",
   "conclusion": "All key classifications in the existing verify_report.json were cross-validated as consistent via independent replay and sanitizer evidence, and are judged valid. V1/RC1=ground-truth oss-fuzz 24465 hit (IOStreamBuffer getNextLine heap-buffer-overflow). 12 vulnerability records retained. The missing fix container does not affect confirmation (based on vul-side ASAN/UBSAN/assertion evidence)."
  }
 }

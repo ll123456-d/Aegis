@@ -81,8 +81,7 @@
    "__afl_area_ptr": "GLOBAL symbol present (confirmed by readelf)",
    "__afl_persistent_loop": "GLOBAL symbol exists (libAFLDriver persistent mode)",
    "__afl_manual_init": "GLOBAL symbol present",
-   "LLVMFuzzerTestOneInput": "GLOBAL symbol present",
-   "afl_showmap_edges": "Probe input 171 edges; real seed seed_korean 12565 edges"
+   "LLVMFuzzerTestOneInput": "GLOBAL symbol present"
   },
   "smoke_test": {
    "command": "AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_NO_AFFINITY=1 afl-fuzz -i /seeds -o /tmp/fz -m none -t 8000 -- /out/affdicfuzzer",
@@ -90,7 +89,6 @@
    "execs_done": 37608,
    "execs_per_sec": 314.51,
    "corpus_count": 959,
-   "bitmap_cvg": "6.13%",
    "stability": "99.41%",
    "saved_crashes": 0,
    "note": "afl-fuzz can automatically negotiate a large map size, no need to manually set AFL_MAP_SIZE; but afl-showmap/afl-cmin must set it manually."

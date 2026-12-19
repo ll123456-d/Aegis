@@ -9,10 +9,6 @@
  "duration_seconds": 560,
  "rounds": 7,
  "round_sec": 80,
- "final_cov_edges": 2451,
- "final_cov_edges_source": "fuzz_out_v3/default/fuzzer_stats -> edges_found (AFL++ real edge count)",
- "total_edges": 30971,
- "bitmap_cvg_pct": 7.91,
  "final_corpus_count": 1285,
  "total_execs": 139873,
  "execs_per_sec": 249.76,
@@ -115,49 +111,42 @@
  "checkpoints": [
   {
    "time_sec": 80,
-   "cov": 2288,
    "corpus": 554,
    "new_units": 525,
    "decision": "continue"
   },
   {
    "time_sec": 160,
-   "cov": 2355,
    "corpus": 828,
    "new_units": 274,
    "decision": "continue"
   },
   {
    "time_sec": 240,
-   "cov": 2413,
    "corpus": 1052,
    "new_units": 224,
    "decision": "continue"
   },
   {
    "time_sec": 320,
-   "cov": 2423,
    "corpus": 1208,
    "new_units": 156,
    "decision": "continue"
   },
   {
    "time_sec": 400,
-   "cov": 2450,
    "corpus": 1280,
    "new_units": 72,
    "decision": "continue"
   },
   {
    "time_sec": 480,
-   "cov": 2451,
    "corpus": 1284,
    "new_units": 4,
    "decision": "continue"
   },
   {
    "time_sec": 560,
-   "cov": 2451,
    "corpus": 1285,
    "new_units": 1,
    "decision": "plateau"
@@ -168,9 +157,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-16T07:32:25Z",
-   "cov_edges": 2288,
-   "total_edges": 30971,
-   "cov_percent": 7.39,
    "corpus_count": 554,
    "new_units": 525,
    "total_execs": 40485,
@@ -179,16 +165,12 @@
    "hangs_found": 0,
    "path_total": 554,
    "pending_total": 554,
-   "bitmap_cvg_pct": 7.39,
    "decision": "continue"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-16T07:33:58Z",
-   "cov_edges": 2355,
-   "total_edges": 30971,
-   "cov_percent": 7.6,
    "corpus_count": 828,
    "new_units": 274,
    "total_execs": 57284,
@@ -197,16 +179,12 @@
    "hangs_found": 0,
    "path_total": 828,
    "pending_total": 828,
-   "bitmap_cvg_pct": 7.6,
    "decision": "continue"
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-16T07:35:26Z",
-   "cov_edges": 2413,
-   "total_edges": 30971,
-   "cov_percent": 7.79,
    "corpus_count": 1052,
    "new_units": 224,
    "total_execs": 74802,
@@ -215,16 +193,12 @@
    "hangs_found": 0,
    "path_total": 1052,
    "pending_total": 1050,
-   "bitmap_cvg_pct": 7.79,
    "decision": "continue"
   },
   {
    "checkpoint": 4,
    "elapsed_sec": 320,
    "timestamp_iso": "2026-09-16T07:36:51Z",
-   "cov_edges": 2423,
-   "total_edges": 30971,
-   "cov_percent": 7.82,
    "corpus_count": 1208,
    "new_units": 156,
    "total_execs": 110662,
@@ -233,16 +207,12 @@
    "hangs_found": 0,
    "path_total": 1208,
    "pending_total": 1202,
-   "bitmap_cvg_pct": 7.82,
    "decision": "continue"
   },
   {
    "checkpoint": 5,
    "elapsed_sec": 400,
    "timestamp_iso": "2026-09-16T07:38:19Z",
-   "cov_edges": 2450,
-   "total_edges": 30971,
-   "cov_percent": 7.91,
    "corpus_count": 1280,
    "new_units": 72,
    "total_execs": 121079,
@@ -251,16 +221,12 @@
    "hangs_found": 0,
    "path_total": 1280,
    "pending_total": 1274,
-   "bitmap_cvg_pct": 7.91,
    "decision": "continue"
   },
   {
    "checkpoint": 6,
    "elapsed_sec": 480,
    "timestamp_iso": "2026-09-16T07:39:45Z",
-   "cov_edges": 2451,
-   "total_edges": 30971,
-   "cov_percent": 7.91,
    "corpus_count": 1284,
    "new_units": 4,
    "total_execs": 131524,
@@ -269,16 +235,12 @@
    "hangs_found": 0,
    "path_total": 1284,
    "pending_total": 1269,
-   "bitmap_cvg_pct": 7.91,
    "decision": "continue"
   },
   {
    "checkpoint": 7,
    "elapsed_sec": 560,
    "timestamp_iso": "2026-09-16T07:41:12Z",
-   "cov_edges": 2451,
-   "total_edges": 30971,
-   "cov_percent": 7.91,
    "corpus_count": 1285,
    "new_units": 1,
    "total_execs": 139873,
@@ -287,7 +249,6 @@
    "hangs_found": 0,
    "path_total": 1285,
    "pending_total": 1265,
-   "bitmap_cvg_pct": 7.91,
    "decision": "plateau"
   }
  ],
@@ -301,7 +262,6 @@
   "fuzz_progress_jsonl": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44239/fuzz_progress.jsonl",
   "fuzz_progress_lines": 7,
   "crash_files_count": 65,
-  "coverage_feedback": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44239/coverage_feedback.json",
   "reproduce_command": "./out/sequence_compression_api_asan <crash_file>   # exit code 134 (SIGABRT) + ASAN heap-buffer-overflow"
  }
 }

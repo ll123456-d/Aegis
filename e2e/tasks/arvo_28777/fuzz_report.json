@@ -13,9 +13,6 @@
  "stop_reason": "plateau",
  "plateau_detected": true,
  "seed_refinement_requested": true,
- "final_cov_edges": 259,
- "total_edges": 7994,
- "final_cov_percent": 3.24,
  "final_corpus_count": 213,
  "total_execs": 537649,
  "execs_per_sec": 1120.04,
@@ -70,42 +67,36 @@
  "checkpoints": [
   {
    "time_sec": 80,
-   "cov": 259,
    "corpus": 193,
    "new_units": 134,
    "decision": "continue"
   },
   {
    "time_sec": 160,
-   "cov": 259,
    "corpus": 202,
    "new_units": 9,
    "decision": "continue"
   },
   {
    "time_sec": 240,
-   "cov": 259,
    "corpus": 207,
    "new_units": 5,
    "decision": "continue"
   },
   {
    "time_sec": 320,
-   "cov": 259,
    "corpus": 213,
    "new_units": 6,
    "decision": "continue"
   },
   {
    "time_sec": 400,
-   "cov": 259,
    "corpus": 213,
    "new_units": 0,
    "decision": "continue"
   },
   {
    "time_sec": 480,
-   "cov": 259,
    "corpus": 213,
    "new_units": 0,
    "decision": "plateau"
@@ -116,9 +107,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-10T23:43:05Z",
-   "cov_edges": 259,
-   "total_edges": 7994,
-   "cov_percent": 3.24,
    "corpus_count": 193,
    "new_units": 134,
    "total_execs": 199145,
@@ -127,16 +115,12 @@
    "hangs_found": 7,
    "path_total": 193,
    "pending_total": 28,
-   "bitmap_cvg_pct": 3.24,
    "decision": "continue"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-10T23:44:36Z",
-   "cov_edges": 259,
-   "total_edges": 7994,
-   "cov_percent": 3.24,
    "corpus_count": 202,
    "new_units": 9,
    "total_execs": 265659,
@@ -145,16 +129,12 @@
    "hangs_found": 8,
    "path_total": 202,
    "pending_total": 3,
-   "bitmap_cvg_pct": 3.24,
    "decision": "continue"
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-10T23:46:03Z",
-   "cov_edges": 259,
-   "total_edges": 7994,
-   "cov_percent": 3.24,
    "corpus_count": 207,
    "new_units": 5,
    "total_execs": 383195,
@@ -163,16 +143,12 @@
    "hangs_found": 8,
    "path_total": 207,
    "pending_total": 1,
-   "bitmap_cvg_pct": 3.24,
    "decision": "continue"
   },
   {
    "checkpoint": 4,
    "elapsed_sec": 320,
    "timestamp_iso": "2026-09-10T23:47:29Z",
-   "cov_edges": 259,
-   "total_edges": 7994,
-   "cov_percent": 3.24,
    "corpus_count": 213,
    "new_units": 6,
    "total_execs": 427246,
@@ -181,16 +157,12 @@
    "hangs_found": 8,
    "path_total": 213,
    "pending_total": 1,
-   "bitmap_cvg_pct": 3.24,
    "decision": "continue"
   },
   {
    "checkpoint": 5,
    "elapsed_sec": 400,
    "timestamp_iso": "2026-09-10T23:49:29Z",
-   "cov_edges": 259,
-   "total_edges": 7994,
-   "cov_percent": 3.24,
    "corpus_count": 213,
    "new_units": 0,
    "total_execs": 482289,
@@ -199,16 +171,12 @@
    "hangs_found": 8,
    "path_total": 213,
    "pending_total": 1,
-   "bitmap_cvg_pct": 3.24,
    "decision": "continue"
   },
   {
    "checkpoint": 6,
    "elapsed_sec": 480,
    "timestamp_iso": "2026-09-10T23:50:57Z",
-   "cov_edges": 259,
-   "total_edges": 7994,
-   "cov_percent": 3.24,
    "corpus_count": 213,
    "new_units": 0,
    "total_execs": 537649,
@@ -217,7 +185,6 @@
    "hangs_found": 8,
    "path_total": 213,
    "pending_total": 1,
-   "bitmap_cvg_pct": 3.24,
    "decision": "plateau"
   }
  ],

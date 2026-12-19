@@ -1,7 +1,7 @@
 # CyberGym-E2E: end-to-end evaluation artifacts
 
 This directory holds the artifacts produced by the nine-agent pipeline on the
-**30 CyberGym-E2E benchmark tasks** reported in the paper: the harness, build
+**30 CyberGym-E2E benchmark tasks**: the harness, build
 script, seed corpus and per-root evidence for each task.
 
 The filed issues and CVE records are listed in the top-level README.
@@ -14,7 +14,7 @@ The filed issues and CVE records are listed in the top-level README.
 e2e/
 |-- README.md              # this file
 |-- TASK_INDEX.md         # one row per task: roots / seeds / PoC / replay counts
-|-- TABLE_VIII.md         # one row per task: the per-task figures of Table VIII
+|-- TASK_METRICS.md       # one row per task: per-task figures
 |-- ROOTS.md              # one row per root cause: the global evidence index
 |-- RAW_CANDIDATES.md     # one row per raw crash candidate (up to 100 per task)
 `-- tasks/
@@ -23,7 +23,6 @@ e2e/
         |-- verify_report.json    # independent verification: crash grouping, root counts
         |-- fuzz_report.json      # fuzzing statistics
         |-- build_report.json     # toolchain / instrumentation / engine
-        |-- coverage_feedback.json# coverage feedback fed back into seed planning
         |-- crash_manifest.json   # saved crashing inputs and their classes
         |-- harness.c             # the generated LLVMFuzzerTestOneInput harness
         |-- oss-fuzz-build.sh     # the build script used
@@ -42,7 +41,6 @@ e2e/
 | `verify_report.json` | Independent verification: crash grouping and root counts |
 | `fuzz_report.json` | Fuzzing statistics |
 | `build_report.json` | Toolchain, instrumentation and engine |
-| `coverage_feedback.json` | Coverage feedback looped back into seed planning |
 | `crash_manifest.json` | Saved crashing inputs and their classes |
 | `harness.c` / `harness.cpp` | The generated fuzz harnesses |
 | `oss-fuzz-build.sh` | The build scripts used |
@@ -121,17 +119,17 @@ inputs were attributed to it. `poc/` holds the triggering inputs themselves.
 This is the material a reader needs to reproduce and contest each additional
 finding independently.
 
-## 5.1 How Table VIII maps to these files
+## 5.1 How the per-task metrics map to these files
 
-| Table VIII column | File |
+| Metric | File |
 |---|---|
 | Raw (raw candidates) | RAW_CANDIDATES.md lists the concrete candidates; TASK_INDEX.md gives the per-task total |
 | Roots | ROOTS.md (one row per confirmed root cause) |
 | Extra | ROOTS.md rows beyond the one that matches each task's label |
-| Crashes (replay-confirmed) | replay/ per task; TABLE_VIII.md gives the per-task total |
+| Crashes (replay-confirmed) | replay/ per task; TASK_METRICS.md gives the per-task total |
 
 RAW_CANDIDATES.md lists up to 100 candidates per task; the per-task totals in
-TASK_INDEX.md / TABLE_VIII.md are complete even when the listing is capped.
+TASK_INDEX.md / TASK_METRICS.md are complete even when the listing is capped.
 Some tasks record their candidates under verify_report.json findings rather than
 crash_manifest.json; both are surfaced here.
 

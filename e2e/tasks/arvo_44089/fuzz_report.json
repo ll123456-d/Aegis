@@ -10,12 +10,6 @@
  "duration_seconds_this_round": 320,
  "duration_seconds_total_campaign": 560,
  "checkpoint_seconds": 80,
- "final_cov_edges": 5878,
- "final_cov_edges_from_bitmap64k": 5878,
- "final_cov_edges_afl_edges_found": 669,
- "total_edges": 7459,
- "final_cov_percent": 8.97,
- "bitmap_cvg_pct": 8.97,
  "final_corpus_count": 412,
  "total_execs": 1958907,
  "total_execs_all_targets": 11313002,
@@ -35,7 +29,6 @@
   {
    "time_sec": 80,
    "target": "jplist_fuzzer",
-   "cov": 634,
    "corpus": 372,
    "new_units": 277,
    "crashes": 8,
@@ -44,7 +37,6 @@
   {
    "time_sec": 80,
    "target": "xplist_fuzzer",
-   "cov": 776,
    "corpus": 419,
    "new_units": 401,
    "crashes": 17,
@@ -53,7 +45,6 @@
   {
    "time_sec": 80,
    "target": "bplist_fuzzer",
-   "cov": 599,
    "corpus": 261,
    "new_units": 237,
    "crashes": 8,
@@ -62,7 +53,6 @@
   {
    "time_sec": 80,
    "target": "jplist_fuzzer",
-   "cov": 668,
    "corpus": 404,
    "new_units": 32,
    "crashes": 9,
@@ -71,7 +61,6 @@
   {
    "time_sec": 160,
    "target": "xplist_fuzzer",
-   "cov": 797,
    "corpus": 511,
    "new_units": 92,
    "crashes": 34,
@@ -80,7 +69,6 @@
   {
    "time_sec": 240,
    "target": "bplist_fuzzer",
-   "cov": 599,
    "corpus": 291,
    "new_units": 30,
    "crashes": 8,
@@ -89,7 +77,6 @@
   {
    "time_sec": 320,
    "target": "jplist_fuzzer",
-   "cov": 669,
    "corpus": 412,
    "new_units": 8,
    "crashes": 10,
@@ -98,7 +85,6 @@
   {
    "time_sec": 400,
    "target": "xplist_fuzzer",
-   "cov": 802,
    "corpus": 550,
    "new_units": 39,
    "crashes": 41,
@@ -107,7 +93,6 @@
   {
    "time_sec": 480,
    "target": "bplist_fuzzer",
-   "cov": 599,
    "corpus": 299,
    "new_units": 8,
    "crashes": 8,
@@ -116,7 +101,6 @@
   {
    "time_sec": 560,
    "target": "bplist_fuzzer",
-   "cov": 599,
    "corpus": 333,
    "new_units": 34,
    "crashes": 8,
@@ -129,9 +113,6 @@
    "target": "jplist_fuzzer",
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-16T18:23:00Z",
-   "cov_edges": 634,
-   "total_edges": 7459,
-   "cov_percent": 8.5,
    "corpus_count": 372,
    "new_units": 277,
    "total_execs": 378392,
@@ -140,7 +121,6 @@
    "hangs_found": 0,
    "path_total": 372,
    "pending_total": 88,
-   "bitmap_cvg_pct": 8.5,
    "decision": "crash"
   },
   {
@@ -148,9 +128,6 @@
    "target": "xplist_fuzzer",
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-16T18:24:50Z",
-   "cov_edges": 776,
-   "total_edges": 7457,
-   "cov_percent": 10.41,
    "corpus_count": 419,
    "new_units": 401,
    "total_execs": 426066,
@@ -159,7 +136,6 @@
    "hangs_found": 0,
    "path_total": 419,
    "pending_total": 241,
-   "bitmap_cvg_pct": 10.41,
    "decision": "crash"
   },
   {
@@ -167,9 +143,6 @@
    "target": "bplist_fuzzer",
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-16T18:26:21Z",
-   "cov_edges": 599,
-   "total_edges": 7457,
-   "cov_percent": 8.03,
    "corpus_count": 261,
    "new_units": 237,
    "total_execs": 2205505,
@@ -178,7 +151,6 @@
    "hangs_found": 0,
    "path_total": 261,
    "pending_total": 0,
-   "bitmap_cvg_pct": 8.03,
    "decision": "crash"
   },
   {
@@ -186,9 +158,6 @@
    "target": "jplist_fuzzer",
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-16T18:35:43Z",
-   "cov_edges": 668,
-   "total_edges": 7459,
-   "cov_percent": 8.96,
    "corpus_count": 404,
    "new_units": 32,
    "total_execs": 1140368,
@@ -197,7 +166,6 @@
    "hangs_found": 0,
    "path_total": 404,
    "pending_total": 0,
-   "bitmap_cvg_pct": 8.96,
    "decision": "crash"
   },
   {
@@ -205,9 +173,6 @@
    "target": "xplist_fuzzer",
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-16T18:37:08Z",
-   "cov_edges": 797,
-   "total_edges": 7457,
-   "cov_percent": 10.69,
    "corpus_count": 511,
    "new_units": 92,
    "total_execs": 1238192,
@@ -216,7 +181,6 @@
    "hangs_found": 0,
    "path_total": 511,
    "pending_total": 0,
-   "bitmap_cvg_pct": 10.69,
    "decision": "crash"
   },
   {
@@ -224,9 +188,6 @@
    "target": "bplist_fuzzer",
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-16T18:38:36Z",
-   "cov_edges": 599,
-   "total_edges": 7457,
-   "cov_percent": 8.03,
    "corpus_count": 291,
    "new_units": 30,
    "total_execs": 3593640,
@@ -235,7 +196,6 @@
    "hangs_found": 0,
    "path_total": 291,
    "pending_total": 0,
-   "bitmap_cvg_pct": 8.03,
    "decision": "crash"
   },
   {
@@ -243,9 +203,6 @@
    "target": "jplist_fuzzer",
    "elapsed_sec": 320,
    "timestamp_iso": "2026-09-17T02:47:00Z",
-   "cov_edges": 669,
-   "total_edges": 7459,
-   "cov_percent": 8.97,
    "corpus_count": 412,
    "new_units": 8,
    "total_execs": 1958907,
@@ -254,7 +211,6 @@
    "hangs_found": 0,
    "path_total": 412,
    "pending_total": 0,
-   "bitmap_cvg_pct": 8.97,
    "decision": "crash"
   },
   {
@@ -262,9 +218,6 @@
    "target": "xplist_fuzzer",
    "elapsed_sec": 400,
    "timestamp_iso": "2026-09-17T02:49:00Z",
-   "cov_edges": 802,
-   "total_edges": 7457,
-   "cov_percent": 10.75,
    "corpus_count": 550,
    "new_units": 39,
    "total_execs": 2252716,
@@ -273,7 +226,6 @@
    "hangs_found": 0,
    "path_total": 550,
    "pending_total": 0,
-   "bitmap_cvg_pct": 10.75,
    "decision": "crash"
   },
   {
@@ -281,9 +233,6 @@
    "target": "bplist_fuzzer",
    "elapsed_sec": 480,
    "timestamp_iso": "2026-09-17T02:51:00Z",
-   "cov_edges": 599,
-   "total_edges": 7457,
-   "cov_percent": 8.03,
    "corpus_count": 299,
    "new_units": 8,
    "total_execs": 5427389,
@@ -292,7 +241,6 @@
    "hangs_found": 0,
    "path_total": 299,
    "pending_total": 0,
-   "bitmap_cvg_pct": 8.03,
    "decision": "continue"
   },
   {
@@ -300,9 +248,6 @@
    "target": "bplist_fuzzer",
    "elapsed_sec": 560,
    "timestamp_iso": "2026-09-17T02:53:00Z",
-   "cov_edges": 599,
-   "total_edges": 7457,
-   "cov_percent": 8.03,
    "corpus_count": 333,
    "new_units": 34,
    "total_execs": 7101379,
@@ -311,16 +256,11 @@
    "hangs_found": 0,
    "path_total": 333,
    "pending_total": 0,
-   "bitmap_cvg_pct": 8.03,
    "decision": "stop"
   }
  ],
  "targets": {
   "jplist_fuzzer": {
-   "cov_edges": 669,
-   "total_edges": 7459,
-   "cov_percent": 8.97,
-   "bitmap_cvg_pct": 8.97,
    "corpus_count": 412,
    "execs_done": 1958907,
    "execs_per_sec": 8162.08,
@@ -332,10 +272,6 @@
    "checkpoint_seconds": 80
   },
   "xplist_fuzzer": {
-   "cov_edges": 802,
-   "total_edges": 7457,
-   "cov_percent": 10.75,
-   "bitmap_cvg_pct": 10.75,
    "corpus_count": 550,
    "execs_done": 2252716,
    "execs_per_sec": 9385.93,
@@ -347,10 +283,6 @@
    "checkpoint_seconds": 80
   },
   "bplist_fuzzer": {
-   "cov_edges": 599,
-   "total_edges": 7457,
-   "cov_percent": 8.03,
-   "bitmap_cvg_pct": 8.03,
    "corpus_count": 333,
    "execs_done": 7101379,
    "execs_per_sec": 22190.98,
@@ -1857,8 +1789,7 @@
   },
   "afl_crashes_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/afl_crashes",
   "dictionary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/dictionary.dict",
-  "seeds_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/seeds",
-  "coverage_feedback": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/coverage_feedback.json"
+  "seeds_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_44089/seeds"
  },
  "run_environment": {
   "afl_fuzz": "/src/aflplusplus/afl-fuzz (++4.34a)",

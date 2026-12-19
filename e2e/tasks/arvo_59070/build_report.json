@@ -114,13 +114,7 @@
   "afl_instrumentation_symbols": 4,
   "afl_showmap": "OK, minimal input 253 tuples / real EXR samples 1134-1443 tuples",
   "afl_fuzz_smoke_run": "OK: within 25 seconds execs_done=354427, execs_per_sec=14173, corpus_count=184, saved_crashes=0, cycles_done=5",
-  "binary_run": "OK, exit=0",
-  "real_sample_coverage": {
-   "v1.7.test.tiled.exr": 1298,
-   "comp_none.exr": 1134,
-   "comp_piz.exr": 1146,
-   "comp_dwaa_piz.exr": 1443
-  }
+  "binary_run": "OK, exit=0"
  },
  "crash_seeds_found": [
   {

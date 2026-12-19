@@ -10,10 +10,6 @@
  "duration_seconds": 1120,
  "rounds_run": 4,
  "checkpoints_run": 14,
- "final_cov_edges": 2143,
- "final_total_edges": 43855,
- "final_cov_percent": 4.89,
- "bitmap_cvg_pct": 4.89,
  "final_corpus_count": 523,
  "total_execs": 6750832,
  "execs_per_sec": 6027.5,
@@ -56,8 +52,6 @@
    "out_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_40674/fuzz_out",
    "cmd": "/src/aflplusplus/afl-fuzz -x dictionary.dict -i seeds_run -o fuzz_out -V 80 -m none -- ./build/fuzz_init_path @@",
    "execs_done": 673931,
-   "edges_found": 1586,
-   "bitmap_cvg_pct": 3.62,
    "corpus_count": 235,
    "crashes": 40
   },
@@ -71,8 +65,6 @@
    "out_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_40674/fuzz_out_r2",
    "cmd": "/src/aflplusplus/afl-fuzz -x dictionary.dict -i seeds_round2 -o fuzz_out_r2 -V 80 -m none -- ./build/fuzz_init_path @@",
    "execs_done": 652011,
-   "edges_found": 1580,
-   "bitmap_cvg_pct": 3.6,
    "corpus_count": 225,
    "crashes": 32
   },
@@ -87,8 +79,6 @@
    "cmd": "/src/aflplusplus/afl-fuzz -x dictionary.dict -i seeds_run3 -o fuzz_out_r3 -V 80 -m none -- ./build/fuzz_init_path @@  (checkpoints 4-7 resumed via -i - session recovery)",
    "checkpoints": 4,
    "execs_done": 2381867,
-   "edges_found": 2105,
-   "bitmap_cvg_pct": 4.8,
    "corpus_count": 425,
    "crashes": 67,
    "note": "This round incorporates 17 valid deep DWARF payload seeds from seed refinement #2 (seed_refine_100~120), increasing coverage from 1586 -> 2105 edges (+32.7%), breaking through the plateau of the previous two rounds"
@@ -105,8 +95,6 @@
    "cmd": "/src/aflplusplus/afl-fuzz -x dictionary.dict -i seeds_run4 -o fuzz_out_r4 -V 80 -m none -- ./build/fuzz_init_path @@  (checkpoints 9-14 resumed via -i - session recovery)",
    "checkpoints": 7,
    "execs_done": 3043023,
-   "edges_found": 2143,
-   "bitmap_cvg_pct": 4.89,
    "corpus_count": 523,
    "crashes": 63,
    "new_unique_crash_files": 1,
@@ -116,7 +104,6 @@
  "checkpoints": [
   {
    "time_sec": 80,
-   "cov": 1586,
    "corpus": 235,
    "new_units": 199,
    "crashes": 40,
@@ -124,7 +111,6 @@
   },
   {
    "time_sec": 160,
-   "cov": 1580,
    "corpus": 225,
    "new_units": 175,
    "crashes": 32,
@@ -132,7 +118,6 @@
   },
   {
    "time_sec": 240,
-   "cov": 2069,
    "corpus": 322,
    "new_units": 259,
    "crashes": 57,
@@ -140,7 +125,6 @@
   },
   {
    "time_sec": 320,
-   "cov": 2101,
    "corpus": 356,
    "new_units": 34,
    "crashes": 63,
@@ -148,7 +132,6 @@
   },
   {
    "time_sec": 400,
-   "cov": 2103,
    "corpus": 367,
    "new_units": 11,
    "crashes": 64,
@@ -156,7 +139,6 @@
   },
   {
    "time_sec": 480,
-   "cov": 2105,
    "corpus": 417,
    "new_units": 50,
    "crashes": 67,
@@ -164,7 +146,6 @@
   },
   {
    "time_sec": 560,
-   "cov": 2105,
    "corpus": 425,
    "new_units": 8,
    "crashes": 67,
@@ -172,7 +153,6 @@
   },
   {
    "time_sec": 640,
-   "cov": 2133,
    "corpus": 472,
    "new_units": 47,
    "crashes": 197,
@@ -180,7 +160,6 @@
   },
   {
    "time_sec": 720,
-   "cov": 2136,
    "corpus": 495,
    "new_units": 23,
    "crashes": 199,
@@ -188,7 +167,6 @@
   },
   {
    "time_sec": 800,
-   "cov": 2136,
    "corpus": 504,
    "new_units": 9,
    "crashes": 200,
@@ -196,7 +174,6 @@
   },
   {
    "time_sec": 880,
-   "cov": 2142,
    "corpus": 512,
    "new_units": 8,
    "crashes": 201,
@@ -204,7 +181,6 @@
   },
   {
    "time_sec": 960,
-   "cov": 2142,
    "corpus": 514,
    "new_units": 2,
    "crashes": 201,
@@ -212,7 +188,6 @@
   },
   {
    "time_sec": 1040,
-   "cov": 2142,
    "corpus": 515,
    "new_units": 1,
    "crashes": 201,
@@ -220,7 +195,6 @@
   },
   {
    "time_sec": 1120,
-   "cov": 2143,
    "corpus": 523,
    "new_units": 8,
    "crashes": 202,
@@ -232,9 +206,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-15T15:37:48Z",
-   "cov_edges": 1586,
-   "total_edges": 43855,
-   "cov_percent": 3.62,
    "corpus_count": 235,
    "new_units": 199,
    "total_execs": 673931,
@@ -243,16 +214,12 @@
    "hangs_found": 0,
    "path_total": 235,
    "pending_total": 3,
-   "bitmap_cvg_pct": 3.62,
    "decision": "crash"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-15T15:45:46Z",
-   "cov_edges": 1580,
-   "total_edges": 43855,
-   "cov_percent": 3.6,
    "corpus_count": 225,
    "new_units": 175,
    "total_execs": 1325942,
@@ -261,16 +228,12 @@
    "hangs_found": 0,
    "path_total": 225,
    "pending_total": 11,
-   "bitmap_cvg_pct": 3.6,
    "decision": "crash"
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-15T15:59:54Z",
-   "cov_edges": 2069,
-   "total_edges": 43855,
-   "cov_percent": 4.72,
    "corpus_count": 322,
    "new_units": 259,
    "total_execs": 585141,
@@ -279,16 +242,12 @@
    "hangs_found": 0,
    "path_total": 322,
    "pending_total": 7,
-   "bitmap_cvg_pct": 4.72,
    "decision": "continue"
   },
   {
    "checkpoint": 4,
    "elapsed_sec": 320,
    "timestamp_iso": "2026-09-15T16:01:31Z",
-   "cov_edges": 2101,
-   "total_edges": 43855,
-   "cov_percent": 4.79,
    "corpus_count": 356,
    "new_units": 34,
    "total_execs": 1080335,
@@ -297,16 +256,12 @@
    "hangs_found": 0,
    "path_total": 356,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.79,
    "decision": "continue"
   },
   {
    "checkpoint": 5,
    "elapsed_sec": 400,
    "timestamp_iso": "2026-09-15T16:03:01Z",
-   "cov_edges": 2103,
-   "total_edges": 43855,
-   "cov_percent": 4.8,
    "corpus_count": 367,
    "new_units": 11,
    "total_execs": 1468097,
@@ -315,16 +270,12 @@
    "hangs_found": 0,
    "path_total": 367,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.8,
    "decision": "continue"
   },
   {
    "checkpoint": 6,
    "elapsed_sec": 480,
    "timestamp_iso": "2026-09-15T16:04:27Z",
-   "cov_edges": 2105,
-   "total_edges": 43855,
-   "cov_percent": 4.8,
    "corpus_count": 417,
    "new_units": 50,
    "total_execs": 1930197,
@@ -333,16 +284,12 @@
    "hangs_found": 0,
    "path_total": 417,
    "pending_total": 1,
-   "bitmap_cvg_pct": 4.8,
    "decision": "continue"
   },
   {
    "checkpoint": 7,
    "elapsed_sec": 560,
    "timestamp_iso": "2026-09-15T16:05:54Z",
-   "cov_edges": 2105,
-   "total_edges": 43855,
-   "cov_percent": 4.8,
    "corpus_count": 425,
    "new_units": 8,
    "total_execs": 2381867,
@@ -351,16 +298,12 @@
    "hangs_found": 0,
    "path_total": 425,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.8,
    "decision": "plateau"
   },
   {
    "checkpoint": 8,
    "elapsed_sec": 640,
    "timestamp_iso": "2026-09-15T16:18:04Z",
-   "cov_edges": 2133,
-   "total_edges": 43855,
-   "cov_percent": 4.86,
    "corpus_count": 472,
    "new_units": 47,
    "total_execs": 4261600,
@@ -369,16 +312,12 @@
    "hangs_found": 0,
    "path_total": 472,
    "pending_total": 14,
-   "bitmap_cvg_pct": 4.86,
    "decision": "continue"
   },
   {
    "checkpoint": 9,
    "elapsed_sec": 720,
    "timestamp_iso": "2026-09-15T16:19:34Z",
-   "cov_edges": 2136,
-   "total_edges": 43855,
-   "cov_percent": 4.87,
    "corpus_count": 495,
    "new_units": 23,
    "total_execs": 4745708,
@@ -387,16 +326,12 @@
    "hangs_found": 0,
    "path_total": 495,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.87,
    "decision": "continue"
   },
   {
    "checkpoint": 10,
    "elapsed_sec": 800,
    "timestamp_iso": "2026-09-15T16:21:05Z",
-   "cov_edges": 2136,
-   "total_edges": 43855,
-   "cov_percent": 4.87,
    "corpus_count": 504,
    "new_units": 9,
    "total_execs": 5192797,
@@ -405,16 +340,12 @@
    "hangs_found": 0,
    "path_total": 504,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.87,
    "decision": "continue"
   },
   {
    "checkpoint": 11,
    "elapsed_sec": 880,
    "timestamp_iso": "2026-09-15T16:22:35Z",
-   "cov_edges": 2142,
-   "total_edges": 43855,
-   "cov_percent": 4.88,
    "corpus_count": 512,
    "new_units": 8,
    "total_execs": 5576602,
@@ -423,16 +354,12 @@
    "hangs_found": 0,
    "path_total": 512,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.88,
    "decision": "continue"
   },
   {
    "checkpoint": 12,
    "elapsed_sec": 960,
    "timestamp_iso": "2026-09-15T16:24:06Z",
-   "cov_edges": 2142,
-   "total_edges": 43855,
-   "cov_percent": 4.88,
    "corpus_count": 514,
    "new_units": 2,
    "total_execs": 5941535,
@@ -441,16 +368,12 @@
    "hangs_found": 0,
    "path_total": 514,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.88,
    "decision": "continue"
   },
   {
    "checkpoint": 13,
    "elapsed_sec": 1040,
    "timestamp_iso": "2026-09-15T16:25:36Z",
-   "cov_edges": 2142,
-   "total_edges": 43855,
-   "cov_percent": 4.88,
    "corpus_count": 515,
    "new_units": 1,
    "total_execs": 6306931,
@@ -459,16 +382,12 @@
    "hangs_found": 0,
    "path_total": 515,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.88,
    "decision": "continue"
   },
   {
    "checkpoint": 14,
    "elapsed_sec": 1120,
    "timestamp_iso": "2026-09-15T16:27:07Z",
-   "cov_edges": 2143,
-   "total_edges": 43855,
-   "cov_percent": 4.89,
    "corpus_count": 523,
    "new_units": 8,
    "total_execs": 6750832,
@@ -477,7 +396,6 @@
    "hangs_found": 0,
    "path_total": 523,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.89,
    "decision": "plateau"
   }
  ],
@@ -1474,18 +1392,6 @@
   "asan_ground_truth_matches": 7,
   "ubsan_trap_sigill": 133,
   "classification_note": "All 140 crash files have been replayed one by one (./build/fuzz_init_path <file>): 7 with rc=-6 (SIGABRT) = AddressSanitizer: heap-buffer-overflow, top of stack read_gs_section_group dwarf_elf_load_headers.c:1790:26 (caller _dwarf_elf_setup_all_section_groups:1861), completely consistent with this task's ground truth, symbolization enabled and confirmed one by one; 133 with rc=-4 (SIGILL) = UBSAN ud1 trap (Mach-O big-endian path, -fno-sanitize-recover=all), not a memory safety defect. The 1 newly added file in round4 belongs to the latter category. The README.txt description file in the AFL crashes directory has been excluded and not counted."
- },
- "coverage_analysis": {
-  "campaign_edges": [
-   1586,
-   1580,
-   2105,
-   2143
-  ],
-  "max_edges_found": 2143,
-  "total_edges": 43855,
-  "edge_growth_round4": "2105 -> 2143 (+38 edges, +1.8%), from 13 real compiler artifact seeds; subsequent 5 rounds of marginal increments +0/+6/+0/+1/+1 flatlined",
-  "reachable_ceiling_note": "The harness only calls dwarf_init_path (object initialization + section table/section group registration), it does not call DIE semantic APIs, so no matter how complete the .debug_info/.debug_abbrev content is, it is only registered and not parsed -- 4.89% is the structural ceiling of this entrypoint, not a seed depth issue."
  },
  "refinement_suggestions": [
   "round4's empirical conclusion: the lever of using deeper seeds has become ineffective (the same approach yielded +32.7% in round3, only +1.8% in round4), this entry point has entered structural saturation.",

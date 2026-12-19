@@ -146,7 +146,6 @@
    "execs_done": 5511,
    "execs_per_sec": 220.25,
    "corpus_count": 172,
-   "bitmap_cvg": "3.96%",
    "saved_crashes": 15,
    "crash_verdict": "All are harness.c:253 pointer-overflow false crashes (confirmed by reproducing each one with the AFL_UBSAN_VERBOSE version)"
   },
@@ -156,7 +155,6 @@
    "execs_done": 11067,
    "execs_per_sec": 276.6,
    "corpus_count": 481,
-   "bitmap_cvg": "7.13%",
    "saved_crashes": 0,
    "notes": "Runs stably, no crash, no timeout, no sanitizer report; artifacts smoke test (single driver run exits 0)"
   }

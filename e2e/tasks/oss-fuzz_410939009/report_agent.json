@@ -21,9 +21,7 @@
    "crashes_found": 0,
    "crash_files": [],
    "fuzz_target": "fuzz_compile",
-   "backend": "afl++",
-   "final_cov_percent": 37.1,
-   "final_cov_edges": 11813
+   "backend": "afl++"
   },
   "afl_fuzzer_stats": {
    "default_session": {

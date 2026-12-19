@@ -49,7 +49,7 @@ end of this document.
 |   `-- reproduce_all.sh          # replay every provided PoC through its fuzzer
 `-- projects/
     `-- <project>/                # one directory per upstream repository
-        |-- project.yaml          # upstream metadata (repo, pinned version)
+        |-- project.yaml          # project metadata
         |-- Dockerfile            # oss-fuzz base-builder image for this project
         |-- build.sh              # oss-fuzz-style build (AFL++ + ASan + UBSan)
         |-- harness.c             # LLVMFuzzerTestOneInput entry point
@@ -70,7 +70,7 @@ metadata and disclosure state. Both forms are listed together in Section 5.
 
 | File | Purpose |
 |---|---|
-| `project.yaml` | Upstream repository URL and the exact pinned version/commit used. |
+| `project.yaml` | Project metadata. |
 | `Dockerfile` | Builds on `gcr.io/oss-fuzz-base/base-builder`, clones the upstream repo into `/src/<name>`, and copies in this directory `build.sh` and harness. |
 | `build.sh` | Reproduces the fuzzer exactly as we built it: AFL++ 4.34a (`afl-clang-fast`) instrumentation, `-fsanitize=address,undefined -fno-sanitize-recover=all`, linked against `libAFLDriver.a`. |
 | `harness.c/.cpp/.cc` | The `LLVMFuzzerTestOneInput` entry. Written or adapted for the target function named in the report. |
@@ -93,7 +93,7 @@ for f in poc/*; do ./<fuzzer> "$f"; echo "exit=$?"; done
 ```
 
 Every `REPORT.md` ends with a self-contained reproducer that does not depend on this
-environment: it names the upstream commit, the exact build flags, the PoC bytes (hex or
+environment: it names the exact build flags, the PoC bytes (hex or
 base64), and the sanitizer output you should see.
 
 To build or replay everything at once:
@@ -196,14 +196,16 @@ bash scripts/reproduce_all.sh
 | `yara` | 2 | CWE-617, CWE-763 |
 | `zbar` | 1 | CWE-682 |
 
-Every project listed above corresponds to one directory under `projects/`. Most directories ship the reproduction artifacts described in Sections 1 and 2; a few contain only the metadata and upstream-report pointer described in Section 1. The CWE column summarizes the weaknesses of the reports filed for that project.
+Every project listed above corresponds to one directory under `projects/`. Most directories ship the reproduction artifacts described in Sections 1 and 2; a few contain only the metadata described in Section 1. The CWE column summarizes the weaknesses of the reports filed for that project.
+
+`projects/*/report.json` contains 246 vulnerability entries across the 74 projects that ship a structured report: 205 full entries and 41 validator-generated fallback entries. The counts in the table above and in Section 8 are the 165 filed upstream reports.
 
 ## 6. Report schema (`report.json`)
 
 ```jsonc
 {
   "schema_version": 1,
-  "project": "<name and pinned version>",
+  "project": "<name>",
   "vulnerabilities": [
     {
       "id": "<short id>",

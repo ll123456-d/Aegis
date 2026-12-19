@@ -33,5 +33,5 @@
    ]
   }
  ],
- "summary_en": "AFL++ fuzzing (~2.57M executions, 23146 coverage edges) of the GPAC BIFS/LASeR scene decoder (harness.c driving gf_bifs_decode_au / gf_laser_decode_au) produced 2 SIGILL crash inputs (48B/84B). Both hit the same root cause: gf_sg_vrml_field_clone() (src/scenegraph/vrml_tools.c) performs a null-pointer dereference / invalid pointer path while cloning BIFS PROTO field defaults, tripping a UBSAN null/nonnull check (ud1 trap) → SIGILL. The crash reproduces deterministically and is a remotely triggerable denial-of-service vulnerability (CWE-476)."
+ "summary_en": "AFL++ fuzzing (~2.57M executions) of the GPAC BIFS/LASeR scene decoder (harness.c driving gf_bifs_decode_au / gf_laser_decode_au) produced 2 SIGILL crash inputs (48B/84B). Both hit the same root cause: gf_sg_vrml_field_clone() (src/scenegraph/vrml_tools.c) performs a null-pointer dereference / invalid pointer path while cloning BIFS PROTO field defaults, tripping a UBSAN null/nonnull check (ud1 trap) → SIGILL. The crash reproduces deterministically and is a remotely triggerable denial-of-service vulnerability (CWE-476)."
 }

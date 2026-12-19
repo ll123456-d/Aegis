@@ -65,7 +65,6 @@
     "__afl_persistent_loop",
     "__afl_fuzz_ptr"
    ],
-   "sanitizer_coverage": "present (PCGUARD)",
    "ubsan_trap_messages": 0,
    "note": "The binary does not contain a __clang_trap_msg entry, confirming that afl-cc did not inject -fsanitize-trap=undefined"
   },
@@ -107,7 +106,6 @@
    "execs_done": 78351,
    "execs_per_sec": 1305,
    "corpus_found": 293,
-   "coverage": "6.47% (edges_found=1166 / total_edges=18009)",
    "saved_crashes": 31,
    "crash_summary_dedup": [
     "9x dotnet.c:1162:53 in dotnet_parse_tilde_2",

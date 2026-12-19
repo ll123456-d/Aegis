@@ -9,10 +9,6 @@
  "output_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_5494/fuzz_out_r4",
  "duration_seconds": 480,
  "checkpoint_round_sec": 80,
- "final_cov_edges": 6507,
- "edges_found": 10179,
- "total_edges": 102531,
- "bitmap_cvg_pct": 9.93,
  "final_corpus_count": 1686,
  "total_execs": 183438,
  "execs_per_sec": 382.14,
@@ -28,7 +24,6 @@
   {
    "checkpoint": 1,
    "time_sec": 80,
-   "cov": 9456,
    "corpus": 420,
    "new_units": 360,
    "crashes": 0,
@@ -37,7 +32,6 @@
   {
    "checkpoint": 2,
    "time_sec": 160,
-   "cov": 10009,
    "corpus": 1266,
    "new_units": 846,
    "crashes": 0,
@@ -46,7 +40,6 @@
   {
    "checkpoint": 3,
    "time_sec": 240,
-   "cov": 10017,
    "corpus": 1384,
    "new_units": 118,
    "crashes": 0,
@@ -55,7 +48,6 @@
   {
    "checkpoint": 4,
    "time_sec": 320,
-   "cov": 10032,
    "corpus": 1453,
    "new_units": 69,
    "crashes": 0,
@@ -64,7 +56,6 @@
   {
    "checkpoint": 5,
    "time_sec": 400,
-   "cov": 10127,
    "corpus": 1566,
    "new_units": 113,
    "crashes": 0,
@@ -73,7 +64,6 @@
   {
    "checkpoint": 6,
    "time_sec": 480,
-   "cov": 10179,
    "corpus": 1686,
    "new_units": 120,
    "crashes": 8,
@@ -85,9 +75,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-10T19:49:06Z",
-   "cov_edges": 9456,
-   "total_edges": 102531,
-   "cov_percent": 9.22,
    "corpus_count": 420,
    "new_units": 360,
    "total_execs": 6807,
@@ -96,16 +83,12 @@
    "hangs_found": 0,
    "path_total": 420,
    "pending_total": 412,
-   "bitmap_cvg_pct": 9.22,
    "decision": "continue"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-10T19:50:34Z",
-   "cov_edges": 10009,
-   "total_edges": 102531,
-   "cov_percent": 9.76,
    "corpus_count": 1266,
    "new_units": 846,
    "total_execs": 36540,
@@ -114,16 +97,12 @@
    "hangs_found": 0,
    "path_total": 1266,
    "pending_total": 1256,
-   "bitmap_cvg_pct": 9.76,
    "decision": "continue"
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-10T19:52:01Z",
-   "cov_edges": 10017,
-   "total_edges": 102531,
-   "cov_percent": 9.77,
    "corpus_count": 1384,
    "new_units": 118,
    "total_execs": 79274,
@@ -132,16 +111,12 @@
    "hangs_found": 0,
    "path_total": 1384,
    "pending_total": 1367,
-   "bitmap_cvg_pct": 9.77,
    "decision": "continue"
   },
   {
    "checkpoint": 4,
    "elapsed_sec": 320,
    "timestamp_iso": "2026-09-10T19:53:26Z",
-   "cov_edges": 10032,
-   "total_edges": 102531,
-   "cov_percent": 9.78,
    "corpus_count": 1453,
    "new_units": 69,
    "total_execs": 122178,
@@ -150,16 +125,12 @@
    "hangs_found": 0,
    "path_total": 1453,
    "pending_total": 1410,
-   "bitmap_cvg_pct": 9.78,
    "decision": "continue"
   },
   {
    "checkpoint": 5,
    "elapsed_sec": 400,
    "timestamp_iso": "2026-09-10T19:54:51Z",
-   "cov_edges": 10127,
-   "total_edges": 102531,
-   "cov_percent": 9.88,
    "corpus_count": 1566,
    "new_units": 113,
    "total_execs": 151240,
@@ -168,16 +139,12 @@
    "hangs_found": 0,
    "path_total": 1566,
    "pending_total": 1522,
-   "bitmap_cvg_pct": 9.88,
    "decision": "continue"
   },
   {
    "checkpoint": 6,
    "elapsed_sec": 480,
    "timestamp_iso": "2026-09-10T19:57:10Z",
-   "cov_edges": 10179,
-   "total_edges": 102531,
-   "cov_percent": 9.93,
    "corpus_count": 1686,
    "new_units": 120,
    "total_execs": 183438,
@@ -186,7 +153,6 @@
    "hangs_found": 0,
    "path_total": 1686,
    "pending_total": 1635,
-   "bitmap_cvg_pct": 9.93,
    "decision": "crash"
   }
  ],

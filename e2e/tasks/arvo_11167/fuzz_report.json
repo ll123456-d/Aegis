@@ -8,9 +8,6 @@
  "campaign": "r3_feedback_refinement_iter3 (the latest seed set produced by seed_plan iteration 2)",
  "duration_seconds": 480,
  "checkpoint_duration_sec": 80,
- "final_cov_edges": 11526,
- "final_bitmap_cvg_pct": 4.05,
- "total_edges": 284841,
  "final_corpus_count": 722,
  "total_execs": 1642429,
  "avg_execs_per_sec": 3421.63,
@@ -22,7 +19,6 @@
  "checkpoints": [
   {
    "time_sec": 80,
-   "cov": 11524,
    "corpus": 559,
    "new_units": 491,
    "pending_total": 123,
@@ -31,7 +27,6 @@
   },
   {
    "time_sec": 160,
-   "cov": 11525,
    "corpus": 632,
    "new_units": 73,
    "pending_total": 6,
@@ -40,7 +35,6 @@
   },
   {
    "time_sec": 240,
-   "cov": 11526,
    "corpus": 667,
    "new_units": 35,
    "pending_total": 2,
@@ -49,7 +43,6 @@
   },
   {
    "time_sec": 320,
-   "cov": 11526,
    "corpus": 692,
    "new_units": 25,
    "pending_total": 3,
@@ -58,7 +51,6 @@
   },
   {
    "time_sec": 400,
-   "cov": 11526,
    "corpus": 718,
    "new_units": 26,
    "pending_total": 0,
@@ -67,7 +59,6 @@
   },
   {
    "time_sec": 480,
-   "cov": 11526,
    "corpus": 722,
    "new_units": 4,
    "pending_total": 0,
@@ -80,9 +71,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-10T15:12:25Z",
-   "cov_edges": 11524,
-   "total_edges": 284841,
-   "cov_percent": 4.05,
    "corpus_count": 559,
    "new_units": 491,
    "total_execs": 295718,
@@ -91,7 +79,6 @@
    "hangs_found": 0,
    "path_total": 559,
    "pending_total": 123,
-   "bitmap_cvg_pct": 4.05,
    "decision": "continue",
    "campaign": "r3_feedback_refinement_iter3"
   },
@@ -99,9 +86,6 @@
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-10T15:14:05Z",
-   "cov_edges": 11525,
-   "total_edges": 284841,
-   "cov_percent": 4.05,
    "corpus_count": 632,
    "new_units": 73,
    "total_execs": 570083,
@@ -110,7 +94,6 @@
    "hangs_found": 0,
    "path_total": 632,
    "pending_total": 6,
-   "bitmap_cvg_pct": 4.05,
    "decision": "continue",
    "campaign": "r3_feedback_refinement_iter3"
   },
@@ -118,9 +101,6 @@
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-10T15:15:43Z",
-   "cov_edges": 11526,
-   "total_edges": 284841,
-   "cov_percent": 4.05,
    "corpus_count": 667,
    "new_units": 35,
    "total_execs": 845816,
@@ -129,7 +109,6 @@
    "hangs_found": 0,
    "path_total": 667,
    "pending_total": 2,
-   "bitmap_cvg_pct": 4.05,
    "decision": "continue",
    "campaign": "r3_feedback_refinement_iter3"
   },
@@ -137,9 +116,6 @@
    "checkpoint": 4,
    "elapsed_sec": 320,
    "timestamp_iso": "2026-09-10T15:17:23Z",
-   "cov_edges": 11526,
-   "total_edges": 284841,
-   "cov_percent": 4.05,
    "corpus_count": 692,
    "new_units": 25,
    "total_execs": 1117578,
@@ -148,7 +124,6 @@
    "hangs_found": 0,
    "path_total": 692,
    "pending_total": 3,
-   "bitmap_cvg_pct": 4.05,
    "decision": "continue",
    "campaign": "r3_feedback_refinement_iter3"
   },
@@ -156,9 +131,6 @@
    "checkpoint": 5,
    "elapsed_sec": 400,
    "timestamp_iso": "2026-09-10T15:18:49Z",
-   "cov_edges": 11526,
-   "total_edges": 284841,
-   "cov_percent": 4.05,
    "corpus_count": 718,
    "new_units": 26,
    "total_execs": 1375618,
@@ -167,7 +139,6 @@
    "hangs_found": 0,
    "path_total": 718,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.05,
    "decision": "continue",
    "campaign": "r3_feedback_refinement_iter3"
   },
@@ -175,9 +146,6 @@
    "checkpoint": 6,
    "elapsed_sec": 480,
    "timestamp_iso": "2026-09-10T15:20:16Z",
-   "cov_edges": 11526,
-   "total_edges": 284841,
-   "cov_percent": 4.05,
    "corpus_count": 722,
    "new_units": 4,
    "total_execs": 1642429,
@@ -186,7 +154,6 @@
    "hangs_found": 0,
    "path_total": 722,
    "pending_total": 0,
-   "bitmap_cvg_pct": 4.05,
    "decision": "plateau",
    "campaign": "r3_feedback_refinement_iter3"
   }
@@ -277,10 +244,7 @@
   }
  ],
  "seed_refinement_effect": {
-  "note": "This round starts from scratch in a freshly created fuzz_out_r4 using the latest seed set from seed_plan iteration 2 (69 seeds <=116B in seeds/, including seed_refine_028~044), producing a real coverage gain over the previous two rounds' saturated value of 11489 edges.",
-  "prev_saturated_edges": 11489,
-  "this_campaign_final_edges": 11526,
-  "delta_edges": 37
+  "note": "This round starts from scratch in a freshly created fuzz_out_r4 using the latest seed set from seed_plan iteration 2 (69 seeds <=116B in seeds/, including seed_refine_028~044), producing a real coverage gain over the previous two rounds' saturated value of 11489 edges."
  },
  "hard_constraint": {
   "id": "sha1dc UBSAN trap (unfixed)",

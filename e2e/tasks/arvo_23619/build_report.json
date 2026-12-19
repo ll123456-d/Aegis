@@ -64,7 +64,6 @@
    "command": "afl-fuzz -V 30 -i seeds -o verify/aflout -m none -- build/tokener_parse_ex_fuzzer",
    "execs_done": 384558,
    "execs_per_sec": 12817.32,
-   "coverage": "21.71%",
    "saved_crashes": 2,
    "crashes_root_cause": "Auto-discovered crash hits json_tokener.c:651:14 (same utf8_replacement_char strcmp root cause, i.e. the profile's also_at_line), not a harness defect itself",
    "conclusion": "Binary is correctly instrumented and can be driven normally by afl-fuzz 4.34a, automatically reaching the target vulnerability without any seed"

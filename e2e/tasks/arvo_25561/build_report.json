@@ -74,7 +74,6 @@
    "asan": 320,
    "ubsan": 52
   },
-  "afl_showmap_edges_on_seed_min_wav": 531,
   "seed_smoke_test": "seeds/min.wav, seeds/rf64_ok.bin, seeds/manychan.wav, seeds/rand64.bin all exit=0, with no ASAN/UBSAN errors",
   "afl_fuzz_smoke": "45 seconds: 290073 execs (6444 exec/s), stability 99.77%, corpus 611, 24 crashes (all sig:04)",
   "triage_of_crashes": "Resolving the trap address with llvm-symbolizer: __clang_trap_msg$Undefined Behavior Sanitizer$Integer negation overflowed, landing in psf_log_printf in src/common.c (called by wav_open / wavlike_read_fmt_chunk / rf64_open)"

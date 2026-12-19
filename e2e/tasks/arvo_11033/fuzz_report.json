@@ -7,14 +7,9 @@
  "harness": "harness.c (reuses the call sequence of test/fuzzing/hb-shape-fuzzer.cc statement by statement; libAFLDriver provides main(), reading input via the @@ file path)",
  "command_line": "AFL_NO_UI=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0 /src/aflplusplus/afl-fuzz -i seeds_input -o fuzz_out_run2 -V 80 -m none -t 2000 -x dictionary.dict -- ./build/hb-shape-fuzzer @@",
  "duration_seconds": 80,
- "final_cov_edges": 10603,
  "final_corpus_count": 1866,
  "total_execs": 774102,
  "execs_per_sec": 9673.86,
- "total_edges": 71608,
- "cov_percent": 14.81,
- "bitmap_cvg_pct": 14.81,
- "final_cov_edges_note": "final_cov_edges takes the real reading edges_found=10603 from AFL++ fuzzer_stats (14.81% of total_edges=71608); if converted by bitmap_cvg*65536 it would be 9703. The difference between the two comes from the different bases of AFL bitmap size and total edge count; here the real edge count is taken as authoritative.",
  "crashes_found": 1,
  "total_crashes_raw": 49,
  "noise_crashes_sigill": 48,
@@ -45,7 +40,6 @@
  "checkpoints": [
   {
    "time_sec": 80,
-   "cov": 10603,
    "corpus": 1866,
    "new_units": 1817,
    "execs": 774102,
@@ -59,9 +53,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-16T01:29:44Z",
-   "cov_edges": 10603,
-   "total_edges": 71608,
-   "cov_percent": 14.81,
    "corpus_count": 1866,
    "new_units": 1817,
    "total_execs": 774102,
@@ -72,7 +63,6 @@
    "hangs_found": 0,
    "path_total": 1866,
    "pending_total": 1831,
-   "bitmap_cvg_pct": 14.81,
    "decision": "crash"
   }
  ],

@@ -91,7 +91,6 @@
   ],
   "afl_showmap": {
    "executed": true,
-   "edges": 112,
    "rc": 0
   },
   "afl_fuzz_dry_run": {
@@ -100,7 +99,6 @@
    "execs_per_sec": 10294.9,
    "corpus_count": 249,
    "stability": "100.00%",
-   "bitmap_cvg": "1.42%",
    "saved_crashes": 0,
    "saved_hangs": 0,
    "conclusion": "AFL++ forkserver + persistent driver work normally; UBSAN/ASAN produced zero false positives within 154k executions in 15 seconds, indicating that -fno-sanitize-recover=all did not produce crash-level false positives on this version of zstd."

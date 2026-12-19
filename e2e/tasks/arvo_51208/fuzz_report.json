@@ -13,7 +13,6 @@
    "rounds": "checkpoint 1-7",
    "elapsed_seconds": 585,
    "execs": 107381,
-   "cov_edges": 298,
    "corpus": 305,
    "crashes": 6
   },
@@ -22,7 +21,6 @@
    "rounds": "checkpoint 8-13",
    "elapsed_seconds": 480,
    "execs": 43692,
-   "cov_edges": 301,
    "corpus": 345,
    "crashes": 4
   },
@@ -31,7 +29,6 @@
    "rounds": "checkpoint 14-17",
    "elapsed_seconds": 320,
    "execs": 31568,
-   "cov_edges": 300,
    "corpus": 358,
    "crashes": 1
   },
@@ -40,7 +37,6 @@
    "rounds": "checkpoint 18-19 (ASAN) + checkpoint 20 (UBSan variant)",
    "elapsed_seconds": 240,
    "execs": 149220,
-   "cov_edges": 301,
    "corpus": 422,
    "crashes": 1,
    "detail": "ASAN target 2 checkpoints (80s×2, execs 9872+15352), edges 300->301, checkpoint 19 autonomously hits 1 sig:06 true crash; UBSan variant supplementary campaign 1 checkpoint (execs 133868, edges 3/4925), reports 1 sig:04 but non-reproducible (false positive, excluded)"
@@ -48,12 +44,6 @@
  ],
  "duration_seconds": 1625,
  "campaign_duration_seconds": 240,
- "final_cov_edges": 301,
- "final_edges_found": 301,
- "final_total_edges": 1919,
- "final_bitmap_cvg_pct": 15.69,
- "final_cov_edges_bitmap_equiv": 10282,
- "cov_edges_max_all_campaigns": 301,
  "final_corpus_count": 422,
  "total_execs": 331861,
  "campaign_execs": 149220,
@@ -80,140 +70,120 @@
  "checkpoints": [
   {
    "time_sec": 91,
-   "cov": 249,
    "corpus": 146,
    "new_units": 124,
    "decision": "continue"
   },
   {
    "time_sec": 182,
-   "cov": 280,
    "corpus": 179,
    "new_units": 33,
    "decision": "continue"
   },
   {
    "time_sec": 262,
-   "cov": 297,
    "corpus": 227,
    "new_units": 48,
    "decision": "continue"
   },
   {
    "time_sec": 343,
-   "cov": 298,
    "corpus": 276,
    "new_units": 49,
    "decision": "continue"
   },
   {
    "time_sec": 423,
-   "cov": 298,
    "corpus": 303,
    "new_units": 27,
    "decision": "continue"
   },
   {
    "time_sec": 503,
-   "cov": 298,
    "corpus": 303,
    "new_units": 0,
    "decision": "continue"
   },
   {
    "time_sec": 585,
-   "cov": 298,
    "corpus": 305,
    "new_units": 2,
    "decision": "plateau"
   },
   {
    "time_sec": 665,
-   "cov": 298,
    "corpus": 327,
    "new_units": 18,
    "decision": "continue"
   },
   {
    "time_sec": 745,
-   "cov": 299,
    "corpus": 334,
    "new_units": 7,
    "decision": "continue"
   },
   {
    "time_sec": 825,
-   "cov": 299,
    "corpus": 340,
    "new_units": 6,
    "decision": "continue"
   },
   {
    "time_sec": 905,
-   "cov": 299,
    "corpus": 340,
    "new_units": 0,
    "decision": "continue"
   },
   {
    "time_sec": 985,
-   "cov": 299,
    "corpus": 340,
    "new_units": 0,
    "decision": "plateau"
   },
   {
    "time_sec": 1065,
-   "cov": 301,
    "corpus": 345,
    "new_units": 5,
    "decision": "stop"
   },
   {
    "time_sec": 1145,
-   "cov": 300,
    "corpus": 347,
    "new_units": 16,
    "decision": "continue"
   },
   {
    "time_sec": 1225,
-   "cov": 300,
    "corpus": 350,
    "new_units": 19,
    "decision": "continue"
   },
   {
    "time_sec": 1305,
-   "cov": 300,
    "corpus": 355,
    "new_units": 24,
    "decision": "continue"
   },
   {
    "time_sec": 1385,
-   "cov": 300,
    "corpus": 358,
    "new_units": 27,
    "decision": "crash"
   },
   {
    "time_sec": 1465,
-   "cov": 300,
    "corpus": 419,
    "new_units": 2,
    "decision": "continue"
   },
   {
    "time_sec": 1545,
-   "cov": 301,
    "corpus": 422,
    "new_units": 3,
    "decision": "crash"
   },
   {
    "time_sec": 1625,
-   "cov": 3,
    "corpus": 265,
    "new_units": 0,
    "decision": "crash"
@@ -224,9 +194,6 @@
    "checkpoint": 1,
    "elapsed_sec": 91,
    "timestamp_iso": "2026-09-17T10:48:00Z",
-   "cov_edges": 249,
-   "total_edges": 1919,
-   "cov_percent": 12.98,
    "corpus_count": 146,
    "new_units": 124,
    "total_execs": 9609,
@@ -235,16 +202,12 @@
    "hangs_found": 2,
    "path_total": 146,
    "pending_total": 137,
-   "bitmap_cvg_pct": 12.98,
    "decision": "continue"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 182,
    "timestamp_iso": "2026-09-17T10:49:45Z",
-   "cov_edges": 280,
-   "total_edges": 1919,
-   "cov_percent": 14.59,
    "corpus_count": 179,
    "new_units": 33,
    "total_execs": 16308,
@@ -253,16 +216,12 @@
    "hangs_found": 5,
    "path_total": 179,
    "pending_total": 167,
-   "bitmap_cvg_pct": 14.59,
    "decision": "continue"
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 262,
    "timestamp_iso": "2026-09-17T10:51:18Z",
-   "cov_edges": 297,
-   "total_edges": 1919,
-   "cov_percent": 15.48,
    "corpus_count": 227,
    "new_units": 48,
    "total_execs": 40437,
@@ -271,16 +230,12 @@
    "hangs_found": 11,
    "path_total": 227,
    "pending_total": 209,
-   "bitmap_cvg_pct": 15.48,
    "decision": "continue"
   },
   {
    "checkpoint": 4,
    "elapsed_sec": 343,
    "timestamp_iso": "2026-09-17T10:52:52Z",
-   "cov_edges": 298,
-   "total_edges": 1919,
-   "cov_percent": 15.53,
    "corpus_count": 276,
    "new_units": 49,
    "total_execs": 76468,
@@ -289,16 +244,12 @@
    "hangs_found": 14,
    "path_total": 276,
    "pending_total": 250,
-   "bitmap_cvg_pct": 15.53,
    "decision": "continue"
   },
   {
    "checkpoint": 5,
    "elapsed_sec": 423,
    "timestamp_iso": "2026-09-17T10:54:25Z",
-   "cov_edges": 298,
-   "total_edges": 1919,
-   "cov_percent": 15.53,
    "corpus_count": 303,
    "new_units": 27,
    "total_execs": 105922,
@@ -307,16 +258,12 @@
    "hangs_found": 15,
    "path_total": 303,
    "pending_total": 235,
-   "bitmap_cvg_pct": 15.53,
    "decision": "continue"
   },
   {
    "checkpoint": 6,
    "elapsed_sec": 503,
    "timestamp_iso": "2026-09-17T10:56:00Z",
-   "cov_edges": 298,
-   "total_edges": 1919,
-   "cov_percent": 15.53,
    "corpus_count": 303,
    "new_units": 0,
    "total_execs": 106678,
@@ -325,16 +272,12 @@
    "hangs_found": 15,
    "path_total": 303,
    "pending_total": 216,
-   "bitmap_cvg_pct": 15.53,
    "decision": "continue"
   },
   {
    "checkpoint": 7,
    "elapsed_sec": 585,
    "timestamp_iso": "2026-09-17T10:57:45Z",
-   "cov_edges": 298,
-   "total_edges": 1919,
-   "cov_percent": 15.53,
    "corpus_count": 305,
    "new_units": 2,
    "total_execs": 107381,
@@ -343,16 +286,12 @@
    "hangs_found": 15,
    "path_total": 305,
    "pending_total": 209,
-   "bitmap_cvg_pct": 15.53,
    "decision": "plateau"
   },
   {
    "checkpoint": 8,
    "elapsed_sec": 665,
    "timestamp_iso": "2026-09-17T11:23:30Z",
-   "cov_edges": 298,
-   "total_edges": 1919,
-   "cov_percent": 15.53,
    "corpus_count": 327,
    "new_units": 18,
    "total_execs": 14172,
@@ -361,16 +300,12 @@
    "hangs_found": 15,
    "path_total": 327,
    "pending_total": 229,
-   "bitmap_cvg_pct": 15.53,
    "decision": "continue"
   },
   {
    "checkpoint": 9,
    "elapsed_sec": 745,
    "timestamp_iso": "2026-09-17T11:25:09Z",
-   "cov_edges": 299,
-   "total_edges": 1919,
-   "cov_percent": 15.58,
    "corpus_count": 334,
    "new_units": 7,
    "total_execs": 22006,
@@ -379,16 +314,12 @@
    "hangs_found": 18,
    "path_total": 334,
    "pending_total": 184,
-   "bitmap_cvg_pct": 15.58,
    "decision": "continue"
   },
   {
    "checkpoint": 10,
    "elapsed_sec": 825,
    "timestamp_iso": "2026-09-17T11:26:30Z",
-   "cov_edges": 299,
-   "total_edges": 1919,
-   "cov_percent": 15.58,
    "corpus_count": 340,
    "new_units": 6,
    "total_execs": 30488,
@@ -397,16 +328,12 @@
    "hangs_found": 19,
    "path_total": 340,
    "pending_total": 149,
-   "bitmap_cvg_pct": 15.58,
    "decision": "continue"
   },
   {
    "checkpoint": 11,
    "elapsed_sec": 905,
    "timestamp_iso": "2026-09-17T11:27:50Z",
-   "cov_edges": 299,
-   "total_edges": 1919,
-   "cov_percent": 15.58,
    "corpus_count": 340,
    "new_units": 0,
    "total_execs": 32554,
@@ -415,16 +342,12 @@
    "hangs_found": 21,
    "path_total": 340,
    "pending_total": 111,
-   "bitmap_cvg_pct": 15.58,
    "decision": "continue"
   },
   {
    "checkpoint": 12,
    "elapsed_sec": 985,
    "timestamp_iso": "2026-09-17T11:29:10Z",
-   "cov_edges": 299,
-   "total_edges": 1919,
-   "cov_percent": 15.58,
    "corpus_count": 340,
    "new_units": 0,
    "total_execs": 33842,
@@ -433,16 +356,12 @@
    "hangs_found": 22,
    "path_total": 340,
    "pending_total": 89,
-   "bitmap_cvg_pct": 15.58,
    "decision": "plateau"
   },
   {
    "checkpoint": 13,
    "elapsed_sec": 1065,
    "timestamp_iso": "2026-09-17T11:30:30Z",
-   "cov_edges": 301,
-   "total_edges": 1919,
-   "cov_percent": 15.69,
    "corpus_count": 345,
    "new_units": 5,
    "total_execs": 43692,
@@ -451,16 +370,12 @@
    "hangs_found": 24,
    "path_total": 345,
    "pending_total": 59,
-   "bitmap_cvg_pct": 15.69,
    "decision": "stop"
   },
   {
    "checkpoint": 14,
    "elapsed_sec": 1145,
    "timestamp_iso": "2026-09-17T11:48:47Z",
-   "cov_edges": 300,
-   "total_edges": 1919,
-   "cov_percent": 15.63,
    "corpus_count": 347,
    "new_units": 16,
    "total_execs": 13853,
@@ -469,16 +384,12 @@
    "hangs_found": 20,
    "path_total": 347,
    "pending_total": 251,
-   "bitmap_cvg_pct": 15.63,
    "decision": "continue"
   },
   {
    "checkpoint": 15,
    "elapsed_sec": 1225,
    "timestamp_iso": "2026-09-17T11:50:13Z",
-   "cov_edges": 300,
-   "total_edges": 1919,
-   "cov_percent": 15.63,
    "corpus_count": 350,
    "new_units": 19,
    "total_execs": 19922,
@@ -487,16 +398,12 @@
    "hangs_found": 20,
    "path_total": 350,
    "pending_total": 214,
-   "bitmap_cvg_pct": 15.63,
    "decision": "continue"
   },
   {
    "checkpoint": 16,
    "elapsed_sec": 1305,
    "timestamp_iso": "2026-09-17T11:51:38Z",
-   "cov_edges": 300,
-   "total_edges": 1919,
-   "cov_percent": 15.63,
    "corpus_count": 355,
    "new_units": 24,
    "total_execs": 25571,
@@ -505,16 +412,12 @@
    "hangs_found": 23,
    "path_total": 355,
    "pending_total": 198,
-   "bitmap_cvg_pct": 15.63,
    "decision": "continue"
   },
   {
    "checkpoint": 17,
    "elapsed_sec": 1385,
    "timestamp_iso": "2026-09-17T11:53:03Z",
-   "cov_edges": 300,
-   "total_edges": 1919,
-   "cov_percent": 15.63,
    "corpus_count": 358,
    "new_units": 27,
    "total_execs": 31568,
@@ -523,16 +426,12 @@
    "hangs_found": 27,
    "path_total": 358,
    "pending_total": 145,
-   "bitmap_cvg_pct": 15.63,
    "decision": "crash"
   },
   {
    "checkpoint": 18,
    "elapsed_sec": 1465,
    "timestamp_iso": "2026-09-17T12:04:46Z",
-   "cov_edges": 300,
-   "total_edges": 1919,
-   "cov_percent": 15.63,
    "corpus_count": 419,
    "new_units": 2,
    "total_execs": 192513,
@@ -541,16 +440,12 @@
    "hangs_found": 17,
    "path_total": 419,
    "pending_total": 289,
-   "bitmap_cvg_pct": 15.63,
    "decision": "continue"
   },
   {
    "checkpoint": 19,
    "elapsed_sec": 1545,
    "timestamp_iso": "2026-09-17T12:06:22Z",
-   "cov_edges": 301,
-   "total_edges": 1919,
-   "cov_percent": 15.69,
    "corpus_count": 422,
    "new_units": 3,
    "total_execs": 197993,
@@ -559,16 +454,12 @@
    "hangs_found": 23,
    "path_total": 422,
    "pending_total": 206,
-   "bitmap_cvg_pct": 15.69,
    "decision": "crash"
   },
   {
    "checkpoint": 20,
    "elapsed_sec": 1625,
    "timestamp_iso": "2026-09-17T12:09:54Z",
-   "cov_edges": 3,
-   "total_edges": 4925,
-   "cov_percent": 0.06,
    "corpus_count": 265,
    "new_units": 0,
    "total_execs": 331861,
@@ -577,7 +468,6 @@
    "hangs_found": 0,
    "path_total": 265,
    "pending_total": 0,
-   "bitmap_cvg_pct": 0.06,
    "decision": "crash"
   }
  ],
@@ -601,9 +491,6 @@
   "checkpoint": 20,
   "execs_done": 133868,
   "execs_per_sec": 1672.85,
-  "edges_found": 3,
-  "total_edges": 4925,
-  "bitmap_cvg_pct": 0.06,
   "reported_crash": "id:000000,sig:04,src:000000,time:3,execs:291,op:havoc,rep:13",
   "reproducible": false,
   "reproduction_attempts": "Independent replay 5/5 times rc=0; afl-showmap rc=0; the same sample under the ASAN main target gives rc=0",

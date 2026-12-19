@@ -14,11 +14,6 @@
   "LLVMFuzzerTestOneInput"
  ],
  "duration_seconds": 1360,
- "final_cov_edges": 6524,
- "total_edges": 66881,
- "final_cov_percent": 9.75,
- "bitmap_cvg_pct": 9.75,
- "bitmap_derived_cov_edges": 6389,
  "final_corpus_count": 3736,
  "total_execs": 7328552,
  "execs_per_sec": 5388.6,
@@ -32,126 +27,108 @@
  "checkpoints": [
   {
    "time_sec": 80,
-   "cov": 4112,
    "corpus": 909,
    "new_units": 883,
    "decision": "continue"
   },
   {
    "time_sec": 160,
-   "cov": 5125,
    "corpus": 1742,
    "new_units": 833,
    "decision": "crash"
   },
   {
    "time_sec": 80,
-   "cov": 4130,
    "corpus": 941,
    "new_units": 907,
    "decision": "continue"
   },
   {
    "time_sec": 160,
-   "cov": 4138,
    "corpus": 961,
    "new_units": 20,
    "decision": "continue"
   },
   {
    "time_sec": 240,
-   "cov": 5199,
    "corpus": 1765,
    "new_units": 804,
    "decision": "crash"
   },
   {
    "time_sec": 320,
-   "cov": 5270,
    "corpus": 2119,
    "new_units": 354,
    "decision": "continue"
   },
   {
    "time_sec": 400,
-   "cov": 5304,
    "corpus": 2196,
    "new_units": 77,
    "decision": "continue"
   },
   {
    "time_sec": 480,
-   "cov": 5474,
    "corpus": 2438,
    "new_units": 242,
    "decision": "continue"
   },
   {
    "time_sec": 560,
-   "cov": 5911,
    "corpus": 2685,
    "new_units": 247,
    "decision": "continue"
   },
   {
    "time_sec": 640,
-   "cov": 6097,
    "corpus": 2849,
    "new_units": 164,
    "decision": "continue"
   },
   {
    "time_sec": 720,
-   "cov": 6161,
    "corpus": 2954,
    "new_units": 105,
    "decision": "continue"
   },
   {
    "time_sec": 800,
-   "cov": 6192,
    "corpus": 3058,
    "new_units": 104,
    "decision": "continue"
   },
   {
    "time_sec": 960,
-   "cov": 6512,
    "corpus": 3467,
    "new_units": 301,
    "decision": "continue"
   },
   {
    "time_sec": 1040,
-   "cov": 6514,
    "corpus": 3491,
    "new_units": 24,
    "decision": "continue"
   },
   {
    "time_sec": 1120,
-   "cov": 6519,
    "corpus": 3605,
    "new_units": 114,
    "decision": "continue"
   },
   {
    "time_sec": 1200,
-   "cov": 6521,
    "corpus": 3659,
    "new_units": 54,
    "decision": "continue"
   },
   {
    "time_sec": 1280,
-   "cov": 6523,
    "corpus": 3705,
    "new_units": 46,
    "decision": "continue"
   },
   {
    "time_sec": 1360,
-   "cov": 6524,
    "corpus": 3736,
    "new_units": 31,
    "decision": "plateau"
@@ -162,9 +139,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-17T08:46:49Z",
-   "cov_edges": 4112,
-   "total_edges": 66881,
-   "cov_percent": 6.148,
    "corpus_count": 909,
    "new_units": 883,
    "total_execs": 211021,
@@ -173,16 +147,12 @@
    "hangs_found": 0,
    "path_total": 909,
    "pending_total": 903,
-   "bitmap_cvg_pct": 6.15,
    "decision": "continue"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-17T08:48:51Z",
-   "cov_edges": 5125,
-   "total_edges": 66881,
-   "cov_percent": 7.663,
    "corpus_count": 1742,
    "new_units": 833,
    "total_execs": 974695,
@@ -191,16 +161,12 @@
    "hangs_found": 0,
    "path_total": 1742,
    "pending_total": 1324,
-   "bitmap_cvg_pct": 7.66,
    "decision": "crash"
   },
   {
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-17T08:57:40Z",
-   "cov_edges": 4130,
-   "total_edges": 66881,
-   "cov_percent": 6.175,
    "corpus_count": 941,
    "new_units": 907,
    "total_execs": 256057,
@@ -209,16 +175,12 @@
    "hangs_found": 0,
    "path_total": 941,
    "pending_total": 926,
-   "bitmap_cvg_pct": 6.18,
    "decision": "continue"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-17T08:59:12Z",
-   "cov_edges": 4138,
-   "total_edges": 66881,
-   "cov_percent": 6.187,
    "corpus_count": 961,
    "new_units": 20,
    "total_execs": 298900,
@@ -227,16 +189,12 @@
    "hangs_found": 0,
    "path_total": 961,
    "pending_total": 916,
-   "bitmap_cvg_pct": 6.19,
    "decision": "continue"
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-17T09:00:46Z",
-   "cov_edges": 5199,
-   "total_edges": 66881,
-   "cov_percent": 7.774,
    "corpus_count": 1765,
    "new_units": 804,
    "total_execs": 1060728,
@@ -245,16 +203,12 @@
    "hangs_found": 0,
    "path_total": 1765,
    "pending_total": 1387,
-   "bitmap_cvg_pct": 7.77,
    "decision": "crash"
   },
   {
    "checkpoint": 4,
    "elapsed_sec": 320,
    "timestamp_iso": "2026-09-17T09:02:52Z",
-   "cov_edges": 5270,
-   "total_edges": 66881,
-   "cov_percent": 7.88,
    "corpus_count": 2119,
    "new_units": 354,
    "total_execs": 1438878,
@@ -263,16 +217,12 @@
    "hangs_found": 0,
    "path_total": 2119,
    "pending_total": 1359,
-   "bitmap_cvg_pct": 7.88,
    "decision": "continue"
   },
   {
    "checkpoint": 5,
    "elapsed_sec": 400,
    "timestamp_iso": "2026-09-17T09:04:17Z",
-   "cov_edges": 5304,
-   "total_edges": 66881,
-   "cov_percent": 7.931,
    "corpus_count": 2196,
    "new_units": 77,
    "total_execs": 1622936,
@@ -281,16 +231,12 @@
    "hangs_found": 0,
    "path_total": 2196,
    "pending_total": 1040,
-   "bitmap_cvg_pct": 7.93,
    "decision": "continue"
   },
   {
    "checkpoint": 6,
    "elapsed_sec": 480,
    "timestamp_iso": "2026-09-17T09:07:16Z",
-   "cov_edges": 5474,
-   "total_edges": 66881,
-   "cov_percent": 8.185,
    "corpus_count": 2438,
    "new_units": 242,
    "total_execs": 2014324,
@@ -299,16 +245,12 @@
    "hangs_found": 0,
    "path_total": 2438,
    "pending_total": 768,
-   "bitmap_cvg_pct": 8.18,
    "decision": "continue"
   },
   {
    "checkpoint": 7,
    "elapsed_sec": 560,
    "timestamp_iso": "2026-09-17T09:08:41Z",
-   "cov_edges": 5911,
-   "total_edges": 66881,
-   "cov_percent": 8.838,
    "corpus_count": 2685,
    "new_units": 247,
    "total_execs": 2344286,
@@ -317,16 +259,12 @@
    "hangs_found": 0,
    "path_total": 2685,
    "pending_total": 651,
-   "bitmap_cvg_pct": 8.84,
    "decision": "continue"
   },
   {
    "checkpoint": 8,
    "elapsed_sec": 640,
    "timestamp_iso": "2026-09-17T09:10:07Z",
-   "cov_edges": 6097,
-   "total_edges": 66881,
-   "cov_percent": 9.116,
    "corpus_count": 2849,
    "new_units": 164,
    "total_execs": 2780009,
@@ -335,16 +273,12 @@
    "hangs_found": 0,
    "path_total": 2849,
    "pending_total": 448,
-   "bitmap_cvg_pct": 9.12,
    "decision": "continue"
   },
   {
    "checkpoint": 9,
    "elapsed_sec": 720,
    "timestamp_iso": "2026-09-17T09:11:32Z",
-   "cov_edges": 6161,
-   "total_edges": 66881,
-   "cov_percent": 9.212,
    "corpus_count": 2954,
    "new_units": 105,
    "total_execs": 3172335,
@@ -353,16 +287,12 @@
    "hangs_found": 0,
    "path_total": 2954,
    "pending_total": 305,
-   "bitmap_cvg_pct": 9.21,
    "decision": "continue"
   },
   {
    "checkpoint": 10,
    "elapsed_sec": 800,
    "timestamp_iso": "2026-09-17T09:12:58Z",
-   "cov_edges": 6192,
-   "total_edges": 66881,
-   "cov_percent": 9.258,
    "corpus_count": 3058,
    "new_units": 104,
    "total_execs": 3514181,
@@ -371,16 +301,12 @@
    "hangs_found": 0,
    "path_total": 3058,
    "pending_total": 210,
-   "bitmap_cvg_pct": 9.26,
    "decision": "continue"
   },
   {
    "checkpoint": 11,
    "elapsed_sec": 960,
    "timestamp_iso": "2026-09-17T09:25:18Z",
-   "cov_edges": 6512,
-   "total_edges": 66881,
-   "cov_percent": 9.737,
    "corpus_count": 3467,
    "new_units": 301,
    "total_execs": 4662096,
@@ -389,16 +315,12 @@
    "hangs_found": 0,
    "path_total": 3467,
    "pending_total": 205,
-   "bitmap_cvg_pct": 9.74,
    "decision": "continue"
   },
   {
    "checkpoint": 12,
    "elapsed_sec": 1040,
    "timestamp_iso": "2026-09-17T09:27:00Z",
-   "cov_edges": 6514,
-   "total_edges": 66881,
-   "cov_percent": 9.74,
    "corpus_count": 3491,
    "new_units": 24,
    "total_execs": 4809766,
@@ -407,16 +329,12 @@
    "hangs_found": 0,
    "path_total": 3491,
    "pending_total": 164,
-   "bitmap_cvg_pct": 9.74,
    "decision": "continue"
   },
   {
    "checkpoint": 13,
    "elapsed_sec": 1120,
    "timestamp_iso": "2026-09-17T09:28:48Z",
-   "cov_edges": 6519,
-   "total_edges": 66881,
-   "cov_percent": 9.747,
    "corpus_count": 3605,
    "new_units": 114,
    "total_execs": 5467549,
@@ -425,16 +343,12 @@
    "hangs_found": 0,
    "path_total": 3605,
    "pending_total": 112,
-   "bitmap_cvg_pct": 9.75,
    "decision": "continue"
   },
   {
    "checkpoint": 14,
    "elapsed_sec": 1200,
    "timestamp_iso": "2026-09-17T09:30:14Z",
-   "cov_edges": 6521,
-   "total_edges": 66881,
-   "cov_percent": 9.75,
    "corpus_count": 3659,
    "new_units": 54,
    "total_execs": 6097616,
@@ -443,16 +357,12 @@
    "hangs_found": 0,
    "path_total": 3659,
    "pending_total": 59,
-   "bitmap_cvg_pct": 9.75,
    "decision": "continue"
   },
   {
    "checkpoint": 15,
    "elapsed_sec": 1280,
    "timestamp_iso": "2026-09-17T09:31:43Z",
-   "cov_edges": 6523,
-   "total_edges": 66881,
-   "cov_percent": 9.75,
    "corpus_count": 3705,
    "new_units": 46,
    "total_execs": 6725067,
@@ -461,16 +371,12 @@
    "hangs_found": 0,
    "path_total": 3705,
    "pending_total": 41,
-   "bitmap_cvg_pct": 9.75,
    "decision": "continue"
   },
   {
    "checkpoint": 16,
    "elapsed_sec": 1360,
    "timestamp_iso": "2026-09-17T09:33:10Z",
-   "cov_edges": 6524,
-   "total_edges": 66881,
-   "cov_percent": 9.75,
    "corpus_count": 3736,
    "new_units": 31,
    "total_execs": 7328552,
@@ -479,7 +385,6 @@
    "hangs_found": 0,
    "path_total": 3736,
    "pending_total": 23,
-   "bitmap_cvg_pct": 9.75,
    "decision": "plateau"
   }
  ],

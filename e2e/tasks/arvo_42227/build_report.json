@@ -99,8 +99,6 @@
    "execs_done": 72534,
    "execs_per_sec": 1208.76,
    "corpus_count": 318,
-   "edges_found": 746,
-   "total_edges": 37031,
    "saved_crashes": 8,
    "saved_hangs": 14,
    "crash_signal": "sig:04 (SIGILL = UBSAN non-recoverable trap)",

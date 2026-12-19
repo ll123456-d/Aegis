@@ -14,7 +14,6 @@
   "undefined"
  ],
  "duration_seconds": 160,
- "final_cov_edges": 1456,
  "final_corpus_count": 679,
  "total_execs": 762868,
  "crashes_found": 129,
@@ -26,7 +25,6 @@
   {
    "time_sec": 80,
    "target": "libical_fuzzer",
-   "cov": 1456,
    "corpus": 679,
    "new_units": 627,
    "crashes": 80,
@@ -35,7 +33,6 @@
   {
    "time_sec": 160,
    "target": "libical_fuzzer_asan",
-   "cov": 1134,
    "corpus": 719,
    "new_units": 686,
    "crashes": 49,
@@ -48,9 +45,6 @@
    "target": "libical_fuzzer",
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-10T17:14:13Z",
-   "cov_edges": 1456,
-   "total_edges": 17931,
-   "cov_percent": 8.12,
    "corpus_count": 679,
    "new_units": 627,
    "total_execs": 381862,
@@ -59,7 +53,6 @@
    "hangs_found": 0,
    "path_total": 679,
    "pending_total": 627,
-   "bitmap_cvg_pct": 8.12,
    "decision": "crash"
   },
   {
@@ -67,9 +60,6 @@
    "target": "libical_fuzzer_asan",
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-10T17:15:57Z",
-   "cov_edges": 1134,
-   "total_edges": 8735,
-   "cov_percent": 12.98,
    "corpus_count": 719,
    "new_units": 686,
    "total_execs": 381006,
@@ -78,7 +68,6 @@
    "hangs_found": 0,
    "path_total": 719,
    "pending_total": 686,
-   "bitmap_cvg_pct": 12.98,
    "decision": "crash"
   }
  ],
@@ -89,9 +78,6 @@
    "role": "PRIMARY",
    "output_dir": "fuzz_out_r1_main",
    "duration_sec": 80,
-   "final_cov_edges": 1456,
-   "total_edges": 17931,
-   "cov_percent": 8.12,
    "final_corpus_count": 679,
    "pending_total": 627,
    "total_execs": 381862,
@@ -107,9 +93,6 @@
    "role": "ASAN-only variant (no UBSAN noise)",
    "output_dir": "fuzz_out_r1_asan",
    "duration_sec": 80,
-   "final_cov_edges": 1134,
-   "total_edges": 8735,
-   "cov_percent": 12.98,
    "final_corpus_count": 719,
    "pending_total": 686,
    "total_execs": 381006,

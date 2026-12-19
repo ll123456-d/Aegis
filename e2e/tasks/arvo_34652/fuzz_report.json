@@ -19,9 +19,6 @@
  "duration_seconds": 160,
  "checkpoint_seconds": 80,
  "rounds_run": 2,
- "final_cov_edges": 17526,
- "final_edges_found": 17526,
- "final_cov_edges_note": "final_cov_edges is taken from the real edges_found=17526 in afl fuzzer_stats (consistent with bitmap_cvg 24.50% x total_edges 71536). Estimated by the approximate formula 'bitmap_cvg/100*65536', it would be 16056; the discrepancy is only because the actual AFL map size for this binary is 71536 rather than 65536.",
  "final_corpus_count": 953,
  "total_execs": 52198,
  "execs_per_sec": 326.22,
@@ -101,7 +98,6 @@
  "checkpoints": [
   {
    "time_sec": 80,
-   "cov": 16783,
    "corpus": 537,
    "new_units": 321,
    "execs": 21306,
@@ -110,7 +106,6 @@
   },
   {
    "time_sec": 160,
-   "cov": 17526,
    "corpus": 953,
    "new_units": 416,
    "execs": 52198,
@@ -123,9 +118,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-10T10:10:56Z",
-   "cov_edges": 16783,
-   "total_edges": 71536,
-   "cov_percent": 23.46,
    "corpus_count": 537,
    "new_units": 321,
    "total_execs": 21306,
@@ -134,16 +126,12 @@
    "hangs_found": 0,
    "path_total": 537,
    "pending_total": 536,
-   "bitmap_cvg_pct": 23.46,
    "decision": "continue"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-10T10:12:40Z",
-   "cov_edges": 17526,
-   "total_edges": 71536,
-   "cov_percent": 24.5,
    "corpus_count": 953,
    "new_units": 416,
    "total_execs": 52198,
@@ -152,7 +140,6 @@
    "hangs_found": 0,
    "path_total": 953,
    "pending_total": 944,
-   "bitmap_cvg_pct": 24.5,
    "decision": "crash"
   }
  ],

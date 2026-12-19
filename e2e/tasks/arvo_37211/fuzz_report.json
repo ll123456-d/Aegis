@@ -7,10 +7,6 @@
  "fuzz_engine_note": "afl-clang-fast (LLVM PCGUARD) + ASAN + UBSAN (-fno-sanitize-recover=all) + libAFLDriver.a persistent mode; driving method ./exif_loader_fuzzer @@",
  "duration_seconds": 240,
  "cumulative_fuzz_seconds_across_rounds": 1040,
- "final_cov_edges": 2936,
- "total_edges": 10759,
- "final_cov_percent": 27.29,
- "final_cov_edges_bitmap_formula": 17887,
  "final_corpus_count": 1824,
  "total_execs": 1222420,
  "execs_per_sec": 5093.31,
@@ -23,7 +19,6 @@
  "checkpoints": [
   {
    "time_sec": 80,
-   "cov": 2936,
    "corpus": 1824,
    "new_units": 0,
    "crashes": 33,
@@ -31,7 +26,6 @@
   },
   {
    "time_sec": 160,
-   "cov": 2936,
    "corpus": 1824,
    "new_units": 0,
    "crashes": 34,
@@ -39,7 +33,6 @@
   },
   {
    "time_sec": 240,
-   "cov": 2936,
    "corpus": 1824,
    "new_units": 0,
    "crashes": 35,
@@ -51,9 +44,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-16T16:23:33Z",
-   "cov_edges": 2936,
-   "total_edges": 10759,
-   "cov_percent": 27.29,
    "corpus_count": 1824,
    "new_units": 0,
    "total_execs": 448397,
@@ -62,16 +52,12 @@
    "hangs_found": 0,
    "path_total": 1824,
    "pending_total": 1361,
-   "bitmap_cvg_pct": 27.29,
    "decision": "crash"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-16T16:26:25Z",
-   "cov_edges": 2936,
-   "total_edges": 10759,
-   "cov_percent": 27.29,
    "corpus_count": 1824,
    "new_units": 0,
    "total_execs": 836770,
@@ -80,16 +66,12 @@
    "hangs_found": 0,
    "path_total": 1824,
    "pending_total": 985,
-   "bitmap_cvg_pct": 27.29,
    "decision": "crash"
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-16T16:27:56Z",
-   "cov_edges": 2936,
-   "total_edges": 10759,
-   "cov_percent": 27.29,
    "corpus_count": 1824,
    "new_units": 0,
    "total_execs": 1222420,
@@ -98,7 +80,6 @@
    "hangs_found": 0,
    "path_total": 1824,
    "pending_total": 600,
-   "bitmap_cvg_pct": 27.29,
    "decision": "crash"
   }
  ],

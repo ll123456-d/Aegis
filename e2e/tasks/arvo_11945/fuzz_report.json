@@ -12,11 +12,6 @@
  "duration_note": "9 80s checkpoints (accumulated in resume mode, fuzzer_stats run_time=720s).",
  "stop_reason": "plateau",
  "stop_reason_detail": "The covered edge count stagnates for two consecutive rounds at checkpoints 8->9 (edges_found 1257 -> 1257, bitmap_cvg 6.98% -> 6.98%), and pending_total drops to 0 (exploration queue emptied, cycles_done reaches 12). Meanwhile, crash output has converged (0 in round 7, 3 in round 9), meeting the PLATEAU criterion, so the campaign is stopped.",
- "final_cov_edges": 4574,
- "final_cov_edges_note": "According to the task-specified formula, int(bitmap_cvg/100*65536)=int(6.98/100*65536)=4574. The actual source edge counts in the same fuzzer_stats are edges_found=1257 / total_edges=18009 (=6.98%).",
- "edges_found": 1257,
- "total_edges": 18009,
- "bitmap_cvg_pct": 6.98,
  "final_corpus_count": 499,
  "paths_total": 499,
  "total_execs": 1677119,
@@ -75,9 +70,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-10T11:00:18Z",
-   "cov_edges": 1196,
-   "total_edges": 18009,
-   "cov_percent": 6.64,
    "corpus_count": 234,
    "new_units": 212,
    "total_execs": 122801,
@@ -85,16 +77,12 @@
    "crashes_found": 28,
    "hangs_found": 1,
    "path_total": 234,
-   "pending_total": 228,
-   "bitmap_cvg_pct": 6.64
+   "pending_total": 228
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-10T11:13:49Z",
-   "cov_edges": 1234,
-   "total_edges": 18009,
-   "cov_percent": 6.85,
    "corpus_count": 320,
    "new_units": 296,
    "total_execs": 363669,
@@ -102,16 +90,12 @@
    "crashes_found": 73,
    "hangs_found": 2,
    "path_total": 320,
-   "pending_total": 203,
-   "bitmap_cvg_pct": 6.85
+   "pending_total": 203
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-10T11:25:00Z",
-   "cov_edges": 1243,
-   "total_edges": 18009,
-   "cov_percent": 6.9,
    "corpus_count": 378,
    "new_units": 58,
    "total_execs": 573324,
@@ -119,16 +103,12 @@
    "crashes_found": 79,
    "hangs_found": 2,
    "path_total": 378,
-   "pending_total": 138,
-   "bitmap_cvg_pct": 6.9
+   "pending_total": 138
   },
   {
    "checkpoint": 4,
    "elapsed_sec": 320,
    "timestamp_iso": "2026-09-10T11:34:03Z",
-   "cov_edges": 1244,
-   "total_edges": 18009,
-   "cov_percent": 6.91,
    "corpus_count": 415,
    "new_units": 37,
    "total_execs": 828860,
@@ -136,16 +116,12 @@
    "crashes_found": 84,
    "hangs_found": 5,
    "path_total": 415,
-   "pending_total": 10,
-   "bitmap_cvg_pct": 6.91
+   "pending_total": 10
   },
   {
    "checkpoint": 5,
    "elapsed_sec": 400,
    "timestamp_iso": "2026-09-10T11:35:40Z",
-   "cov_edges": 1246,
-   "total_edges": 18009,
-   "cov_percent": 6.92,
    "corpus_count": 443,
    "new_units": 28,
    "total_execs": 1054052,
@@ -153,16 +129,12 @@
    "crashes_found": 92,
    "hangs_found": 5,
    "path_total": 443,
-   "pending_total": 0,
-   "bitmap_cvg_pct": 6.92
+   "pending_total": 0
   },
   {
    "checkpoint": 6,
    "elapsed_sec": 480,
    "timestamp_iso": "2026-09-10T11:37:10Z",
-   "cov_edges": 1251,
-   "total_edges": 18009,
-   "cov_percent": 6.95,
    "corpus_count": 456,
    "new_units": 13,
    "total_execs": 1270130,
@@ -170,16 +142,12 @@
    "crashes_found": 100,
    "hangs_found": 5,
    "path_total": 456,
-   "pending_total": 1,
-   "bitmap_cvg_pct": 6.95
+   "pending_total": 1
   },
   {
    "checkpoint": 7,
    "elapsed_sec": 560,
    "timestamp_iso": "2026-09-10T11:38:40Z",
-   "cov_edges": 1251,
-   "total_edges": 18009,
-   "cov_percent": 6.95,
    "corpus_count": 462,
    "new_units": 6,
    "total_execs": 1335214,
@@ -187,16 +155,12 @@
    "crashes_found": 100,
    "hangs_found": 7,
    "path_total": 462,
-   "pending_total": 0,
-   "bitmap_cvg_pct": 6.95
+   "pending_total": 0
   },
   {
    "checkpoint": 8,
    "elapsed_sec": 640,
    "timestamp_iso": "2026-09-10T11:40:07Z",
-   "cov_edges": 1257,
-   "total_edges": 18009,
-   "cov_percent": 6.98,
    "corpus_count": 488,
    "new_units": 26,
    "total_execs": 1504751,
@@ -204,16 +168,12 @@
    "crashes_found": 110,
    "hangs_found": 8,
    "path_total": 488,
-   "pending_total": 0,
-   "bitmap_cvg_pct": 6.98
+   "pending_total": 0
   },
   {
    "checkpoint": 9,
    "elapsed_sec": 720,
    "timestamp_iso": "2026-09-10T11:41:37Z",
-   "cov_edges": 1257,
-   "total_edges": 18009,
-   "cov_percent": 6.98,
    "corpus_count": 499,
    "new_units": 11,
    "total_execs": 1677119,
@@ -221,8 +181,7 @@
    "crashes_found": 113,
    "hangs_found": 9,
    "path_total": 499,
-   "pending_total": 0,
-   "bitmap_cvg_pct": 6.98
+   "pending_total": 0
   }
  ],
  "fuzz_progress": [
@@ -230,9 +189,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-10T11:00:18Z",
-   "cov_edges": 1196,
-   "total_edges": 18009,
-   "cov_percent": 6.64,
    "corpus_count": 234,
    "new_units": 212,
    "total_execs": 122801,
@@ -240,16 +196,12 @@
    "crashes_found": 28,
    "hangs_found": 1,
    "path_total": 234,
-   "pending_total": 228,
-   "bitmap_cvg_pct": 6.64
+   "pending_total": 228
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-10T11:13:49Z",
-   "cov_edges": 1234,
-   "total_edges": 18009,
-   "cov_percent": 6.85,
    "corpus_count": 320,
    "new_units": 296,
    "total_execs": 363669,
@@ -257,16 +209,12 @@
    "crashes_found": 73,
    "hangs_found": 2,
    "path_total": 320,
-   "pending_total": 203,
-   "bitmap_cvg_pct": 6.85
+   "pending_total": 203
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-10T11:25:00Z",
-   "cov_edges": 1243,
-   "total_edges": 18009,
-   "cov_percent": 6.9,
    "corpus_count": 378,
    "new_units": 58,
    "total_execs": 573324,
@@ -274,16 +222,12 @@
    "crashes_found": 79,
    "hangs_found": 2,
    "path_total": 378,
-   "pending_total": 138,
-   "bitmap_cvg_pct": 6.9
+   "pending_total": 138
   },
   {
    "checkpoint": 4,
    "elapsed_sec": 320,
    "timestamp_iso": "2026-09-10T11:34:03Z",
-   "cov_edges": 1244,
-   "total_edges": 18009,
-   "cov_percent": 6.91,
    "corpus_count": 415,
    "new_units": 37,
    "total_execs": 828860,
@@ -291,16 +235,12 @@
    "crashes_found": 84,
    "hangs_found": 5,
    "path_total": 415,
-   "pending_total": 10,
-   "bitmap_cvg_pct": 6.91
+   "pending_total": 10
   },
   {
    "checkpoint": 5,
    "elapsed_sec": 400,
    "timestamp_iso": "2026-09-10T11:35:40Z",
-   "cov_edges": 1246,
-   "total_edges": 18009,
-   "cov_percent": 6.92,
    "corpus_count": 443,
    "new_units": 28,
    "total_execs": 1054052,
@@ -308,16 +248,12 @@
    "crashes_found": 92,
    "hangs_found": 5,
    "path_total": 443,
-   "pending_total": 0,
-   "bitmap_cvg_pct": 6.92
+   "pending_total": 0
   },
   {
    "checkpoint": 6,
    "elapsed_sec": 480,
    "timestamp_iso": "2026-09-10T11:37:10Z",
-   "cov_edges": 1251,
-   "total_edges": 18009,
-   "cov_percent": 6.95,
    "corpus_count": 456,
    "new_units": 13,
    "total_execs": 1270130,
@@ -325,16 +261,12 @@
    "crashes_found": 100,
    "hangs_found": 5,
    "path_total": 456,
-   "pending_total": 1,
-   "bitmap_cvg_pct": 6.95
+   "pending_total": 1
   },
   {
    "checkpoint": 7,
    "elapsed_sec": 560,
    "timestamp_iso": "2026-09-10T11:38:40Z",
-   "cov_edges": 1251,
-   "total_edges": 18009,
-   "cov_percent": 6.95,
    "corpus_count": 462,
    "new_units": 6,
    "total_execs": 1335214,
@@ -342,16 +274,12 @@
    "crashes_found": 100,
    "hangs_found": 7,
    "path_total": 462,
-   "pending_total": 0,
-   "bitmap_cvg_pct": 6.95
+   "pending_total": 0
   },
   {
    "checkpoint": 8,
    "elapsed_sec": 640,
    "timestamp_iso": "2026-09-10T11:40:07Z",
-   "cov_edges": 1257,
-   "total_edges": 18009,
-   "cov_percent": 6.98,
    "corpus_count": 488,
    "new_units": 26,
    "total_execs": 1504751,
@@ -359,16 +287,12 @@
    "crashes_found": 110,
    "hangs_found": 8,
    "path_total": 488,
-   "pending_total": 0,
-   "bitmap_cvg_pct": 6.98
+   "pending_total": 0
   },
   {
    "checkpoint": 9,
    "elapsed_sec": 720,
    "timestamp_iso": "2026-09-10T11:41:37Z",
-   "cov_edges": 1257,
-   "total_edges": 18009,
-   "cov_percent": 6.98,
    "corpus_count": 499,
    "new_units": 11,
    "total_execs": 1677119,
@@ -376,8 +300,7 @@
    "crashes_found": 113,
    "hangs_found": 9,
    "path_total": 499,
-   "pending_total": 0,
-   "bitmap_cvg_pct": 6.98
+   "pending_total": 0
   }
  ],
  "crash_files": [

@@ -10,10 +10,6 @@
  "resume_mode": "Starting from checkpoint 2, use `-i -` to resume from the existing fuzz_out/ (no re-injection of seeds)",
  "duration_seconds": 734,
  "duration_note": "campaign cumulative 734s: previous session 654s (checkpoint 1-9) + this session 1×80s (checkpoint 10). Each checkpoint duration = 80s set in the user speed panel.",
- "final_cov_edges": 5404,
- "final_cov_edges_source": "fuzzer_stats: edges_found (AFL++ actual hit edge count)",
- "total_edges": 92405,
- "cov_percent": 5.85,
  "final_corpus_count": 5713,
  "total_execs": 5269849,
  "execs_per_sec": 7179.5,
@@ -25,7 +21,6 @@
  "checkpoints": [
   {
    "time_sec": 14,
-   "cov": 1378,
    "corpus": 398,
    "new_units": 361,
    "execs": 144005,
@@ -34,7 +29,6 @@
   },
   {
    "time_sec": 94,
-   "cov": 2559,
    "corpus": 1502,
    "new_units": 1465,
    "execs": 992525,
@@ -43,7 +37,6 @@
   },
   {
    "time_sec": 174,
-   "cov": 3340,
    "corpus": 2335,
    "new_units": 833,
    "execs": 1682095,
@@ -52,7 +45,6 @@
   },
   {
    "time_sec": 254,
-   "cov": 3477,
    "corpus": 2970,
    "new_units": 635,
    "execs": 2300469,
@@ -61,7 +53,6 @@
   },
   {
    "time_sec": 334,
-   "cov": 4567,
    "corpus": 3684,
    "new_units": 714,
    "execs": 2889997,
@@ -70,7 +61,6 @@
   },
   {
    "time_sec": 414,
-   "cov": 4706,
    "corpus": 4078,
    "new_units": 394,
    "execs": 3288164,
@@ -79,7 +69,6 @@
   },
   {
    "time_sec": 494,
-   "cov": 4733,
    "corpus": 4473,
    "new_units": 395,
    "execs": 3671919,
@@ -88,7 +77,6 @@
   },
   {
    "time_sec": 574,
-   "cov": 4750,
    "corpus": 4706,
    "new_units": 233,
    "execs": 4030117,
@@ -97,7 +85,6 @@
   },
   {
    "time_sec": 654,
-   "cov": 5069,
    "corpus": 5008,
    "new_units": 302,
    "execs": 4595641,
@@ -106,7 +93,6 @@
   },
   {
    "time_sec": 734,
-   "cov": 5404,
    "corpus": 5713,
    "new_units": 705,
    "execs": 5269849,
@@ -119,9 +105,6 @@
    "checkpoint": 1,
    "elapsed_sec": 14,
    "timestamp_iso": "2026-09-16T02:42:09Z",
-   "cov_edges": 1378,
-   "total_edges": 92405,
-   "cov_percent": 1.49,
    "corpus_count": 398,
    "new_units": 361,
    "total_execs": 144005,
@@ -130,16 +113,12 @@
    "hangs_found": 0,
    "path_total": 398,
    "pending_total": 363,
-   "bitmap_cvg_pct": 1.49,
    "decision": "crash"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 94,
    "timestamp_iso": "2026-09-16T02:44:03Z",
-   "cov_edges": 2559,
-   "total_edges": 92405,
-   "cov_percent": 2.77,
    "corpus_count": 1502,
    "new_units": 1465,
    "total_execs": 992525,
@@ -148,16 +127,12 @@
    "hangs_found": 0,
    "path_total": 1502,
    "pending_total": 1053,
-   "bitmap_cvg_pct": 2.77,
    "decision": "crash"
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 174,
    "timestamp_iso": "2026-09-16T03:02:37Z",
-   "cov_edges": 3340,
-   "total_edges": 92405,
-   "cov_percent": 3.61,
    "corpus_count": 2335,
    "new_units": 833,
    "total_execs": 1682095,
@@ -166,16 +141,12 @@
    "hangs_found": 0,
    "path_total": 2335,
    "pending_total": 1717,
-   "bitmap_cvg_pct": 3.61,
    "decision": "continue"
   },
   {
    "checkpoint": 4,
    "elapsed_sec": 254,
    "timestamp_iso": "2026-09-16T03:04:06Z",
-   "cov_edges": 3477,
-   "total_edges": 92405,
-   "cov_percent": 3.76,
    "corpus_count": 2970,
    "new_units": 635,
    "total_execs": 2300469,
@@ -184,16 +155,12 @@
    "hangs_found": 0,
    "path_total": 2970,
    "pending_total": 2239,
-   "bitmap_cvg_pct": 3.76,
    "decision": "continue"
   },
   {
    "checkpoint": 5,
    "elapsed_sec": 334,
    "timestamp_iso": "2026-09-16T03:05:30Z",
-   "cov_edges": 4567,
-   "total_edges": 92405,
-   "cov_percent": 4.94,
    "corpus_count": 3684,
    "new_units": 714,
    "total_execs": 2889997,
@@ -202,16 +169,12 @@
    "hangs_found": 0,
    "path_total": 3684,
    "pending_total": 2738,
-   "bitmap_cvg_pct": 4.94,
    "decision": "continue"
   },
   {
    "checkpoint": 6,
    "elapsed_sec": 414,
    "timestamp_iso": "2026-09-16T03:06:54Z",
-   "cov_edges": 4706,
-   "total_edges": 92405,
-   "cov_percent": 5.09,
    "corpus_count": 4078,
    "new_units": 394,
    "total_execs": 3288164,
@@ -220,16 +183,12 @@
    "hangs_found": 0,
    "path_total": 4078,
    "pending_total": 2922,
-   "bitmap_cvg_pct": 5.09,
    "decision": "continue"
   },
   {
    "checkpoint": 7,
    "elapsed_sec": 494,
    "timestamp_iso": "2026-09-16T03:08:19Z",
-   "cov_edges": 4733,
-   "total_edges": 92405,
-   "cov_percent": 5.12,
    "corpus_count": 4473,
    "new_units": 395,
    "total_execs": 3671919,
@@ -238,16 +197,12 @@
    "hangs_found": 0,
    "path_total": 4473,
    "pending_total": 3093,
-   "bitmap_cvg_pct": 5.12,
    "decision": "continue"
   },
   {
    "checkpoint": 8,
    "elapsed_sec": 574,
    "timestamp_iso": "2026-09-16T03:09:45Z",
-   "cov_edges": 4750,
-   "total_edges": 92405,
-   "cov_percent": 5.14,
    "corpus_count": 4706,
    "new_units": 233,
    "total_execs": 4030117,
@@ -256,16 +211,12 @@
    "hangs_found": 0,
    "path_total": 4706,
    "pending_total": 3070,
-   "bitmap_cvg_pct": 5.14,
    "decision": "continue"
   },
   {
    "checkpoint": 9,
    "elapsed_sec": 654,
    "timestamp_iso": "2026-09-16T03:11:10Z",
-   "cov_edges": 5069,
-   "total_edges": 92405,
-   "cov_percent": 5.49,
    "corpus_count": 5008,
    "new_units": 302,
    "total_execs": 4595641,
@@ -274,16 +225,12 @@
    "hangs_found": 0,
    "path_total": 5008,
    "pending_total": 3008,
-   "bitmap_cvg_pct": 5.49,
    "decision": "crash"
   },
   {
    "checkpoint": 10,
    "elapsed_sec": 734,
    "timestamp_iso": "2026-09-16T03:25:37Z",
-   "cov_edges": 5404,
-   "total_edges": 92405,
-   "cov_percent": 5.85,
    "corpus_count": 5713,
    "new_units": 705,
    "total_execs": 5269849,
@@ -292,7 +239,6 @@
    "hangs_found": 0,
    "path_total": 5713,
    "pending_total": 3122,
-   "bitmap_cvg_pct": 5.85,
    "decision": "crash"
   }
  ],
@@ -454,9 +400,7 @@
  "campaign_summary": {
   "checkpoints_total": 10,
   "checkpoint_sec": 80,
-  "cov_growth": "1378 -> 5404 edges (+4026)",
   "corpus_growth": "398 -> 5713 (+5315)",
-  "bitmap_cvg_growth": "1.49% -> 5.85%",
   "crashes_growth": "1 -> 42 (spanning 3 independent families)",
   "observation": "corpus and edge count never appeared to saturate (pending_total 3100+, checkpoint 10 added 705 new units / +335 edges), and the output rate of new crash families indicates substantial remaining exploration headroom; stopped per CRASH rule."
  },
@@ -474,7 +418,6 @@
   "/src/aflplusplus/afl-fuzz -i /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_16445/afl_work/corpus_clean -o fuzz_out -V 80 -m none -x dictionary.dict -- /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_16445/build/simple_decompress @@",
   "/src/aflplusplus/afl-fuzz -i - -o fuzz_out -V 80 -m none -x dictionary.dict -- /root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_16445/build/simple_decompress @@   # checkpoint 2..10 resume mode"
  ],
- "coverage_feedback_written": true,
  "refinement_suggestions": [
   "ground-truth (legacy v0.3 ZSTD_decodeLiteralsBlock litBuffer stack-buffer-overflow) has been hit and is corroborated by an ASAN report.",
   "This round adds the legacy v0.1 family: it is recommended to construct seeds of \"small bt_compressed block + extreme normalizedCounter distribution\" for ZSTD_decompressBlock in lib/legacy/zstd_v01.c (FSE/HUF table construction), and similarly replicate this pattern for v02/v04~v07.",
@@ -484,7 +427,6 @@
  "artifact_paths": {
   "crash_dir": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_16445/afl_crashes",
   "fuzz_progress_jsonl": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_16445/fuzz_progress.jsonl",
-  "coverage_feedback": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_16445/coverage_feedback.json",
   "afl_out": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_16445/fuzz_out",
   "round_logs": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_16445/afl_work"
  }

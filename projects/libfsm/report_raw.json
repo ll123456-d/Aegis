@@ -155,7 +155,7 @@
   ],
   "fuzzer": "AFL++ 4.34a (afl-fuzz++4.34a) + afl-clang-fast (LLVM-PCGUARD) + libAFLDriver, ASan+UBSan (-fsanitize=address,undefined -fno-sanitize-recover=all), asserts ENABLED (no -DNDEBUG)",
   "fuzz_command": "/src/aflplusplus/afl-fuzz -i - -o fuzz_out -V 70 -m none -x dictionary.dict -- ./build/re_comp_fuzzer @@",
-  "campaign_stats": "3,944,444 total execs; 9151 edges of 44604 (final_cov_percent from fuzz_report.json); 12 SIGABRT crash artifacts; 0 hangs",
+  "campaign_stats": "3,944,444 total execs; 12 SIGABRT crash artifacts; 0 hangs",
   "reproduction_by_report_agent": "Both root causes re-reproduced in this workspace on 2026-10-15: host run of build/re_comp_fuzzer exits 134 (SIGABRT) 3/3 for both minimal POCs; container run inside gcr.io/oss-fuzz-base/base-builder:latest exits 1 with an AddressSanitizer DEADLYSIGNAL/SEGV-in-abort report; NDEBUG rebuild (/tmp/ndebug_out/re_comp_fuzzer) exits 0 'Execution successful.' for both.",
   "honesty_note": "Neither finding is a memory-safety bug. Both are assert-only invariant violations (CWE-617). The AddressSanitizer output is its DEADLYSIGNAL handler wrapping abort(); it is NOT a heap/stack-buffer-overflow, use-after-free or double-free, and no UBSan 'runtime error:' line is emitted by either input. No RCE was demonstrated and none is claimed."
  }

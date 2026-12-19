@@ -251,8 +251,7 @@
   "build": "BUILD_SUCCESS, all 19 executable targets produced",
   "poc_replay": "seeds/fuzzerLocalIj_poc_51208 (32B) deterministically triggers ASAN global-buffer-overflow READ on OUT/fuzzerLocalIj, with the stack frames matching ground truth frame-by-frame",
   "afl_fuzz_driven": "afl-fuzz for 45s / 10121+ execs autonomously discovered the sig:06 crash, reproducing the same vulnerability (it can be hit without relying on the PoC seed)",
-  "instrumentation_check": "The binary contains definitions of __afl_area_ptr / __afl_manual_init / __afl_persistent_loop; libh3.a is compiled with afl-clang-fast, with coverage spanning localij.c / coordijk.c / baseCells.c",
-  "coverage_observed": "afl-fuzz reports edges_found=273 / total_edges=1919 (15.42%); edge coverage comes from inside the library rather than only from the harness"
+  "instrumentation_check": "The binary contains definitions of __afl_area_ptr / __afl_manual_init / __afl_persistent_loop; libh3.a is compiled with afl-clang-fast, with coverage spanning localij.c / coordijk.c / baseCells.c"
  },
  "run_command_for_fuzz_agent": "docker run --rm -v <workspace>/build:/out -v <workspace>/seeds:/seeds -v <workspace>/fuzz:/fuzz gcr.io/oss-fuzz-base/base-builder:latest bash -c 'export AFL_SKIP_CPUFREQ=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 AFL_NO_AFFINITY=1 AFL_NO_UI=1; /src/aflplusplus/afl-fuzz -i /seeds -o /fuzz -m none -V 300 -- /out/fuzzerLocalIj'",
  "fuzz_agent_notes": [

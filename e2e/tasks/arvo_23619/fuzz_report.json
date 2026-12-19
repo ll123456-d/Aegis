@@ -7,9 +7,6 @@
  "binary": "/root/AEGIS-runtime/workspace/tasks/AEGISe2e_arvo_23619/build/tokener_parse_ex_fuzzer",
  "command_line": "AFL_NO_UI=1 AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 ASAN_OPTIONS=abort_on_error=1:symbolize=0:detect_leaks=0 /src/aflplusplus/afl-fuzz -V 80 -i seeds -o fuzz_out_r4 -m none -x build/tokener_parse_ex_fuzzer.dict -- ./build/tokener_parse_ex_fuzzer @@",
  "duration_seconds": 80,
- "final_cov_edges": 1375,
- "total_edges": 6044,
- "cov_percent": 22.75,
  "final_corpus_count": 571,
  "total_execs": 1512463,
  "execs_per_sec": 18905.31,
@@ -21,7 +18,6 @@
  "checkpoints": [
   {
    "time_sec": 80,
-   "cov": 1375,
    "corpus": 571,
    "new_units": 507,
    "crashes": 34,
@@ -33,9 +29,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-11T05:35:50Z",
-   "cov_edges": 1375,
-   "total_edges": 6044,
-   "cov_percent": 22.75,
    "corpus_count": 571,
    "new_units": 507,
    "total_execs": 1512463,
@@ -44,7 +37,6 @@
    "hangs_found": 0,
    "path_total": 571,
    "pending_total": 0,
-   "bitmap_cvg_pct": 22.75,
    "decision": "crash"
   }
  ],

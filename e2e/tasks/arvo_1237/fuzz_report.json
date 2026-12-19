@@ -12,9 +12,6 @@
  "duration_seconds": 240,
  "duration_note": "Cumulative 3 rounds x 80s = 240s of pure fuzz time (checkpoint duration = 80s as set in the user frontend speed panel); this round (round3) was 80s, of which calibration 12s / fuzz 68s",
  "this_round_duration_seconds": 80,
- "final_cov_edges": 17760,
- "final_cov_edges_note": "AFL++ fuzzer_stats edges_found = 17760 (actual number of hit edges). bitmap_cvg = 1.83% is the ratio relative to map size (total_edges=968200), not a 64K bitmap, so int(bitmap_cvg/100*65536)=1199 does not apply under this build; use edges_found as authoritative.",
- "total_edges": 968200,
  "final_corpus_count": 2154,
  "final_corpus_count_note": "fuzzer_stats corpus_count = paths_total = 2154 (consistent with the actual file count validated in the queue directory)",
  "total_execs": 751688,
@@ -35,7 +32,6 @@
   {
    "round": 1,
    "time_sec": 80,
-   "cov": 11296,
    "corpus": 925,
    "new_units": 890,
    "decision": "crash"
@@ -43,7 +39,6 @@
   {
    "round": 2,
    "time_sec": 160,
-   "cov": 12259,
    "corpus": 968,
    "new_units": 918,
    "decision": "crash"
@@ -51,7 +46,6 @@
   {
    "round": 3,
    "time_sec": 240,
-   "cov": 17760,
    "corpus": 2154,
    "new_units": 1186,
    "decision": "crash"
@@ -62,9 +56,6 @@
    "checkpoint": 1,
    "elapsed_sec": 80,
    "timestamp_iso": "2026-09-11T07:43:07Z",
-   "cov_edges": 11296,
-   "total_edges": 968200,
-   "cov_percent": 1.17,
    "corpus_count": 925,
    "new_units": 890,
    "total_execs": 231188,
@@ -73,16 +64,12 @@
    "hangs_found": 0,
    "path_total": 925,
    "pending_total": 921,
-   "bitmap_cvg_pct": 1.17,
    "decision": "crash"
   },
   {
    "checkpoint": 2,
    "elapsed_sec": 160,
    "timestamp_iso": "2026-09-11T08:02:28Z",
-   "cov_edges": 12259,
-   "total_edges": 968200,
-   "cov_percent": 1.27,
    "corpus_count": 968,
    "new_units": 918,
    "total_execs": 221260,
@@ -91,16 +78,12 @@
    "hangs_found": 0,
    "path_total": 968,
    "pending_total": 960,
-   "bitmap_cvg_pct": 1.27,
    "decision": "crash"
   },
   {
    "checkpoint": 3,
    "elapsed_sec": 240,
    "timestamp_iso": "2026-09-11T08:18:40Z",
-   "cov_edges": 17760,
-   "total_edges": 968200,
-   "cov_percent": 1.83,
    "corpus_count": 2154,
    "new_units": 1186,
    "total_execs": 299240,
@@ -109,13 +92,11 @@
    "hangs_found": 0,
    "path_total": 2154,
    "pending_total": 2120,
-   "bitmap_cvg_pct": 1.83,
    "decision": "crash"
   }
  ],
  "round3_delta": {
   "note": "The true delta of round 3 relative to round 2 (same harness, same binary, same fuzz_out session)",
-  "cov_edges": "12259 -> 17760 (+5501, +44.9%)",
   "corpus": "968 -> 2154 (queue directory 981 -> 2154)",
   "corpus_found_this_run": 2091,
   "driver": "① Removing DOF port tokens (3567/5567) from the dictionary so the crash queue is no longer monopolized by the same trap; ② Injecting 13 refine-r2 new seeds into the queue (GTP-U/GTP-C/NCP/ZEP/LLMNR/NBNS/SNMP-trap/DCERPC-DG/ICEP/CIGI/ClassicSTUN/PANA/MGCP); ③ resume reuses the existing 968 corpus entries and bitmap"

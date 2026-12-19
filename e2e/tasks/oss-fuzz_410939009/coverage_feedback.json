@@ -1,9 +1,0 @@
-{
- "plateau_detected": true,
- "current_cov_edges": 11813,
- "current_corpus": 2548,
- "total_execs": 397432,
- "elapsed_seconds": 3680,
- "reason": "After restart the edges_found increment decays consecutively: cp43 +31 -> cp44 +25 -> cp45 +25 -> cp46 +6; bitmap_cvg stabilized at 37.10%, coverage entering plateau (7 consecutive 80s rounds after restart all show diminishing returns)",
- "suggestion": "Generate seeds targeting uncovered JS features/boundary conditions: deeper nesting and async/generator control flow, module import attributes combinations, advanced regex features, BigInt large-number arithmetic and dtoa boundaries, larger object graphs widening the JS_ReadObjectRec/JS_WriteObject serialization round-trip, and exception throw/catch paths. One may also fuzz the official fuzz_eval/fuzz_regexp harnesses separately to cover different entry points."
-}
