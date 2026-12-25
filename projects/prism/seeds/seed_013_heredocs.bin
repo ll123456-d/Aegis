@@ -1,0 +1,15 @@
+<<~EOS
+  indented
+  body #{x}
+  EOS
+<<-END
+  dash body
+  END
+<<'RAW'
+no interpolation #{x}
+RAW
+def m
+  <<~INNER
+    inner heredoc
+  INNER
+end

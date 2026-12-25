@@ -1,0 +1,4 @@
+var s = `a${`b${1+2}c`}d${{x:1}.x}e`;
+var t = `outer ${ function(){return 'in';}() } end`;
+var u = `${`${`deep`}`}`;
+s.length + t.length + u.length;

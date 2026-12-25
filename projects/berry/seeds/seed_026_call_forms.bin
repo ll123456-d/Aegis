@@ -1,0 +1,8 @@
+def f(x) return x end
+var a = f(1)
+var b = f (1)
+var c = f(f(f(1)))
+var d = f(1, 2)
+var e = (f)(2)
+def g() return f end
+var h = g()(3)

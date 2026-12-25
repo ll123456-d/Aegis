@@ -1,0 +1,7 @@
+var a = "\u"
+var b = "\u1"
+var c = "\u22"
+var d = "\u333"
+var e = "\uZZZZ"
+var f = "\x5g"
+var g = "\779"

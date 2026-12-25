@@ -1,0 +1,1 @@
+upsert {"a":1} | /a /b | asc /a

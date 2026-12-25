@@ -1,0 +1,6 @@
+? explicit key
+: value
+? - complex
+  - sequence
+  - key
+: [1, 2, 3]

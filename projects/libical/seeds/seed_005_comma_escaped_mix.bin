@@ -1,0 +1,5 @@
+BEGIN:VCALENDAR
+CATEGORIES:\,a,b\,c,d
+SUMMARY:escaped \, comma \;\: backslash \\ end\\
+DESCRIPTION:multi\\line\,split
+END:VCALENDAR

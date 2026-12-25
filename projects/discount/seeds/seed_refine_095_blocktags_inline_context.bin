@@ -1,0 +1,28 @@
+prose then <div> then <table> then <blockquote> then <h1> more
+
+- item with <div>
+- item with <table>
+- item with <blockquote>
+
+> quoted <div> and <style> and <script>
+
+| <div> | <table> |
+|---|---|
+| <blockquote> | <h1> |
+
+[^1]: footnote with <div> and <pre>
+
+[^1]
+
+# header
+<div>
+
+## header <div> inline
+
+*emphasis with <div> inside*
+
+[link <table> text](http://x/)
+
+    <div>
+
+	<table>

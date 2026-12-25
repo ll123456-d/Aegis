@@ -1,0 +1,8 @@
+var s1 = "\x41\u0042\0\12\377\uD800\uDC00\u0000";
+var s2 = '\n\t\r\b\f\v\\\'\"';
+var s3 = "\u0041\u0042\u0043";
+var s4 = "line\
+continuation";
+try { var s5 = "bad escape \u12"; } catch(e) { s5 = "caught"; }
+try { var s6 = "octal \777 \400 \99"; } catch(e) { s6 = "caught"; }
+s1.length + s2.length + s3.length + s4.length + s5.length + s6.length;

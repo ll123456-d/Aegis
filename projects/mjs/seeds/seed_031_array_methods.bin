@@ -1,0 +1,2 @@
+let a=[1,2,3];a.push(4,5);a.splice(1,2);a.splice(0,1,9,8);a.length;
+let b=[];for(let i=0;i<32;i++){b[i]=i*i;}b[5];

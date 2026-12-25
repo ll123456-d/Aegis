@@ -1,0 +1,13 @@
+case value
+in [a, b, *rest] then a
+in [first, *, last] then first
+in {name: String => n, **opts} then n
+in {k:} then k
+in Integer | Float => num then num
+in ^pinned then :pin
+in Point[x:, y:] if x > 0 then x
+in 1..10 then :range
+in ->(v) { v.ok? } then :lambda
+in nil then :nil
+else :other
+end

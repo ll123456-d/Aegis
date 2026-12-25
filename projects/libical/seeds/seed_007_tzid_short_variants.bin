@@ -1,0 +1,7 @@
+BEGIN:VCALENDAR
+X;TZID:a:b
+X;TZID=:c
+DTSTART;TZID=:20120904T020000
+X;TZID=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:bbbbbbbbbbbbbbbbbbbb
+X;TZID=GMT+05:30:
+END:VCALENDAR

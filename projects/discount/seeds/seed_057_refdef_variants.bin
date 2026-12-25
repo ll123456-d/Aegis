@@ -1,0 +1,5 @@
+[r]: /url "title"
+[s]: </spaced url> 'title'
+[t]: /u
+
+[a][r] [b][s] [c][t]

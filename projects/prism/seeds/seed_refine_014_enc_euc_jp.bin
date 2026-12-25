@@ -1,0 +1,5 @@
+# encoding: euc-jp
+あ = 1
+s = 'あいう'
+# あい comment
+あ.method

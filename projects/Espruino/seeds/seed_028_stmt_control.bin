@@ -1,0 +1,13 @@
+var a=1,b=2,c=3,d=4;
+let le=5; const co=6;
+if(a) b++; else b--;
+for(var i=0;i<3;i++) b+=i;
+for(var k in {x:1,y:2}) a++;
+for(var v of [7,8,9]) c+=v;
+var w=0; while(w<5) w++;
+do { b--; } while(b>10);
+switch(b){case 0:a=0;break;case 1:a=1;break;default:a=99;}
+try { throw new Error('boom'); } catch(e) { a=7; } finally { b=1; }
+if(0){var never=1;} else var went=2;
+;;;;
+a+b+c+d+le+co;

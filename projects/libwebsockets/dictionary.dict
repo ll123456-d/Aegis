@@ -1,0 +1,104 @@
+# ==============================================================
+# AFL++ dictionary for libwebsockets LEJP incremental JSON parser
+# Target: lejp_parse()  -- lib/misc/lejp.c:242
+# Harness: fuzz/fuzz-lejp  (two-segment size/2 midpoint fed into the same lejp_ctx)
+#
+# Always use C-style escapes for values: \x22 = '"', \\ = a single '\', everything else is literal bytes.
+# Description: This target has no binary magic; the input is a JSON text stream; the dictionary is based on JSON syntax
+# token / literals / \u escapes / project path templates / numeric boundaries are the core.
+# ==============================================================
+
+# ---------- structural tokens (drive state machine transitions) ----------
+lbrace="{"
+rbrace="}"
+lbracket="["
+rbracket="]"
+colon=":"
+comma=","
+quote="\x22"
+backslash="\\"
+slash="/"
+hash="#"
+comment_line="#\x0a"
+ws_space=" "
+ws_tab="\x09"
+ws_cr="\x0d"
+ws_lf="\x0a"
+
+# ---------- literal keywords + truncated prefixes (LEJP_MP_VALUE_TOK) ----------
+tok_true="true"
+tok_false="false"
+tok_null="null"
+tok_t="t"
+tok_tr="tr"
+tok_tru="tru"
+tok_f="f"
+tok_fal="fal"
+tok_n="n"
+tok_nu="nu"
+tok_true_x="truex"
+tok_tail_blank="e "
+
+# ---------- string escape sequences (lejp input is the literal two bytes "\X") ----------
+esc_q="\\\x22"
+esc_bs="\\\\"
+esc_sl="\\/"
+esc_b="\\b"
+esc_f="\\f"
+esc_n="\\n"
+esc_r="\\r"
+esc_t="\\t"
+
+# ---------- \uXXXX (uni 1/2/3-byte UTF-8 emission boundaries) ----------
+esc_u="\\u"
+u_0000="\\u0000"
+u_0007="\\u0007"
+u_0008="\\u0008"
+u_007f="\\u007f"
+u_0080="\\u0080"
+u_07ff="\\u07ff"
+u_0800="\\u0800"
+u_0fff="\\u0fff"
+u_8000="\\u8000"
+u_ffff="\\uffff"
+u_trunc="\\u00"
+u_bad_hex="\\u00GG"
+
+# ---------- this harness's path template (lejp_check_path_match) ----------
+key_schema="schema"
+key_targets="targets"
+key_name="name"
+key_x="x"
+tmpl_targets_name="targets[].name"
+tmpl_x_wc="x.*"
+schema_pair="\x22schema\x22:\x22"
+targets_head="\x22targets\x22:["
+name_in_target="{\x22name\x22:\x22"
+x_head="\x22x\x22:{"
+pair_name_val="\x22name\x22:\x22target1\x22"
+
+# ---------- numeric boundaries (NUM_INT dcount<20 / EXP) ----------
+num_zero="0"
+num_neg="-"
+num_minus0="-0"
+num_20digit="12345678901234567890"
+num_21digit="123456789012345678901"
+float_p3="0.001"
+float_e3="1e-3"
+float_E3="1E+3"
+float_0e0="0e0"
+bad_lead_dot=".5"
+bad_no_frac="1."
+bad_exp="1e"
+bad_dbl_minus="--1"
+
+# ---------- nesting / depth (approaching LEJP_MAX_DEPTH 64) ----------
+obj_in_arr="[{"
+arr_arr="[["
+deep5="[[[[["
+path_dot="."
+index_bit="[]"
+
+# ---------- illegal/boundary bytes (trigger REJECT branch) ----------
+ctrl01="\x01"
+ctrl02="\x02"

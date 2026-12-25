@@ -1,0 +1,14 @@
+for i : 0..10
+  print(i)
+end
+var l = [1,2,3]
+for x : l
+  for y : l
+    if x == y break end
+  end
+end
+for i : 0..100
+  continue
+end
+for k : {'a':1}
+end

@@ -1,0 +1,1 @@
+x=print[0];y=print[65536];z=ffi[3];w=print[1]+print[2];

@@ -1,0 +1,1 @@
+class Base { var name; func init(n){ name = n } func greet(){ return name } } class Child : Base { func greet(){ return super.greet() } } enum Color { RED, GREEN = 5, BLUE } struct Point { var x = 0, y = 0 } var p = Point(); var c = Child(); c.init("hi"); var col = Color.BLUE;

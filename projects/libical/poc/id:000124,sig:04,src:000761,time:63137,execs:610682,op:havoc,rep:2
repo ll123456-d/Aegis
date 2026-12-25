@@ -1,0 +1,6 @@
+﻿BEGIN:VCALENDAR
+VERSION:2.0PRODID:x
+SUMMARY:crlf-line
+X-CR-ONLY:carriage-return-only-line	X-TAB-CON\T:tab cont/////////////////////inuatZID=:0:;
+X;TZID=:0ion
+END:VCALENDAR

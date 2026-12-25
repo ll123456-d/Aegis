@@ -1,0 +1,5 @@
+﻿BEGIN:VCALENDAR
+VERSION:2.0PRODID:x
+SUMMARY:crlf-line
+X-CR-ONLY:carriage-return-only-line	X-TAB-CONT:tab continuation
+END:VCALENDAR

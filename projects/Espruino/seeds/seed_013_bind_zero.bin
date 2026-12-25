@@ -1,0 +1,1 @@
+var f = Math.max.bind(null,1,2,3); f();

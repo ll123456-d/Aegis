@@ -1,0 +1,187 @@
+# AFL++ dictionary for the EJDB2 JQL query parser  (target: jql_create2)
+# Tokens derived from src/jql/jqp.leg (grammar) and src/jql/inc/jqpx.c (helpers).
+# Format: name="value"   (\\ = 0x5c backslash, \" = quote, \xNN = raw byte)
+#
+# tokens ("~ ", "/~", "/*~") that reproduced the known _jqp_finish
+# heap-buffer-overflow are intentionally NOT present here, so AFL++ cannot keep
+# rediscovering the already-reported crash. The '~' NEXOP prefix operator is
+# still covered by seed_018 (and reachable by mutation), just not handed to the
+# fuzzer as a standalone dictionary token.
+
+# --- keywords: APPLY / UPSERT / DELETE ---
+kw_apply="apply"
+kw_upsert="upsert"
+kw_del="del"
+
+# --- keywords: PROJECTION ---
+kw_all="all"
+
+# --- keywords: OPTS ---
+kw_skip="skip"
+kw_limit="limit"
+kw_asc="asc"
+kw_desc="desc"
+kw_count="count"
+kw_noidx="noidx"
+kw_inverse="inverse"
+
+# --- keywords: filter joins / negation ---
+kw_and="and"
+kw_or="or"
+kw_not="not"
+
+# --- keywords: NEXOP word aliases ---
+kw_in="in"
+kw_ni="ni"
+kw_re="re"
+kw_eq="eq"
+kw_gte="gte"
+kw_lte="lte"
+kw_gt="gt"
+kw_lt="lt"
+
+# --- keywords: JSON literals ---
+kw_true="true"
+kw_false="false"
+kw_null="null"
+
+# --- structural / punctuation ---
+sym_slash="/"
+sym_at="@"
+sym_colon=":"
+sym_qmark="?"
+sym_pipe="|"
+sym_lbracket="["
+sym_rbracket="]"
+sym_lbrace="{"
+sym_rbrace="}"
+sym_lparen="("
+sym_rparen=")"
+sym_quote="\""
+sym_comma=","
+sym_plus="+"
+sym_minus="-"
+sym_eq="="
+sym_gt=">"
+sym_lt="<"
+sym_bang="!"
+sym_star="*"
+sym_dblstar="**"
+sym_space=" "
+sym_nl="\x0a"
+sym_tab="\x09"
+sym_cr="\x0d"
+
+# --- escape sequences (drive _jqp_unescape_json_string) ---
+esc_u="\\u"
+esc_backslash="\\\\"
+esc_quote="\\\""
+esc_slash="\\/"
+esc_n="\\n"
+esc_t="\\t"
+esc_r="\\r"
+esc_b="\\b"
+esc_f="\\f"
+
+# --- surrogate / codepoint boundary escapes (SP-5, v2.92 UB site) ---
+esc_sur_high="\\uD800"
+esc_sur_high2="\\uD83D"
+esc_sur_low="\\uDC00"
+esc_sur_low2="\\uDE00"
+esc_sur_max="\\uDBFF"
+esc_sur_max_low="\\uDFFF"
+esc_u_bmp_lo="\\u0041"
+esc_u_e000="\\uE000"
+esc_u_ffff="\\uFFFF"
+esc_u_nul="\\u0000"
+esc_trunc0="\\u"
+esc_trunc1="\\u1"
+esc_trunc2="\\u12"
+esc_trunc3="\\u123"
+esc_badhex1="\\uZZZZ"
+esc_badhex2="\\u12G4"
+
+# --- numbers (NUMI / NUMPK / NUMJ) ---
+num_zero="0"
+num_one="1"
+num_pk="112"
+num_exp="2.2E1"
+num_neg="-1"
+
+# --- grammar composition fragments (helpful splice seeds) ---
+frag_filter_pk="/="
+frag_filter_pk_arr="/=["
+frag_anchor_eq="@a/="
+frag_node_expr="/["
+frag_expr_close="]"
+frag_nexprleft="[["
+frag_placeholder=":?"
+frag_placeholder_named=":name"
+frag_proj_nojoin="/a + /b"
+frag_proj_fields="/{a, b}"
+frag_proj_alias="/a<"
+frag_apply_obj="| apply {\"a\":"
+frag_upsert_obj="| upsert {\"a\":"
+frag_pipe_opts=" | skip 5 limit 10"
+frag_pipe_count=" | count"
+frag_orderby_asc=" | asc /a /b"
+frag_join_or=" or ("
+frag_join_and_not=" and not "
+frag_close_obj="}"
+frag_close_arr="]"
+
+# Targets the handlers left unvisited by seed_000..078 and seeds_q/seed_refine_013..026.
+# Constraint honoured: NO '~' reverse-order token is added (known _jqp_finish
+# NOTE: '~' appears below ONLY inside this comment block, never as a token value.
+
+# --- raw UTF-8 / non-ASCII bytes (byte-level unescape path; every prior seed was ASCII) ---
+raw_utf8_2b="\xc3\xa9"
+raw_utf8_4b="\xf0\x9f\x98\x80"
+raw_utf8_3b_cjk="\xe6\x97\xa5"
+raw_lone_cont="\x80"
+raw_lone_cont2="\xbf"
+raw_bad_ff="\xff"
+raw_bad_fe="\xfe"
+raw_overlong_2="\xc0\x80"
+raw_overlong_3="\xe0\x80\x80"
+raw_utf8_surrogate="\xed\xa0\x80"
+
+# --- numeric NODE index overflow / leading-zero runs ---
+num_index_huge="99999999999999999999999999"
+num_index_max32="4294967296"
+num_index_leadzero="0000007"
+frag_node_numidx="/[#"
+
+# --- QUERY tail composition after 'del' / 'upsert' alternatives ---
+frag_del_pipe="del |"
+frag_upsert_tail="upsert {\"a\":1} | /a | asc /a"
+frag_del_tail="del | /a | skip 1"
+
+# --- PROJECTION '-' (exclusion) join; only '+' was seeded before ---
+proj_neg_join=" - /"
+
+# --- empty / degenerate NEXPR and empty intermediate pipe sections ---
+empty_nexpr="[]"
+frag_empty_pipes=" | | "
+
+# --- whitespace-class separators (TAB / CR / LF / FF / VT) ---
+ws_ff="\x0c"
+ws_vt="\x0b"
+ws_tab_cr="\x09\x0d\x0a"
+frag_ws_class="/a\x09=\x091\x0d\x0aand\x0c/b"
+
+# --- APPLY/JSON string body with raw UTF-8 bytes (not \uXXXX) ---
+frag_apply_raw_utf8="| apply {\"k\":\"\xc3\xa9\xf0\x9f\x98\x80\"}"
+
+# Append-only; no existing token removed. Constraint honoured: NO '~' reverse-order
+frag_orderby_asc_many=" | asc /a0 /a1 /a2"
+frag_nexprleft_deep="[[[* = v] = v] = v]"
+frag_strn_esc_close="ab\"]"
+frag_proj_fields_many="/{f0, f1, f2, f3}"
+frag_placeholder_longname=":pppppppp"
+num_huge20="99999999999999999999"
+ws_mix="\t\n\f"
+num_neg_pk_el=",-1,"
+frag_empty_obj="{}"
+frag_empty_arr="[]"
+frag_anchor_pk_short="@c/="

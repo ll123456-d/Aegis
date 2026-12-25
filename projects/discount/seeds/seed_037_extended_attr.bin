@@ -1,0 +1,4 @@
+[a](/b){#the-id .the-class}
+![i](p.png){width=10 height=20}
+[](/c){aloha}
+[](1.png) [](2.png)

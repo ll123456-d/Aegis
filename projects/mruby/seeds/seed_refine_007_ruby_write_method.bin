@@ -1,0 +1,4 @@
+a.write = 1
+b.read = 2
+c[:k] = 3
+d.write = 4

@@ -1,0 +1,11 @@
+##fileformat=VCFv4.2.3
+##fileformat=VCFv4.x
+##fileformat=VCFv
+##fileformat=VCFv4.
+##fileformat=VCFv4.-1
+##fileformat=VCFv4.+1
+##fileformat=VCFv4.9999999999999999999999999999999999999999
+##fileformat=VCFv4.2
+##contig=<ID=chr1,length=1000>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr1	100	.	A	T	60	PASS	.

@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+# -*- coding: utf-8 -*-
+# √©√®
+s = "caf√©"
+p s
+# encoding: shift_jis (ignored, not in line 1/2)
+u = "Ç†"
+p u

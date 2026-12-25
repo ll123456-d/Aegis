@@ -1,0 +1,8 @@
+def m(&b); yield 1; end
+m { |x| x }
+def m2; yield; end
+m2 { }
+lam = ->(x) { x }
+lam.call(2)
+pr = proc { |y| y }
+pr.call(3)

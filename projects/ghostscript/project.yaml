@@ -1,0 +1,6 @@
+homepage: "https://git.ghostscript.com/?p=ghostscript.git"
+language: c
+sanitizers: [address, undefined]
+fuzzing_engines: [afl]
+architectures: [x86_64]
+main_repo: "https://git.ghostscript.com/?p=ghostscript.git"

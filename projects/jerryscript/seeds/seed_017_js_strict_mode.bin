@@ -1,0 +1,8 @@
+
+"use strict";
+var x = 010;
+function f(a, a) { return a; }
+delete x;
+try { with (obj) { x = 1; } } catch (e) {}
+var o = { get x() { return 1; }, set x(v) {} };
+Object.defineProperty(o, 'y', { value: 1, writable: false });

@@ -1,0 +1,9 @@
+def f(a, *b) return b end
+def g(*a) return a end
+def h() return 1 end
+def anon(x) return x end
+var lam = / x -> x + 1
+var lam2 = / x, y -> x * y
+var lam3 = /-> 42
+var anon2 = def (q) return q end
+var nested = def (q) return def (r) return q + r end end

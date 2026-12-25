@@ -1,0 +1,42 @@
+# AFL++ dictionary for miniz 3.1.2 tinfl_decompress low-level inflate harness.
+#
+# Input layout consumed by LLVMFuzzerTestOneInput (harness.c):
+#   data[0]        decomp-flags byte: bit0=TINFL_FLAG_PARSE_ZLIB_HEADER(=1)
+#                                     bit1=TINFL_FLAG_COMPUTE_ADLER32(=8)
+#   data[1]        output-mode byte:  bit0=TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF(=4)
+#   data[2:]       raw-deflate (RFC1951) or zlib (RFC1950) stream per the flags.
+#
+# Tokens below mirror the exact structural bytes the parser dispatches on:
+# flag/mode prefixes, zlib CMF/FLG combinations that pass the FCHECK gate, the
+# three DEFLATE block-type headers (stored/fixed/dynamic), the reserved BTYPE=3,
+# stored LEN/NLEN complement pairs, and the zlib adler32 trailer.
+
+flags_raw_wrap="\x00\x00"
+flags_raw_nowrap="\x00\x01"
+flags_raw_adler_wrap="\x02\x00"
+flags_raw_adler_nowrap="\x02\x01"
+flags_zlib_wrap="\x01\x00"
+flags_zlib_nowrap="\x01\x01"
+flags_zlib_adler_wrap="\x03\x00"
+flags_zlib_adler_nowrap="\x03\x01"
+
+zlib_cmf="\x78"
+zlib_hdr_fastest="\x78\x01"
+zlib_hdr_default="\x78\x9c"
+zlib_hdr_best="\x78\xda"
+zlib_fdict_set="\x78\x20"
+zlib_cm_bad="\x77\x09"
+zlib_cinfo64k="\x88\x1c"
+
+stored_final_empty="\x01\x00\x00\xff\xff"
+stored_final_len1="\x01\x01\x00\xfe\xff"
+stored_nonfinal_empty="\x00\x00\x00\xff\xff"
+stored_nonfinal_len1="\x00\x01\x00\xfe\xff"
+stored_len_fffe="\xfe\xff\x01\x00"
+
+fixed_empty_block="\x03\x00"
+fixed_block_hdr="\x03"
+dynamic_block_hdr="\x05"
+btype3_reserved="\x06"
+
+adler32_trailer_empty="\x00\x00\x00\x01"

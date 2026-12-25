@@ -1,0 +1,4 @@
+empty_seq: []
+empty_map: {}
+nested: [[]]
+seq_of_maps: [{}, {}]

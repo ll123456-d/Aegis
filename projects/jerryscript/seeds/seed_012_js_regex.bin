@@ -1,0 +1,11 @@
+
+var r1 = /abc/gi;
+var r2 = /[a-z]+/;
+var r3 = /(?:ab|cd)+?/;
+var r4 = /^(\d{1,3}\.){3}\d{1,3}$/;
+var r5 = /(?<name>\w+)\k<name>/;
+var r6 = /[\u{1F600}-\u{1F64F}]/u;
+var r7 = /(?=a)(?!b)(?<=c)(?<!d)/;
+var r8 = new RegExp("a.*b", "m");
+var r9 = /\/\*.*?\*\//s;
+var r10 = /(a+)+$/;

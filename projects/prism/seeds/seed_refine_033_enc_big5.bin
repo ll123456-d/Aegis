@@ -1,0 +1,4 @@
+# encoding: big5
+x = "中文"
+# 中文 big5
+y = (

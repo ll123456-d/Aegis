@@ -1,0 +1,4 @@
+let s='abcdefghij';
+s.slice(0);s.slice(3);s.slice(0,5);s.slice(5,10);s.slice(3,3);s.slice(7,2);
+s.at(0);s.at(9);s.charCodeAt(0);s.charCodeAt(9);
+s.slice(-2);s.slice(-4,-1);s.charCodeAt(-1);

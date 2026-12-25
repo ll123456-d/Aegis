@@ -1,0 +1,28 @@
+ÿ ## links
+
+[js](javascript:alert(1))
+
+[jsent](&#106;avascript:alert(1))
+
+[jshex](&#x6A;avascript:alert(1))
+
+[vb](vbscript:msgbox(1))
+
+[data](data:text/html;base64,PHNjcmlwdD4=)
+
+[file](file:///etc/passwd)
+
+[proto](//example.com/proto-relative)
+
+[empty]()
+
+[quoted]("http://example.com/q")
+
+[mailto](mailto:a@b.example)
+
+![img](javascript:alert(1))
+
+lead-in text then a trailing line with no bare URL, so the known
+autolink.c:272 backward-rewind defect is NOT re-triggered and this
+seed is queued as corpus rather than collapsed into the saturated
+autolink crash bucket.

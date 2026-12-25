@@ -1,0 +1,20 @@
+def f
+  return 1, 2, 3
+end
+
+def g
+  yield 1, 2
+end
+
+[1, 2].each do
+  break 1, 2
+  next 3, 4
+end
+
+def h
+  super 1, 2
+end
+
+return 1, 2
+break 1, 2
+next 3, 4

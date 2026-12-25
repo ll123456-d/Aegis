@@ -1,0 +1,13 @@
+var iffy = 1
+var endless = 2
+var classy = 3
+var forx = 4
+var whiley = 5
+var returns = 6
+var defg = 7
+var truely = 8
+var nilly = 9
+var variable = 10
+var imported = 11
+var tryhard = 12
+print(iffy, endless, classy, forx, whiley, returns, defg, truely, nilly, nilly, variable, imported, tryhard)

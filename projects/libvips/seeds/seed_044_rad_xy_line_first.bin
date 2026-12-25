@@ -1,0 +1,6 @@
+#?RADIANCE
+#AAAAAAAA
+FORMAT=32-bit_rle_rgbe
+
+X 1 +Y 1
+€€€€

@@ -1,0 +1,28 @@
+# Title Header
+
+## Duplicate
+## Duplicate
+## Duplicate
+
+Text with a [ref][r] and an inline [x](/url "t"){ .cls #id}.
+
+Footnote here[^1] and extra footnote here[^note].
+
+[^1]: footnote body with *emphasis*
+
+[^note]: extra footnote body
+
+[r]: /ref-target "ref title"
+
+=term=
+: definition under DLDISCOUNT/DLEXTRA
+
+~~~
+fenced code
+~~~
+
+$x^2$ and \(inline latex\)
+
+<style>body { color: red }</style>
+
+Header With Spaces And %Symbols% For URLENCODEDANCHOR

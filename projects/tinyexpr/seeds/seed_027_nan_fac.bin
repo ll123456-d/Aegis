@@ -1,0 +1,1 @@
+fac(ln(-1))+fac(0/0)+fac(log(-1))+fac(sqrt(-1))

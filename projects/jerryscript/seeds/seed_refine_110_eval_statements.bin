@@ -1,0 +1,1 @@
+EVALvar x = 1; x += 2; x *= 3; var y = x * 2; y;

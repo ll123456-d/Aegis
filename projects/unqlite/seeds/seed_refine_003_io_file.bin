@@ -1,0 +1,31 @@
+$path = "/tmp/unqlite_refine_io.txt";
+$fp = fopen($path, "w+");
+if($fp){
+  fwrite($fp, "alpha,beta,gamma\n");
+  fputs($fp, "1,2,3\n");
+  fflush($fp);
+  print(ftell($fp));
+  rewind($fp);
+  print(fgetc($fp));
+  print(fgets($fp));
+  print(fread($fp, 4));
+  fseek($fp, 0, SEEK_SET);
+  print(fgetcsv($fp));
+  fseek($fp, 0, SEEK_SET);
+  print(fgetss($fp));
+  fseek($fp, 0, SEEK_END);
+  print(ftell($fp));
+  ftruncate($fp, 5);
+  print(fstat($fp));
+  print(feof($fp));
+  fclose($fp);
+}
+print(file_get_contents($path));
+file_put_contents("/tmp/unqlite_refine_io2.txt", "payload");
+print(file("/tmp/unqlite_refine_io2.txt"));
+print(copy($path, "/tmp/unqlite_refine_io3.txt"));
+$d = opendir("/tmp");
+print(readdir($d));
+rewinddir($d);
+closedir($d);
+print(readfile($path));

@@ -1,0 +1,1 @@
+/[x=1] | all - /secret /nested/path | asc /x desc /y

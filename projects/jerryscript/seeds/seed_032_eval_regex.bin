@@ -1,0 +1,1 @@
+EVAL/ab+c/gi.test('abbbc') && (1,2);

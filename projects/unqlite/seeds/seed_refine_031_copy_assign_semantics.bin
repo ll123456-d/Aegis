@@ -1,0 +1,33 @@
+$a = array("x"=>array("y"=>1));
+$b = $a;
+$b["x"]["y"] = 2;
+print($a["x"]["y"]);
+print($b["x"]["y"]);
+$c = $a["x"];
+$c["y"] = 3;
+print($a["x"]["y"]);
+print($c["y"]);
+$m = array(1,2,3);
+foreach($m as $k=>$v){ $m[$k] = $v * 10; }
+print($m);
+$sum = 0;
+foreach(array(1,2,3,4) as $v){ $sum = $sum + $v; }
+print($sum);
+$h = array();
+foreach(array("a","b","c") as $k=>$v){ $h[$v] = $k; }
+print($h["a"]);
+print($h["c"]);
+$t = array("k"=>array(1,2));
+function mutate($x){ $x["k"][0] = 99; return $x; }
+$r = mutate($t);
+print($r["k"][0]);
+print($t["k"][0]);
+$a["self_copy"] = $a["x"];
+$a["self_copy"]["y"] = 4;
+print($a["x"]["y"]);
+print($a["self_copy"]["y"]);
+$q = $a;
+$q["x"]["y"] = 5;
+$q["x"]["z"] = 6;
+print(count($q["x"]));
+print(count($a["x"]));

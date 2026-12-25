@@ -1,0 +1,7 @@
+BEGIN:VCALENDAR
+SUMMARY:a\\b\,c\;d\:e\nf\ng\tt
+DESCRIPTIVALUE=URION:\n\t\r\b\f\0\x
+X-ESE=EÒ;VALUE=ERROR	:
+X;VALC:a\\
+SUMMARY:end\\
+END:VCALENDAR

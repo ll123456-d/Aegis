@@ -1,0 +1,115 @@
+#
+# AFL++/libFuzzer dictionary — simdjson parse_unpadded fuzz target
+# Task: 7ed4cf9d20bd4216  |  Seed Planning Agent
+#
+# Based on harness.cpp dispatch logic + attack surface extraction from the fixed version (20b2871) sources.
+# In value: \xHH = hex byte, \\ = literal backslash, \" = literal double quote.
+#
+# harness dispatch (harness.cpp:72-103):
+#   Size==0                 -> parse_unpadded(Data, 0)
+#   Data[0]&0x03 == 0       -> rank1 parse_unpadded
+#   Data[0]&0x03 == 1       -> rank2 parse_into_document_unpadded
+#   Data[0]&0x03 >= 2       -> rank3 parse_many
+#     json[0]&0x03 = stream_format; batch=32+(json[1]*256+json[2])%2048; payload=json[3:]
+
+# ---- harness dispatch prefix --------------------------------------------------
+mode_rank1="\x00"
+mode_rank2="\x01"
+mode_rank3="\x02"
+mode_rank3_alt="\x03"
+r3_whitespace_delimited="\x02\x00\x00\x00"
+r3_json_sequence="\x02\x01\x00\x00"
+r3_comma_delimited="\x02\x02\x00\x00"
+r3_comma_delimited_array="\x02\x03\x00\x00"
+r3_cda_alt_mode="\x03\x03\x00\x00"
+batch_min="\x00\x00"
+batch_mid="\x04\x00"
+batch_max="\x07\xff"
+
+# ---- JSON structure token (stage2 walk_document state machine dispatch basis) -------------
+json_lbrace="{"
+json_rbrace="}"
+json_lbracket="["
+json_rbracket="]"
+json_comma=","
+json_colon=":"
+json_quote="\""
+json_ws_tab="\x09"
+json_ws_lf="\x0a"
+json_ws_cr="\x0d"
+json_ws_space=" "
+json_ws_mix="\x09\x0a\x0d "
+
+# ---- keyword atoms (length-aware validator, atomparsing.h) ----------------
+atom_true="true"
+atom_false="false"
+atom_null="null"
+atom_t="t"
+atom_tr="tr"
+atom_tru="tru"
+atom_fals="fals"
+atom_nul="nul"
+
+# ---- Numeric forms (visit_number / visit_root_number / parse_number) --------
+num_zero="0"
+num_neg="-"
+num_neg_one="-1"
+num_dot="0."
+num_float="0.5"
+num_trunc_exp="1e-"
+num_long_float="0.12345678901234567890123"
+num_int64_max="9223372036854775807"
+num_int64_over="9223372036854775808"
+num_1e308="1e308"
+num_exp_overflow="0e999999999999999999999"
+num_exp_pos_overflow="1e+999999999999999999"
+num_eof_array="[1"
+num_eof_obj="{\"a\":1"
+
+# ---- strings / escapes / Unicode (parse_string_safe, stringparsing.h) -------
+str_open="\""
+str_eof="\"abc"
+esc_backslash="\\"
+esc_quote="\\\""
+esc_slash="\\/"
+esc_b="\\b"
+esc_n="\\n"
+esc_r="\\r"
+esc_t="\\t"
+esc_u="\\u"
+esc_u00="\\u00"
+uni_high_surrogate="\\uD83D"
+uni_low_surrogate="\\uDE00"
+uni_pair="\\uD83D\\uDE00"
+
+# ---- BOM prefix (parser-inl.h:153 memcmp stripping) ---------------------------
+bom="\xEF\xBB\xBF"
+bom_trunc_obj="\xEF\xBB\xBF{\"a\":{"
+bom_nul="\xEF\xBB\xBF\x00"
+
+# ---- Truncated nested containers (#2815 fix regression, json_iterator.h:255-275 sentinel) ----
+trunc_nested_obj="{\"a\":{}"
+trunc_nested_obj_ws="{\"a\":{ }"
+trunc_nested_arr="[["
+trunc_nested_multi="{\"a\":{\"b\":{\"c\":"
+trunc_open_brace="{"
+trunc_open_bracket="["
+trunc_tail_comma="[1,2,"
+
+# ---- parse_many specific (stream_format / comma_delimited_array stripping) -------
+rs_separator="\x1E"
+seq_two_docs="\x1E{\"a\":1}\x1E{\"b\":2}"
+cd_three_docs="1,2,3"
+cd_big_cross="1,2,3,4,5,6,7,8,9,10,"
+cda_valid="[1,2,3]"
+cda_ws=" [ 1 , 2 ] "
+cda_missing_rb="[1,2,3"
+cda_missing_lb="1,2,3]"
+cda_bare_comma="[,]"
+cda_ws_only="   "
+cda_bracket_only="["
+cda_trail_ws="[1,2]  "
+cda_trunc_tail="[{\"a\":1},{\"a\":"
+
+# ---- Depth boundary (DEPTH_ERROR, max_depth=1024) -----------------------------
+deep_open="[[[[[[[[[["

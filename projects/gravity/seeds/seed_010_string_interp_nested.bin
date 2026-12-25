@@ -1,0 +1,1 @@
+func main(){ var x = "a\(1)b\(c\(d))e" + "\(x)"; return x }

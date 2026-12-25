@@ -1,0 +1,156 @@
+#
+# AFL++ dictionary for cJSON 1.7.19 fuzz harness (task b38dfd1d866844a6)
+# Generation basis:
+#   harness.c input layout (data[0]=flags, NUL-separated obj/util sections)
+#   magic token for all parsing paths in cJSON.c / cJSON_Utils.c
+#   Each dispatch point and dangerous operation identified by Phase 1 deep analysis
+# Escape convention: \xNN denotes a single byte; backslash is uniformly written as \x5c
+# ---------------------------------------------------------------
+
+# ---- harness dispatch flags (data[0], hex bytes) ----
+flag_print="\x01"
+flag_minify="\x02"
+flag_utils="\x04"
+flag_print_utils="\x05"
+flag_minify_utils="\x06"
+flag_all="\x07"
+nul_separator="\x00"
+
+# ---- UTF-8 BOM(skip_utf8_bom cJSON.c:1116)----
+utf8_bom="\xef\xbb\xbf"
+
+# ---- JSON structure token (parse_value dispatch point cJSON.c:1377-1417) ----
+object_open="{"
+object_close="}"
+object_empty="{}"
+array_open="["
+array_close="]"
+array_empty="[]"
+member_separator=","
+name_separator=":"
+literal_null="null"
+literal_true="true"
+literal_false="false"
+
+# ---- string escapes (parse_string escape switch cJSON.c:887-921) ----
+dq="\x22"
+bs="\x5c"
+escape_bs="\x5c\x5c"
+escape_quote="\x5c\x22"
+escape_slash="\x5c\x2f"
+escape_b="\x5cb"
+escape_f="\x5cf"
+escape_n="\x5cn"
+escape_r="\x5cr"
+escape_t="\x5ct"
+
+# ---- UTF-16 literal(utf16_literal_to_utf8 cJSON.c:703-821)----
+escape_u="\x5cu"
+utf16_hi_surrogate="\x5cuD800"
+utf16_hi_surrogate_max="\x5cuDBFF"
+utf16_lo_surrogate="\x5cuDC00"
+utf16_lo_surrogate_max="\x5cuDFFF"
+utf16_emoji_pair="\x5cuD83D\x5cuDE00"
+utf16_bmp_euro="\x5cu20AC"
+utf16_max_pair="\x5cuDBFF\x5cuDFFF"
+utf16_bad_pair="\x5cuD800\x5cu0041"
+utf16_null="\x5cu0000"
+
+# ---- Numeric token (parse_number cJSON.c:307 strtod + INT saturation) ----
+num_zero="0"
+num_neg_zero="-0"
+num_int_max="9223372036854775807"
+num_int_min="-9223372036854775808"
+num_19digit="9999999999999999999"
+num_20digit="99999999999999999999"
+num_1e308="1e308"
+num_neg_1e308="-1e308"
+num_1e_308="1e-308"
+num_1e309="1e309"
+num_float_hi="123456789.123456789"
+num_leading_zero="01"
+num_sci="1e10"
+num_frac="-2.5e-3"
+
+# ---- RFC6901 JSON Pointer(get_item_from_pointer / compare_pointers cJSON_Utils.c:120-346)----
+ptr_root="/"
+ptr_tilde0="\x7e0"
+ptr_tilde1="\x7e1"
+ptr_tilde_end="\x7e"
+ptr_escape_slash="\x2f\x7e1"
+ptr_escape_tilde="\x2f\x7e0"
+ptr_array_idx="\x2f0"
+ptr_array_high="\x2f99999999999999999999"
+ptr_double_slash="\x2f\x2f"
+ptr_key_trailing_slash="\x2fa\x2f"
+
+# ---- RFC6902 JSON Patch(decode_patch_operation / apply_patch cJSON_Utils.c:742-1036)----
+op_key="\x22op\x22"
+path_key="\x22path\x22"
+from_key="\x22from\x22"
+value_key="\x22value\x22"
+op_add="\x22add\x22"
+op_remove="\x22remove\x22"
+op_replace="\x22replace\x22"
+op_move="\x22move\x22"
+op_copy="\x22copy\x22"
+op_test="\x22test\x22"
+op_add_bare="add"
+op_remove_bare="remove"
+patch_add="\x22op\x22\x3a\x22add\x22"
+patch_remove="\x22op\x22\x3a\x22remove\x22"
+patch_replace="\x22op\x22\x3a\x22replace\x22"
+patch_move="\x22op\x22\x3a\x22move\x22"
+patch_copy="\x22op\x22\x3a\x22copy\x22"
+patch_test="\x22op\x22\x3a\x22test\x22"
+array_dash_append="\x2f\x2d"
+
+# ---- RFC7396 Merge Patch(merge_patch cJSON_Utils.c:1321-1379)----
+merge_patch_obj="\x7b\x22a\x22\x3a\x7b\x22b\x22\x3a\x7b"
+merge_null_value="\x22a\x22\x3anull"
+merge_scalar_str="\x22scalar\x22"
+
+# ---- cJSON_Minify tokens (#338 regression region cJSON.c:2875-2970) ----
+comment_open="\x2f\x2a"
+comment_close="\x2a\x2f"
+comment_oneline="\x2f\x2f"
+slash_only="\x2f"
+ws_space="\x20"
+ws_tab="\x09"
+ws_cr="\x0d"
+ws_lf="\x0a"
+
+# ---- nesting depth tokens (CJSON_NESTING_LIMIT=1000 observation points) ----
+nest_array_pair="\x5b\x5b"
+nest_object_pair="\x7b\x22a\x22\x3a\x7b"
+
+# RFC6902 six-op combination matrix & move/copy self-nesting amplification chain (copy from being a true prefix of path)
+patch_ops_matrix="\x5b\x7b\x22op\x22\x3a\x22add\x22,\x22path\x22\x3a"
+patch_copy_prefix="\x22copy\x22,\x22from\x22\x3a\x22\x2fa\x22,\x22path\x22\x3a\x22\x2fa\x2f"
+patch_move_prefix="\x22move\x22,\x22from\x22\x3a\x22\x2fa\x22,\x22path\x22\x3a\x22\x2fa\x2f"
+patch_arr_mid_idx="\x22path\x22\x3a\x22\x2farr\x2f3\x22"
+# MergePatch deep recursive merge & NULL/scalar interleaving
+merge_deep_nest="\x7b\x22a\x22\x3a\x7b\x22a\x22\x3a\x7b"
+merge_null_scalar_mix="\x3anull,\x22c\x22\x3a"
+# Minify comment/string mixed nesting boundary
+minify_str_inside_comment="\x2f\x2a\x20\x22\x20\x2f\x2f\x20\x2a\x2f"
+minify_comment_inside_str="\x22\x20\x2f\x2a\x20\x2f\x2f\x20\x22"
+minify_chain_unclosed="\x2f\x2a\x2f\x2a\x2f"
+# decode_array_index_from_pointer oversized numeric index (40-bit size_t wraparound)
+ptr_idx_40digit="\x2f9999999999999999999999999999999999999999"
+# parser-side oversized number / overlong string / deep container alternation
+num_40digit="1234567890123456789012345678901234567890"
+str_repeat_a="AAAAAAAAAAAAAAAAAAAA"
+nest_alt_pair="\x5b\x7b\x22a\x22\x3a\x5b\x7b"
+
+# cjson_read_fuzzer.c input layout: data[0..3]=ASCII '0'/'1' four flags (minify/require_term/formatted/buffered),
+# data[4..]=JSON payload, data[size-1] must be NUL. Differs from the harness binary flags layout; unique to the read target.
+read_flag_parse_only="\x30\x30\x30\x30"       # "0000" Parse + cJSON_PrintUnformatted
+read_flag_reqterm="\x30\x31\x30\x30"          # "0100" require_termination=1
+read_flag_pretty="\x30\x30\x31\x30"           # "0010" cJSON_Print(pretty) (branch not covered by harness)
+read_flag_buffered="\x30\x30\x30\x31"         # "0001" cJSON_PrintBuffered(unfmt) (branch not covered by harness)
+read_flag_buffered_pretty="\x30\x30\x31\x31"  # "0011" cJSON_PrintBuffered(pretty) (branch not covered by harness)
+read_flag_minify="\x31\x30\x30\x30"           # "1000" Parse + Print + cJSON_Minify
+read_flag_minify_pretty="\x31\x30\x31\x30"    # "1010" Parse + Print(pretty) + Minify
+read_flag_all="\x31\x31\x31\x31"              # "1111" all four flags enabled
+read_tail_nul="\x00"                             # data[size-1] must be NUL

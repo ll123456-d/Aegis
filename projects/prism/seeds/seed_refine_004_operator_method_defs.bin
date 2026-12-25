@@ -1,0 +1,17 @@
+class C
+  def +(other); end
+  def -(other); end
+  def -@; end
+  def +@; end
+  def [](i); end
+  def []=(i, v); end
+  def <=>(o); end
+  def ==(o); end
+  def !; end
+  def <<(x); end
+  def `(cmd); end
+  def coerce(o) = [o, self]
+end
+def obj.foo; end
+def self.bar; end
+def (expr).baz; end

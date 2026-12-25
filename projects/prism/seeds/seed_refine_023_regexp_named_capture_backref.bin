@@ -1,0 +1,4 @@
+r1 = /(?<foo>bar)\k<foo>/
+r2 = /(?<a>x)(?<b>y)\g<a>\g<b>/
+r3 = /(?<outer>(?<inner>z))\k<outer>/
+r4 = 'barbar' =~ /(?<q>bar)\k<q>/ ? $~ : nil

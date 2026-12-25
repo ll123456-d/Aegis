@@ -1,0 +1,7 @@
+0xffffffffffffffff {
+  return err2f2();
+}
+
+function err2f2() {
+  return bar;
+}

@@ -1,0 +1,7 @@
+BEGIN { puts 'start' }
+BEGIN {
+  flag = :init
+}
+END { puts 'finish' }
+END {}
+puts 'body'

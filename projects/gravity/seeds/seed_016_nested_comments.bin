@@ -1,0 +1,1 @@
+/* outer /* inner1 /* inner2 */ still-in-outer */ end */ var q = 1; /* unclosed

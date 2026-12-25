@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 854
+PlayResY: 480
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default, Arial, 20, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 1, 2, 10, 10, 10, 1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\pos(100,100)}{\frz(15)}{\fs(40)}مرحبا بالعالم 123
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\b1}{\fs(60)}שלום עולם ABC 42{\b0}
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,متن راست Text LTR وسط عدد 99 نهاية
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\pos(400,300)}{\frz(-25)}{\fs(28)}dir{\b1}ect{\i1}ional{\i0}{\b0} mix

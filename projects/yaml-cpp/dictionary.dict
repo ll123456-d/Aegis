@@ -1,0 +1,116 @@
+# =============================================================================
+# AFL++ dictionary for yaml-cpp 0.9.0 (YAML::Load / YAML::LoadAll harness)
+# Based on src/scanner.cpp / src/exp.h (Keys constants) / src/stream.cpp (BOM state machine)
+# Match the structured tokens, magic bytes and format constants extracted by src/exp.cpp (escaping).
+# Cover: document/directive separators, block and flow containers, anchors/tags, block scalar indicators, escape sequences,
+#        BOM charset magic, eof character (0x04), and null/boolean scalar keywords.
+# =============================================================================
+
+# ---- Document boundaries and directives (scantoken.cpp ScanDirective/ScanDocStart/ScanDocEnd) ----
+doc_start="---"
+doc_end="..."
+directive_pct="%"
+yaml_directive="%YAML "
+tag_directive="%TAG "
+yaml_1_1="%YAML 1.1"
+yaml_1_2="%YAML 1.2"
+
+# ---- block structure (scanner.cpp ScanBlockEntry/ScanKey/ScanValue) ----
+block_entry="- "
+explicit_key="? "
+map_value=": "
+
+# ---- Stream structure (Keys::FlowSeqStart/End/MapStart/End/Entry) ----
+flow_seq_start="["
+flow_seq_end="]"
+flow_map_start="{"
+flow_map_end="}"
+flow_entry=","
+
+# ---- Anchors / aliases / tags (Keys::Alias/Anchor/Tag) ----
+anchor="&"
+alias="*"
+tag="!"
+secondary_tag="!!"
+verbatim_tag_start="!<"
+verbatim_tag_end=">"
+named_handle="!"
+
+# ---- block scalars (Keys::LiteralScalar/FoldedScalar + Chomp indicators) ----
+literal_scalar="|"
+folded_scalar=">"
+literal_keep="|+"
+literal_strip="|-"
+folded_keep=">+"
+folded_strip=">-"
+
+# ---- Quoted scalar (scantoken.cpp ScanQuotedScalar) ----
+single_quote="'"
+double_quote="\""
+
+# ---- Comments and null/boolean keywords (null.cpp IsNullString) ----
+comment="#"
+null_tilde="~"
+null_word="null"
+null_camel="Null"
+null_upper="NULL"
+bool_true="true"
+bool_false="false"
+
+# ---- Escape sequences (exp.cpp Escape -> Escape(in,2/4/8)) ----
+esc_x="\\x"
+esc_u="\\u"
+esc_U="\\U"
+esc_n="\\n"
+esc_t="\\t"
+esc_r="\\r"
+esc_b="\\b"
+esc_f="\\f"
+esc_0="\\0"
+esc_quote="\\\""
+esc_slash="\\\\"
+esc_NEL="\\N"
+esc_LS="\\L"
+esc_PS="\\P"
+
+# ---- charset BOM magic (stream.cpp intro[4] state machine) ----
+utf8_bom="\xef\xbb\xbf"
+utf16le_bom="\xff\xfe"
+utf16be_bom="\xfe\xff"
+utf32le_bom="\xff\xfe\x00\x00"
+utf32be_bom="\x00\x00\xfe\xff"
+
+# ---- Special bytes: Stream::eof()=0x04 and NUL (stream.h:41, regeximpl.h MatchOpEmpty) ----
+eof_byte="\x04"
+nul_byte="\x00"
+vt_byte="\x0b"
+ff_byte="\x0c"
+del_byte="\x7f"
+
+merge_key="<<"
+seq_tag="!!seq"
+map_tag="!!map"
+str_tag="!!str"
+int_tag="!!int"
+binary_tag="!!binary"
+omap_tag="!!omap"
+pairs_tag="!!pairs"
+set_tag="!!set"
+verbatim_empty_tag="!<>"
+esc_e="\e"
+esc_space="\ "
+esc_underscore="\_"
+esc_a="\a"
+esc_v="\v"
+esc_slash_fwd="\/"
+bool_yes="yes"
+bool_no="no"
+bool_on="on"
+bool_off="off"
+bool_y="y"
+bool_n="n"
+bool_Y="Y"
+bool_N="N"
+bool_True="True"
+bool_FALSE="FALSE"
+null_none="None"

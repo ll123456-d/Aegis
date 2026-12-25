@@ -1,0 +1,14 @@
+##fileformat=VCFv4.2
+##contig=<ID=chr1,length=1000000>
+##contig=<ID=chr2,length=2000000>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Depth">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Allele freq">
+##FILTER=<ID=q10,Description="Quality below 10">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Depth">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="GQ">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	s1	s2	s3
+chr1	100	.	A	T	60	PASS	DP=30;AF=0.5	GT:DP:GQ:AD	0/1:30:99:15,15	1/1:20:80:0,20	./.:.:.:.
+chr2	200	rs1	ACGT	A,AT	.	q10	DP=5;AF=0.1,0.2	GT:DP	0|1:5	2/2:7	0/0:9
+chr1	300	.	G	.	.	.	.	GT	.	0	1

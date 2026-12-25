@@ -1,0 +1,20 @@
+def f(x)
+  begin
+    if x > 0
+      raise "neg" if x < 0
+      x.times { |i| yield i }
+    else
+      case x
+      when 0 then :zero
+      when -1 then :neg
+      else :other
+      end
+    end
+  rescue => e
+    puts e.message
+  ensure
+    puts "done"
+  end
+end
+l = ->(a) { a * 2 }
+puts l.call(21)

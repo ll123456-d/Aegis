@@ -1,0 +1,12 @@
+var r1 = /ab+c/gi;
+var r2 = /a[bc]+\d*/;
+var r3 = /[^a-z]+/;
+var r4 = /^start|end$/;
+'abbc'.replace(r1,'X');
+'a123'.match(r2);
+'A1B2'.match(r3);
+'startXend'.match(r4);
+var r5 = new RegExp('a+','g');
+'aaa'.match(r5);
+var parts = 'a,b,c'.split(/,/);
+parts.join('|');

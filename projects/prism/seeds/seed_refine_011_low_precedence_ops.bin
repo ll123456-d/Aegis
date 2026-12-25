@@ -1,0 +1,14 @@
+a = 1
+b = 2
+c = not a
+d = a and b
+e = a or b
+f = (a or b) ? 1 : 2
+g = !a
+h = a && b || c
+i = a ? b : c ? d : e
+throw :sym if a
+catch(:sym) { throw :sym, 1 }
+loop { break 2 }
+x = (1 if a) || (2 unless b)
+y = a == b ? :eq : :ne

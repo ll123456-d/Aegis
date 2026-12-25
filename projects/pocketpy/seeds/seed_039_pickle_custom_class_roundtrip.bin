@@ -1,0 +1,9 @@
+import pickle
+class Point:
+    def __init__(self):
+        self.x = 1
+        self.y = 2
+p = Point()
+data = pickle.dumps(p)
+q = pickle.loads(data)
+print(q.x + q.y)

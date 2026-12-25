@@ -1,0 +1,4 @@
+let i=0,s=0;do{i++;if(i>3)continue;s+=i;}while(i<5);
+let k=1<2?10:20;let t=(1,2,3);let o={a:1};delete o.a;let v=void 0;
+function C(){};let c=new C();let b=c instanceof C;let ins='a' in {a:1};
+s+k+t+(v?1:0)+(b?1:0)+(ins?1:0);

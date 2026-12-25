@@ -1,0 +1,24 @@
+class V
+  var _a
+  def init() self._a = 123 end
+  def +() return self._a end
+  def -() return -self._a end
+  def *() return self._a end
+  def /() return self._a end
+  def %() return self._a end
+  def <(o) return true end
+  def <=(o) return true end
+  def ==(o) return true end
+  def !=(o) return false end
+  def >(o) return false end
+  def >=(o) return false end
+  def &(o) return self end
+  def |(o) return self end
+  def ^(o) return self end
+  def <<(o) return self end
+  def >>(o) return self end
+  def ..(o) return self end
+  def ~() return self end
+  def ()(x) return x end
+  def -*() return self._a end
+end

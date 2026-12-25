@@ -1,0 +1,8 @@
+var o = {a:[1,'x',{b:2}]};
+JSON.stringify(o);
+JSON.stringify(new Uint8Array([1,2,3,255]));
+JSON.stringify(new Int16Array(4));
+JSON.stringify(function(){});
+JSON.stringify(undefined);
+JSON.stringify({toJSON:function(){return 'custom';}});
+var c={}; c.self=c; try{JSON.stringify(c);}catch(e){}

@@ -1,0 +1,1 @@
+var k='';for(var i=0;i<150;i++){k='{"k'+i+'":[1,'+k+'],"n":'+i+'}'} try{var x=JSON.parse(k);}catch(e){}x;

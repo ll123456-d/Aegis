@@ -1,0 +1,39 @@
+a = 1r
+b = 1i
+c = 1ri
+d = 0x1p+4
+e = 0x1.8p3
+f = 1_000_000
+g = 1__0
+h = 0b1010
+i = 0o17
+j = 0d10
+k = 0xdeadbeef
+l = 123456789012345678901234567890
+m = 1.0e+308
+n = 1e-323
+o = 0.0
+p a+b+c+d+e+f+g+h+i+j+k+l+m+n+o
+p 1.to_r
+p 2.to_i
+p 3.to_f
+p 4.abs
+p -5.abs
+p +6
+p ~7
+p !true
+p !!
+p defined?(1r)
+p defined?(1i)
+p 0b
+p 0o
+p 0x
+p 0d
+p 1_
+p _1
+p 1.2.3
+p 1..2
+p 1...2
+p (1..)
+p (..1)
+p (1...)

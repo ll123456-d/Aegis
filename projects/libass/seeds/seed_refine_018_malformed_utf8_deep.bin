@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 854
+PlayResY: 480
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default, Arial, 20, &H00FFFFFF, &H000000FF, &H00000000, &H00000000, 0, 0, 0, 0, 100, 100, 0, 0, 1, 2, 1, 2, 10, 10, 10, 1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,OVR:¿Ä
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,SRG:Ì†Ä
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,FIVE:¯àÄÄÄ
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,SIX:¸ÑÄÄÄÄ
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,TRUNC:‰∏
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,CONT:ÄÄ
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,OVL3:‡ÄÄ
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,MAX:Ùèøø
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,BADC:Ä¬¢
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,LONG:¿Ø‡üø

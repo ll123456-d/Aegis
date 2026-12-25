@@ -1,0 +1,6 @@
+var a = "\u0061"
+var b = "\u0088"
+var c = "\u0288"
+var d = "\u1288"
+var e = "\uFFFF"
+var f = "\uF054\uF055"

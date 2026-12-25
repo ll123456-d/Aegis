@@ -1,0 +1,6 @@
+var a = 45f
+var b = 45.f
+var c = 45.ef
+var d = 0x45.
+var e = 0xg
+var f = 0x5g

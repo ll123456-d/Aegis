@@ -1,0 +1,8 @@
+proc { |x; y, z| y = x }
+[1, 2].each { |n; acc| acc = n }
+def fwd(...) = g(...)
+def anon_rest(*) ; g(*) ; end
+def anon_kwrest(**) ; g(**) ; end
+def anon_block(&) ; g(&) ; end
+def fwd2(...) ; g(...) ; end
+def named(a, *rest, k:, **kw, &blk) = a

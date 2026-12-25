@@ -1,0 +1,9 @@
+
+var a = new Array(0xFFFFFFFF);
+a.length = 0xFFFFFFFF;
+var b = new Array(4294967295);
+b.length = 0x7FFFFFFF;
+var c = [];
+c[0xFFFFFF] = 1;
+var d = [1, 2, 3];
+d.length = 0xFFFFFFFF;

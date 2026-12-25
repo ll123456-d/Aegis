@@ -1,0 +1,12 @@
+print(getenv("PATH"));
+print(getenv("HOME"));
+print(getenv("UNQLITE_REFINE_ENV"));
+print(putenv("UNQLITE_REFINE_ENV=probe"));
+print(getenv("UNQLITE_REFINE_ENV"));
+print(get_current_user());
+print(getcwd());
+print(sleep(0));
+print(usleep(1));
+print(usleep(100));
+print(getenv(""));
+print(getenv("/no/such/env/name"));

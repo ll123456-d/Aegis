@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+SUMMARY:a\\b\,c\;d\:e\nf\:+ng\tt
+DON:\n\N;
+x;	""+DT3Hng\tUMMARY:end\\
+ENx;	"IN,+DT30000Z
+FREEBUSY:200d\:X;TZID=:0:;
+X;TZID=:9:;
+X;TZID=:et
+DON:;
+x;	\nf\1"""""""""""""IN;
+x;	"IN;
+D:VCAAR

@@ -1,0 +1,4 @@
+verbatim_empty: !<> empty
+secondary: !!str value
+named_suffix: !tag:example.com,2000:suffix value
+nonspecific: ! value

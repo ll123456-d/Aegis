@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 999999999 999999999" width="999999999" height="999999999">
+<path d="M0 0 L999999999 999999999 L-999999999 -999999999 C 1e999 2e999 3e999 4e999 5e999 6e999 S 0.0000001 0.0000001 1e-999 1e-999 Z" transform="matrix(9.99e99 0 0 9.99e99 0 0)"/>
+<linearGradient id="g"><stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+</svg>

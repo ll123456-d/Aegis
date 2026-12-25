@@ -1,0 +1,5 @@
+import pickle
+obj = {'a': [1, 2, (3, 4)], 'b': {'c': None, 'd': True, 'e': 3.5}}
+raw = pickle.dumps(obj)
+back = pickle.loads(raw)
+print(raw[:8], back)

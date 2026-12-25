@@ -1,0 +1,26 @@
+$vals = array(true, false, 1, 1.5, "1", "abc", NULL, array(1,2), json_decode("{\"a\":1}"));
+foreach($vals as $v){
+  print(is_bool($v));
+  print(is_float($v));
+  print(is_real($v));
+  print(is_double($v));
+  print(is_int($v));
+  print(is_integer($v));
+  print(is_long($v));
+  print(is_string($v));
+  print(is_null($v));
+  print(is_numeric($v));
+  print(is_scalar($v));
+  print(is_array($v));
+  print(is_object($v));
+  print(is_resource($v));
+  print(gettype($v));
+}
+print(intval("42abc"));
+print(floatval("3.14xyz"));
+print(doubleval("2.5"));
+print(strval(12345));
+print(empty(""));
+print(empty(NULL));
+print(dump(1));
+print(get_resource_type(STDIN));

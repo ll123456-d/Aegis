@@ -1,0 +1,131 @@
+# AFL++ / libFuzzer dictionary for libde265 (HEVC/H.265) driven through
+# de265_push_data (libde265/de265.cc:350).
+#
+# Tokens are grouped by the parser layer they serve. Values are taken directly
+# from the libde265 sources (no guesswork):
+#   * Annex-B framing        nal-parser.cc:254-393  (00 00 01 state machine)
+#   * emulation prevention   nal-parser.cc:318-325  (00 00 03 removal)
+#   * NAL header layout      nal.cc:25-35           (1 + 6 + 6 + 3 bits)
+#   * NAL unit types         nal.h:55-102
+#   * SEI payload type       sei.cc:32, 369
+#   * RBSP framing           bitstream.cc check_rbsp_trailing_bits
+
+# ---------------------------------------------------------------------------
+# Annex-B start codes and emulation prevention
+# ---------------------------------------------------------------------------
+sc3="\x00\x00\x01"
+sc4="\x00\x00\x00\x01"
+sc_long="\x00\x00\x01\x00\x00\x01"
+epb="\x00\x00\x03"
+zero2="\x00\x00"
+zero_run="\x00\x00\x00\x00"
+
+# ---------------------------------------------------------------------------
+# NAL header first byte: forbidden_zero_bit(1)=0 | nal_unit_type(6) | layer_id hi
+#   byte = nal_unit_type << 1
+# ---------------------------------------------------------------------------
+nal_trail_n="\x00"
+nal_trail_r="\x02"
+nal_tsa_n="\x04"
+nal_tsa_r="\x06"
+nal_stsa_n="\x08"
+nal_stsa_r="\x0a"
+nal_radl_n="\x0c"
+nal_radl_r="\x0e"
+nal_rasl_n="\x10"
+nal_rasl_r="\x12"
+nal_b_14="\x1c"
+nal_b_15="\x1e"
+nal_bla_w_lp="\x20"
+nal_bla_w_radl="\x22"
+nal_bla_n_lp="\x24"
+nal_idr_w_radl="\x26"
+nal_idr_n_lp="\x28"
+nal_cra="\x2a"
+nal_rsv_22="\x2c"
+nal_rsv_23="\x2e"
+nal_rsv_31="\x3e"
+nal_vps="\x40"
+nal_sps="\x42"
+nal_pps="\x44"
+nal_aud="\x46"
+nal_eos="\x48"
+nal_eob="\x4a"
+nal_fd="\x4c"
+nal_prefix_sei="\x4e"
+nal_suffix_sei="\x50"
+nal_rsv_41="\x52"
+nal_rsv_47="\x5e"
+
+# ---------------------------------------------------------------------------
+# NAL header second byte: nuh_layer_id(6) | nuh_temporal_id_plus1(3)
+#   layer_id = 0 : 0x01 (tid 0) .. 0x07 (tid 6)
+#   layer_id = 1 : 0x08 .. 0x0f   -> discarded at decctx.cc:1105
+# ---------------------------------------------------------------------------
+nal_hdr_tid0="\x01"
+nal_hdr_tid6="\x07"
+nal_hdr_layer1="\x09"
+nal_hdr_tid0_zero="\x00"
+
+# ---------------------------------------------------------------------------
+# Complete Annex-B NAL prefixes for each parameter-set / SEI / slice type
+# ---------------------------------------------------------------------------
+nal_vps_hdr="\x00\x00\x01\x40\x01"
+nal_sps_hdr="\x00\x00\x01\x42\x01"
+nal_pps_hdr="\x00\x00\x01\x44\x01"
+nal_idr_hdr="\x00\x00\x01\x26\x01"
+nal_cra_hdr="\x00\x00\x01\x2a\x01"
+nal_trailr_hdr="\x00\x00\x01\x02\x01"
+nal_prefix_sei_hdr="\x00\x00\x01\x4e\x01"
+nal_suffix_sei_hdr="\x00\x00\x01\x50\x01"
+nal_eos_hdr="\x00\x00\x01\x48\x01"
+nal_aud_hdr="\x00\x00\x01\x46\x01"
+
+# ---------------------------------------------------------------------------
+# SEI payload framing (sei.cc:369-400)
+# ---------------------------------------------------------------------------
+sei_type_dph="\x84"
+sei_type_pic_timing="\x01"
+sei_type_recovery="\x06"
+sei_hash_type_md5="\x00"
+sei_hash_type_crc="\x01"
+sei_hash_type_checksum="\x02"
+sei_ext_255="\xff"
+sei_end="\x80"
+
+# ---------------------------------------------------------------------------
+# SPS/PPS range-extension and scaling-list markers found in the bitstream
+# ---------------------------------------------------------------------------
+sps_ext_range="\xa0"
+pps_ext_range="\xa0"
+scaling_list_pred="\x00\x00"
+rbsp_stop_bit="\x80"
+ff_run4="\xff\xff\xff\xff"
+ff_run8="\xff\xff\xff\xff\xff\xff\xff\xff"
+
+# ---------------------------------------------------------------------------
+#   * SEI decoded-picture-hash invalid enum (the confirmed crash class)
+#   * read_sei switch arms other than payload_type 1 / 132
+#   * B-slice + dependent-slice + lists-modification header fields
+#   * VPS extension branch
+# ---------------------------------------------------------------------------
+sei_hash_type_oor3="\x03"
+sei_hash_type_oor_ff="\xff"
+sei_hash_type_sweep_head="\x00\x11\x22\x33\x44\x55\x66\x77\x88\x99\xaa\xbb\xcc\xdd\xee\xff"
+sei_type_dph_mono="\x84"
+sei_type_user_data_unregistered="\x05"
+sei_type_active_parameter_sets="\x81\x06"
+sei_type_buffering_period="\x00"
+sei_type_pic_timing_="\x01"
+sei_type_film_grain="\x13"
+sei_type_frame_packing="\x2d"
+sei_size_0x0d="\x0d"
+sei_size_0x11="\x11"
+sei_size_0x2e="\x2e"
+sei_size_0x31="\x31"
+sei_size_ff_run="\xff\xff\xff\xff"
+nal_nut_dependent_slice_flag="\x80"
+slice_b_flag="\x01"
+slice_pps_dependent_enabled="\x01"
+vps_extension_flag_set="\x7f\xff"
+pps_ext_lists_modification="\x01"

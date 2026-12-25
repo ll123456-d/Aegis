@@ -1,0 +1,19 @@
+
+class A extends B {
+  constructor(x) { super(x); this.y = x; }
+  static s = 2;
+  get z() { return 1; }
+}
+let a = (b = 1, ...c) => b + c[0];
+const [x, y, ...rest] = [1, 2, 3];
+const {p, q = 4} = obj;
+function* gen() { yield 1; }
+async function f() { await g(); }
+const t = `tmpl ${x}`;
+const tag = (s, ...v) => s.length;
+tag`a${1}b`;
+for (const k of arr) {}
+for (const k in obj) {}
+x?.y?.[z] ?? 0;
+a = 0b1010; b = 0o17; c = 0xFFn; d = 1_000_000;
+new.target;

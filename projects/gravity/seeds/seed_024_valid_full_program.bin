@@ -1,0 +1,15 @@
+#! /usr/bin/env gravity
+// full program coverage
+import system;
+func sum(a, b) { return a + b }
+func apply(f, x) { return f(x) }
+func main() {
+  var list = [1, 2, 3];
+  var map = {"one": 1, "two": 2};
+  var total = 0;
+  for (var i = 0; i < list.count; i += 1) { total += list[i] }
+  var dbl = func (v) { return v * 2 };
+  var r = apply(dbl, total);
+  var s = "result: \(r)";
+  return r
+}

@@ -1,0 +1,24 @@
+unterminated code span `never closed
+
+odd backtick runs `` ` `` `` ``
+
+unmatched emphasis *star **double ***triple _under __dunder
+
+unmatched closes *** ___ ** *
+
+broken refdef [x]: 
+
+ref to missing [nope]
+
+truncated style block <style>body{color:red}
+
+truncated comment <!-- never closed
+
+truncated html <table><tr><td>
+
+unterminated fence below
+
+```
+code that never ends
+| a | b |
+|:--|--:|

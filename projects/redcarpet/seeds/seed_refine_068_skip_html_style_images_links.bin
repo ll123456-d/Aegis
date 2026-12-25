@@ -1,0 +1,29 @@
+ÿ<div>
+raw html block
+</div>
+
+<style>body { margin: 0 }</style>
+
+<script>alert(1)</script>
+
+<!-- comment with <b>markup</b> inside -->
+
+<?php echo 1; ?>
+
+<![CDATA[ raw cdata ]]>
+
+inline <span>html</span> and <br/> and <hr>
+
+![image alt](/img.png "title")
+
+![ref image][iref]
+
+[iref]: /img2.png "t2"
+
+[link](http://example.com/l "link title")
+
+[reflink][lref]
+
+[lref]: http://example.com/r 'r title'
+
+<a href="http://example.com/raw">raw anchor</a>

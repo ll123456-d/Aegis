@@ -1,0 +1,13 @@
+x = 0
+def h():
+    global x
+    x = 5
+    with open('/dev/null') as f:
+        pass
+    assert x == 5, 'msg'
+    del x
+g = 0
+def bad():
+    nonlocal g
+h()
+print('ok')

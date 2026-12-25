@@ -1,0 +1,13 @@
+import pickle
+objs = [set([1, 2, 3]), frozenset([1]), slice(1, 9, 2), range(5),
+        b'bytes', None, True, False, 1.5, -0.0,
+        123456789012345678, [1, [2, {3: 4}]], {'k': 'v'}]
+for o in objs:
+    try:
+        d = pickle.dumps(o)
+    except Exception:
+        continue
+    try:
+        pickle.loads(d)
+    except Exception:
+        pass

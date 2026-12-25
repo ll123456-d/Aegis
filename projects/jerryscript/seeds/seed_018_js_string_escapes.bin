@@ -1,0 +1,8 @@
+
+var s1 = "Aé\u{1F600}";
+var s2 = "\x41\x42\x43";
+var s3 = "\101\102\103";
+var s4 = "line\n\t\r\\\"\'";
+var s5 = '\'quoted\' back\\slash';
+var s6 = "  ";
+var s7 = "\0\x00";

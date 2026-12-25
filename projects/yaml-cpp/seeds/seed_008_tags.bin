@@ -1,0 +1,4 @@
+a: !!str 123
+b: !<tag:example.com,2000:app/foo> bar
+c: !named!suffix val
+d: ! plain

@@ -1,0 +1,9 @@
+$f = function($x){ return $x * 2; };
+print($f(21));
+$g = function($a, $b){ return $a . "-" . $b; };
+print($g("a","b"));
+$arr = array(1,2,3);
+print(array_map($f, $arr));
+$h = function($v){ return $v . "!"; };
+$out = array_map($h, array("x","y"));
+print($out);

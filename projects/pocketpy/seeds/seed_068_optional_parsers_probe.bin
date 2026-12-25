@@ -1,0 +1,12 @@
+for name in ['lz4', 'msgpack', 'colorcvt', 'conio']:
+    try:
+        m = __import__(name)
+        print(name, 'ok')
+    except Exception:
+        print(name, 'missing')
+try:
+    import msgpack
+    print(msgpack.loads(b'\xc1'))
+    print(msgpack.loads(b'\x92\x01\x02'))
+except Exception:
+    pass

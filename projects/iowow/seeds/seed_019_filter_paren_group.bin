@@ -1,0 +1,1 @@
+( /[age <= 20] or /[lastName re "Do.*"] ) and /pets/*

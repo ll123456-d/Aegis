@@ -1,0 +1,35 @@
+ÿÿ## Header with <em>raw</em> HTML
+
+<div class="x">
+<blockquote>raw block</blockquote>
+</div>
+
+<style>p { color: red }</style>
+
+<script>var x = 1 < 2;</script>
+
+<!-- a comment -->
+
+A paragraph with	tabs	inside	it and an ![image](/img.png "title") and a [link](javascript:alert(1)) and a [safe](http://example.com/x).
+
+| col | col2 |
+| :--- | ---: |
+| 1 | 2 |
+
+```c
+int main(void) { return 0; }
+```
+
+> quoted text
+> > deeper quote
+> - list in quote
+
+Footnote reference[^n1] and another[^n2].
+
+[^n1]: first footnote
+
+[^n2]: second footnote
+
+~~strike~~ ==highlight== ^sup^ _underline_ "quote span"
+
+lead-in text then www.example.com/path and http://example.org/a

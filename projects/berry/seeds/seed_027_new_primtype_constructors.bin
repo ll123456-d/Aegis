@@ -1,0 +1,8 @@
+var a = list()
+var b = map()
+var c = range(0, 10)
+var d = bytes()
+var e = bytes("aabb")
+var f = list(1, 2, 3)
+var g = map(1, 2)
+var h = bytes("00"*4)

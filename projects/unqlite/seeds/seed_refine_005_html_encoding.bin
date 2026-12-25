@@ -1,0 +1,17 @@
+$s = "<a href=\"x\">Tom & Jerry's</a>";
+print(htmlspecialchars($s));
+print(htmlspecialchars($s, ENT_QUOTES));
+print(htmlspecialchars_decode("&lt;b&gt;"));
+print(htmlentities($s));
+print(html_entity_decode("&lt;b&gt;&amp;"));
+print(get_html_translation_table(HTML_ENTITIES));
+print(base64_encode("hello"));
+print(base64_decode("aGVsbG8="));
+print(convert_uuencode("hello"));
+print(convert_uudecode(convert_uuencode("hello")));
+print(urlencode("a b&c=d"));
+print(urldecode("a+b%26c%3Dd"));
+print(rawurlencode("a b&c=d"));
+print(rawurldecode("a%20b%26c%3Dd"));
+print(utf8_encode("hello"));
+print(utf8_decode("hello"));

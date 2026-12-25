@@ -1,0 +1,18 @@
+try
+  var a = 1
+  raise 'my_error'
+except .. as e, m
+  print(e, m)
+end
+try
+  raise 'my_error', 'detail'
+except 'my_error' as e, m
+  print(e)
+except 'other', 'x' as e, m
+  print(m)
+end
+try
+  var b = 2
+except ..
+  print('caught')
+end

@@ -1,0 +1,1 @@
+s0='';s1='a';s2='ab';s3='abc';s4='abcd';s5='abcde';s6='abcdef';s7='abcdefg';s8='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';[s0.length,s1.length,s4.length,s5.length,s6.length,s7.length];

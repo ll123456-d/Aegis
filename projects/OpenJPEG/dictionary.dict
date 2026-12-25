@@ -1,0 +1,144 @@
+#
+# AFL++ dictionary for OpenJPEG 2.5.2 fuzzing (opj_read_header / CVE-2024-56827)
+# Harness: LLVMFuzzerTestOneInput (J2K + JP2 dual-format dispatch)
+#
+# Sources:
+#   - src/lib/openjp2/j2k.h          J2K_MS_* marker codes (lines 72-99)
+#   - src/lib/openjp2/jp2.c/jp2.h    JP2 box type constants + color space enums
+#   - src/lib/openjp2/j2k.c          read_sot / read_tlm / read_plt / read_ppm
+#                                     / read_ppt / read_sop parsing logic
+#   - static_analysis.json           suspicious_points (add_tlmarker CVE path)
+#   - libFuzzer measured recommended entries (high-frequency tokens in fuzz_ckpt13.log)
+#
+# v2 update: added libFuzzer recommended entries, SOT TPsot=255/Psot boundary, SOP/EPH, TLM Stlm enum.
+
+# ---------- libFuzzer measured high-frequency tokens (fuzz_ckpt13.log) ----------
+fz_8zero="\x00\x00\x00\x00\x00\x00\x00\x00"
+fz_ho="HO"
+fz_ffff="\xff\xff\xff\xff"
+
+# ---------- J2K codestream markers (j2k.h:72-99) ----------
+soc="\xff\x4f"
+cap="\xff\x50"
+siz="\xff\x51"
+cod="\xff\x52"
+coc="\xff\x53"
+tlm="\xff\x55"
+plm="\xff\x57"
+plt="\xff\x58"
+cpf="\xff\x59"
+qcd="\xff\x5c"
+qcc="\xff\x5d"
+rgn="\xff\x5e"
+poc="\xff\x5f"
+ppm="\xff\x60"
+ppt="\xff\x61"
+crg="\xff\x63"
+com="\xff\x64"
+mct="\xff\x74"
+mcc="\xff\x75"
+mco="\xff\x77"
+cbd="\xff\x78"
+sot="\xff\x90"
+sop="\xff\x91"
+eph="\xff\x92"
+sod="\xff\x93"
+eoc="\xff\xd9"
+
+# ---------- SOT marker TPsot/TNsot combination (CVE-2024-56827 add_tlmarker path) ----------
+sot_tpsot0_tnsot1="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\x00\x00\x01"
+sot_tpsot0_tnsot0="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\x00\x00\x00"
+sot_tpsot1_tnsot1="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\x01\x00\x01"
+sot_tpsot1_tnsot3="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\x01\x00\x03"
+sot_tpsot2_tnsot0="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\x02\x00\x00"
+sot_tpsot2_tnsot3="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\x02\x00\x03"
+sot_tpsot255_tnsot0="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\xff\x00\x00"
+sot_psot0="\x00\x00\x00\x00"
+sot_psot12="\x00\x00\x00\x0c"
+sot_psot14="\x00\x00\x00\x0e"
+
+# ---------- TLM marker structure (read_tlm j2k.c:3654, Stlm: ST=(>>4)&3, SP=(>>6)&1) ----------
+tlm_stlm0="\x00\x00"
+tlm_stlm_st1="\x10\x00"
+tlm_stlm_st2="\x20\x00"
+tlm_stlm_sp1="\x40\x00"
+
+# ---------- SOP/EPH marker (read_sop j2k.c:4894) ----------
+sop_l4="\xff\x91\x00\x04"
+eph_marker="\xff\x92"
+
+# ---------- JP2 box types (jp2.h:49-61) ----------
+jp2_sig_full="\x00\x00\x00\x0cjP  \x0d\x0a\x87\x0a"
+jp2_jp="jP  "
+jp2_magic="\x0d\x0a\x87\x0a"
+jp2_ftyp="ftyp"
+jp2_jp2h="jp2h"
+jp2_ihdr="ihdr"
+jp2_colr="colr"
+jp2_bpcc="bpcc"
+jp2_pclr="pclr"
+jp2_cmap="cmap"
+jp2_cdef="cdef"
+jp2_jp2c="jp2c"
+jp2_brand_jp2="jp2 "
+
+# ---------- JP2 color space enum (jp2.c:2874-2885) ----------
+jp2_clrspc_srgb="\x00\x00\x00\x10"
+jp2_clrspc_gray="\x00\x00\x00\x11"
+jp2_clrspc_sycc="\x00\x00\x00\x12"
+jp2_clrspc_eycc="\x00\x00\x00\x18"
+jp2_clrspc_cmyk="\x00\x00\x00\x0c"
+
+# ---------- JP2 box data header ----------
+jp2_ihdr_14bytes="\x00\x00\x00\x81\x00\x00\x00\x81\x00\x01\x07\x07\x00\x00"
+jp2_colr_meth1="\x01\x00\x00"
+jp2_pclr_ne1_npc1="\x00\x01\x01"
+jp2_pclr_bi7="\x07"
+
+# ---------- COD/SIZ common bytes (read_cod j2k.c:2660 / read_siz j2k.c:2074) ----------
+cod_scod_0="\x00\x00\x00\x01\x00"
+cod_scod_sop="\x02\x00\x00\x01\x00"
+cod_scod_eph="\x04\x00\x00\x01\x00"
+cod_scod_prt="\x01\x00\x00\x01\x00"
+qcd_sqcd0_siqnt="\x00\x00\x00"
+qcd_sqcd1_noqnt="\x20\x00"
+siz_csiz_1comp="\x00\x01"
+siz_csiz_3comp="\x00\x03"
+siz_ssiz_8bit="\x07\x01\x01"
+numlayers_1="\x00\x01"
+numlayers_65535="\xff\xff"
+siz_rsiz0="\x00\x00"
+siz_129x129="\x00\x00\x00\x81\x00\x00\x00\x81"
+siz_tdx65="\x00\x00\x00\x41"
+
+# ---------- PPM/PPT marker structures ----------
+ppm_z0_nppm4="\x60\x00\x00\x04\x00\x00\x00\x00"
+ppm_z0_nppm10="\x60\x00\x00\x0a\x00\x00\x00\x00"
+ppt_z0="\x61\x00"
+ppt_z0_data3="\x61\x00\x00\x00\x00\x03"
+
+# ---------- COC/QCC/RGN/POC structures (read_coc j2k.c:2937) ----------
+coc_ccoc0_scoc0="\x00\x00"
+qcc_cqcc0_sqcc0="\x00\x00"
+rgn_crgn0_srgn0="\x00\x00\x00"
+poc_header="\x00\x00\x00\x01\x00\x00\x00"
+
+# ---------- common marker length fields ----------
+len_10="\x00\x0a"
+len_4="\x00\x04"
+len_12="\x00\x0c"
+len_41="\x00\x29"
+
+# ---------- v3 enhancements: unknown marker / JP2 XL box / SOT depth boundary ----------
+unk_marker="\xff\xb5"
+jp2_xlbox_len1="\x00\x00\x00\x01"
+jp2_xlbox_ftyp="\x00\x00\x00\x01ftyp\x00\x00\x00\x00\x00\x00\x00\x14"
+sot_tpsot1_tnsot0="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\x01\x00\x00"
+sot_tpsot5_tnsot0="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\x05\x00\x00"
+sot_tpsot0_tnsot255="\xff\x90\x00\x0a\x00\x00\x00\x00\x00\x00\x00\xff"
+sot_psot13="\x00\x00\x00\x0d"
+siz_tdx0="\x00\x00\x00\x00"
+siz_ssiz_prec32="\x1f\x01\x01"
+coc_ccoc1="\x00\x01\x00"
+ppm_z255="\xff\x00\x00\x00\x04"
+ppt_z255="\xff\x00\x00"

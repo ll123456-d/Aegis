@@ -1,0 +1,8 @@
+BEGIN:VCALENDAR
+X:,a
+X:,
+A:,x
+B:,y,z
+X:ab,cd
+X:a,b
+END:VCALENDAR

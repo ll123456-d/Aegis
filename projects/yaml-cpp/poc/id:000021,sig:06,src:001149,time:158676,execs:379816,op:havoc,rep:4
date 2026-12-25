@@ -1,0 +1,16 @@
+base: &ååa: 1
+.1.1: &ååa: 1
+.1.1
+---
+a: 1
+..lf: &åanMhor [1+ÿ&anchåå]
+copy:...
+|+
+  keep
+  all
+
+&b: |-
+  strèl
+
+&b: |-
+  sfref}

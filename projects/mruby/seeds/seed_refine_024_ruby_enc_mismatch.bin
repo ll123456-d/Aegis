@@ -1,0 +1,10 @@
+# encoding: utf-8
+# ÿş€ illegal utf8 in comment
+s = "ÿş€‚"
+t = "Ã("
+u = "í €"
+v = "ô€€"
+p s.bytesize
+p t.bytesize
+p u.bytesize
+p v.bytesize

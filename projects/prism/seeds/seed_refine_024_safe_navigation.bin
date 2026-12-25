@@ -1,0 +1,11 @@
+a = nil
+b = a&.b
+c = a&.b&.c
+d = a&.b(1, 2)
+a&.b = 1
+a&.b += 1
+e = 1&.to_s
+f = a&.b { |x| x }
+g = (a&.b)&.c
+h = a&.[](0)
+i = a&.b || a&.c

@@ -1,0 +1,2 @@
+let o=JSON.parse('{"a":1,"b":"foo","c":true,"d":[null],"e":"1\\n2"}');
+JSON.stringify(o);

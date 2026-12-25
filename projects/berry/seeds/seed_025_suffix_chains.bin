@@ -1,0 +1,8 @@
+var a = [[1,2],[3,4]]
+var b = a[0][1]
+class C var x def init() self.x = [1,2,3] end def g() return self.x end end
+var c = C()
+var d = c.g()[1]
+var e = c.x[0]
+var f = {'a': {'b': [10, 20]}}
+var g = f['a']['b'][1]

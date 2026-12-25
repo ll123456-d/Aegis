@@ -1,0 +1,2 @@
+JSON.parse("\"\\u0041\\u00e9\\n\\t\\r\\b\\f\\\"\\\\\"");
+JSON.stringify(JSON.parse('["\\u0000\\u001f","\\ud83d\\ude00"]'));

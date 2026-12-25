@@ -1,0 +1,1 @@
+var d='{"a":'.repeat(4000)+'1'+'}'.repeat(4000);try{var x=JSON.parse(d);}catch(e){}x;

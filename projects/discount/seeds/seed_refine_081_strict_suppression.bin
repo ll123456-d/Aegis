@@ -1,0 +1,38 @@
+# Header
+
+| a | b |
+|:--|--:|
+| 1 | 2 |
+
+=term=
+  definition
+
+[^fn]: footnote body
+
+ref [^fn]
+
+```fenced code
+body
+```
+
+superscript x^2 and y^(a b)
+
+strikethrough ~~gone~~
+
+-> centered block <-
+
+[t](u){#id .cls}
+
+> %class: strict
+> %id: strict
+
+#github tag
+
+$latex math$ and $$display$$
+
+<style>strict{css}</style>
+
+1) ordered paren
+
+auto <http://x/> and bare http://y/ link
+

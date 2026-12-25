@@ -1,0 +1,1 @@
+<svg><style>.a { fill: red; stroke-width: 2; } .b { fill: blue; opacity: 0.5; }</style><rect class="a b" x="0" y="0" width="40" height="40"/><rect class="a" x="0" y="50" width="40" height="40"/></svg>

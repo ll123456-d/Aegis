@@ -1,0 +1,6 @@
+# coding: EUC-JP
+# あいう
+s = "あい"
+p s.length
+t = "あ" + "い"
+p t

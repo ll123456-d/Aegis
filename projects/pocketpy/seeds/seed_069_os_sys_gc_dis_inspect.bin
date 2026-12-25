@@ -1,0 +1,7 @@
+import sys, gc, dis, inspect, importlib
+gc.collect()
+print(sys.version if hasattr(sys, 'version') else 'v')
+def f(a, b=1):
+    return a + b
+print(inspect.signature(f) if hasattr(inspect, 'signature') else 'n')
+print(dis.dis(f) if hasattr(dis, 'dis') else 'n')

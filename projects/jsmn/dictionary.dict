@@ -1,0 +1,85 @@
+#
+# AEGIS jsmn fuzz dictionary (AFL++ format)
+#
+# Target: jsmn_parse (jsmn.h:268) -> dump (harness.c:32)
+# Source: tokens extracted from branch-by-branch analysis of the jsmn.h parsing state machine:
+#   - JSON structural symbols ({ [ } ] : , and double quotes)  —— jsmn_parse main loop case '{'/'['/']'/'}'/'"'/':'/','
+#   - Keywords and primitive forms (true/false/null, numbers, negative numbers, decimals, exponents) —— jsmn_parse_primitive
+#   - String escape sequences (\", \\, \b, \f, \r, \n, \t, \uXXXX) —— jsmn_parse_string
+#   - Malformed struct fragments targeting the toksuper state machine / dump OOB (missing commas/duplicate colons/stray tokens after containers)
+#   - Crash-family deeply nested fragments (confirmed 512-level object chain that dumps out-of-bounds)
+#
+# Within values, \xHH is a hex escape; \x22 = ", \x5c = backslash, \x7b = {, \x7d = }
+#
+
+# --- JSON structural symbols ---
+brace_open="\x7b"
+brace_close="\x7d"
+bracket_open="\x5b"
+bracket_close="\x5d"
+colon="\x3a"
+comma="\x2c"
+quote="\x22"
+
+# --- keywords / primitive shapes ---
+json_true="true"
+json_false="false"
+json_null="null"
+digit_zero="0"
+digit_one="1"
+neg_sign="-"
+neg_int="-1"
+float_pi="3.14"
+float_neg="-0.5"
+exp_num="1e10"
+exp_neg="-1e-3"
+big_num="1234567890"
+
+# --- string samples ---
+str_a="\x22a\x22"
+str_key="\x22key\x22"
+str_value="\x22value\x22"
+str_hello="\x22hello\x22"
+
+# --- escape sequences (jsmn_parse_string escape whitelist) ---
+esc_quote="\x5c\x22"
+esc_slash="\x5c\x2f"
+esc_backslash="\x5c\x5c"
+esc_backspace="\x5cb"
+esc_formfeed="\x5cf"
+esc_cr="\x5cr"
+esc_lf="\x5cn"
+esc_tab="\x5ct"
+esc_unicode="\x5cu0041"
+esc_unicode_pair="\x5cuD83D\x5cuDE00"
+uni_trunc="\x5cu12"
+uni_badhex="\x5cu12g"
+
+# --- whitespace/boundary bytes ---
+space="\x20"
+ctrl_tab="\x09"
+ctrl_cr="\x0d"
+ctrl_lf="\x0a"
+
+# --- malformed structure fragments (toksuper state machine / dump size inconsistency) ---
+# {"a":1 2} single key multiple values
+obj_double_value="\x7b\x22a\x22\x3a1\x202\x7d"
+# {"a":1:2:3} repeated colons
+obj_repeat_colon="\x7b\x22a\x22\x3a1\x3a2\x3a3\x7d"
+# {"a":1 "b":2} missing comma
+obj_missing_comma="\x7b\x22a\x22\x3a1\x20\x22b\x22\x3a2\x7d"
+# {"a":{}}1 stray value after container
+obj_trailing_garbage="\x7b\x22a\x22\x3a\x7b\x7d\x7d1"
+# {1 2 3} bare value sequence
+obj_bare_values="\x7b1\x202\x203\x7d"
+# [1,2]:3 colon after array
+arr_then_colon="\x5b1\x2c2\x5d\x3a3"
+# Mixed malformation: missing comma + empty container + duplicate colon
+mixed_malformed="\x22a\x22:1 \x22b\x22:{}{}[]::2"
+
+# --- crash family deeply nested fragments (confirmed dump out-of-bounds, 512-level object chain) ---
+deep_obj_prefix="\x7b\x22a\x22\x3a\x20\x20\x20"
+crash_mutant_layer="\x7b\x22a\x22d\x20\x20\x20"
+spaced_obj_open="{\x22a\x22:   {\x22a\x22:   "
+open_brace_stack="\x7b\x7b\x7b\x7b\x7b"
+close_brace_stack="\x7d\x7d\x7d\x7d\x7d"

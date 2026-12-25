@@ -1,0 +1,19 @@
+base: &ווa: 1
+...
+%YAML 1.1
+---
+a: 1
+..lf: &וווווווווווווווanMhor [1+ÿ]
+copy:...
+|+
+  keep
+  all
+
+&b: |-
+  st2טfre...
+|+
+  keep
+! all
+
+&b: †-
+ÿ stf}

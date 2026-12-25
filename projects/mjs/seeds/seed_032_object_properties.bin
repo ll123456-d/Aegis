@@ -1,0 +1,2 @@
+let p={a:1};let o=Object.create(p);o.b=2;let k='a';[o.a,o.b,o['a'],p.a];
+let d={};for(let i=0;i<16;i++){d['k'+i]=i;}d.k15;

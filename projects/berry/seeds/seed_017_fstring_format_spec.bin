@@ -1,0 +1,9 @@
+var x = 3.1415
+var y = 7
+var a = f"A = {1+1:s}"
+var b = f"A = {1+1:i}"
+var c = f"A = {1+1:04i}"
+var d = f"P = {x:.2f}"
+var e = f"{y:%08d}"
+var g = f"{y:>{y}}" 
+var h = f"a{{b}}c{d}e"

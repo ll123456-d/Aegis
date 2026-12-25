@@ -1,0 +1,15 @@
+def f():
+    pass
+class C:
+    pass
+if 1:
+    pass
+while 0:
+    pass
+try:
+    pass
+except Exception:
+    pass
+def g():
+
+print('ok')

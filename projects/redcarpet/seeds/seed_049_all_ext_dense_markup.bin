@@ -1,0 +1,16 @@
+ÿ # H1 with *em* and [l](http://x.y/)
+
+> quote with "quoted" text and ~~strike~~ ==hl== _u_
+
+| a | b |
+|:--|--:|
+| 1 | 2 |
+
+[ref]: http://ref.example/ "T"
+[^fn]: a footnote body
+
+```c
+code
+```
+
+http://bare.example/ user@host.example www.www.example/ `code` &amp; \* ^2 [ref] [^fn]

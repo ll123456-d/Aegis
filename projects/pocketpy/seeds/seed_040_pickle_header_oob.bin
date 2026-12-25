@@ -1,0 +1,3 @@
+import pickle
+raw = b'PK'
+r = pickle.loads(raw)

@@ -1,0 +1,6 @@
+BEGIN:VCALENDAR
+SUMMARY:a\\b\,c\;d\:e\nf\ng\tt
+DESCRIPTION:\n\t\r\b\f\0\x
+X-ESC:a\\
+SUMMARY:end\\
+END:VCALENDAR

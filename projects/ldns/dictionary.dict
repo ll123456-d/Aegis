@@ -1,0 +1,230 @@
+# AEGIS AFL++ dictionary — ldns 1.9.3 / ldns_wire2pkt (wire2host.c:406)
+# All values come from measured constants in ldns/rr.h, rr.c (rdata_field_descriptors), wire2host.c.
+# DNS wire is network byte order (big-endian), so all numeric values are written as big-endian literals.
+
+# ---------- RFC1035 fixed 12-byte header fields ----------
+dns_id_marker="\xbe\xef"
+dns_flags_query="\x01\x00"
+dns_flags_response="\x81\x80"
+dns_flags_response_aa="\x85\x80"
+dns_count_zero="\x00\x00"
+dns_count_one="\x00\x01"
+dns_count_two="\x00\x02"
+dns_count_max="\xff\xff"
+
+# ---------- RR types (ldns/rr.h, big-endian uint16) ----------
+rrtype_a="\x00\x01"
+rrtype_ns="\x00\x02"
+rrtype_md="\x00\x03"
+rrtype_mf="\x00\x04"
+rrtype_cname="\x00\x05"
+rrtype_soa="\x00\x06"
+rrtype_null="\x00\x0a"
+rrtype_wks="\x00\x0b"
+rrtype_ptr="\x00\x0c"
+rrtype_hinfo="\x00\x0d"
+rrtype_mx="\x00\x0f"
+rrtype_txt="\x00\x10"
+rrtype_rp="\x00\x11"
+rrtype_x25="\x00\x13"
+rrtype_aaaa="\x00\x1c"
+rrtype_loc="\x00\x1d"
+rrtype_srv="\x00\x21"
+rrtype_naptr="\x00\x23"
+rrtype_cert="\x00\x25"
+rrtype_dname="\x00\x27"
+rrtype_opt="\x00\x29"
+rrtype_apl="\x00\x2a"
+rrtype_ds="\x00\x2b"
+rrtype_sshfp="\x00\x2c"
+rrtype_ipseckey="\x00\x2d"
+rrtype_rrsig="\x00\x2e"
+rrtype_nsec="\x00\x2f"
+rrtype_dnskey="\x00\x30"
+rrtype_dhcid="\x00\x31"
+rrtype_nsec3="\x00\x32"
+rrtype_nsec3param="\x00\x33"
+rrtype_tlsa="\x00\x34"
+rrtype_hip="\x00\x37"
+rrtype_ninfo="\x00\x38"
+rrtype_cds="\x00\x3b"
+rrtype_cdnskey="\x00\x3c"
+rrtype_openpgpkey="\x00\x3d"
+rrtype_csync="\x00\x3e"
+rrtype_zonemd="\x00\x3f"
+rrtype_svcb="\x00\x40"
+rrtype_https="\x00\x41"
+rrtype_spf="\x00\x63"
+rrtype_nid="\x00\x68"
+rrtype_l32="\x00\x69"
+rrtype_l64="\x00\x6a"
+rrtype_lp="\x00\x6b"
+rrtype_eui48="\x00\x6c"
+rrtype_eui64="\x00\x6d"
+rrtype_tkey="\x00\xf9"
+rrtype_tsig="\x00\xfa"
+rrtype_ixfr="\x00\xfb"
+rrtype_uri="\x01\x00"
+rrtype_caa="\x01\x01"
+rrtype_avc="\x01\x02"
+rrtype_doa="\x01\x03"
+rrtype_amtrelay="\x01\x04"
+rrtype_resinfo="\x01\x05"
+rrtype_wallet="\x01\x06"
+rrtype_cla="\x01\x07"
+rrtype_unknown_max="\xff\xff"
+
+# ---------- RR class (CLASS) ----------
+class_in="\x00\x01"
+class_cs="\x00\x02"
+class_ch="\x00\x03"
+class_hs="\x00\x04"
+class_none="\x00\xfe"
+class_any="\x00\xff"
+
+# ---------- domain wire encoding / labels ----------
+name_root="\x00"
+name_example_com="\x07example\x03com\x00"
+name_www="\x03www"
+name_host="\x04host"
+name_ns1="\x03ns1"
+name_mail="\x04mail"
+name_underscore_dmarc="\x06_dmarc"
+name_key="\x03key"
+name_label_len_1="\x01"
+name_label_len_63="\x3f"
+name_label_len_64="\x40"
+
+# ---------- compressed pointer (label top two bits set to 1 -> 0xC0) ----------
+dnsp_compress_000c="\xc0\x0c"
+dnsp_compress_0000="\xc0\x00"
+dnsp_compress_000e="\xc0\x0e"
+dnsp_compress_00ff="\xc0\xff"
+dnsp_all_ones="\xff\xff"
+
+# ---------- EDNS0 / OPT ----------
+opt_udp_size_512="\x02\x00"
+opt_udp_size_1232="\x04\xd0"
+opt_udp_size_4096="\x10\x00"
+opt_udp_size_max="\xff\xff"
+opt_ttl_zero="\x00\x00\x00\x00"
+
+# ---------- NSEC3 / NSEC3PARAM ----------
+nsec3_hash_sha1="\x01"
+nsec3_flags_optout="\x01"
+nsec3_salt_len_0="\x00"
+nsec3_salt_len_4="\x04"
+nsec3_salt_len_max="\xff"
+nsec3_next_owner_len_20="\x14"
+nsec3_iterations_zero="\x00\x00"
+
+# ---------- SVCB / HTTPS SvcParamKey ----------
+svcparam_mandatory="\x00\x00"
+svcparam_alpn="\x00\x01"
+svcparam_no_default_alpn="\x00\x02"
+svcparam_port="\x00\x03"
+svcparam_ipv4hint="\x00\x04"
+svcparam_ech="\x00\x05"
+svcparam_ipv6hint="\x00\x06"
+
+# ---------- length / count field extremes ----------
+rdlength_zero="\x00\x00"
+rdlength_one="\x00\x01"
+rdlength_max="\xff\xff"
+ttl_300="\x00\x00\x01\x2c"
+ttl_zero="\x00\x00\x00\x00"
+ttl_max="\xff\xff\xff\xff"
+
+# ---------- HIP dual length prefix (wire2host.c:251) ----------
+hip_hit_len_0="\x00"
+hip_hit_len_16="\x10"
+hip_pk_len_0="\x00\x00"
+hip_pk_len_max="\xff\xff"
+
+# ---------- common IP rdata ----------
+ipv4_loopback="\x7f\x00\x00\x01"
+ipv4_any="\x00\x00\x00\x00"
+ipv4_sink="\x5d\xb8\xd8\x22"
+ipv6_loopback="\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01"
+
+# =========================================================================
+#   G1 ancount>=9  -> ldns_rr_list_push_rr capacity doubling (LDNS_RRLIST_INIT=8)
+#   G2 TKEY(249) 7-field wireformat / INT16_DATA appears in the ANSWER section
+#   G3 INT16_DATA form of RRSIG(46)
+#   G4 read-to-end family: LOC(29)/WKS(11)/NSAP(22)/ATMA(34)/IPSECKEY(45)/AMTRELAY(260)
+#   G5 long messages with total length >512 and all four section counters qd/an/ns/ar nonzero
+# =========================================================================
+
+# ---------- G1: Count amplification (triggers rr_list capacity doubling 8->16->32) ----------
+dns_count_nine="\x00\x09"
+dns_count_seventeen="\x00\x11"
+
+# ---------- G2: TKEY(249) 7-field constants (DNAME + 2×TSIGTIME + 2×INT16 + 2×INT16_DATA) ----------
+tkey_mode_server="\x00\x03"
+tkey_error_zero="\x00\x00"
+tkey_keydata_len_6="\x00\x06"
+tkey_otherdata_len_16="\x00\x10"
+tsigtime_six_bytes="\x00\x00\x00\x00\x00\x01"
+
+# ---------- G3: RRSIG(46) field constants ----------
+rrsig_alg_rsasha256="\x08"
+rrsig_labels_2="\x02"
+rrsig_key_tag="\x12\x34"
+rrsig_sig_len_8="\x00\x08"
+
+# ---------- G4: read-to-end family RR types (complete rrtype table) ----------
+rrtype_nsap="\x00\x16"
+rrtype_atma="\x00\x22"
+
+# ---------- G4: read-to-end rdata literals ----------
+loc_version_0="\x00"
+loc_precision_default="\x12\x16\x13"
+wks_proto_tcp="\x06"
+ipseckey_prec_10="\x0a"
+ipseckey_gwtype_none="\x00"
+amtrelay_prec_10="\x0a"
+
+# ---------- G5: Long message (>512B, four non-zero segments) ----------
+txt_str_len_99="\x63"
+txt_str_len_0="\x00"
+
+# =========================================================================
+# The PCGUARD integer comparison blind spot pointed out: take the rr_type 2-byte constant that never appeared in the first two rounds
+# All explicitly fed to the mutator. All original 191 entries are retained; only appending here.
+#   covered types are in round1/round2; this block only adds the rr_type and field constants newly enumerated in round3.
+# =========================================================================
+
+# ---------- round3: new rr_type (big-endian uint16) ----------
+rrtype_nsap_ptr="\x00\x17"
+rrtype_sig="\x00\x18"
+rrtype_key="\x00\x19"
+rrtype_gpos="\x00\x1b"
+rrtype_smimea="\x00\x35"
+rrtype_rkey="\x00\x39"
+rrtype_talink="\x00\x3a"
+rrtype_ta="\x80\x00"
+rrtype_dlv="\x80\x01"
+
+# ---------- round3: HTTPS / SVCB same family ----------
+rrtype_https="\x00\x41"
+svcparam_alpn_h2="\x02h2"
+
+# ---------- round3: URI(256) field constants ----------
+uri_priority_10="\x00\x0a"
+uri_weight_1="\x00\x01"
+uri_target_https="https://example.com/"
+
+# ---------- round3: NSEC3PARAM(51) field constants ----------
+nsec3param_hash_sha1="\x01"
+
+# ---------- round3: ILNP family NID/L32/L64/LP prefixes ----------
+ilnp_preference_10="\x00\x0a"
+ilnp_nodeid_eui64="\x00\x01\x02\x03\x04\x05\x06\x07"
+
+# ---------- round3: DNSKEY/KEY field constants ----------
+dnskey_flags_256="\x01\x00"
+dnskey_protocol_3="\x03"
+dnskey_alg_rsasha256="\x08"
+
+# ---------- round3: SIG/RRSIG type-covered ----------
+sig_type_covered_a="\x00\x01"

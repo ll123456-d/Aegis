@@ -1,0 +1,6 @@
+!!str &a |
+  text
+---
+!!seq &b >-
+  more
+

@@ -1,0 +1,19 @@
+SplineFontDB: 3.0
+FontName: Test
+FullName: Test
+FamilyName: Test
+Weight: Regular
+Version: 001.000
+ItalicAngle: 0
+Ascent: 800
+Descent: 200
+LayerCount: 2
+Layer: 0 0 "Back" 1
+Layer: 1 0 "Fore" 1
+BeginChars: 1 1
+StartChar: .notdef
+Encoding: 0 -1 1
+Width: 500
+VWidth: 0
+EndChar
+EndChars

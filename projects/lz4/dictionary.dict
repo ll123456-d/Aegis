@@ -1,0 +1,108 @@
+# ============================================================================
+# AFL++ dictionary for the LZ4 decompression fuzz target
+# (task f6a4e2e71b7c44ff -- LZ4_decompress_fast / _usingDict /
+#  LZ4_decompress_safe / LZ4F_decompress)
+#
+# Round 4 additions: LZ4F deep-path tokens (FLG/BD combinations, skippable large size, contentSize
+# Extremes, blockHeader boundaries), raw-block token/length/offset variants. All come from
+# lib/lz4frame.c LZ4F_decodeHeader + LZ4F_decompress state machine, as well as
+# lib/lz4.c LZ4_decompress_unsafe_generic / LZ4_decompress_generic literal parsing.
+# ============================================================================
+
+# ---- LZ4 frame magic (little-endian 0x184D2204) ---------------------------
+magic_lz4frame="\x04\x22\x4d\x18"
+magic_skippable="\x50\x2a\x4d\x18"
+
+# ---- LZ4F FLG byte (lz4frame.c:1407-1417) ---------------------------------
+# version=(FLG>>6)&3 must==1 ; reserved bit (FLG>>1)&1 must==0
+flg_version1="\x40"
+flg_block_independent="\x60"
+flg_block_checksum="\x50"
+flg_content_checksum="\x44"
+flg_dict_id="\x41"
+flg_content_size="\x48"
+flg_reserved_bit="\x42"
+flg_bad_version="\x80"
+flg_all_flags="\x7d"
+flg_all_flags_bf="\x7f"
+
+# ---- LZ4F BD byte (lz4frame.c:1433-1439) ----------------------------------
+# blockSizeID=(BD>>4)&7 must be 4..7 ; reserved bits must be 0
+bd_block_64k="\x40"
+bd_block_256k="\x50"
+bd_block_1m="\x60"
+bd_block_4m="\x70"
+bd_invalid_id3="\x30"
+bd_reserved_bit="\x80"
+bd_reserved_low="\x41"
+
+# ---- LZ4F block header (4 bytes LE, lz4frame.c:1760) ----------------------
+frame_block_end="\x00\x00\x00\x00"
+frame_block_uncompressed="\x00\x00\x00\x80"
+frame_block_size_1="\x01\x00\x00\x00"
+frame_block_size_65535="\xff\xff\x00\x00"
+frame_block_size_4m="\x00\x00\x40\x00"
+frame_block_huge_7fff="\xff\xff\xff\x7f"
+
+# ---- LZ4F skippable frame size (lz4frame.c:2091) --------------------------
+skippable_size_zero="\x00\x00\x00\x00"
+skippable_size_small="\x08\x00\x00\x00"
+skippable_size_max="\xff\xff\xff\xff"
+
+# ---- LZ4F contentSize / dictID fields --------------------------------------
+content_size_max="\xff\xff\xff\xff\xff\xff\xff\xff"
+content_size_one="\x01\x00\x00\x00\x00\x00\x00\x00"
+dictid_value="\x78\x56\x34\x12"
+
+# ---- LZ4 raw-block token byte (lz4.c:1899/1902/1920) -----------------------
+# high nibble = literal length (15 -> long ext) ; low nibble = match length
+token_lit15_match15="\xff"
+token_lit15_match0="\xf0"
+token_lit15_match15_safe="\x0f"
+token_lit4="\x40"
+token_lit5_match0="\x50"
+token_lit1="\x10"
+token_lit1_match1="\x11"
+token_lit0_match1="\x01"
+token_lit0_match0="\x00"
+token_lit1_match0="\x10"
+
+# ---- read_long_length 255-runs (lz4.c:1861) --------------------------------
+len_ext_zero="\x00"
+len_ext_255="\xff\x00"
+len_ext_2x255="\xff\xff\x00"
+len_ext_max="\xff\xff\xff\xff"
+
+# ---- LE16 match offset (lz4.c:1921/1935) -----------------------------------
+offset_zero="\x00\x00"
+offset_one="\x01\x00"
+offset_10="\x0a\x00"
+offset_12="\x0c\x00"
+offset_64k="\x00\x01"
+offset_max="\xff\xff"
+
+# ---- misc structural tokens -------------------------------------------------
+hc_byte_9e="\x9e"
+
+# ============================================================================
+# Multi-block frames (>2 blocks), dictID + prefix dictionary combination, 4MB blockSizeID multi-block frames.
+# FLG bit definitions: bit7-6 version, bit5 blockMode, bit4 blockChecksum, bit3 contentSize,
+#             bit2 contentChecksum, bit1 reserved(0), bit0 dictID.
+# ============================================================================
+
+# ---- valid FLG combinations (linked mode, dictID+contentSize+blockChecksum+contentChecksum) ----
+flg_full_flags_linked="\x5d"
+# dictID + contentChecksum (no contentSize)
+flg_dictid_content_checksum="\x45"
+# independent + blockChecksum + contentSize + contentChecksum + dictID (0x7D already present,
+# Add the linked variants of 0x45/0x5D here; 0x7F is a bad value with the reserved bit set)
+flg_indep_ccrc_dictid="\x65"
+
+# ---- repeated block headers in multi-block frames (>2 block accumulation path) -----------------------------------------
+block_size_5="\x05\x00\x00\x00"
+block_size_10="\x0a\x00\x00\x00"
+block_size_14="\x0e\x00\x00\x00"
+
+# ---- Bad block / content CRC values (trigger checksum verification failure error branch) ------------
+crc_bad_deadbeef="\xef\xbe\xad\xde"
+crc_bad_ffffffff="\xff\xff\xff\xff"

@@ -1,0 +1,1 @@
+JSON.parse("\\u12");JSON.parse("\\u");JSON.parse("\"\\u12")

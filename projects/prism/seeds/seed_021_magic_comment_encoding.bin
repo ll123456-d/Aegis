@@ -1,0 +1,8 @@
+# encoding: utf-8
+x = 1
+# coding: euc-jp
+y = 2
+# -*- coding: shift_jis -*-
+z = 3
+# frozen_string_literal: true
+CONST = 'frozen'

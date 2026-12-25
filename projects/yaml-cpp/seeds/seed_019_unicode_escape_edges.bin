@@ -1,0 +1,4 @@
+a: "\uD800"
+b: "\UFFFFFFFF"
+c: "\U00110000"
+d: "\xZZ"

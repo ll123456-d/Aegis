@@ -1,0 +1,15 @@
+printf("plain %s %d %f\n", "x", 42, 3.5);
+printf("%05d|%-6s|%+d|%x|%X|%o\n", 42, "ab", 7, 255, 255, 8);
+printf("%.2f %.10f %.0f\n", 3.14159, 2.718281828, 0.5);
+printf("%c %c %c\n", 65, 97, 48);
+printf("100%% done\n");
+vprintf("%s=%d;%s=%d\n", array("a", 1, "b", 2));
+vprintf("%s %s %s\n", array("x", "y"));
+$s = vsprintf("%04d-%02d-%02d", array(2020, 1, 31));
+print($s);
+print(vsprintf("%s %d", array("x", 9)));
+$kv = array("k1"=>"v1", "k2"=>"v2");
+print(vsprintf("%s %s", $kv));
+printf("%s %d\n", array(1,2,3), "str");
+printf("%d %d\n", 1);
+printf("%ld %lld %u\n", 1, 2, 3);

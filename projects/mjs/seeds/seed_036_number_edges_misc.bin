@@ -1,0 +1,4 @@
+x=0.1;y=5e-324;z=1e309;w=-0;q=0.0;
+[typeof 1,typeof 's',typeof true,typeof [],typeof {},typeof null,
+ typeof undefined,typeof print,typeof function(){}];
+isNaN(NaN);isNaN(0/0);isNaN(1);print(x,y,z,w,q,NaN);

@@ -1,0 +1,9 @@
+a = __LINE__
+b = __ENCODING__
+c = __dir__
+def m
+  __LINE__
+end
+[__LINE__, __ENCODING__, __dir__]
+__ENCODING__.name
+x = [1, 2].map { |v| v + __LINE__ }

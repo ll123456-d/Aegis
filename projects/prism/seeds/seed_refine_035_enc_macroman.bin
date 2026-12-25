@@ -1,0 +1,4 @@
+# encoding: macroman
+x = "Ž¥Š"
+# Ž¥ macroman
+y = (

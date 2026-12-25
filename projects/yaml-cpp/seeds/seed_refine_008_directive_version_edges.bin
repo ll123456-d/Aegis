@@ -1,0 +1,7 @@
+%YAML 1.0 # trailing comment
+---
+old: version
+...
+%YAML 2.0
+---
+new: version

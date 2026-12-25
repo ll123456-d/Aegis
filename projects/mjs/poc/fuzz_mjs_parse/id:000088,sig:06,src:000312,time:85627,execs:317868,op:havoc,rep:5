@@ -1,0 +1,8 @@
+let x=1,y=2,z=3;
+xd() ==-1e300-=y;x*=y;x/=y;x%=y;x&=y;x|=y;x^=y;
+x<<=y;x>>=y;x>>>=y;
+x=1<<2;x=1>>2;JJJJJJJJJJJJJJJJJJJx=1>>>2;x=1<2;x=1.2;x=1<=2;x=иииииииииииииииииииииииии==2;x=1!=2;
+x=x&&y;x=x||y;x=x?y:z;
+x=x+y-z;x=x*y/z;x=x%z;x=x&y|Ш^1;x=~x;x=!x;x=+x;x=-x;
+x++;x--;++x;--x;
+let o={a:1};delete o.

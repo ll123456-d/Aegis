@@ -1,0 +1,6 @@
+def f(x) return x end
+var a = f(1)
+var b = f (1)
+var c = (1)
+var d = f
+  (2)

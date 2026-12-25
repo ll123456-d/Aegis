@@ -1,0 +1,5 @@
+/a\b[c-f]+/i
+%r{[a-z$._?][\w$.?#@~]*:}i
+/\p{Alpha}\p{L}\p{Hiragana}\p{Cyrillic}/u
+/(?<name>\d+)-(?<other>\d+)/ =~ str
+/a{1,3}?[^xyz]*\A\z/

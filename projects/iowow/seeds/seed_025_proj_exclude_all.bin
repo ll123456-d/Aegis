@@ -1,0 +1,1 @@
+/[x=1] | all - /secret /nested/path

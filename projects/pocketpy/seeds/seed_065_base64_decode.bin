@@ -1,0 +1,7 @@
+import base64
+print(base64.b64decode(b'YWJj'))
+print(base64.b64decode(b'===='))
+print(base64.b64decode(b'A'))
+print(base64.b64decode(b'AA=='))
+print(base64.b64decode(b'!!!!invalid!!!!'))
+print(base64.b64decode('QQ=='))

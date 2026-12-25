@@ -1,0 +1,11 @@
+a, b = 1, 2
+a, *b, c = 1, 2, 3, 4
+*head, tail = list
+(x, y), z = [1, 2], 3
+a, (b, *c), d = 1, [2, 3, 4], 5
+x, y = y, x
+h = {k: 1}
+h => {k:}
+for i, j in [[1, 2]] do p i end
+def m((a, b), *rest); end
+m, (n, o) = 1, [2, 3]

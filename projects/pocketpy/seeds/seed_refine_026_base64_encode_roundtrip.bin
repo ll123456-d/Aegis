@@ -1,0 +1,11 @@
+import base64
+for raw in (b'', b'a', b'ab', b'abc', b'abcd', bytes(range(256))):
+    enc = base64.b64encode(raw)
+    base64.b64decode(enc)
+    try:
+        u = base64.urlsafe_b64encode(raw)
+        base64.urlsafe_b64decode(u)
+    except Exception:
+        pass
+base64.b64decode(b'!!!!')
+base64.b64decode(b'AAAA=')
